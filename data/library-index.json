@@ -1,9 +1,9 @@
 {
   "version": 1,
   "generated": "2026-11-25",
-  "total": 632,
+  "total": 633,
   "counts": {
-    "manual": 188,
+    "manual": 189,
     "schematic": 10,
     "documentation": 10,
     "datasheet": 126,
@@ -909,6 +909,19 @@
       "bytes": null,
       "basis": "Link-only: not hosted; links to a publicly accessible copy of a manufacturer-published document.",
       "link_only": true
+    },
+    {
+      "title": "Pride Jazzy 600 Owner's Manual",
+      "maker": "Pride Mobility",
+      "model": "Jazzy 600",
+      "platform": "PMD",
+      "category": "manual",
+      "doc_type": "owner",
+      "url": "/library/collected-public-docs/pmd/pride_jazzy-600_owner.pdf",
+      "source_url": "https://archive.org/download/manualsbase-id-626529/626529.pdf",
+      "bytes": 2854664,
+      "basis": "Manufacturer-published document, posted with attribution under fair use.",
+      "link_only": false
     },
     {
       "title": "Pride Jazzy 614 Owner's Manual",
