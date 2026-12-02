@@ -1,43 +1,48 @@
 # BareBoard
 
-**Free hardware education.** We can't open their hardware, so we open our findings.
+[![Pages](https://github.com/BareBoardOrg/bareboard/actions/workflows/pages/pages-build-deployment/badge.svg)](https://github.com/BareBoardOrg/bareboard/actions/workflows/pages/pages-build-deployment)
+[![Link check](https://github.com/BareBoardOrg/bareboard/actions/workflows/link-check.yml/badge.svg)](https://github.com/BareBoardOrg/bareboard/actions/workflows/link-check.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
-Live at [bareboard.org](https://bareboard.org) — board-level teardowns, diagnostics guides, and standard operating procedures for real consumer hardware, published free forever. The site's largest section covers power mobility devices — wheelchairs and scooters — because their owners are the people most harmed when repair knowledge is gatekept. Every finding is measured on the bench: UART consoles, debug interfaces, regulator modifications, failure-mode procedures you can repeat. The site translates in the visitor's browser — pick any language from the menu; nothing is served from per-language copies.
+> **Note on the link-check badge:** it is currently red. Known cause: two links point at the Caanoo PDF (39.9 MB), which is not in the repo (a git-only push of that file was blocked). The badge goes green when that file lands in the repo.
+
+> We can't open their hardware, so we open our findings.
+
+BareBoard is free repair education. Teardowns, diagnostics, and power-mobility-device guides, free forever. Live at [bareboard.org](https://www.bareboard.org).
+
+## What it is
+
+BareBoard collects the knowledge to repair your own hardware and puts it in one place, in plain language, for free — so nobody is stranded because the knowledge to fix their own equipment was gatekept behind dealer tools, tiered access, and corporate control.
 
 ## What's here
 
-- **Teardowns & board analysis** — documented with photos, schematic references, and measured findings (UART consoles, debug interfaces, regulator mods). Verified findings only.
-- **Diagnostics guides** — repeatable procedures for identifying and working around common hardware failure modes.
-- **Power mobility devices** — exploded views of power wheelchairs, broken down to component level from the manufacturers' own parts guides, plus fault-code translations, owner repair guides, and plain-language settings references.
-- **Document library** — datasheets, manuals, and public records preserved and linked from the guides, so readers never have to hunt a source.
-- **AI crawler defense** — the site's boundary-setting approach to unwanted scraping (CSP, `robots.txt`, TDM reservation, `security.txt`), documented as a reference for other small publishers.
+- **212 pages** of repair and hardware education
+- **905 manufacturer diagrams**, including exploded views — the spine of the site. Every device is broken down to component level, backed by the manufacturer's own guides.
+- **325-model power-mobility-device census** — every power mobility device in existence, as the checklist all PMD coverage is measured against
+- **633-document library** — manuals, schematics, documentation, records, and filings, preserved and linked so readers never leave the site to hunt a source
+- **In-browser translation (251 languages)** — the site translates in the visitor's browser, in the language they choose
+- Diagnostics, fault guidance, and plain-language safety text alongside every exploded view
 
-## Project research
+## The mission
 
-The underlying bench research behind these guides lives in the author's
-research repositories, which are not all public yet. Findings published on
-this site are verified on the bench and stand on their own: UART consoles,
-debug interfaces, regulator modifications, failure-mode procedures you can
-repeat.
+Educate the world so gatekept repair knowledge never strands people again.
 
-Related software work:
+Power mobility devices come first: exploded views of every chair, backed by manufacturers' own guides, simple owner control software, and every manual and document preserved and linked.
 
-- [Verum-Bespoke-Singularity](https://github.com/JamesMarcusAnderson/Verum-Bespoke-Singularity) — Pure-C GPU LLM inference engine.
+## How to run locally
 
-## Colophon
-
-How and why this site was built: [bareboard.org/colophon.html](https://bareboard.org/colophon.html)
-
-## License
-
-Site content and code in this repository are released under the MIT License.
-See [LICENSE](LICENSE) for the full text. Manufacturer documents preserved in
-the library remain the property of their publishers and are linked with
-attribution.
+This is a static HTML site served by GitHub Pages. There is no build step. Open `index.html` or serve the directory with any static server.
 
 ## Contribute
 
-Found an error, or a device that deserves a teardown? Open an issue with the
-device name, what you measured, and photos if you have them. Verified findings
-only — every claim on the site is measured on the bench or traced to a public
-record.
+Open an issue with the device name. For the site's own contribution page, see [bareboard.org/contribute.html](https://www.bareboard.org/contribute.html).
+
+## Links
+
+- Live site: https://www.bareboard.org
+- James Marcus Anderson: https://github.com/JamesMarcusAnderson
+- AutistAudit (hardware and firmware verification): https://autistaudit.com
+
+## License
+
+MIT. Manufacturer documentation remains the publishers' property.
