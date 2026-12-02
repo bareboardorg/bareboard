@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://translate.googleapis.com; img-src 'self' data:; style-src 'self'; script-src 'self'; object-src 'none'; frame-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noai, noimageai">
+<meta name="tdm-reservation" content="1">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AMD Radeon Repair: What Differs From NVIDIA — BareBoard</title>
+<meta name="description" content="AMD Radeon cards from the RX 400 series to the RX 9000 series: what AMD publishes that NVIDIA does not, the documented failure record by generation — the RX 480 slot-power fix, the 5700 XT black screens, the 7900 XTX vapor chamber — and the board partners, warranties, and used-card checks that differ.">
+<meta name="theme-color" content="#fbfbfc">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='14'%20fill='%231d1d1f'/%3E%3Ctext%20x='32'%20y='45'%20font-family='system-ui,-apple-system,sans-serif'%20font-size='36'%20font-weight='700'%20fill='white'%20text-anchor='middle'%3EB%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/mobile.css" media="(max-width: 820px)">
+<link rel="alternate" type="application/rss+xml" title="BareBoard &mdash; What&apos;s New" href="/feed.xml">
+<link rel="stylesheet" href="/i18n.css">
+</head>
+<body>
+<header class="site-nav">
+  <div class="nav-inner">
+    <nav aria-label="Primary">
+      <ul>
+        <li><a href="/" class="brand-word">BareBoard</a></li>
+        <li class="has-children"><a href="/hot-100.html" aria-haspopup="true" aria-expanded="false">Top 100</a>
+          <div class="col-panel">
+            <div class="dropdown-inner">
+              <div class="colnav">
+                <ul class="colnav-col">
+                <li class="colnav-col-head">Top 100</li>
+                <li><a href="/hot-100.html">The Top 100</a></li>
+                <li><a href="/devices/">Device Hubs</a></li>
+                <li><a href="/device-explorer.html">Device Explorer</a></li>
+                <li><a href="/autopsy/">Autopsies</a></li>
+                <li><a href="/eras.html">Eras</a></li>
+                </ul>
+              </div>
+            </div>
+          </div></li>
+        <li class="has-children"><a href="/most-wanted.html" aria-haspopup="true" aria-expanded="false">Most Wanted</a>
+          <div class="col-panel">
+            <div class="dropdown-inner">
+              <div class="colnav">
+                <ul class="colnav-col">
+                <li class="colnav-col-head">Most Wanted</li>
+                <li><a href="/most-wanted.html#board">The Board</a></li>
+                <li><a href="/registry.html">Registry</a></li>
+                <li><a href="/contribute.html">Contribute</a></li>
+                </ul>
+              </div>
+            </div>
+          </div></li>
+        <li class="has-children"><a href="/watchmen.html" aria-haspopup="true" aria-expanded="false">W&sup3;</a>
+          <div class="col-panel">
+            <div class="dropdown-inner">
+              <div class="colnav">
+                <ul class="colnav-col">
+                <li class="colnav-col-head">W³</li>
+                <li><a href="/watchmen.html">The Watchmen</a></li>
+                <li><a href="/watchmen.html#amassed-bench">The Amassed Bench</a></li>
+                <li><a href="/glossary.html">Glossary</a></li>
+                <li><a href="/protocols.html">Protocols</a></li>
+                </ul>
+              </div>
+            </div>
+          </div></li>
+        <li class="has-children"><a href="/foundry.html" aria-haspopup="true" aria-expanded="false">Foundry</a>
+          <div class="col-panel">
+            <div class="dropdown-inner">
+              <div class="colnav">
+                <ul class="colnav-col">
+                <li class="colnav-col-head">Foundry</li>
+                <li><a href="/foundry.html">The Foundry</a></li>
+                <li><a href="/datasheets.html">Datasheet Index</a></li>
+                <li><a href="/chips.html">Chip Database</a></li>
+                <li><a href="/obsolescence.html">Planned Obsolescence</a></li>
+                <li><a href="/repair.html">Repair Guides</a></li>
+                </ul>
+              </div>
+            </div>
+          </div></li>
+        <li class="has-children"><a href="/datasheets.html#gpus-ai-accelerators-what-s-actually-public" aria-haspopup="true" aria-expanded="false">GPU</a>
+          <div class="col-panel">
+            <div class="dropdown-inner">
+              <div class="colnav">
+                <ul class="colnav-col">
+                <li class="colnav-col-head">GPU</li>
+                <li><a href="/gpu-repair.html">GPU Repair</a></li>
+                <li><a href="/datasheets.html#gpus-ai-accelerators-what-s-actually-public">GPUs &amp; AI Accelerators</a></li>
+                <li><a href="/devices/nintendo-switch/">Nintendo Switch — Tegra X1</a></li>
+                <li><a href="/devices/playstation/">PlayStation — AMD Graphics</a></li>
+                <li><a href="/level-0-silicon/lithography-nodes.html">Fabs &amp; Lithography Nodes</a></li>
+                </ul>
+              </div>
+            </div>
+          </div></li>
+        <li class="has-children"><a href="/rare-manuals.html" aria-haspopup="true" aria-expanded="false">Rare Manuals</a>
+          <div class="col-panel">
+            <div class="dropdown-inner">
+              <div class="colnav">
+                <ul class="colnav-col">
+                <li class="colnav-col-head">Rare Manuals</li>
+                <li><a href="/rare-manuals.html">Rare Manuals</a></li>
+                <li><a href="/library.html">The Library</a></li>
+                </ul>
+              </div>
+            </div>
+          </div></li>
+        <li class="has-children"><a href="/support.html" aria-haspopup="true" aria-expanded="false">Support</a>
+          <div class="col-panel">
+            <div class="dropdown-inner">
+              <div class="colnav">
+                <ul class="colnav-col">
+                <li class="colnav-col-head">Support</li>
+                <li><a href="/support.html#mission">Mission</a></li>
+                <li><a href="/support.html#chip-in">Donate</a></li>
+                <li><a href="/support.html#allies">Allies</a></li>
+                <li><a href="/start-here.html">Start Here</a></li>
+                <li><a href="/about.html">About</a></li>
+                </ul>
+              </div>
+            </div>
+          </div></li>
+        <li class="has-children"><a href="/terms.html" aria-haspopup="true" aria-expanded="false">Legal</a>
+          <div class="col-panel">
+            <div class="dropdown-inner">
+              <div class="colnav">
+                <ul class="colnav-col">
+                <li class="colnav-col-head">Legal</li>
+                <li><a href="/terms.html">Terms</a></li>
+                <li><a href="/privacy.html">Privacy</a></li>
+                <li><a href="/dmca.html">DMCA</a></li>
+                <li><a href="/copyright.html">Copyright</a></li>
+                </ul>
+              </div>
+            </div>
+          </div></li>
+        <li class="has-children"><a href="/pmd.html" aria-haspopup="true" aria-expanded="false">PMD</a>
+          <div class="col-panel">
+            <div class="dropdown-inner">
+              <div class="colnav">
+                <ul class="colnav-col">
+                <li class="colnav-col-head">PMD</li>
+                <li><a href="/pmd.html">Power Mobility Devices</a></li>
+                <li><a href="/pmd-start.html">Start Here: Your Chair Stopped</a></li>
+                <li><a href="/pmd-fault-codes.html">Fault Codes, Translated</a></li>
+                <li><a href="/pmd-settings.html">The Settings</a></li>
+                <li><a href="/pmd-fixes.html">The Cheap Fixes</a></li>
+                <li><a href="/pmd-parts.html">Parts, Not Assemblies</a></li>
+                <li><a href="/pmd-reading.html">Reading the Chair</a></li>
+                <li><a href="/pmd.html#honest-limits">Honest Limits</a></li>
+                <li><a href="/pmd.html#the-law">The Law</a></li>
+                </ul>
+              </div>
+            </div>
+          </div></li>
+        <li class="nav-search-item">
+          <button type="button" class="search-toggle" aria-label="Search BareBoard" aria-expanded="false" aria-controls="search-panel"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="7" cy="7" r="5.2" stroke="currentColor" stroke-width="1.7"/><line x1="11.2" y1="11.2" x2="14.6" y2="14.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
+        </li>
+</ul>
+    </nav>
+  </div>
+  <div class="search-panel" id="search-panel" hidden>
+    <div class="search-inner">
+      <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true" class="search-icon"><circle cx="7" cy="7" r="5.2" stroke="currentColor" stroke-width="1.7"/><line x1="11.2" y1="11.2" x2="14.6" y2="14.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+      <input type="search" id="site-search" placeholder="Search BareBoard" aria-label="Search BareBoard" autocomplete="off" spellcheck="false">
+      <button type="button" class="search-close" aria-label="Close search">&times;</button>
+    </div>
+    <ul class="search-results" id="search-results" aria-live="polite"></ul>
+  </div>
+</header>
+
+<main>
+<h1>Repairing an AMD Radeon card</h1>
+<p class="lede">An AMD Radeon card is the same two repair problems as
+any graphics card — the service level anyone can do, and the board
+level that needs tools — but three things differ from NVIDIA, and
+they change how you work. AMD publishes far more of its own
+documentation, including the instruction set its chips run on. Its
+drivers have a different failure history, with a few documented
+episodes that still decide how you diagnose a card today. And its
+cards are sold by board partners whose warranties and BIOS
+switches decide what you can fix and what you must return. This
+page covers the Radeon RX 400 series through the RX 9000 series:
+what AMD publishes, the failure record by generation, the
+partners, and the used-card checks. The hands-on service steps —
+cleaning, fans, paste, pads, ports — are the same as for any card
+and live on our <a href="/gpu-repair.html">GPU Repair</a> hub;
+this page is what is different about Radeon. The safety rules
+there apply here too: never open the power supply, mind static,
+and stop using a card whose connector smells burnt.</p>
+
+<h2>What AMD publishes that NVIDIA does not</h2>
+<p>This is the single biggest practical difference between the two
+vendors, and it is documented on AMD&rsquo;s own public sites.</p>
+<ul>
+<li><strong>The instruction set is public.</strong> AMD publishes
+the ISA (instruction set architecture) manuals for its GPUs
+through <a href="https://gpuopen.com/amd-gpu-architecture-programming-documentation/" target="_blank" rel="noopener">GPUOpen</a>,
+reaching back to the R600 of 2006, and machine-readable ISA
+specifications in XML for the RDNA 1 through RDNA 4 and CDNA 1
+through CDNA 5 architectures, with a C++ decoder API. NVIDIA
+publishes no equivalent.</li>
+<li><strong>The Linux driver is open source.</strong> The
+<code>amdgpu</code> kernel driver ships in the mainline Linux
+kernel, and the Mesa project supplies the RADV Vulkan and
+RadeonSI OpenGL drivers; AMD also publishes the open ROCm
+compute stack. The open-source stack is the recommended path
+for most Linux users. Note the limit: this openness is the Linux
+stack and the documentation. The Windows driver, Radeon Software
+(Adrenalin Edition), is proprietary, like NVIDIA&rsquo;s.</li>
+<li><strong>Developer tools are public.</strong> GPUOpen carries
+the Radeon Developer Tool Suite, including the Radeon GPU
+Profiler and the Radeon GPU Analyzer (an offline shader compiler
+that shows the ISA of a compiled shader), and AMD publishes
+documents such as the RDNA 3 MES firmware overview describing
+how its scheduler firmware works.</li>
+<li><strong>Driver release notes list known issues.</strong> Every
+AMD driver release carries a public list of fixed issues and a
+list of known issues still open. That list is a diagnostic tool:
+before you blame hardware, check whether AMD already lists your
+symptom. NVIDIA&rsquo;s release notes are far thinner.</li>
+</ul>
+<p>What this buys a repairer: on Linux you can read the driver
+source when a card misbehaves, and the ISA documentation means
+the chip itself is far less of a black box. It does not buy you
+the board.</p>
+
+<h2>The locked drawer is the same</h2>
+<p>Everything in the previous section is about the chip and the
+driver. The board is a different story, and here AMD is no more
+open than NVIDIA.</p>
+<p>As of November 2026, AMD publishes no schematic (the circuit
+diagram of the board), no boardview file (the component map a
+technician loads to find every part and test point), no service
+manual, and no spare-parts list for any Radeon card — and neither
+do its board partners. Nobody sells you a replacement fan, power
+connector, or cooler as a spare part. The factory diagnostics
+that would isolate a memory fault to one chip in minutes are not
+public either. The Level 2 board work on the
+<a href="/gpu-repair.html">GPU Repair</a> hub — finding a short
+by feeding a rail and watching what warms up, isolating a memory
+fault by comparison and experience — applies to Radeon cards
+exactly as it applies to GeForce cards, for the same reason.</p>
+<p>Firmware is the one place Radeon is more forgiving than
+GeForce, and only for older cards. The tool the community uses
+to read and write a Radeon card&rsquo;s BIOS (VBIOS) is
+AMDVBFlash, formerly ATIFlash, distributed through TechPowerUp;
+AMD itself publishes no consumer VBIOS download, and stock BIOS
+images circulate through TechPowerUp&rsquo;s third-party VGA BIOS
+Collection. On Polaris (RX 400/500) and Vega cards a modified
+BIOS will boot, which is exactly how the mining-era BIOS mods
+below were done. From RDNA (RX 5000) onward the BIOS is signed
+and the card rejects an altered image — modified BIOS files do
+not boot, and the tool is useful only for backing up, restoring
+stock, or cross-flashing an official BIOS from a matching card.
+Flashing the wrong BIOS can brick a card, so back up first, and
+check whether your card has a dual-BIOS switch before you touch
+anything: many partner cards — Sapphire Nitro+ and PowerColor
+Red Devil models from the RX 480 onward — carry a small switch
+on the top edge that selects between two BIOS chips, so a bad
+flash on one leaves the other to boot from. Not all of them do:
+the Sapphire Nitro+ RX 9070 XT, for example, has no dual BIOS.
+Check your exact model.</p>
+
+<h2>Reading an AMD card&rsquo;s temperatures</h2>
+<p>AMD cards report two temperatures, and confusing them is the
+most common misdiagnosis on a Radeon.</p>
+<p><strong>GPU temperature</strong> is the average across the die.
+<strong>Junction temperature</strong> — also shown as
+&ldquo;hotspot&rdquo; in monitoring tools — is the hottest point
+on the die, read from a network of sensors across the chip. AMD
+introduced that sensor network with the Radeon VII and built on
+it for the RX 5700 series: instead of throttling the whole die
+at a conservative temperature, the card keeps boosting until one
+sensor hits the junction limit, which on many Radeon cards is
+110&nbsp;&deg;C. AMD said so in writing in August 2019:
+&ldquo;Operating at up to 110C Junction Temperature during
+typical gaming usage is expected and within spec.&rdquo; A
+junction temperature near 110&nbsp;&deg;C on its own is not a
+fault — it is the card working as designed.</p>
+<p>What matters is the <em>gap</em> between the two readings. On
+a healthy card under load the junction temperature sits a modest
+amount above the average. If the junction pins at 110&nbsp;&deg;C
+while the average stays low and the fans scream, heat is not
+leaving the die: dried paste, a cooler that is not mounted flat,
+a thermal pad holding the cooler off the die, or — on one
+documented model — a defective vapor chamber. That gap is the
+first thing to check before you blame the chip, the driver, or
+the power supply.</p>
+
+<h2>The generation record</h2>
+<p>Six generations, six different stories. The pattern to notice
+is that AMD&rsquo;s big Radeon failures have mostly been cooling
+and driver episodes, each fixed in the open with a statement and
+a driver — and that new architectures launch with rough drivers
+that settle over months.</p>
+
+<h3>Polaris — RX 400 and RX 500 series (2016–2017)</h3>
+<p><strong>The slot-power fault.</strong> The reference RX 480,
+launched in June 2016, drew more power than its 150-watt rating
+— reviewers measured about 168 watts on average — and up to
+about 90 watts through the motherboard&rsquo;s PCIe slot, which
+is rated for 75 watts. AMD answered within days: driver 16.7.1,
+released July 7, 2016, reprogrammed the card&rsquo;s power
+controller to shift load toward the 6-pin power connector, and
+added an optional &ldquo;compatibility&rdquo; toggle that cut
+total power with minimal performance loss. Independent testers
+confirmed the fix worked as advertised. If you still run a
+reference RX 480, run a driver newer than 16.7.1 — the fault was
+a tuning error fixed in software, not a hardware recall.</p>
+<p><strong>The mining era.</strong> Polaris became the workhorse
+of the cryptocurrency mining boom, and that defines the used
+market for these cards today. Miners flashed modified BIOS files
+to tighten the memory timing straps — copying the 1500&nbsp;MHz
+timings up to higher clocks with tools like Polaris BIOS Editor —
+lifting Ethereum hash rates from roughly 22–24 to roughly 29–31
+MH/s, and bypassed the driver&rsquo;s BIOS signature check to do
+it. A used RX 470, 480, 570, or 580 has very likely spent years
+running at full load around the clock, often with a modified
+BIOS and worn fans. That does not make it a bad card — Polaris
+is a tough, simple design — but it makes the used-card checks
+below non-optional, and a card that still carries a mining BIOS
+may behave oddly in games until its stock BIOS is restored.</p>
+
+<h3>Vega — RX Vega 56/64 and Radeon VII (2017–2019)</h3>
+<p>Vega put stacked HBM2 memory on a silicon interposer next to
+the die — fast, expensive, and hot. The reference cards used a
+blower cooler that reviewers found loud and barely adequate:
+temperatures ran north of 80&nbsp;&deg;C on automatic fan
+speeds, and power draw was far above the rival GTX 1080 —
+reviewers measured the Vega 64 system drawing about 250 watts
+more at the wall than a GTX 1080 system. The hotspot sensor
+existed on Vega, and owners found the card throttling hard when
+it climbed, with the HBM2 itself downclocking as it heated.
+Vega&rsquo;s real legacy for a repairer is twofold: it is where
+the junction-temperature sensor network started (carried into
+the Radeon VII, which introduced the enhanced thermal monitoring
+properly), and its power hunger makes the power supply the first
+suspect whenever a Vega misbehaves — a marginal PSU imitates a
+dying Vega almost perfectly. Partner cards with proper coolers
+are a different animal from the reference blower; buy the
+cooler, not just the chip.</p>
+
+<h3>RDNA — RX 5000 series (2019)</h3>
+<p><strong>The 110&nbsp;&deg;C question.</strong> The RX 5700 and
+5700 XT ran hot by design: AMD&rsquo;s August 2019 community
+post explained the new sensor network and stated that operating
+at up to 110&nbsp;&deg;C junction temperature during typical
+gaming &ldquo;is expected and within spec.&rdquo; The reference
+blower cards did sit near that limit, and partner cards with
+real coolers ran far cooler — a Sapphire Pulse 5700 XT measured
+68–72&nbsp;&deg;C where the reference card ran past 84&nbsp;&deg;C.
+Do not replace a 5700 XT for hitting 110&nbsp;&deg;C junction
+temperature; replace its cooler, its paste, or your
+expectations.</p>
+<p><strong>The black screens.</strong> The 5700 series&rsquo;
+launch drivers crashed: black screens and system hangs in games,
+in Chrome with hardware acceleration, and when the driver&rsquo;s
+Instant Replay feature was running. AMD&rsquo;s driver 20.2.2,
+released February 28, 2020, was built specifically around the
+community&rsquo;s reports and fixed many of the black-screen
+causes — task switching with hardware-accelerated apps open,
+Instant Replay launches, HDR in Battlefield V, The Witcher 3,
+Chrome video — and AMD removed the Enhanced Sync feature from
+the gaming profile because it still caused black screens. AMD
+was honest about the limit: the release notes said that although
+20.2.2 resolved many black screen issues, some users might still
+experience them during extended gameplay, and it would keep
+investigating. The lesson that still applies to every new AMD
+architecture: when a new card black-screens, suspect the driver
+first, update it, and check AMD&rsquo;s known-issues list before
+you open the card.</p>
+
+<h3>RDNA 2 — RX 6000 series (2020)</h3>
+<p>The quiet generation. No failure on the scale of the RX 480
+slot power, the 5700 black screens, or the 7900 XTX vapor
+chamber is on the public record for the RX 6000 series. Early
+driver timeouts settled as the drivers matured, which is the
+normal AMD pattern rather than an episode. The practical notes
+for this generation are the warranty ones: AMD&rsquo;s own
+warranty terms for the reference RX 6800 XT and RX 6800 gave
+two years, and these cards are now old enough that most of them
+are out of warranty, so the Level 1 service on the
+<a href="/gpu-repair.html">GPU Repair</a> hub — paste, pads,
+fans — is the maintenance that keeps them going. The 6000 series
+is also the generation where a used card is most likely to be an
+ex-mining card that was <em>not</em> BIOS-modified, since RDNA
+cards cannot take a modified BIOS; check it the same way
+anyway.</p>
+
+<h3>RDNA 3 — RX 7000 series (2022)</h3>
+<p><strong>The vapor chamber defect.</strong> The reference
+Radeon RX 7900 XTX &mdash; the &ldquo;Made by AMD&rdquo; design
+&mdash; launched in December 2022 with a cooler fault. Owners
+reported hotspot temperatures pinned at 110&nbsp;&deg;C with
+heavy throttling, and independent tester der8auer found the
+cooler behaved differently depending on the card&rsquo;s
+orientation — the signature of a vapor chamber that cannot move
+its liquid back to the hot spot. On January 4, 2023 AMD stated
+that it believed &ldquo;the issue relates to the thermal
+solution used in the AMD reference design and appears to be
+present in a limited number of the cards sold,&rdquo; and asked
+affected customers to contact AMD Support. At CES 2023 AMD&rsquo;s
+graphics chief said a small batch of vapor chambers did not
+contain enough liquid, that there was no safety concern, and
+that owners should contact AMD or the card&rsquo;s maker for a
+replacement. AMD also said the reference RX 7900 XT was
+unaffected, and partner cards with their own coolers were not
+part of the reports.</p>
+<p>The repair lesson matters more than the episode: a faulty
+vapor chamber is a cooler and warranty matter, not a board
+repair. No amount of paste, pads, or board work fixes a sealed
+chamber with too little liquid inside. If you own a reference
+7900 XTX that pins its hotspot at 110&nbsp;&deg;C while the
+average temperature stays low and the fans run flat out, check
+the vapor chamber first — and check whether the card is still
+inside its warranty before you open it, because opening it can
+end the warranty claim that would replace the cooler for
+free.</p>
+
+<h3>RDNA 4 — RX 9000 series (2025)</h3>
+<p>The RX 9070 XT launched in March 2025 at $599 as the RDNA 4
+flagship, followed by the RX 9060 XT on June 5, 2025, at $299
+for 8&nbsp;GB and $349 for 16&nbsp;GB. The launch repeated the
+familiar AMD pattern: early drivers (25.2.1) shipped with
+community-reported driver timeouts, black screens in DirectX 12
+titles, and HDR flicker, and AMD patched through 25.3.1 and
+25.4.1. Most of the worst of it is fixed for most users, but
+AMD&rsquo;s own release notes still list open items — its 26.3.1
+notes list intermittent application crashes or driver timeouts
+while playing RoadCraft on RX 9000 series cards, for example —
+and as recently as November 2026 owners of 9070 XT and 7900 XTX
+cards reported driver timeouts while doing something as light
+as watching YouTube, with the community suspecting the
+multi-plane overlay feature, hardware scheduling, and browser
+hardware decoding.</p>
+<aside class="bb-notice-amber">
+<p><strong>Status: UNVERIFIED.</strong> The November 2026
+YouTube-timeout reports are community reports from forums and
+social media, not a confirmed defect and not an AMD statement.
+No regulator, court filing, or laboratory has published evidence
+of a specific fault, and the suggested causes — multi-plane
+overlay, hardware-assisted graphics scheduling, browser hardware
+decoding — are community theories, not findings. The workarounds
+circulating (disabling hardware acceleration in the browser,
+disabling the overlay and scheduling features, a clean driver
+reinstall) are worth trying; the cause is not established, and
+this page will say so until evidence appears.</p>
+</aside>
+<p>One hardware note for this generation: the 16-pin power plug
+that melted on NVIDIA cards has crossed over. One premium RX
+9070 XT model, the Sapphire Nitro+, uses the same 16-pin plug
+(with a three-8-pin adapter in the box) instead of the usual
+8-pin plugs — so the thirty-second inspection on our
+<a href="/gpu-12vhpwr-failure.html">16-pin connector failure
+analysis</a> (no gap, latch click, gentle cable bend, stop at
+any burnt smell) applies to that card too. Most RX 9000 cards
+still use 8-pin plugs and are not part of that story.</p>
+
+<h2>Board partners and warranty</h2>
+<p>AMD sells reference cards itself as &ldquo;Made by AMD,&rdquo;
+but most Radeon cards come from board partners, and the partner
+is who handles your warranty. The figures below are the
+published U.S. terms as of late 2026; they vary by region and by
+model, and the product page for your exact card is the figure
+that counts.</p>
+<table>
+<tr><th>Maker</th><th>Warranty (U.S.)</th><th>What to know</th></tr>
+<tr><td>AMD (Made by AMD)</td><td>1–2 years, by card</td><td>Radeon VII: 1 year. RX 6800 / 6800 XT: 2 years. Professional cards: 3 years. Original purchaser only; receipt required.</td></tr>
+<tr><td>Sapphire</td><td>2 years</td><td>Claims go through the original dealer or retailer, not Sapphire directly. Original purchaser only.</td></tr>
+<tr><td>PowerColor</td><td>2 years</td><td>U.S. and Canada, new cards, original owner only. Online registration is required for an RMA; refurbished cards get 90 days.</td></tr>
+<tr><td>XFX</td><td>3 years on most current series</td><td>Set per series on the product page — the older RX 7900 XT page lists 2 years, for example. XFX once offered a lifetime warranty on registration; that is long gone.</td></tr>
+<tr><td>ASUS</td><td>3 years (36 months)</td><td>Dealer first, then the ASUS service center. Terms are regional — a U.S. figure is not a worldwide one.</td></tr>
+</table>
+<p>Two rules follow from the table. First, the warranty dies
+with the first owner at Sapphire and PowerColor: a used card
+from those brands has no warranty left, whatever the seller
+says. Second, a warranty claim for a <em>documented</em> defect
+— the 7900 XTX vapor chamber, for example — is worth filing
+before you open the card, because opening it can end the claim.
+AMD and the partners replace defective cards; they do not sell
+you the parts to fix one yourself.</p>
+
+<h2>Buying a used Radeon</h2>
+<p>Most used Radeons are honest, but the fraud and wear patterns
+are specific enough to check for. The full counterfeit record —
+painted memory, relabeled cards, harvested boards — is on our
+<a href="/gpu-fake-spotting.html">spot-a-fake guide</a>, and the
+sawed Radeon R9 280 found inside a fake &ldquo;RTX 3090&rdquo;
+in November 2026 shows the scams reach Radeon hardware too.
+For a Radeon specifically:</p>
+<ol>
+<li><strong>Check the BIOS.</strong> Run GPU-Z (free, from
+TechPowerUp) and compare the BIOS version and sub-vendor
+against TechPowerUp&rsquo;s VGA BIOS Collection for your exact
+model. A Polaris card whose BIOS does not match any stock entry
+was probably flashed for mining; restoring the stock BIOS is
+the fix, and it is the first thing to do before you judge the
+card.</li>
+<li><strong>Check the memory.</strong> HWiNFO64 reports GPU
+memory errors under load. A card that racks up memory errors is
+a card whose memory — or its solder joints — is failing, and no
+driver update fixes that.</li>
+<li><strong>Run a sustained load test.</strong> Artifacts, crashes,
+or a junction temperature pinned at 110&nbsp;&deg;C under load
+mean a real fault, not a driver quirk. Test inside the return
+window, through a channel with returns.</li>
+<li><strong>Look at the fans and screws.</strong> Fans that grind
+or wobble, screws showing tool wear on a &ldquo;new&rdquo; card,
+and memory chips whose printing looks wrong for the model are
+the tells the painted-memory investigation documented.</li>
+<li><strong>Price the warranty in.</strong> A used Sapphire or
+PowerColor card has no warranty left. A used XFX or ASUS card
+may have time left on a 3-year term — ask for the original
+receipt and check the serial number with the maker before you
+pay a premium for it.</li>
+</ol>
+
+<h2>Driver-first diagnosis</h2>
+<p>AMD&rsquo;s history makes the order of diagnosis different
+from NVIDIA&rsquo;s. On a Radeon, the driver is the prime
+suspect more often, and it is also the cheapest thing to rule
+out.</p>
+<ol>
+<li><strong>Update first.</strong> Install the newest Radeon
+Software driver from AMD, and read its release notes — fixed
+issues and known issues both. If AMD lists your symptom as a
+known issue, you have your answer, and the fix is a future
+driver, not a repair.</li>
+<li><strong>Clean-install if it still fails.</strong> Remove the
+driver completely with AMD&rsquo;s Cleanup Utility, or with
+Display Driver Uninstaller in safe mode, then install fresh.
+Driver leftovers cause more &ldquo;dead cards&rdquo; than dead
+cards do.</li>
+<li><strong>Read a timeout for what it is.</strong> A driver
+timeout — the screen goes black, Windows reports the driver
+stopped responding — is Windows&rsquo; timeout detection and
+recovery (TDR): if the GPU stops answering for about two
+seconds, Windows resets the driver. A timeout is usually
+software or power, not dead silicon. Check the power cables
+first: both plugs fully home, and on high-power cards run two
+separate cables from the power supply rather than one
+daisy-chained cable feeding both plugs.</li>
+<li><strong>Rule out the power supply.</strong> A failing PSU
+imitates a failing GPU almost perfectly. Test with a known-good
+PSU of at least the wattage the card maker specifies. Never open
+the PSU itself.</li>
+<li><strong>Only then open the card.</strong> If a clean driver,
+seated cables, and a known-good PSU do not fix it, work the
+Level 1 and Level 2 steps on the
+<a href="/gpu-repair.html">GPU Repair</a> hub — paste, pads,
+fans, then board-level diagnosis.</li>
+</ol>
+
+<h2>Your legal ground</h2>
+<p>Repairing your own Radeon — opening it, renewing paste and
+pads, replacing fans, and board-level work — stands on the same
+federal ground as everything else on this site: the
+Magnuson-Moss Warranty Act limits a manufacturer&rsquo;s ability
+to void your warranty for servicing your own property, and the
+DMCA &sect;1201 repair exemptions cover the circumvention needed
+to diagnose and repair lawfully acquired devices. The full
+citations, state laws, and the escalation playbook for when a
+manufacturer says no are on
+<a href="/repair-rights.html">The Shield: right-to-repair law</a>;
+if a warranty claim is refused because you opened the card, the
+template letters are in the
+<a href="/repair-demand-letter.html">repair demand letter</a>
+page. And before you decide whether a repair is worth it at all,
+see <a href="/repair-economics.html">why repair now makes
+economic sense</a>: at November 2026 street prices, the card you
+already own is the cheapest card you will ever buy.</p>
+
+<h2>Sources</h2>
+<ul>
+<li>AMD GPU ISA documentation and machine-readable ISA
+specifications (RDNA 1–4, CDNA 1–5; ISA manuals back to R600,
+2006) — AMD GPUOpen:
+<a href="https://gpuopen.com/machine-readable-isa/" target="_blank" rel="noopener">gpuopen.com/machine-readable-isa</a>;
+<a href="https://gpuopen.com/amd-gpu-architecture-programming-documentation/" target="_blank" rel="noopener">gpuopen.com/amd-gpu-architecture-programming-documentation</a>.</li>
+<li>AMD GPU drivers on Linux (amdgpu kernel driver, Mesa RADV /
+RadeonSI, ROCm) — guide:
+<a href="https://linuxvox.com/blog/amd-gpu-drivers-linux/" target="_blank" rel="noopener">linuxvox.com</a>.</li>
+<li>RX 480 PCIe slot power draw and the 16.7.1 driver fix (July 7,
+2016) — PC Perspective:
+<a href="https://pcper.com/2016/07/amd-radeon-rx-480-power-consumption-concerns-fixed-with-16-7-1-driver/" target="_blank" rel="noopener">pcper.com</a>;
+eWeek:
+<a href="https://www.eweek.com/blogs/first-read/amd-releases-fix-for-radeon-rx-480-gpu-power-issues/" target="_blank" rel="noopener">eweek.com</a>.</li>
+<li>Polaris mining BIOS modifications (timing straps, Polaris BIOS
+Editor, driver signature bypass) — Kryptex guide:
+<a href="https://www.kryptex.com/en/articles/radeon-rx-bios-en" target="_blank" rel="noopener">kryptex.com</a>;
+BitcoinTalk guide:
+<a href="https://bitcointalk.org/index.php?topic=1954245.msg28045824" target="_blank" rel="noopener">bitcointalk.org</a>.</li>
+<li>RX Vega 64 / 56 review (power draw, blower cooler, thermals,
+August 2017) — OC3D:
+<a href="https://overclock3d.net/reviews/gpu_displays/amd-rx-vega-64-and-vega-56-review/20/" target="_blank" rel="noopener">overclock3d.net</a>.</li>
+<li>RX 5700 series 110&nbsp;&deg;C junction temperature
+&ldquo;expected and within spec&rdquo; (AMD community blog,
+August 12, 2019) — OC3D:
+<a href="https://overclock3d.net/news/gpu-displays/dont-worry-110c-is-expected-and-within-spec-for-amds-rx-5700-series/" target="_blank" rel="noopener">overclock3d.net</a>;
+Tom&rsquo;s Hardware:
+<a href="https://www.tomshardware.com/news/amd-rx-5700-graphics-card-thermal-management,40144.html" target="_blank" rel="noopener">tomshardware.com</a>.</li>
+<li>RX 5700 black screens and driver 20.2.2 (February 28, 2020)
+— PCGamesN:
+<a href="https://www.pcgamesn.com/amd/radeon-rx-5700-drivers-black-screen-fix" target="_blank" rel="noopener">pcgamesn.com</a>;
+PCWorld:
+<a href="https://www.pcworld.com/article/398836/amds-radeon-2022-drivers-squash-pesky-black-screen-bugs-and-other-community-complaints.html" target="_blank" rel="noopener">pcworld.com</a>.</li>
+<li>RX 7900 XTX reference vapor chamber defect and AMD&rsquo;s
+January 4, 2023 statement — TechPowerUp (der8auer findings,
+January 2, 2023):
+<a href="https://www.techpowerup.com/302917/amd-radeon-rx-7900-xtx-may-feature-faulty-coolers-causing-overheating?cp=6" target="_blank" rel="noopener">techpowerup.com</a>;
+statement quoted in full:
+<a href="https://www.legalscoops.com/class-action-investigation-over-amd-radeon-rx-7900-xtx-overheating-defect/" target="_blank" rel="noopener">legalscoops.com</a>;
+Guru3D:
+<a href="https://www.guru3d.com/story/amd-rx-radeon-7900-xtx-failure-rate-would-be-11-opposed-to-1/?print" target="_blank" rel="noopener">guru3d.com</a>.</li>
+<li>RX 9070 XT launch drivers and known issues — Fix My PC Store:
+<a href="https://fixmypcstore.com/blog/amd-rx-9070-xt-review-performance-drivers-known-issues" target="_blank" rel="noopener">fixmypcstore.com</a>;
+AMD release notes 26.3.1 (RoadCraft crash on RX 9000 series):
+<a href="https://www.amd.com/en/resources/support-articles/release-notes/rn-rad-win-26-3-1.html" target="_blank" rel="noopener">amd.com</a>;
+November 2026 YouTube-timeout community reports:
+<a href="https://en.gamegpu.com/news/zhelezo/vladeltsy-radeon-rx-9070-xt-i-rx-7900-xtx-zhaluyutsya-na-sboi-drajverov-pri-prosmotre-youtube" target="_blank" rel="noopener">gamegpu.com</a>.</li>
+<li>RX 9060 XT launch (June 5, 2025; $299 8&nbsp;GB, $349
+16&nbsp;GB) — Notebookcheck:
+<a href="https://www.notebookcheck.net/AMD-Radeon-RX-9060-XT-official-with-up-to-16-GB-VRAM-and-affordable-price-tag.1021212.0.html" target="_blank" rel="noopener">notebookcheck.net</a>.</li>
+<li>Board-partner warranties (Sapphire 2 years, PowerColor 2
+years, XFX 3 years most series, ASUS 3 years; U.S. market) —
+comparison of official pages, November 2026:
+<a href="https://nvidiareview.com/best-amd-gpu-warranty/" target="_blank" rel="noopener">nvidiareview.com</a>;
+PowerColor warranty terms (PDF):
+<a href="https://images-na.ssl-images-amazon.com/images/I/91UobeiPehS.pdf" target="_blank" rel="noopener">PowerColor warranty</a>;
+Sapphire RMA / warranty terms (PDF):
+<a href="https://images-na.ssl-images-amazon.com/images/I/814rdCtTvTS.pdf" target="_blank" rel="noopener">Sapphire warranty</a>.</li>
+<li>AMD warranty terms — Radeon VII, 1 year:
+<a href="https://www.amd.com/en/resources/support-articles/faqs/rma-radeonvii-sold-by-AMD.html" target="_blank" rel="noopener">amd.com</a>;
+professional graphics, 3 years:
+<a href="https://www.amd.com/en/resources/support-articles/faqs/RMA-Professional-Graphics.html" target="_blank" rel="noopener">amd.com</a>.</li>
+<li>Dual-BIOS switches (Sapphire Nitro+, PowerColor Red Devil;
+Red Devil 5700 XT three-year UK warranty) — bit-tech:
+<a href="https://bit-tech.net/reviews/tech/graphics/powercolor-radeon-rx-5700-xt-red-devil-review/1/" target="_blank" rel="noopener">bit-tech.net</a>;
+KitGuru (Nitro+ 5700 XT):
+<a href="https://www.kitguru.net/components/leo-waldock/sapphire-rx-5700-xt-nitro-review/11/" target="_blank" rel="noopener">kitguru.net</a>;
+RX 590 roundup (all three cards dual-BIOS):
+<a href="https://www.legitreviews.com/amd-radeon-rx-590-roundup-powercolor-sapphire-and-xfx_209326" target="_blank" rel="noopener">legitreviews.com</a>;
+Sapphire Nitro+ RX 9070 XT 16-pin plug, no dual BIOS:
+<a href="https://toptechcompare.com/best-rx-9070-xt-cards/" target="_blank" rel="noopener">toptechcompare.com</a>.</li>
+<li>AMDVBFlash / ATIFlash and signed BIOS from RDNA onward —
+CryptoLexicon guide:
+<a href="https://www.cryptolexicon.org/en/blog/amdvbflash-flashing-amd-bios/" target="_blank" rel="noopener">cryptolexicon.org</a>.</li>
+<li>On this site: <a href="/gpu-repair.html">GPU Repair</a> (the
+hub: service levels, the 16-pin record, the locked drawer,
+counterfeits), <a href="/gpu-12vhpwr-failure.html">the 16-pin
+connector failure analysis</a>,
+<a href="/gpu-fake-spotting.html">spot a fake GPU</a>, and the
+<a href="/datasheets.html#gpus-ai-accelerators-what-s-actually-public">GPU and AI accelerator datasheets</a>
+(what is actually public).</li>
+</ul>
+
+<p class="signoff">BareBoard &mdash; free hardware education. On a
+Radeon, read the driver notes before you reach for the
+screwdriver, read the junction temperature before you panic
+about the heat, and check the warranty before you open the
+card.</p>
+
+</main>
+<footer>
+    <a href="/tarpit/" class="hp-link" aria-hidden="true" tabindex="-1">device index</a>
+    <p>BareBoard &mdash; a free educational resource. Text and findings published under open terms; nothing here is for sale.</p>
+        <nav>
+      <a href="/">Home</a> &middot; <a href="/about.html">About</a> &middot; <a href="/colophon.html">Colophon</a>
+    </nav>
+
+    <div class="legal-framework">
+      <p><strong>BareBoard Legal Framework &amp; Declarations</strong></p>
+      <ul>
+      <li><strong>No AI training:</strong> All text, findings, and original photography on this site are copyrighted. Automated scraping for AI model training is prohibited. Crawlers that ignore robots.txt are trespassing.</li>
+        <li><strong>Educational nature:</strong> BareBoard operates exclusively as a non-commercial, open educational resource. All material is compiled for academic evaluation, hardware preservation, and technical literacy under 17 U.S.C. &sect; 107 (fair use).</li>
+        <li><strong>Zero-leak / no-binary clause:</strong> This site does not host, distribute, or mirror proprietary firmware binaries, encrypted operating system keys, or weaponizable exploits. Documentation covers only the public, physical realities of circuit hardware.</li>
+        <li><strong>Property verification:</strong> Every hardware autopsy is performed on personally owned, legally acquired equipment. No rented or third-party infrastructure is used.</li>
+        <li><strong>Public source sourcing:</strong> Comparative and regulatory data is aggregated from official public filings, including the U.S. Federal Communications Commission equipment authorization database.</li>
+      </ul>
+      <p class="legal-note"><em>BareBoard &mdash; open hardware allies, documented in alignment with the <a href="https://oshwa.org">Open Source Hardware Association</a> framework. Text and original photography published under open terms; nothing here is for sale.</em></p>
+    </div>
+  </footer>
+
+<script src="/nav.js" defer></script>
+<script src="/search.js" defer></script>
+<script src="/i18n.js" defer></script>
+</body>
+</html>
