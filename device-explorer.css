@@ -1,0 +1,297 @@
+/* The Device Explorer — page styles.
+   Builds on the shared site variables from /style.css. No frameworks. */
+
+.de-totals {
+  color: var(--secondary);
+  margin: 0.5rem 0 1.25rem;
+}
+
+.de-search {
+  width: 100%;
+  max-width: 34rem;
+  padding: 0.7rem 0.9rem;
+  font-size: 1.05rem;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--text);
+}
+
+.de-search:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.de-status {
+  color: var(--secondary);
+  min-height: 1.2rem;
+  margin: 0.5rem 0;
+}
+
+.de-results {
+  margin: 0 0 1rem;
+}
+
+.de-results p {
+  margin: 0.5rem 0;
+  color: var(--secondary);
+}
+
+.de-hits {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.de-hits li {
+  padding: 0.35rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.de-hit-type {
+  display: inline-block;
+  min-width: 3.4rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.de-domains {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 1rem 0 0.5rem;
+}
+
+.de-chip {
+  padding: 0.45rem 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+.de-chip:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.de-chip-on {
+  border-color: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 700;
+}
+
+.de-count {
+  color: var(--secondary);
+  margin: 0.25rem 0 1rem;
+}
+
+.de-domain h3 {
+  margin: 1.5rem 0 0.5rem;
+}
+
+.de-device-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.de-device {
+  border-bottom: 1px solid var(--line);
+}
+
+.de-device a {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  align-items: baseline;
+  padding: 0.7rem 0;
+  text-decoration: none;
+}
+
+.de-device a:hover .de-device-name {
+  text-decoration: underline;
+}
+
+.de-device-name {
+  font-weight: 700;
+  color: var(--text);
+}
+
+.de-device-meta {
+  color: var(--secondary);
+  font-size: 0.95rem;
+}
+
+.de-back {
+  margin: 0 0 0.5rem;
+}
+
+.de-device-sub {
+  color: var(--secondary);
+  margin: 0.25rem 0 0.75rem;
+}
+
+.de-models {
+  margin: 1rem 0;
+}
+
+.de-models ul {
+  margin: 0.5rem 0;
+}
+
+.de-assembly {
+  margin: 1.75rem 0;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+}
+
+.de-assembly h4 {
+  margin: 0 0 0.75rem;
+}
+
+.de-assembly figure {
+  margin: 0.75rem 0;
+}
+
+.de-assembly figure img {
+  max-width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.de-assembly figcaption {
+  color: var(--secondary);
+  font-size: 0.9rem;
+  margin-top: 0.35rem;
+}
+
+.de-table-wrap {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.de-parts {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+
+.de-parts th,
+.de-parts td {
+  text-align: left;
+  vertical-align: top;
+  padding: 0.45rem 0.5rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.de-parts th {
+  color: var(--secondary);
+  font-weight: 700;
+}
+
+.de-row {
+  cursor: pointer;
+}
+
+.de-row:hover,
+.de-row:focus {
+  background: var(--surface);
+  outline: none;
+}
+
+.de-pos {
+  white-space: nowrap;
+}
+
+.de-part {
+  white-space: nowrap;
+}
+
+.de-detail {
+  margin: 1.5rem 0;
+  padding: 1.1rem 1.2rem;
+  border: 1px solid var(--accent);
+  border-radius: 14px;
+  background: var(--surface);
+}
+
+.de-detail h4 {
+  margin: 0 0 0.75rem;
+}
+
+.de-detail dl {
+  display: grid;
+  grid-template-columns: 9rem 1fr;
+  gap: 0.35rem 1rem;
+  margin: 0;
+}
+
+.de-detail dt {
+  color: var(--secondary);
+  font-weight: 700;
+}
+
+.de-detail dd {
+  margin: 0;
+}
+
+.de-detail figure {
+  margin: 1rem 0 0.5rem;
+}
+
+.de-detail figure img {
+  max-width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.de-sources {
+  margin: 2rem 0 0;
+}
+
+.de-sources h4 {
+  margin: 0 0 0.5rem;
+}
+
+.de-limits {
+  margin-top: 2.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+}
+
+.de-noscript-list {
+  columns: 2;
+  column-gap: 2rem;
+}
+
+@media (max-width: 820px) {
+  .de-detail dl {
+    grid-template-columns: 1fr;
+    gap: 0.1rem;
+  }
+
+  .de-detail dd {
+    margin-bottom: 0.5rem;
+  }
+
+  .de-noscript-list {
+    columns: 1;
+  }
+
+  .de-parts {
+    font-size: 0.9rem;
+  }
+
+  .de-parts th,
+  .de-parts td {
+    padding: 0.4rem 0.35rem;
+  }
+}
