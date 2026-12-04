@@ -1,0 +1,74 @@
+/* BareBoard epigraph — one quiet quotation in the footer of every page.
+   Written for bareboard.org. The slot is a fixed height, so the page
+   never shifts when a quote changes; the words sit at half strength,
+   italic serif against the footer's sans, and fade rather than swap.
+   No JavaScript means an empty slot and a page that reads exactly
+   as it did before. */
+
+.epigraph {
+  pointer-events: none;
+  text-align: center;
+  padding: 0.2rem 1rem 1.15rem;
+}
+
+.epigraph-inner {
+  height: 6.4rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  opacity: 0;
+  transition: opacity 1.4s ease;
+}
+
+.epigraph-inner.is-visible {
+  opacity: 1;
+}
+
+.epigraph-text {
+  margin: 0;
+  max-width: 44em;
+  font-family: Georgia, "Iowan Old Style", "Times New Roman", serif;
+  font-style: italic;
+  font-size: 1.04rem;
+  line-height: 1.45;
+  color: rgba(29, 29, 31, 0.56);
+}
+
+.epigraph-text::before {
+  content: "\201C";
+}
+
+.epigraph-text::after {
+  content: "\201D";
+}
+
+.epigraph-by {
+  margin: 0.5rem 0 0;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-variant: small-caps;
+  color: rgba(29, 29, 31, 0.44);
+}
+
+.epigraph-by::before {
+  content: "\2014\00A0";
+}
+
+@media (max-width: 640px) {
+  .epigraph-inner {
+    height: 8.8rem;
+  }
+
+  .epigraph-text {
+    font-size: 1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .epigraph-inner {
+    transition: none;
+  }
+}
