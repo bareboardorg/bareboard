@@ -1,0 +1,88 @@
+/* BareBoard computing search — calm styles for the suggestion box.
+   Written from scratch for bareboard.org, in the site's own palette:
+   quiet borders, soft shadow, nothing that shouts. */
+
+.csearch {
+  margin: 1.2em 0 1.6em;
+  max-width: 34em;
+}
+
+.csearch-label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.4em;
+}
+
+.csearch-form {
+  position: relative;
+}
+
+.csearch-input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0.65em 0.8em;
+  font: inherit;
+  color: inherit;
+  background: var(--hatch-widget-surface, #ffffff);
+  border: 1px solid #c9c9ce;
+  border-radius: 10px;
+}
+
+.csearch-input:focus-visible {
+  outline: 2px solid #6e6e73;
+  outline-offset: 1px;
+}
+
+.csearch-list {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(100% + 4px);
+  z-index: 30;
+  margin: 0;
+  padding: 0.3em;
+  list-style: none;
+  background: #ffffff;
+  border: 1px solid #d9d9de;
+  border-radius: 10px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.10);
+  max-height: 19em;
+  overflow-y: auto;
+}
+
+.csearch-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1em;
+  padding: 0.5em 0.6em;
+  border-radius: 7px;
+  cursor: pointer;
+}
+
+.csearch-item-active,
+.csearch-item:hover {
+  background: #f0f0f3;
+}
+
+.csearch-name {
+  font-weight: 550;
+}
+
+.csearch-kind {
+  color: #6e6e73;
+  font-size: 0.85em;
+  white-space: nowrap;
+}
+
+.csearch-none {
+  cursor: default;
+  color: #6e6e73;
+}
+
+@media (prefers-color-scheme: dark) {
+  .csearch-input { background: #1d1d1f; border-color: #48484a; }
+  .csearch-list { background: #1d1d1f; border-color: #48484a; }
+  .csearch-item-active, .csearch-item:hover { background: #2c2c2e; }
+  .csearch-kind, .csearch-none { color: #aeaeb2; }
+}

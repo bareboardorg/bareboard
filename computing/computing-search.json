@@ -1,0 +1,1767 @@
+{
+ "generated": "2026-12-04",
+ "entries": [
+  {
+   "t": "ThinkPad T420",
+   "u": "/computing/laptops/lenovo/thinkpad-t420/",
+   "k": "Laptop",
+   "terms": [
+    "ThinkPad T420",
+    "T420",
+    "Lenovo ThinkPad T420",
+    "ThinkPadT420",
+    "ThinkPad T420i",
+    "T420i",
+    "4177",
+    "4178",
+    "4179",
+    "4180",
+    "4236",
+    "4237",
+    "4238",
+    "Mobile Intel QM67 Express",
+    "QM67"
+   ]
+  },
+  {
+   "t": "ThinkPad T420 main board — built-in graphics",
+   "u": "/computing/boards/lenovo-thinkpad-t420-planar-integrated/",
+   "k": "Main board",
+   "terms": [
+    "04W2045",
+    "04W2046",
+    "04W2047",
+    "04W2048",
+    "ThinkPad T420 main board — built-in graphics",
+    "T420 planar",
+    "T420 system board",
+    "T420 main board",
+    "T420 motherboard"
+   ]
+  },
+  {
+   "t": "ThinkPad T420 main board — separate graphics chip",
+   "u": "/computing/boards/lenovo-thinkpad-t420-planar-discrete/",
+   "k": "Main board",
+   "terms": [
+    "04W2049",
+    "04W2050",
+    "04W2051",
+    "04W2052",
+    "ThinkPad T420 main board — separate graphics chip",
+    "T420 planar",
+    "T420 system board",
+    "T420 main board",
+    "T420 motherboard"
+   ]
+  },
+  {
+   "t": "ThinkPad T420s",
+   "u": "/computing/laptops/lenovo/thinkpad-t420s/",
+   "k": "Laptop",
+   "terms": [
+    "ThinkPad T420s",
+    "T420s",
+    "Lenovo ThinkPad T420s",
+    "ThinkPadT420s",
+    "4170",
+    "4171",
+    "4172",
+    "4173",
+    "4174",
+    "4175",
+    "4176",
+    "Mobile Intel QM67 Express",
+    "QM67"
+   ]
+  },
+  {
+   "t": "ThinkPad T420s main board — built-in graphics",
+   "u": "/computing/boards/lenovo-thinkpad-t420s-planar-integrated/",
+   "k": "Main board",
+   "terms": [
+    "04W2002",
+    "04W2003",
+    "04W2006",
+    "04W2007",
+    "04W2010",
+    "04W2011",
+    "04W2015",
+    "04W2016",
+    "04W3613",
+    "04W3614",
+    "ThinkPad T420s main board — built-in graphics",
+    "T420s planar",
+    "T420s system board",
+    "T420s main board",
+    "T420s motherboard"
+   ]
+  },
+  {
+   "t": "ThinkPad T420s main board — Optimus graphics",
+   "u": "/computing/boards/lenovo-thinkpad-t420s-planar-optimus/",
+   "k": "Main board",
+   "terms": [
+    "04W2004",
+    "04W2005",
+    "04W2014",
+    "04W2008",
+    "04W2009",
+    "04W2019",
+    "04W2012",
+    "04W2013",
+    "04W2017",
+    "04W2018",
+    "04W3469",
+    "04W3470",
+    "04W3609",
+    "04W3610",
+    "04W3611",
+    "04W3612",
+    "ThinkPad T420s main board — Optimus graphics",
+    "T420s planar",
+    "T420s system board",
+    "T420s main board",
+    "T420s motherboard"
+   ]
+  },
+  {
+   "t": "ThinkPad T430",
+   "u": "/computing/laptops/lenovo/thinkpad-t430/",
+   "k": "Laptop",
+   "terms": [
+    "ThinkPad T430",
+    "T430",
+    "Lenovo ThinkPad T430",
+    "ThinkPadT430",
+    "2342",
+    "2344",
+    "2345",
+    "2347",
+    "2349",
+    "2350",
+    "2351",
+    "Mobile Intel QM77 Express",
+    "QM77"
+   ]
+  },
+  {
+   "t": "ThinkPad T430s",
+   "u": "/computing/laptops/lenovo/thinkpad-t430s/",
+   "k": "Laptop",
+   "terms": [
+    "ThinkPad T430s",
+    "T430s",
+    "Lenovo ThinkPad T430s",
+    "ThinkPadT430s",
+    "2352",
+    "2353",
+    "2354",
+    "2355",
+    "2356",
+    "2357",
+    "2358",
+    "Mobile Intel QM77 Express",
+    "QM77"
+   ]
+  },
+  {
+   "t": "ThinkPad T520",
+   "u": "/computing/laptops/lenovo/thinkpad-t520/",
+   "k": "Laptop",
+   "terms": [
+    "ThinkPad T520",
+    "T520",
+    "Lenovo ThinkPad T520",
+    "ThinkPadT520",
+    "ThinkPad T520i",
+    "T520i",
+    "4239",
+    "4240",
+    "4241",
+    "4242",
+    "4243",
+    "4244",
+    "4246",
+    "Mobile Intel QM67 Express",
+    "QM67"
+   ]
+  },
+  {
+   "t": "ThinkPad T520 main board — built-in graphics",
+   "u": "/computing/boards/lenovo-thinkpad-t520-planar-integrated/",
+   "k": "Main board",
+   "terms": [
+    "04W2020",
+    "04W2022",
+    "04W2024",
+    "04W2026",
+    "ThinkPad T520 main board — built-in graphics",
+    "T520 planar",
+    "T520 system board",
+    "T520 main board",
+    "T520 motherboard"
+   ]
+  },
+  {
+   "t": "ThinkPad T520 main board — NVIDIA Optimus graphics",
+   "u": "/computing/boards/lenovo-thinkpad-t520-planar-optimus/",
+   "k": "Main board",
+   "terms": [
+    "04W3254",
+    "04W3255",
+    "04W3256",
+    "04W3257",
+    "ThinkPad T520 main board — NVIDIA Optimus graphics",
+    "T520 planar",
+    "T520 system board",
+    "T520 main board",
+    "T520 motherboard"
+   ]
+  },
+  {
+   "t": "ThinkPad W520",
+   "u": "/computing/laptops/lenovo/thinkpad-w520/",
+   "k": "Laptop",
+   "terms": [
+    "ThinkPad W520",
+    "W520",
+    "Lenovo ThinkPad W520",
+    "ThinkPadW520",
+    "4249",
+    "4260",
+    "4270",
+    "4276",
+    "4281",
+    "4282",
+    "4284",
+    "Mobile Intel QM67 Express",
+    "QM67"
+   ]
+  },
+  {
+   "t": "ThinkPad W520 main board — Quadro 1000M",
+   "u": "/computing/boards/lenovo-thinkpad-w520-planar-quadro-1000m/",
+   "k": "Main board",
+   "terms": [
+    "04W2028",
+    "04W2030",
+    "04W2032",
+    "04W2034",
+    "04W2036",
+    "04W2038",
+    "04W2040",
+    "04W2042",
+    "ThinkPad W520 main board — Quadro 1000M",
+    "W520 planar",
+    "W520 system board",
+    "W520 main board",
+    "W520 motherboard"
+   ]
+  },
+  {
+   "t": "ThinkPad W520 main board — Quadro 2000M",
+   "u": "/computing/boards/lenovo-thinkpad-w520-planar-quadro-2000m/",
+   "k": "Main board",
+   "terms": [
+    "04W2029",
+    "04W2031",
+    "04W2033",
+    "04W2035",
+    "04W2037",
+    "04W2039",
+    "04W2041",
+    "04W2043",
+    "ThinkPad W520 main board — Quadro 2000M",
+    "W520 planar",
+    "W520 system board",
+    "W520 main board",
+    "W520 motherboard"
+   ]
+  },
+  {
+   "t": "ThinkPad X220",
+   "u": "/computing/laptops/lenovo/thinkpad-x220/",
+   "k": "Laptop",
+   "terms": [
+    "ThinkPad X220",
+    "X220",
+    "Lenovo ThinkPad X220",
+    "ThinkPadX220",
+    "ThinkPad X220i",
+    "X220i",
+    "4286",
+    "4287",
+    "4289",
+    "4290",
+    "4291",
+    "4292",
+    "4293",
+    "Mobile Intel QM67 Express",
+    "QM67"
+   ]
+  },
+  {
+   "t": "ThinkPad X220 main board",
+   "u": "/computing/boards/lenovo-thinkpad-x220-planar/",
+   "k": "Main board",
+   "terms": [
+    "04W3286",
+    "04W3287",
+    "04W3288",
+    "04W3289",
+    "04W3290",
+    "04W3291",
+    "04W3292",
+    "04W3293",
+    "04W3294",
+    "04W3295",
+    "04W3296",
+    "04W3297",
+    "04W3298",
+    "04W3299",
+    "04W3300",
+    "04W3301",
+    "04W3302",
+    "04W3303",
+    "04W3304",
+    "04W3305",
+    "04W3319",
+    "04W3320",
+    "04W3321",
+    "04W3322",
+    "04W3386",
+    "04W3387",
+    "04W3388",
+    "04W3389",
+    "04W3390",
+    "04W3391",
+    "04W3392",
+    "04W3393",
+    "04W3306",
+    "04W3307",
+    "04W3394",
+    "04W3395",
+    "04W3308",
+    "04W3309",
+    "04W3458",
+    "04W3459",
+    "ThinkPad X220 main board",
+    "X220 planar",
+    "X220 system board",
+    "X220 main board",
+    "X220 motherboard"
+   ]
+  },
+  {
+   "t": "ThinkPad G40",
+   "u": "/computing/laptops/lenovo/thinkpad-g40/",
+   "k": "Laptop",
+   "terms": [
+    "ThinkPad G40",
+    "G40",
+    "Lenovo ThinkPad G40",
+    "ThinkPadG40",
+    "2384",
+    "2388"
+   ]
+  },
+  {
+   "t": "ThinkPad G41",
+   "u": "/computing/laptops/lenovo/thinkpad-g41/",
+   "k": "Laptop",
+   "terms": [
+    "ThinkPad G41",
+    "G41",
+    "Lenovo ThinkPad G41",
+    "ThinkPadG41",
+    "2881",
+    "2882",
+    "2886"
+   ]
+  },
+  {
+   "t": "ThinkPad L412",
+   "u": "/computing/laptops/lenovo/thinkpad-l412/",
+   "k": "Laptop",
+   "terms": [
+    "ThinkPad L412",
+    "L412",
+    "Lenovo ThinkPad L412",
+    "ThinkPadL412",
+    "0530",
+    "0553",
+    "0585",
+    "4403",
+    "4404",
+    "Mobile Intel HM55 Express Chipset",
+    "HM55"
+   ]
+  },
+  {
+   "t": "ThinkPad L420",
+   "u": "/computing/laptops/lenovo/thinkpad-l420/",
+   "k": "Laptop",
+   "terms": [
+    "ThinkPad L420",
+    "L420",
+    "Lenovo ThinkPad L420",
+    "ThinkPadL420",
+    "7827",
+    "7829",
+    "7854",
+    "7856",
+    "Mobile Intel HM65 Express Chipset",
+    "HM65"
+   ]
+  },
+  {
+   "t": "ThinkPad L512",
+   "u": "/computing/laptops/lenovo/thinkpad-l512/",
+   "k": "Laptop",
+   "terms": [
+    "ThinkPad L512",
+    "L512",
+    "Lenovo ThinkPad L512",
+    "ThinkPadL512",
+    "2550",
+    "2597",
+    "2598",
+    "4444",
+    "4447",
+    "Mobile Intel HM55 Express Chipset",
+    "HM55"
+   ]
+  },
+  {
+   "t": "ThinkPad L520",
+   "u": "/computing/laptops/lenovo/thinkpad-l520/",
+   "k": "Laptop",
+   "terms": [
+    "ThinkPad L520",
+    "L520",
+    "Lenovo ThinkPad L520",
+    "ThinkPadL520",
+    "5016",
+    "5017",
+    "7859",
+    "7860",
+    "Mobile Intel HM65 Express Chipset",
+    "HM65"
+   ]
+  },
+  {
+   "t": "ThinkPad R40",
+   "u": "/computing/laptops/lenovo/thinkpad-r40/",
+   "k": "Laptop",
+   "terms": [
+    "ThinkPad R40",
+    "R40",
+    "Lenovo ThinkPad R40",
+    "ThinkPadR40",
+    "2681",
+    "2682",
+    "2722",
+    "2723",
+    "Intel 855PM",
+    "855PM"
+   ]
+  },
+  {
+   "t": "ThinkPad R400",
+   "u": "/computing/laptops/lenovo/thinkpad-r400/",
+   "k": "Laptop",
+   "terms": [
+    "ThinkPad R400",
+    "R400",
+    "Lenovo ThinkPad R400",
+    "ThinkPadR400",
+    "7438",
+    "7439",
+    "7440",
+    "7443",
+    "Mobile Intel GM45 Express Chipset",
+    "GM45"
+   ]
+  },
+  {
+   "t": "ThinkPad R40e",
+   "u": "/computing/laptops/lenovo/thinkpad-r40e/",
+   "k": "Laptop",
+   "terms": [
+    "ThinkPad R40e",
+    "R40e",
+    "Lenovo ThinkPad R40e",
+    "ThinkPadR40e",
+    "2684"
+   ]
+  },
+  {
+   "t": "ThinkPad R500",
+   "u": "/computing/laptops/lenovo/thinkpad-r500/",
+   "k": "Laptop",
+   "terms": [
+    "ThinkPad R500",
+    "R500",
+    "Lenovo ThinkPad R500",
+    "ThinkPadR500",
+    "2714",
+    "2716",
+    "2717",
+    "2718",
+    "Mobile Intel GM45 Express Chipset",
+    "GM45"
+   ]
+  },
+  {
+   "t": "ThinkPad R50e",
+   "u": "/computing/laptops/lenovo/thinkpad-r50e/",
+   "k": "Laptop",
+   "terms": [
+    "ThinkPad R50e",
+    "R50e",
+    "Lenovo ThinkPad R50e",
+    "ThinkPadR50e",
+    "1834",
+    "1842",
+    "Intel 855GM",
+    "855GM"
+   ]
+  },
+  {
+   "t": "ThinkPad R51",
+   "u": "/computing/laptops/lenovo/thinkpad-r51/",
+   "k": "Laptop",
+   "terms": [
+    "ThinkPad R51",
+    "R51",
+    "Lenovo ThinkPad R51",
+    "ThinkPadR51",
+    "1830",
+    "1831",
+    "1836",
+    "2883",
+    "2887",
+    "2888",
+    "2889"
+   ]
+  },
+  {
+   "t": "ThinkPad R51e",
+   "u": "/computing/laptops/lenovo/thinkpad-r51e/",
+   "k": "Laptop",
+   "terms": [
+    "ThinkPad R51e",
+    "R51e",
+    "Lenovo ThinkPad R51e",
+    "ThinkPadR51e",
+    "1843",
+    "1844"
+   ]
+  },
+  {
+   "t": "ThinkPad R52",
+   "u": "/computing/laptops/lenovo/thinkpad-r52/",
+   "k": "Laptop",
+   "terms": [
+    "ThinkPad R52",
+    "R52",
+    "Lenovo ThinkPad R52",
+    "ThinkPadR52",
+    "1846",
+    "1847",
+    "1848",
+    "1849",
+    "1858",
+    "1859",
+    "1860",
+    "1861",
+    "1958",
+    "Mobile Intel 910GML Express",
+    "910GML",
+    "Mobile Intel 915GM Express",
+    "915GM",
+    "Mobile Intel 915PM Express",
+    "915PM"
+   ]
+  },
+  {
+   "t": "ThinkPad R60",
+   "u": "/computing/laptops/lenovo/thinkpad-r60/",
+   "k": "Laptop",
+   "terms": [
+    "ThinkPad R60",
+    "R60",
+    "Lenovo ThinkPad R60",
+    "ThinkPadR60",
+    "9455",
+    "9456",
+    "9457",
+    "9458",
+    "9459",
+    "9460",
+    "9461",
+    "9462",
+    "9463",
+    "Mobile Intel 945GM Express",
+    "945GM",
+    "Mobile Intel 945PM Express",
+    "945PM"
+   ]
+  },
+  {
+   "t": "ThinkPad R60e",
+   "u": "/computing/laptops/lenovo/thinkpad-r60e/",
+   "k": "Laptop",
+   "terms": [
+    "ThinkPad R60e",
+    "R60e",
+    "Lenovo ThinkPad R60e",
+    "ThinkPadR60e",
+    "0657",
+    "0658",
+    "0659",
+    "Mobile Intel 940GML Express",
+    "940GML",
+    "Mobile Intel 945GM Express",
+    "945GM"
+   ]
+  },
+  {
+   "t": "ThinkPad R61",
+   "u": "/computing/laptops/lenovo/thinkpad-r61/",
+   "k": "Laptop",
+   "terms": [
+    "ThinkPad R61",
+    "R61",
+    "Lenovo ThinkPad R61",
+    "ThinkPadR61",
+    "7650",
+    "7732",
+    "7733",
+    "7734",
+    "7735",
+    "7738",
+    "7743",
+    "7744",
+    "7751",
+    "8914",
+    "8919",
+    "8920",
+    "8927",
+    "8930",
+    "8932",
+    "8933",
+    "8934",
+    "8935",
+    "Mobile Intel GM965 Express",
+    "GM965",
+    "Mobile Intel PM965 Express",
+    "PM965"
+   ]
+  },
+  {
+   "t": "ThinkPad R61e",
+   "u": "/computing/laptops/lenovo/thinkpad-r61e/",
+   "k": "Laptop",
+   "terms": [
+    "ThinkPad R61e",
+    "R61e",
+    "Lenovo ThinkPad R61e",
+    "ThinkPadR61e",
+    "7649",
+    "7650",
+    "Mobile Intel GM965 Express Chipset",
+    "GM965"
+   ]
+  },
+  {
+   "t": "ThinkPad T400",
+   "u": "/computing/laptops/lenovo/thinkpad-t400/",
+   "k": "Laptop",
+   "terms": [
+    "ThinkPad T400",
+    "T400",
+    "Lenovo ThinkPad T400",
+    "ThinkPadT400",
+    "2764",
+    "2765",
+    "2767",
+    "2768",
+    "6473",
+    "6474",
+    "6475",
+    "7417",
+    "Mobile Intel GM45 Express Chipset",
+    "GM45"
+   ]
+  },
+  {
+   "t": "ThinkPad T400s",
+   "u": "/computing/laptops/lenovo/thinkpad-t400s/",
+   "k": "Laptop",
+   "terms": [
+    "ThinkPad T400s",
+    "T400s",
+    "Lenovo ThinkPad T400s",
+    "ThinkPadT400s",
+    "2808",
+    "2815",
+    "2823",
+    "Mobile Intel GS45 Express Chipset",
+    "GS45"
+   ]
+  },
+  {
+   "t": "ThinkPad T41",
+   "u": "/computing/laptops/lenovo/thinkpad-t41/",
+   "k": "Laptop",
+   "terms": [
+    "ThinkPad T41",
+    "T41",
+    "Lenovo ThinkPad T41",
+    "ThinkPadT41",
+    "2373",
+    "2379",
+    "Intel 855PM",
+    "855PM"
+   ]
+  },
+  {
+   "t": "ThinkPad T410",
+   "u": "/computing/laptops/lenovo/thinkpad-t410/",
+   "k": "Laptop",
+   "terms": [
+    "ThinkPad T410",
+    "T410",
+    "Lenovo ThinkPad T410",
+    "ThinkPadT410",
+    "ThinkPad T410i",
+    "T410i",
+    "2516",
+    "2518",
+    "2519",
+    "2522",
+    "2537",
+    "Mobile Intel QM57 Express Chipset",
+    "QM57"
+   ]
+  },
+  {
+   "t": "ThinkPad T410s",
+   "u": "/computing/laptops/lenovo/thinkpad-t410s/",
+   "k": "Laptop",
+   "terms": [
+    "ThinkPad T410s",
+    "T410s",
+    "Lenovo ThinkPad T410s",
+    "ThinkPadT410s",
+    "ThinkPad T410si",
+    "T410si",
+    "2901",
+    "2904",
+    "2912",
+    "2924",
+    "Mobile Intel QS57 Express Chipset",
+    "QS57"
+   ]
+  },
+  {
+   "t": "ThinkPad T41p",
+   "u": "/computing/laptops/lenovo/thinkpad-t41p/",
+   "k": "Laptop",
+   "terms": [
+    "ThinkPad T41p",
+    "T41p",
+    "Lenovo ThinkPad T41p",
+    "ThinkPadT41p",
+    "2373",
+    "Intel 855PM",
+    "855PM"
+   ]
+  },
+  {
+   "t": "ThinkPad T42",
+   "u": "/computing/laptops/lenovo/thinkpad-t42/",
+   "k": "Laptop",
+   "terms": [
+    "ThinkPad T42",
+    "T42",
+    "Lenovo ThinkPad T42",
+    "ThinkPadT42",
+    "2373",
+    "2374",
+    "2378",
+    "2379",
+    "Intel 855PM",
+    "855PM"
+   ]
+  },
+  {
+   "t": "ThinkPad T42p",
+   "u": "/computing/laptops/lenovo/thinkpad-t42p/",
+   "k": "Laptop",
+   "terms": [
+    "ThinkPad T42p",
+    "T42p",
+    "Lenovo ThinkPad T42p",
+    "ThinkPadT42p",
+    "2373",
+    "2374",
+    "2378",
+    "2379",
+    "Intel 855PM",
+    "855PM"
+   ]
+  },
+  {
+   "t": "ThinkPad T43",
+   "u": "/computing/laptops/lenovo/thinkpad-t43/",
+   "k": "Laptop",
+   "terms": [
+    "ThinkPad T43",
+    "T43",
+    "Lenovo ThinkPad T43",
+    "ThinkPadT43",
+    "1871",
+    "1875",
+    "1876",
+    "2668",
+    "2686",
+    "2687",
+    "Mobile Intel 915GM Express",
+    "915GM",
+    "Mobile Intel 915PM Express",
+    "915PM"
+   ]
+  },
+  {
+   "t": "ThinkPad T43p",
+   "u": "/computing/laptops/lenovo/thinkpad-t43p/",
+   "k": "Laptop",
+   "terms": [
+    "ThinkPad T43p",
+    "T43p",
+    "Lenovo ThinkPad T43p",
+    "ThinkPadT43p",
+    "2668",
+    "2687",
+    "Mobile Intel 915GM Express",
+    "915GM",
+    "Mobile Intel 915PM Express",
+    "915PM"
+   ]
+  },
+  {
+   "t": "ThinkPad T500",
+   "u": "/computing/laptops/lenovo/thinkpad-t500/",
+   "k": "Laptop",
+   "terms": [
+    "ThinkPad T500",
+    "T500",
+    "Lenovo ThinkPad T500",
+    "ThinkPadT500",
+    "2055",
+    "2056",
+    "2082",
+    "2089",
+    "2241",
+    "2242",
+    "2243",
+    "Mobile Intel GM45 Express Chipset",
+    "GM45"
+   ]
+  },
+  {
+   "t": "ThinkPad T510",
+   "u": "/computing/laptops/lenovo/thinkpad-t510/",
+   "k": "Laptop",
+   "terms": [
+    "ThinkPad T510",
+    "T510",
+    "Lenovo ThinkPad T510",
+    "ThinkPadT510",
+    "ThinkPad T510i",
+    "T510i",
+    "4313",
+    "4314",
+    "4349",
+    "4384",
+    "Mobile Intel QM57 Express Chipset",
+    "QM57"
+   ]
+  },
+  {
+   "t": "ThinkPad T60",
+   "u": "/computing/laptops/lenovo/thinkpad-t60/",
+   "k": "Laptop",
+   "terms": [
+    "ThinkPad T60",
+    "T60",
+    "Lenovo ThinkPad T60",
+    "ThinkPadT60",
+    "1951",
+    "1953",
+    "2007",
+    "2008",
+    "2623",
+    "6369",
+    "8741",
+    "8742",
+    "Mobile Intel 945GM Express",
+    "945GM",
+    "Mobile Intel 945PM Express",
+    "945PM"
+   ]
+  },
+  {
+   "t": "ThinkPad T60p",
+   "u": "/computing/laptops/lenovo/thinkpad-t60p/",
+   "k": "Laptop",
+   "terms": [
+    "ThinkPad T60p",
+    "T60p",
+    "Lenovo ThinkPad T60p",
+    "ThinkPadT60p",
+    "2007",
+    "2623",
+    "8741",
+    "Mobile Intel 945GM Express",
+    "945GM",
+    "Mobile Intel 945PM Express",
+    "945PM"
+   ]
+  },
+  {
+   "t": "ThinkPad T61",
+   "u": "/computing/laptops/lenovo/thinkpad-t61/",
+   "k": "Laptop",
+   "terms": [
+    "ThinkPad T61",
+    "T61",
+    "Lenovo ThinkPad T61",
+    "ThinkPadT61",
+    "6457",
+    "6458",
+    "6460",
+    "6463",
+    "6464",
+    "6465",
+    "7658",
+    "7659",
+    "7661",
+    "7663",
+    "7664",
+    "7665",
+    "8889",
+    "8890",
+    "8892",
+    "8895",
+    "8896",
+    "8897",
+    "Mobile Intel GM965 Express",
+    "GM965",
+    "Mobile Intel PM965 Express",
+    "PM965"
+   ]
+  },
+  {
+   "t": "ThinkPad T61p",
+   "u": "/computing/laptops/lenovo/thinkpad-t61p/",
+   "k": "Laptop",
+   "terms": [
+    "ThinkPad T61p",
+    "T61p",
+    "Lenovo ThinkPad T61p",
+    "ThinkPadT61p",
+    "6457",
+    "6458",
+    "6460",
+    "Mobile Intel PM965 Express Chipset",
+    "PM965"
+   ]
+  },
+  {
+   "t": "ThinkPad Tablet",
+   "u": "/computing/laptops/lenovo/thinkpad-tablet/",
+   "k": "Laptop",
+   "terms": [
+    "ThinkPad Tablet",
+    "Tablet",
+    "Lenovo ThinkPad Tablet",
+    "ThinkPadTablet",
+    "1838",
+    "1839"
+   ]
+  },
+  {
+   "t": "ThinkPad W500",
+   "u": "/computing/laptops/lenovo/thinkpad-w500/",
+   "k": "Laptop",
+   "terms": [
+    "ThinkPad W500",
+    "W500",
+    "Lenovo ThinkPad W500",
+    "ThinkPadW500",
+    "4061",
+    "4062",
+    "4063",
+    "Mobile Intel GM45 Express Chipset",
+    "GM45"
+   ]
+  },
+  {
+   "t": "ThinkPad W510",
+   "u": "/computing/laptops/lenovo/thinkpad-w510/",
+   "k": "Laptop",
+   "terms": [
+    "ThinkPad W510",
+    "W510",
+    "Lenovo ThinkPad W510",
+    "ThinkPadW510",
+    "4319",
+    "4389",
+    "4391",
+    "Mobile Intel QM57 Express Chipset",
+    "QM57"
+   ]
+  },
+  {
+   "t": "ThinkPad W700",
+   "u": "/computing/laptops/lenovo/thinkpad-w700/",
+   "k": "Laptop",
+   "terms": [
+    "ThinkPad W700",
+    "W700",
+    "Lenovo ThinkPad W700",
+    "ThinkPadW700",
+    "2752",
+    "2753",
+    "2758",
+    "Mobile Intel PM45 Express Chipset",
+    "PM45"
+   ]
+  },
+  {
+   "t": "ThinkPad W700ds",
+   "u": "/computing/laptops/lenovo/thinkpad-w700ds/",
+   "k": "Laptop",
+   "terms": [
+    "ThinkPad W700ds",
+    "W700ds",
+    "Lenovo ThinkPad W700ds",
+    "ThinkPadW700ds",
+    "2752",
+    "2753",
+    "2758",
+    "Mobile Intel PM45 Express Chipset",
+    "PM45"
+   ]
+  },
+  {
+   "t": "ThinkPad W701",
+   "u": "/computing/laptops/lenovo/thinkpad-w701/",
+   "k": "Laptop",
+   "terms": [
+    "ThinkPad W701",
+    "W701",
+    "Lenovo ThinkPad W701",
+    "ThinkPadW701",
+    "2500",
+    "2541",
+    "2542",
+    "Mobile Intel QM57 Express Chipset",
+    "QM57"
+   ]
+  },
+  {
+   "t": "ThinkPad W701ds",
+   "u": "/computing/laptops/lenovo/thinkpad-w701ds/",
+   "k": "Laptop",
+   "terms": [
+    "ThinkPad W701ds",
+    "W701ds",
+    "Lenovo ThinkPad W701ds",
+    "ThinkPadW701ds",
+    "2500",
+    "2541",
+    "2542",
+    "Mobile Intel QM57 Express Chipset",
+    "QM57"
+   ]
+  },
+  {
+   "t": "ThinkPad X1",
+   "u": "/computing/laptops/lenovo/thinkpad-x1/",
+   "k": "Laptop",
+   "terms": [
+    "ThinkPad X1",
+    "X1",
+    "Lenovo ThinkPad X1",
+    "ThinkPadX1",
+    "1286",
+    "1291",
+    "1293",
+    "1294",
+    "Mobile Intel QM67 Express Chipset",
+    "QM67"
+   ]
+  },
+  {
+   "t": "ThinkPad X100e",
+   "u": "/computing/laptops/lenovo/thinkpad-x100e/",
+   "k": "Laptop",
+   "terms": [
+    "ThinkPad X100e",
+    "X100e",
+    "Lenovo ThinkPad X100e",
+    "ThinkPadX100e",
+    "2876",
+    "3508"
+   ]
+  },
+  {
+   "t": "ThinkPad X120e",
+   "u": "/computing/laptops/lenovo/thinkpad-x120e/",
+   "k": "Laptop",
+   "terms": [
+    "ThinkPad X120e",
+    "X120e",
+    "Lenovo ThinkPad X120e",
+    "ThinkPadX120e",
+    "0596",
+    "0611",
+    "AMD A50M FCH Chipset",
+    "A50M"
+   ]
+  },
+  {
+   "t": "ThinkPad X130e",
+   "u": "/computing/laptops/lenovo/thinkpad-x130e/",
+   "k": "Laptop",
+   "terms": [
+    "ThinkPad X130e",
+    "X130e",
+    "Lenovo ThinkPad X130e",
+    "ThinkPadX130e",
+    "0622",
+    "0627",
+    "2338",
+    "2339",
+    "AMD A50M FCH",
+    "A50M",
+    "Mobile Intel HM65 Express",
+    "HM65"
+   ]
+  },
+  {
+   "t": "ThinkPad X200",
+   "u": "/computing/laptops/lenovo/thinkpad-x200/",
+   "k": "Laptop",
+   "terms": [
+    "ThinkPad X200",
+    "X200",
+    "Lenovo ThinkPad X200",
+    "ThinkPadX200",
+    "7454",
+    "7455",
+    "7458",
+    "7459",
+    "Mobile Intel GM45 Express Chipset",
+    "GM45"
+   ]
+  },
+  {
+   "t": "ThinkPad X200 Tablet",
+   "u": "/computing/laptops/lenovo/thinkpad-x200-tablet/",
+   "k": "Laptop",
+   "terms": [
+    "ThinkPad X200 Tablet",
+    "X200 Tablet",
+    "Lenovo ThinkPad X200 Tablet",
+    "X200Tablet",
+    "ThinkPadX200Tablet",
+    "7448",
+    "7449",
+    "7450",
+    "7453",
+    "Mobile Intel GS45 Express Chipset",
+    "GS45"
+   ]
+  },
+  {
+   "t": "ThinkPad X200s",
+   "u": "/computing/laptops/lenovo/thinkpad-x200s/",
+   "k": "Laptop",
+   "terms": [
+    "ThinkPad X200s",
+    "X200s",
+    "Lenovo ThinkPad X200s",
+    "ThinkPadX200s",
+    "7465",
+    "7466",
+    "7469",
+    "7470",
+    "Mobile Intel GS45 Express Chipset",
+    "GS45"
+   ]
+  },
+  {
+   "t": "ThinkPad X201",
+   "u": "/computing/laptops/lenovo/thinkpad-x201/",
+   "k": "Laptop",
+   "terms": [
+    "ThinkPad X201",
+    "X201",
+    "Lenovo ThinkPad X201",
+    "ThinkPadX201",
+    "ThinkPad X201i",
+    "X201i",
+    "3249",
+    "3626",
+    "3680",
+    "Mobile Intel QM57 Express Chipset",
+    "QM57"
+   ]
+  },
+  {
+   "t": "ThinkPad X201 Tablet",
+   "u": "/computing/laptops/lenovo/thinkpad-x201-tablet/",
+   "k": "Laptop",
+   "terms": [
+    "ThinkPad X201 Tablet",
+    "X201 Tablet",
+    "Lenovo ThinkPad X201 Tablet",
+    "X201Tablet",
+    "ThinkPadX201Tablet",
+    "2985",
+    "3093",
+    "3113",
+    "Mobile Intel QM57 Express Chipset",
+    "QM57"
+   ]
+  },
+  {
+   "t": "ThinkPad X201s",
+   "u": "/computing/laptops/lenovo/thinkpad-x201s/",
+   "k": "Laptop",
+   "terms": [
+    "ThinkPad X201s",
+    "X201s",
+    "Lenovo ThinkPad X201s",
+    "ThinkPadX201s",
+    "5143",
+    "5397",
+    "5413",
+    "Mobile Intel QM57 Express Chipset",
+    "QM57"
+   ]
+  },
+  {
+   "t": "ThinkPad X220 Tablet",
+   "u": "/computing/laptops/lenovo/thinkpad-x220-tablet/",
+   "k": "Laptop",
+   "terms": [
+    "ThinkPad X220 Tablet",
+    "X220 Tablet",
+    "Lenovo ThinkPad X220 Tablet",
+    "X220Tablet",
+    "ThinkPadX220Tablet",
+    "ThinkPad X220i Tablet",
+    "X220i Tablet",
+    "4294",
+    "4296",
+    "4298",
+    "4299",
+    "Mobile Intel QM67 Express Chipset",
+    "QM67"
+   ]
+  },
+  {
+   "t": "ThinkPad X300",
+   "u": "/computing/laptops/lenovo/thinkpad-x300/",
+   "k": "Laptop",
+   "terms": [
+    "ThinkPad X300",
+    "X300",
+    "Lenovo ThinkPad X300",
+    "ThinkPadX300",
+    "4052",
+    "6477",
+    "6478",
+    "Mobile Intel GS965 Express Chipset",
+    "GS965"
+   ]
+  },
+  {
+   "t": "ThinkPad X301",
+   "u": "/computing/laptops/lenovo/thinkpad-x301/",
+   "k": "Laptop",
+   "terms": [
+    "ThinkPad X301",
+    "X301",
+    "Lenovo ThinkPad X301",
+    "ThinkPadX301",
+    "2774",
+    "2776",
+    "4057",
+    "Mobile Intel GS45 Express Chipset",
+    "GS45"
+   ]
+  },
+  {
+   "t": "ThinkPad X31",
+   "u": "/computing/laptops/lenovo/thinkpad-x31/",
+   "k": "Laptop",
+   "terms": [
+    "ThinkPad X31",
+    "X31",
+    "Lenovo ThinkPad X31",
+    "ThinkPadX31",
+    "2672",
+    "2884",
+    "Intel 855PM",
+    "855PM"
+   ]
+  },
+  {
+   "t": "ThinkPad X32",
+   "u": "/computing/laptops/lenovo/thinkpad-x32/",
+   "k": "Laptop",
+   "terms": [
+    "ThinkPad X32",
+    "X32",
+    "Lenovo ThinkPad X32",
+    "ThinkPadX32",
+    "2672",
+    "2884",
+    "2885",
+    "Intel 855PM",
+    "855PM"
+   ]
+  },
+  {
+   "t": "ThinkPad X40",
+   "u": "/computing/laptops/lenovo/thinkpad-x40/",
+   "k": "Laptop",
+   "terms": [
+    "ThinkPad X40",
+    "X40",
+    "Lenovo ThinkPad X40",
+    "ThinkPadX40",
+    "2371",
+    "2372",
+    "2382",
+    "2386",
+    "Intel 855GME",
+    "855GME"
+   ]
+  },
+  {
+   "t": "ThinkPad X41",
+   "u": "/computing/laptops/lenovo/thinkpad-x41/",
+   "k": "Laptop",
+   "terms": [
+    "ThinkPad X41",
+    "X41",
+    "Lenovo ThinkPad X41",
+    "ThinkPadX41",
+    "2525",
+    "2527",
+    "2528",
+    "Mobile Intel 915GM Express Chipset",
+    "915GM"
+   ]
+  },
+  {
+   "t": "ThinkPad X41 Tablet",
+   "u": "/computing/laptops/lenovo/thinkpad-x41-tablet/",
+   "k": "Laptop",
+   "terms": [
+    "ThinkPad X41 Tablet",
+    "X41 Tablet",
+    "Lenovo ThinkPad X41 Tablet",
+    "X41Tablet",
+    "ThinkPadX41Tablet",
+    "1866",
+    "1867",
+    "1869",
+    "Mobile Intel 915GM Express Chipset",
+    "915GM"
+   ]
+  },
+  {
+   "t": "ThinkPad X60",
+   "u": "/computing/laptops/lenovo/thinkpad-x60/",
+   "k": "Laptop",
+   "terms": [
+    "ThinkPad X60",
+    "X60",
+    "Lenovo ThinkPad X60",
+    "ThinkPadX60",
+    "1706",
+    "1708",
+    "1709",
+    "Mobile Intel 945GM Express Chipset",
+    "945GM"
+   ]
+  },
+  {
+   "t": "ThinkPad X60 Tablet",
+   "u": "/computing/laptops/lenovo/thinkpad-x60-tablet/",
+   "k": "Laptop",
+   "terms": [
+    "ThinkPad X60 Tablet",
+    "X60 Tablet",
+    "Lenovo ThinkPad X60 Tablet",
+    "X60Tablet",
+    "ThinkPadX60Tablet",
+    "6363",
+    "6364",
+    "6366",
+    "Mobile Intel 945GM Express Chipset",
+    "945GM"
+   ]
+  },
+  {
+   "t": "ThinkPad X60s",
+   "u": "/computing/laptops/lenovo/thinkpad-x60s/",
+   "k": "Laptop",
+   "terms": [
+    "ThinkPad X60s",
+    "X60s",
+    "Lenovo ThinkPad X60s",
+    "ThinkPadX60s",
+    "1702",
+    "1704",
+    "1705",
+    "Mobile Intel 945GM Express Chipset",
+    "945GM"
+   ]
+  },
+  {
+   "t": "ThinkPad X61",
+   "u": "/computing/laptops/lenovo/thinkpad-x61/",
+   "k": "Laptop",
+   "terms": [
+    "ThinkPad X61",
+    "X61",
+    "Lenovo ThinkPad X61",
+    "ThinkPadX61",
+    "7673",
+    "7674",
+    "7675",
+    "Mobile Intel GM965 Express Chipset",
+    "GM965"
+   ]
+  },
+  {
+   "t": "ThinkPad X61 Tablet",
+   "u": "/computing/laptops/lenovo/thinkpad-x61-tablet/",
+   "k": "Laptop",
+   "terms": [
+    "ThinkPad X61 Tablet",
+    "X61 Tablet",
+    "Lenovo ThinkPad X61 Tablet",
+    "X61Tablet",
+    "ThinkPadX61Tablet",
+    "7762",
+    "7763",
+    "7767",
+    "Mobile Intel GM965 Express Chipset",
+    "GM965"
+   ]
+  },
+  {
+   "t": "ThinkPad X61s",
+   "u": "/computing/laptops/lenovo/thinkpad-x61s/",
+   "k": "Laptop",
+   "terms": [
+    "ThinkPad X61s",
+    "X61s",
+    "Lenovo ThinkPad X61s",
+    "ThinkPadX61s",
+    "7666",
+    "7667",
+    "7669",
+    "Mobile Intel GM965 Express Chipset",
+    "GM965"
+   ]
+  },
+  {
+   "t": "ThinkPad Z60m",
+   "u": "/computing/laptops/lenovo/thinkpad-z60m/",
+   "k": "Laptop",
+   "terms": [
+    "ThinkPad Z60m",
+    "Z60m",
+    "Lenovo ThinkPad Z60m",
+    "ThinkPadZ60m",
+    "2529",
+    "2530",
+    "2531",
+    "2532",
+    "Mobile Intel 915GM Express",
+    "915GM",
+    "Mobile Intel 915PM Express",
+    "915PM"
+   ]
+  },
+  {
+   "t": "ThinkPad Z60t",
+   "u": "/computing/laptops/lenovo/thinkpad-z60t/",
+   "k": "Laptop",
+   "terms": [
+    "ThinkPad Z60t",
+    "Z60t",
+    "Lenovo ThinkPad Z60t",
+    "ThinkPadZ60t",
+    "2511",
+    "2512",
+    "2513",
+    "2514",
+    "Mobile Intel 915GM Express Chipset",
+    "915GM"
+   ]
+  },
+  {
+   "t": "ThinkPad Z61e",
+   "u": "/computing/laptops/lenovo/thinkpad-z61e/",
+   "k": "Laptop",
+   "terms": [
+    "ThinkPad Z61e",
+    "Z61e",
+    "Lenovo ThinkPad Z61e",
+    "ThinkPadZ61e",
+    "0672",
+    "0673",
+    "Mobile Intel 945GM Express Chipset",
+    "945GM"
+   ]
+  },
+  {
+   "t": "ThinkPad Z61m",
+   "u": "/computing/laptops/lenovo/thinkpad-z61m/",
+   "k": "Laptop",
+   "terms": [
+    "ThinkPad Z61m",
+    "Z61m",
+    "Lenovo ThinkPad Z61m",
+    "ThinkPadZ61m",
+    "9450",
+    "9451",
+    "9452",
+    "9453",
+    "Mobile Intel 945GM Express",
+    "945GM",
+    "Mobile Intel 945PM Express",
+    "945PM"
+   ]
+  },
+  {
+   "t": "ThinkPad Z61p",
+   "u": "/computing/laptops/lenovo/thinkpad-z61p/",
+   "k": "Laptop",
+   "terms": [
+    "ThinkPad Z61p",
+    "Z61p",
+    "Lenovo ThinkPad Z61p",
+    "ThinkPadZ61p",
+    "9450",
+    "9452",
+    "Mobile Intel 945PM Express Chipset",
+    "945PM"
+   ]
+  },
+  {
+   "t": "ThinkPad Z61t",
+   "u": "/computing/laptops/lenovo/thinkpad-z61t/",
+   "k": "Laptop",
+   "terms": [
+    "ThinkPad Z61t",
+    "Z61t",
+    "Lenovo ThinkPad Z61t",
+    "ThinkPadZ61t",
+    "9440",
+    "9441",
+    "9442",
+    "9443",
+    "Mobile Intel 945GM Express Chipset",
+    "945GM"
+   ]
+  },
+  {
+   "t": "AMD A50M FCH Chipset",
+   "u": "/computing/components/system-board/",
+   "k": "Chipset",
+   "terms": [
+    "AMD A50M FCH Chipset"
+   ]
+  },
+  {
+   "t": "Intel 855GM",
+   "u": "/computing/components/system-board/",
+   "k": "Chipset",
+   "terms": [
+    "Intel 855GM"
+   ]
+  },
+  {
+   "t": "Intel 855GME",
+   "u": "/computing/components/system-board/",
+   "k": "Chipset",
+   "terms": [
+    "Intel 855GME"
+   ]
+  },
+  {
+   "t": "Intel 855PM",
+   "u": "/computing/components/system-board/",
+   "k": "Chipset",
+   "terms": [
+    "Intel 855PM"
+   ]
+  },
+  {
+   "t": "Mobile Intel 915GM Express Chipset",
+   "u": "/computing/components/system-board/",
+   "k": "Chipset",
+   "terms": [
+    "Mobile Intel 915GM Express Chipset"
+   ]
+  },
+  {
+   "t": "Mobile Intel 945GM Express Chipset",
+   "u": "/computing/components/system-board/",
+   "k": "Chipset",
+   "terms": [
+    "Mobile Intel 945GM Express Chipset"
+   ]
+  },
+  {
+   "t": "Mobile Intel 945PM Express Chipset",
+   "u": "/computing/components/system-board/",
+   "k": "Chipset",
+   "terms": [
+    "Mobile Intel 945PM Express Chipset"
+   ]
+  },
+  {
+   "t": "Mobile Intel GM45 Express Chipset",
+   "u": "/computing/components/system-board/",
+   "k": "Chipset",
+   "terms": [
+    "Mobile Intel GM45 Express Chipset",
+    "GM45"
+   ]
+  },
+  {
+   "t": "Mobile Intel GM965 Express Chipset",
+   "u": "/computing/components/system-board/",
+   "k": "Chipset",
+   "terms": [
+    "Mobile Intel GM965 Express Chipset",
+    "GM965"
+   ]
+  },
+  {
+   "t": "Mobile Intel GS45 Express Chipset",
+   "u": "/computing/components/system-board/",
+   "k": "Chipset",
+   "terms": [
+    "Mobile Intel GS45 Express Chipset",
+    "GS45"
+   ]
+  },
+  {
+   "t": "Mobile Intel GS965 Express Chipset",
+   "u": "/computing/components/system-board/",
+   "k": "Chipset",
+   "terms": [
+    "Mobile Intel GS965 Express Chipset",
+    "GS965"
+   ]
+  },
+  {
+   "t": "Mobile Intel HM55 Express Chipset",
+   "u": "/computing/components/system-board/",
+   "k": "Chipset",
+   "terms": [
+    "Mobile Intel HM55 Express Chipset",
+    "HM55"
+   ]
+  },
+  {
+   "t": "Mobile Intel HM65 Express Chipset",
+   "u": "/computing/components/system-board/",
+   "k": "Chipset",
+   "terms": [
+    "Mobile Intel HM65 Express Chipset",
+    "HM65"
+   ]
+  },
+  {
+   "t": "Mobile Intel PM45 Express Chipset",
+   "u": "/computing/components/system-board/",
+   "k": "Chipset",
+   "terms": [
+    "Mobile Intel PM45 Express Chipset",
+    "PM45"
+   ]
+  },
+  {
+   "t": "Mobile Intel PM965 Express Chipset",
+   "u": "/computing/components/system-board/",
+   "k": "Chipset",
+   "terms": [
+    "Mobile Intel PM965 Express Chipset",
+    "PM965"
+   ]
+  },
+  {
+   "t": "Mobile Intel QM57 Express Chipset",
+   "u": "/computing/components/system-board/",
+   "k": "Chipset",
+   "terms": [
+    "Mobile Intel QM57 Express Chipset",
+    "QM57"
+   ]
+  },
+  {
+   "t": "Mobile Intel QM67 Express",
+   "u": "/computing/components/system-board/",
+   "k": "Chipset",
+   "terms": [
+    "Mobile Intel QM67 Express",
+    "QM67"
+   ]
+  },
+  {
+   "t": "Mobile Intel QM67 Express Chipset",
+   "u": "/computing/components/system-board/",
+   "k": "Chipset",
+   "terms": [
+    "Mobile Intel QM67 Express Chipset",
+    "QM67"
+   ]
+  },
+  {
+   "t": "Mobile Intel QM77 Express",
+   "u": "/computing/components/system-board/",
+   "k": "Chipset",
+   "terms": [
+    "Mobile Intel QM77 Express",
+    "QM77"
+   ]
+  },
+  {
+   "t": "Mobile Intel QS57 Express Chipset",
+   "u": "/computing/components/system-board/",
+   "k": "Chipset",
+   "terms": [
+    "Mobile Intel QS57 Express Chipset",
+    "QS57"
+   ]
+  }
+ ]
+}
