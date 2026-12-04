@@ -16,6 +16,7 @@
 <link rel="alternate" type="application/rss+xml" title="BareBoard &mdash; What&apos;s New" href="/feed.xml">
 <link rel="stylesheet" href="/i18n.css">
 <link rel="stylesheet" href="/quotes.css">
+<link rel="stylesheet" href="/computing-search.css">
 </head>
 <body>
 <header class="site-nav">
@@ -178,6 +179,16 @@
 sticker on the board itself. Find that number below and it tells
 you the board, the laptop it fits, and the manual that covers
 it.</p>
+<div class="csearch" data-csearch>
+<form class="csearch-form" role="search" action="/computing/not-found.html" method="get">
+<label class="csearch-label" for="csearch-q">Find a laptop, or a number off a board</label>
+<input class="csearch-input" id="csearch-q" name="q" type="search" role="combobox"
+aria-expanded="false" aria-controls="csearch-list" aria-autocomplete="list"
+placeholder="Try T420, a sticker number like 4177, or a board number like 04W2045"
+autocomplete="off" spellcheck="false">
+<ul class="csearch-list" id="csearch-list" role="listbox" hidden></ul>
+</form>
+</div>
 <p>Lenovo calls these FRU numbers. The ones listed here come
 from Lenovo&rsquo;s own manuals, word for word &mdash; never
 from a reseller&rsquo;s listing.</p>
@@ -217,6 +228,70 @@ from a reseller&rsquo;s listing.</p>
 <tr><td><a href="/computing/boards/lenovo-thinkpad-t420s-planar-optimus/">04W3610</a></td><td>ThinkPad T420s main board</td><td>with Intel Core i7-2640M Optimus, AMT, none-TPM, none-AES</td></tr>
 <tr><td><a href="/computing/boards/lenovo-thinkpad-t420s-planar-optimus/">04W3611</a></td><td>ThinkPad T420s main board</td><td>with Intel Core i7-2640M Optimus, none-AMT, TPM, AES</td></tr>
 <tr><td><a href="/computing/boards/lenovo-thinkpad-t420s-planar-optimus/">04W3612</a></td><td>ThinkPad T420s main board</td><td>with Intel Core i7-2640M Optimus, none-AMT, none-TPM, AES</td></tr>
+<tr><td><a href="/computing/boards/lenovo-thinkpad-t520-planar-integrated/">04W2020</a></td><td>ThinkPad T520 main board</td><td>integrated, AMT, TPM, AES</td></tr>
+<tr><td><a href="/computing/boards/lenovo-thinkpad-t520-planar-integrated/">04W2022</a></td><td>ThinkPad T520 main board</td><td>integrated, AMT, non-TPM, non-AES</td></tr>
+<tr><td><a href="/computing/boards/lenovo-thinkpad-t520-planar-integrated/">04W2024</a></td><td>ThinkPad T520 main board</td><td>integrated, non-AMT, TPM, AES</td></tr>
+<tr><td><a href="/computing/boards/lenovo-thinkpad-t520-planar-integrated/">04W2026</a></td><td>ThinkPad T520 main board</td><td>integrated, non-AMT, non-TPM, non-AES</td></tr>
+<tr><td><a href="/computing/boards/lenovo-thinkpad-t520-planar-optimus/">04W3254</a></td><td>ThinkPad T520 main board</td><td>optimus, AMT, TPM, AES</td></tr>
+<tr><td><a href="/computing/boards/lenovo-thinkpad-t520-planar-optimus/">04W3255</a></td><td>ThinkPad T520 main board</td><td>optimus, AMT, non-TPM, non-AES</td></tr>
+<tr><td><a href="/computing/boards/lenovo-thinkpad-t520-planar-optimus/">04W3256</a></td><td>ThinkPad T520 main board</td><td>optimus, non-AMT, TPM, AES</td></tr>
+<tr><td><a href="/computing/boards/lenovo-thinkpad-t520-planar-optimus/">04W3257</a></td><td>ThinkPad T520 main board</td><td>optimus, non-AMT, non-TPM, non-AES</td></tr>
+<tr><td><a href="/computing/boards/lenovo-thinkpad-w520-planar-quadro-1000m/">04W2028</a></td><td>ThinkPad W520 main board</td><td>Nvidia Quadro 1000 M, AMT, TPM, no RAID adapter</td></tr>
+<tr><td><a href="/computing/boards/lenovo-thinkpad-w520-planar-quadro-1000m/">04W2030</a></td><td>ThinkPad W520 main board</td><td>Nvidia Quadro 1000 M, AMT, non-TPM, no RAID adapter</td></tr>
+<tr><td><a href="/computing/boards/lenovo-thinkpad-w520-planar-quadro-1000m/">04W2032</a></td><td>ThinkPad W520 main board</td><td>Nvidia Quadro 1000 M, AMT, TPM, with RAID adapter</td></tr>
+<tr><td><a href="/computing/boards/lenovo-thinkpad-w520-planar-quadro-1000m/">04W2034</a></td><td>ThinkPad W520 main board</td><td>Nvidia Quadro 1000 M, AMT, non-TPM, with RAID adapter</td></tr>
+<tr><td><a href="/computing/boards/lenovo-thinkpad-w520-planar-quadro-1000m/">04W2036</a></td><td>ThinkPad W520 main board</td><td>Nvidia Quadro 1000 M, non-AMT, TPM, no RAID adapter</td></tr>
+<tr><td><a href="/computing/boards/lenovo-thinkpad-w520-planar-quadro-1000m/">04W2038</a></td><td>ThinkPad W520 main board</td><td>Nvidia Quadro 1000 M, non-AMT, non-TPM, no RAID</td></tr>
+<tr><td><a href="/computing/boards/lenovo-thinkpad-w520-planar-quadro-1000m/">04W2040</a></td><td>ThinkPad W520 main board</td><td>Nvidia Quadro 1000 M, non-AMT, TPM, with RAID adapter</td></tr>
+<tr><td><a href="/computing/boards/lenovo-thinkpad-w520-planar-quadro-1000m/">04W2042</a></td><td>ThinkPad W520 main board</td><td>Nvidia Quadro 1000 M, non-AMT, non-TPM, with RAID</td></tr>
+<tr><td><a href="/computing/boards/lenovo-thinkpad-w520-planar-quadro-2000m/">04W2029</a></td><td>ThinkPad W520 main board</td><td>Nvidia Quadro 2000 M, AMT, TPM, no RAID adapter</td></tr>
+<tr><td><a href="/computing/boards/lenovo-thinkpad-w520-planar-quadro-2000m/">04W2031</a></td><td>ThinkPad W520 main board</td><td>Nvidia Quadro 2000 M, AMT, non-TPM, no RAID adapter</td></tr>
+<tr><td><a href="/computing/boards/lenovo-thinkpad-w520-planar-quadro-2000m/">04W2033</a></td><td>ThinkPad W520 main board</td><td>Nvidia Quadro 2000 M, AMT, TPM, with RAID adapter</td></tr>
+<tr><td><a href="/computing/boards/lenovo-thinkpad-w520-planar-quadro-2000m/">04W2035</a></td><td>ThinkPad W520 main board</td><td>Nvidia Quadro 2000 M, AMT, non-TPM, with RAID adapter</td></tr>
+<tr><td><a href="/computing/boards/lenovo-thinkpad-w520-planar-quadro-2000m/">04W2037</a></td><td>ThinkPad W520 main board</td><td>Nvidia Quadro 2000 M, non-AMT, TPM, no RAID adapter</td></tr>
+<tr><td><a href="/computing/boards/lenovo-thinkpad-w520-planar-quadro-2000m/">04W2039</a></td><td>ThinkPad W520 main board</td><td>Nvidia Quadro 2000 M, non-AMT, non-TPM, no RAID</td></tr>
+<tr><td><a href="/computing/boards/lenovo-thinkpad-w520-planar-quadro-2000m/">04W2041</a></td><td>ThinkPad W520 main board</td><td>Nvidia Quadro 2000 M, non-AMT, TPM, with RAID adapter</td></tr>
+<tr><td><a href="/computing/boards/lenovo-thinkpad-w520-planar-quadro-2000m/">04W2043</a></td><td>ThinkPad W520 main board</td><td>Nvidia Quadro 2000 M, non-AMT, non-TPM, with RAID</td></tr>
+<tr><td><a href="/computing/boards/lenovo-thinkpad-x220-planar/">04W3286</a></td><td>ThinkPad X220 main board</td><td>with Intel Core i5-2520M processor, NV, AMT, TPM, AES</td></tr>
+<tr><td><a href="/computing/boards/lenovo-thinkpad-x220-planar/">04W3287</a></td><td>ThinkPad X220 main board</td><td>with Intel Core i5-2520M processor, NV, non-AMT, TPM, AES</td></tr>
+<tr><td><a href="/computing/boards/lenovo-thinkpad-x220-planar/">04W3288</a></td><td>ThinkPad X220 main board</td><td>with Intel Core i5-2520M processor, NV, AMT, non-TPM, non-AES</td></tr>
+<tr><td><a href="/computing/boards/lenovo-thinkpad-x220-planar/">04W3289</a></td><td>ThinkPad X220 main board</td><td>with Intel Core i5-2520M processor, NV, non-AMT, non-TPM, non-AES</td></tr>
+<tr><td><a href="/computing/boards/lenovo-thinkpad-x220-planar/">04W3290</a></td><td>ThinkPad X220 main board</td><td>with Intel Core i5-2540M processor, NV, AMT, TPM, AES</td></tr>
+<tr><td><a href="/computing/boards/lenovo-thinkpad-x220-planar/">04W3291</a></td><td>ThinkPad X220 main board</td><td>with Intel Core i5-2540M processor, NV, non-AMT, TPM, AES</td></tr>
+<tr><td><a href="/computing/boards/lenovo-thinkpad-x220-planar/">04W3292</a></td><td>ThinkPad X220 main board</td><td>with Intel Core i5-2540M processor, NV, AMT, non-TPM, non-AES</td></tr>
+<tr><td><a href="/computing/boards/lenovo-thinkpad-x220-planar/">04W3293</a></td><td>ThinkPad X220 main board</td><td>with Intel Core i5-2540M processor, NV, non-AMT, non-TPM, non-AES</td></tr>
+<tr><td><a href="/computing/boards/lenovo-thinkpad-x220-planar/">04W3294</a></td><td>ThinkPad X220 main board</td><td>with Intel Core i7-2620M processor, NV, AMT, TPM, AES</td></tr>
+<tr><td><a href="/computing/boards/lenovo-thinkpad-x220-planar/">04W3295</a></td><td>ThinkPad X220 main board</td><td>with Intel Core i7-2620M processor, NV, non-AMT, TPM, AES</td></tr>
+<tr><td><a href="/computing/boards/lenovo-thinkpad-x220-planar/">04W3296</a></td><td>ThinkPad X220 main board</td><td>with Intel Core i7-2620M processor, NV, AMT, non-TPM, non-AES</td></tr>
+<tr><td><a href="/computing/boards/lenovo-thinkpad-x220-planar/">04W3297</a></td><td>ThinkPad X220 main board</td><td>with Intel Core i7-2620M processor, NV, non-AMT, non-TPM, non-AES</td></tr>
+<tr><td><a href="/computing/boards/lenovo-thinkpad-x220-planar/">04W3298</a></td><td>ThinkPad X220 main board</td><td>with Intel Core i5-2537M processor, ULV, AMT, TPM, AES</td></tr>
+<tr><td><a href="/computing/boards/lenovo-thinkpad-x220-planar/">04W3299</a></td><td>ThinkPad X220 main board</td><td>with Intel Core i5-2537M processor, ULV, non-AMT, TPM, AES</td></tr>
+<tr><td><a href="/computing/boards/lenovo-thinkpad-x220-planar/">04W3300</a></td><td>ThinkPad X220 main board</td><td>with Intel Core i5-2537M processor, ULV, AMT, non-TPM, non-AES</td></tr>
+<tr><td><a href="/computing/boards/lenovo-thinkpad-x220-planar/">04W3301</a></td><td>ThinkPad X220 main board</td><td>with Intel Core i5-2537M processor, ULV, non-AMT, non-TPM, non-AES</td></tr>
+<tr><td><a href="/computing/boards/lenovo-thinkpad-x220-planar/">04W3302</a></td><td>ThinkPad X220 main board</td><td>with Intel Core i3-2310M processor, NV, TPM, non-AES</td></tr>
+<tr><td><a href="/computing/boards/lenovo-thinkpad-x220-planar/">04W3303</a></td><td>ThinkPad X220 main board</td><td>with Intel Core i3-2310M processor, NV, non-TPM, non-AES</td></tr>
+<tr><td><a href="/computing/boards/lenovo-thinkpad-x220-planar/">04W3304</a></td><td>ThinkPad X220 main board</td><td>with Intel Core i5-2410M processor, NV, TPM, non-AES</td></tr>
+<tr><td><a href="/computing/boards/lenovo-thinkpad-x220-planar/">04W3305</a></td><td>ThinkPad X220 main board</td><td>with Intel Core i5-2410M processor, NV, non-TPM, non-AES</td></tr>
+<tr><td><a href="/computing/boards/lenovo-thinkpad-x220-planar/">04W3319</a></td><td>ThinkPad X220 main board</td><td>with Intel Core i5-2557M processor, ULV, AMT, TPM, AES</td></tr>
+<tr><td><a href="/computing/boards/lenovo-thinkpad-x220-planar/">04W3320</a></td><td>ThinkPad X220 main board</td><td>with Intel Core i5-2557M processor, ULV, non-AMT, TPM, AES</td></tr>
+<tr><td><a href="/computing/boards/lenovo-thinkpad-x220-planar/">04W3321</a></td><td>ThinkPad X220 main board</td><td>with Intel Core i5-2557M processor, ULV, AMT, non-TPM, AES</td></tr>
+<tr><td><a href="/computing/boards/lenovo-thinkpad-x220-planar/">04W3322</a></td><td>ThinkPad X220 main board</td><td>with Intel Core i5-2557M processor, ULV, non-AMT, non-TPM, AES</td></tr>
+<tr><td><a href="/computing/boards/lenovo-thinkpad-x220-planar/">04W3386</a></td><td>ThinkPad X220 main board</td><td>with Intel Core i7-2640M processor, NV, AMT, TPM</td></tr>
+<tr><td><a href="/computing/boards/lenovo-thinkpad-x220-planar/">04W3387</a></td><td>ThinkPad X220 main board</td><td>with Intel Core i7-2640M processor, NV, non-AMT, TPM</td></tr>
+<tr><td><a href="/computing/boards/lenovo-thinkpad-x220-planar/">04W3388</a></td><td>ThinkPad X220 main board</td><td>with Intel Core i7-2640M processor, NV, AMT, non-TPM</td></tr>
+<tr><td><a href="/computing/boards/lenovo-thinkpad-x220-planar/">04W3389</a></td><td>ThinkPad X220 main board</td><td>with Intel Core i7-2640M processor, NV, non-AMT, non-TPM</td></tr>
+<tr><td><a href="/computing/boards/lenovo-thinkpad-x220-planar/">04W3390</a></td><td>ThinkPad X220 main board</td><td>with Intel Core i3-2350M processor, NV, TPM</td></tr>
+<tr><td><a href="/computing/boards/lenovo-thinkpad-x220-planar/">04W3391</a></td><td>ThinkPad X220 main board</td><td>with Intel Core i3-2350M processor, NV, non-TPM</td></tr>
+<tr><td><a href="/computing/boards/lenovo-thinkpad-x220-planar/">04W3392</a></td><td>ThinkPad X220 main board</td><td>with Intel Core i5-2430M processor, NV, TPM</td></tr>
+<tr><td><a href="/computing/boards/lenovo-thinkpad-x220-planar/">04W3393</a></td><td>ThinkPad X220 main board</td><td>with Intel Core i5-2430M processor, NV, non-TPM</td></tr>
+<tr><td><a href="/computing/boards/lenovo-thinkpad-x220-planar/">04W3306</a></td><td>ThinkPad X220 main board</td><td>with Intel Celeron 847 processor, ULV, TPM, non-AES</td></tr>
+<tr><td><a href="/computing/boards/lenovo-thinkpad-x220-planar/">04W3307</a></td><td>ThinkPad X220 main board</td><td>with Intel Celeron 847 processor, ULV, non-TPM, non-AES</td></tr>
+<tr><td><a href="/computing/boards/lenovo-thinkpad-x220-planar/">04W3394</a></td><td>ThinkPad X220 main board</td><td>with Intel Celeron 857 processor, ULV, TPM</td></tr>
+<tr><td><a href="/computing/boards/lenovo-thinkpad-x220-planar/">04W3395</a></td><td>ThinkPad X220 main board</td><td>with Intel Celeron 857 processor, ULV, non-TPM</td></tr>
+<tr><td><a href="/computing/boards/lenovo-thinkpad-x220-planar/">04W3308</a></td><td>ThinkPad X220 main board</td><td>with Intel Pentium Dual Core 957 processor, ULV, TPM, non-AES</td></tr>
+<tr><td><a href="/computing/boards/lenovo-thinkpad-x220-planar/">04W3309</a></td><td>ThinkPad X220 main board</td><td>with Intel Pentium Dual Core 957 processor, ULV, non-TPM, non-AES</td></tr>
+<tr><td><a href="/computing/boards/lenovo-thinkpad-x220-planar/">04W3458</a></td><td>ThinkPad X220 main board</td><td>with Intel Pentium Dual Core 967 processor, ULV, TPM</td></tr>
+<tr><td><a href="/computing/boards/lenovo-thinkpad-x220-planar/">04W3459</a></td><td>ThinkPad X220 main board</td><td>with Intel Pentium Dual Core 967 processor, ULV, non-TPM</td></tr>
 </table>
 <h2>Two boards with no number to list</h2>
 <p>The 2012 boards &mdash; the
@@ -235,7 +310,10 @@ laptop, not the board. Those live on the model pages:
 <a href="/computing/laptops/lenovo/thinkpad-t430/">T430</a>
 (2342&ndash;2351),
 <a href="/computing/laptops/lenovo/thinkpad-t430s/">T430s</a>
-(2352&ndash;2358).</p>
+(2352&ndash;2358),
+<a href="/computing/laptops/lenovo/thinkpad-t520/">T520</a> (4239&ndash;4246),
+<a href="/computing/laptops/lenovo/thinkpad-w520/">W520</a> (4249&ndash;4284),
+<a href="/computing/laptops/lenovo/thinkpad-x220/">X220</a> (4286&ndash;4293).</p>
 <h2>Your number is not here</h2>
 <p>Then you have found a gap, and gaps are useful:
 <a href="/computing/not-found.html">tell us the number</a> and
@@ -266,5 +344,6 @@ it goes on the list of things to hunt down.</p>
 <script src="/search.js" defer></script>
 <script src="/i18n.js" defer></script>
 <script src="/quotes.js" defer></script>
+<script src="/computing-search.js" defer></script>
 </body>
 </html>

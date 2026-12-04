@@ -16,6 +16,7 @@
 <link rel="alternate" type="application/rss+xml" title="BareBoard &mdash; What&apos;s New" href="/feed.xml">
 <link rel="stylesheet" href="/i18n.css">
 <link rel="stylesheet" href="/quotes.css">
+<link rel="stylesheet" href="/computing-search.css">
 </head>
 <body>
 <header class="site-nav">
@@ -176,9 +177,29 @@
 <h1>2011</h1>
 <p class="lede">The laptops on the shelf that first appeared in
 2011.</p>
+<div class="csearch" data-csearch>
+<form class="csearch-form" role="search" action="/computing/not-found.html" method="get">
+<label class="csearch-label" for="csearch-q">Find a laptop, or a number off a board</label>
+<input class="csearch-input" id="csearch-q" name="q" type="search" role="combobox"
+aria-expanded="false" aria-controls="csearch-list" aria-autocomplete="list"
+placeholder="Try T420, a sticker number like 4177, or a board number like 04W2045"
+autocomplete="off" spellcheck="false">
+<ul class="csearch-list" id="csearch-list" role="listbox" hidden></ul>
+</form>
+</div>
 <ul>
 <li><a href="/computing/laptops/lenovo/thinkpad-t420/">ThinkPad T420</a> &mdash; 2 main board(s), 8 printed board numbers.</li>
 <li><a href="/computing/laptops/lenovo/thinkpad-t420s/">ThinkPad T420s</a> &mdash; 2 main board(s), 26 printed board numbers.</li>
+<li><a href="/computing/laptops/lenovo/thinkpad-t520/">ThinkPad T520</a> &mdash; 2 main board(s), 8 printed board numbers.</li>
+<li><a href="/computing/laptops/lenovo/thinkpad-w520/">ThinkPad W520</a> &mdash; 2 main board(s), 16 printed board numbers.</li>
+<li><a href="/computing/laptops/lenovo/thinkpad-x220/">ThinkPad X220</a> &mdash; 1 main board(s), 40 printed board numbers.</li>
+<li><a href="/computing/laptops/lenovo/thinkpad-x1/">ThinkPad X1</a> &mdash; a page is started; its manuals are still being collected.</li>
+<li><a href="/computing/laptops/lenovo/thinkpad-x120e/">ThinkPad X120e</a> &mdash; a page is started; its manuals are still being collected.</li>
+<li><a href="/computing/laptops/lenovo/thinkpad-x130e/">ThinkPad X130e</a> &mdash; a page is started; its manuals are still being collected.</li>
+<li><a href="/computing/laptops/lenovo/thinkpad-x220-tablet/">ThinkPad X220 Tablet</a> &mdash; a page is started; its manuals are still being collected.</li>
+<li><a href="/computing/laptops/lenovo/thinkpad-l420/">ThinkPad L420</a> &mdash; a page is started; its manuals are still being collected.</li>
+<li><a href="/computing/laptops/lenovo/thinkpad-l520/">ThinkPad L520</a> &mdash; a page is started; its manuals are still being collected.</li>
+<li><a href="/computing/laptops/lenovo/thinkpad-tablet/">ThinkPad Tablet</a> &mdash; a page is started; its manuals are still being collected.</li>
 </ul>
 <h2>Keep looking</h2>
 <ul>
@@ -215,5 +236,6 @@ year of this brand at once.</li>
 <script src="/search.js" defer></script>
 <script src="/i18n.js" defer></script>
 <script src="/quotes.js" defer></script>
+<script src="/computing-search.js" defer></script>
 </body>
 </html>

@@ -16,6 +16,7 @@
 <link rel="alternate" type="application/rss+xml" title="BareBoard &mdash; What&apos;s New" href="/feed.xml">
 <link rel="stylesheet" href="/i18n.css">
 <link rel="stylesheet" href="/quotes.css">
+<link rel="stylesheet" href="/computing-search.css">
 </head>
 <body>
 <header class="site-nav">
@@ -178,11 +179,26 @@
 everything else plugs into &mdash; processor, memory, screen,
 keyboard, all of it. Lenovo calls it the system board, or the
 planar. Same thing, three names.</p>
+<div class="csearch" data-csearch>
+<form class="csearch-form" role="search" action="/computing/not-found.html" method="get">
+<label class="csearch-label" for="csearch-q">Find a laptop, or a number off a board</label>
+<input class="csearch-input" id="csearch-q" name="q" type="search" role="combobox"
+aria-expanded="false" aria-controls="csearch-list" aria-autocomplete="list"
+placeholder="Try T420, a sticker number like 4177, or a board number like 04W2045"
+autocomplete="off" spellcheck="false">
+<ul class="csearch-list" id="csearch-list" role="listbox" hidden></ul>
+</form>
+</div>
 <ul>
 <li><a href="/computing/boards/lenovo-thinkpad-t420-planar-integrated/">ThinkPad T420 main board</a> (integrated graphics) &mdash; 4 printed numbers.</li>
 <li><a href="/computing/boards/lenovo-thinkpad-t420-planar-discrete/">ThinkPad T420 main board</a> (discrete graphics) &mdash; 4 printed numbers.</li>
 <li><a href="/computing/boards/lenovo-thinkpad-t420s-planar-integrated/">ThinkPad T420s main board</a> (integrated graphics, soldered processor) &mdash; 10 printed numbers.</li>
 <li><a href="/computing/boards/lenovo-thinkpad-t420s-planar-optimus/">ThinkPad T420s main board</a> (NVIDIA Optimus graphics, soldered processor) &mdash; 16 printed numbers.</li>
+<li><a href="/computing/boards/lenovo-thinkpad-t520-planar-integrated/">ThinkPad T520 main board</a> (integrated graphics) &mdash; 4 printed numbers.</li>
+<li><a href="/computing/boards/lenovo-thinkpad-t520-planar-optimus/">ThinkPad T520 main board</a> (NVIDIA Optimus graphics) &mdash; 4 printed numbers.</li>
+<li><a href="/computing/boards/lenovo-thinkpad-w520-planar-quadro-1000m/">ThinkPad W520 main board</a> (Quadro 1000M graphics) &mdash; 8 printed numbers.</li>
+<li><a href="/computing/boards/lenovo-thinkpad-w520-planar-quadro-2000m/">ThinkPad W520 main board</a> (Quadro 2000M graphics) &mdash; 8 printed numbers.</li>
+<li><a href="/computing/boards/lenovo-thinkpad-x220-planar/">ThinkPad X220 main board</a> (soldered processor) &mdash; 40 printed numbers.</li>
 <li><a href="/computing/boards/lenovo-thinkpad-t430-planar/">ThinkPad T430 main board</a> (system board (planar)) &mdash; no numbers printed &mdash; the page explains why.</li>
 <li><a href="/computing/boards/lenovo-thinkpad-t430s-planar/">ThinkPad T430s main board</a> (system board (planar)) &mdash; no numbers printed &mdash; the page explains why.</li>
 </ul>
@@ -215,5 +231,6 @@ directly.</p>
 <script src="/search.js" defer></script>
 <script src="/i18n.js" defer></script>
 <script src="/quotes.js" defer></script>
+<script src="/computing-search.js" defer></script>
 </body>
 </html>

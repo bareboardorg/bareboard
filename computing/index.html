@@ -16,6 +16,7 @@
 <link rel="alternate" type="application/rss+xml" title="BareBoard &mdash; What&apos;s New" href="/feed.xml">
 <link rel="stylesheet" href="/i18n.css">
 <link rel="stylesheet" href="/quotes.css">
+<link rel="stylesheet" href="/computing-search.css">
 </head>
 <body>
 <header class="site-nav">
@@ -178,6 +179,16 @@
 themselves: which main board is inside, what number is printed on
 it, and the factory manual that shows how to change it. There are
 four ways in, and they all lead to the same rooms.</p>
+<div class="csearch" data-csearch>
+<form class="csearch-form" role="search" action="/computing/not-found.html" method="get">
+<label class="csearch-label" for="csearch-q">Find a laptop, or a number off a board</label>
+<input class="csearch-input" id="csearch-q" name="q" type="search" role="combobox"
+aria-expanded="false" aria-controls="csearch-list" aria-autocomplete="list"
+placeholder="Try T420, a sticker number like 4177, or a board number like 04W2045"
+autocomplete="off" spellcheck="false">
+<ul class="csearch-list" id="csearch-list" role="listbox" hidden></ul>
+</form>
+</div>
 <h2>Four ways in</h2>
 <ul>
 <li><a href="/computing/years/">By year</a> &mdash; start from
@@ -195,14 +206,16 @@ the <a href="/computing/boards/">board number index</a> and it
 will tell you which laptop the board belongs to.</p>
 <h2>Or just browse the laptops</h2>
 <p>The <a href="/computing/laptops/">laptop shelves</a> start
-with the Lenovo ThinkPads of 2011 to 2013.</p>
+with the Lenovo ThinkPads &mdash; every model in Lenovo&rsquo;s
+own specification book, 2004 to 2013.</p>
 <h2>Can&rsquo;t find yours?</h2>
 <p>That is not a dead end &mdash; it is how the shelf grows.
 <a href="/computing/not-found.html">Tell us what you were looking
 for</a>, and it moves to the front of the queue.</p>
-<p>On the shelf so far: 4 laptops, 6 main boards, 34 printed
-board numbers, and 4 factory manuals, kept safe. Small numbers,
-honest ones. It grows one shelf at a time.</p>
+<p>On the shelf so far: 78 laptops (seven with full pages; the
+rest started, and being filled in), 11 main boards, 98 printed
+board numbers, and 6 factory repair manuals, kept safe. It grows
+one shelf at a time.</p>
 </main>
 <footer>
     <div class="epigraph" aria-hidden="true"><div class="epigraph-inner"><p class="epigraph-text"></p><p class="epigraph-by"></p></div></div>
@@ -229,5 +242,6 @@ honest ones. It grows one shelf at a time.</p>
 <script src="/search.js" defer></script>
 <script src="/i18n.js" defer></script>
 <script src="/quotes.js" defer></script>
+<script src="/computing-search.js" defer></script>
 </body>
 </html>

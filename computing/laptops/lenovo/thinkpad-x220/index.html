@@ -8,7 +8,7 @@
 <meta name="tdm-reservation" content="1">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ThinkPad X220</title>
-<meta name="description" content="The Lenovo ThinkPad X220 (2011): its factory manuals are already kept safe, and its full page is next in line.">
+<meta name="description" content="The Lenovo ThinkPad X220 (2011): free manuals from Lenovo, all 40 main-board part numbers, the beep-code fault list, and what Lenovo never published.">
 <meta name="theme-color" content="#fbfbfc">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='14'%20fill='%231d1d1f'/%3E%3Ctext%20x='32'%20y='45'%20font-family='system-ui,-apple-system,sans-serif'%20font-size='36'%20font-weight='700'%20fill='white'%20text-anchor='middle'%3EB%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="/style.css">
@@ -173,27 +173,68 @@
 </header>
 
 <main><h1>Lenovo ThinkPad X220</h1>
-<p class="lede">A ThinkPad from 2011 — the small one of 2011 — a 12.5-inch screen, and a processor soldered to the board. Its factory manuals are already kept safe; the full page for this one is next in line.</p>
+<p class="lede">A 12.5-inch ThinkPad from 2011 &mdash; the small, light one of its year. The processor is soldered to the main board, so the manual lists forty versions of that board, one for every processor and security combination Lenovo sold.</p>
 <h2>Is this your laptop?</h2>
-<p>Flip it over. The sticker underneath carries a four-digit machine type, and this model&rsquo;s are: <strong>4286, 4287, 4289, 4290, 4291, 4292, 4293</strong>.</p>
-<h2>What is already kept safe</h2>
+<p>Flip it over. The sticker underneath carries a four-digit
+machine type, and this model&rsquo;s are: <strong>4286, 4287, 4289, 4290, 4291, 4292, 4293</strong>.
+(The same manual also covers the X220i.)</p>
+<h2>The main board</h2>
 <ul>
-<li><a href="https://download.lenovo.com/ibmdl/pub/pc/pccbbs/mobiles_pdf/x220_x220i_hmm_en_0a60739_05.pdf">Hardware Maintenance Manual</a> — 150 pages, Sixth Edition (September 2012).</li><li><a href="https://download.lenovo.com/pccbbs/mobiles_pdf/x220_x220i_x220tablet_x220itablet_ug_en.pdf">User Guide</a> — 270 pages, Second Edition (November 2011).</li>
+<li><a href="/computing/boards/lenovo-thinkpad-x220-planar/">Main board &mdash; soldered processor</a>: 40 printed numbers.</li>
 </ul>
-<p>We keep our own copies of both, so they stay available even if Lenovo ever takes theirs down.</p>
-<h2>What is not here yet</h2>
-<p>The full page: the board numbers, the fault codes, the walk-through. The numbers are already read from the manual&rsquo;s own parts list and checked — they land here with the full page, all at once, rather than dribbling in half-verified.</p>
-
+<p>Every number we have for these boards is in the
+<a href="/computing/boards/">board number index</a>.</p>
+<h2>The paperwork</h2>
+<ul>
+<li><a href="https://download.lenovo.com/ibmdl/pub/pc/pccbbs/mobiles_pdf/x220_x220i_hmm_en_0a60739_05.pdf">Hardware Maintenance Manual</a> &mdash; Lenovo&rsquo;s own repair manual for this machine:
+150 pages, Sixth Edition (September 2012). Free at Lenovo.
+This is the book the fault list below comes from.</li>
+<li><a href="https://download.lenovo.com/pccbbs/mobiles_pdf/x220_x220i_x220tablet_x220itablet_ug_en.pdf">User Guide</a> &mdash; the
+everyday manual: 270 pages, Second Edition (November 2011).
+The same guide also covers the X220 Tablet.</li>
+<li><a href="https://psrefstuff.lenovo.com/syspool/Sys/PDF/withdrawnbook/ltwbook_2013.pdf">Specification sheet (PSREF)</a> &mdash; Lenovo&rsquo;s own spec list for this model, inside its
+withdrawn-products book of every ThinkPad from 2005 to 2013.</li>
+<li><a href="https://download.lenovo.com/pccbbs/mobiles_pdf/0A60004_08.pdf">Regulatory Notice</a> &mdash; the wireless approvals for this family of machines.</li>
+</ul>
+<p>We keep our own copy of every document above, so they stay
+available even if Lenovo ever takes theirs down.</p>
+<h2>When it will not start</h2>
+<p>These laptops talk in beeps. From the manual&rsquo;s own
+symptom list, in the manual&rsquo;s own order:</p>
+<ul>
+<li><strong>Five short beeps, and the screen stays dark.</strong> The manual&rsquo;s answer is the main board itself.</li>
+<li><strong>Four rounds of four short beeps.</strong> The security chip on the main board. Again: the board.</li>
+<li><strong>Three short beeps, a pause, three short, a pause, one short.</strong> Memory first &mdash; take the memory stick out and put it back firmly &mdash; then the main board.</li>
+<li><strong>No beep at all, power light on, screen dark.</strong> Check every connector is seated, then the memory, then the main board.</li>
+</ul>
+<p>The full list &mdash; every beep pattern, every error code
+&mdash; is in the maintenance manual above, in the chapter
+called &ldquo;Symptom-to-FRU index.&rdquo; No account, no fee,
+no permission slip.</p>
+<h2>Before you open it</h2>
+<p>Four habits, from the first chapter of the manual, in plain
+words. Switch the laptop off. Unplug the power cord. Take the
+battery out. Then touch something metal &mdash; a tap, a radiator
+&mdash; to let go of any static you are carrying, because static
+you cannot feel can still kill a board. If the battery is swollen
+or damaged, stop there: do not press on it and do not charge it.
+Everything else in the manual can wait until the power is out of
+the machine.</p>
+<h2>What nobody can give you</h2>
+<p>Lenovo never published the wiring diagrams (schematics) for
+this machine. They were not leaked into the manual, and they are
+not hiding in a corner of it. So this page will never pretend to
+have them, and neither should anyone trying to sell you a
+download. What Lenovo did publish &mdash; the manual above
+&mdash; is genuinely enough to take the machine apart and put it
+back together.</p>
 <h2>Keep looking</h2>
 <ul>
-<li><a href="/computing/laptops/lenovo/thinkpad-t420/">the ThinkPad T420, its close relation</a></li>
-<li><a href="/computing/laptops/lenovo/thinkpad-x1/">the ThinkPad X1, also from 2011</a></li>
-<li><a href="/computing/laptops/lenovo/thinkpad-x120e/">the ThinkPad X120e, also from 2011</a></li>
-<li><a href="/computing/laptops/lenovo/thinkpad-x130e/">the ThinkPad X130e, also from 2011</a></li>
+<li><a href="/computing/laptops/lenovo/thinkpad-x220-tablet/">its turning-screen sibling, the X220 Tablet (page started)</a></li>
+<li><a href="/computing/laptops/lenovo/thinkpad-t420s/">the other soldered-processor ThinkPad of 2011, the T420s</a></li>
 <li><a href="/computing/years/2011/">Everything from 2011</a></li>
-<li><a href="/computing/brands/lenovo/">Every Lenovo on the shelf</a></li>
-<li><a href="/computing/models/">All the models</a></li>
 <li><a href="/computing/components/system-board/">Every main board on the shelf</a></li>
+<li><a href="/computing/laptops/lenovo/thinkpad-x-series-2011-2013/">The X series shelf</a></li>
 </ul></main>
 <footer>
     <div class="epigraph" aria-hidden="true"><div class="epigraph-inner"><p class="epigraph-text"></p><p class="epigraph-by"></p></div></div>

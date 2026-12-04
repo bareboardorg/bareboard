@@ -16,6 +16,7 @@
 <link rel="alternate" type="application/rss+xml" title="BareBoard &mdash; What&apos;s New" href="/feed.xml">
 <link rel="stylesheet" href="/i18n.css">
 <link rel="stylesheet" href="/quotes.css">
+<link rel="stylesheet" href="/computing-search.css">
 </head>
 <body>
 <header class="site-nav">
@@ -177,10 +178,20 @@
 <p class="lede">Sometimes you do not have a laptop. You have a
 board on the table, a number on a sticker, and a question. Start
 here.</p>
+<div class="csearch" data-csearch>
+<form class="csearch-form" role="search" action="/computing/not-found.html" method="get">
+<label class="csearch-label" for="csearch-q">Find a laptop, or a number off a board</label>
+<input class="csearch-input" id="csearch-q" name="q" type="search" role="combobox"
+aria-expanded="false" aria-controls="csearch-list" aria-autocomplete="list"
+placeholder="Try T420, a sticker number like 4177, or a board number like 04W2045"
+autocomplete="off" spellcheck="false">
+<ul class="csearch-list" id="csearch-list" role="listbox" hidden></ul>
+</form>
+</div>
 <ul>
 <li><a href="/computing/components/system-board/">Main boards</a>
-&mdash; the big board everything else plugs into. 6 boards from
-4 laptops, 34 printed numbers between them.</li>
+&mdash; the big board everything else plugs into. 11 boards from
+7 laptops, 98 printed numbers between them.</li>
 </ul>
 <p>More parts join this list as the shelves fill. If the part in
 your hand is not here, <a href="/computing/not-found.html">tell
@@ -211,5 +222,6 @@ us its number</a>.</p>
 <script src="/search.js" defer></script>
 <script src="/i18n.js" defer></script>
 <script src="/quotes.js" defer></script>
+<script src="/computing-search.js" defer></script>
 </body>
 </html>

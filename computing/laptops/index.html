@@ -16,6 +16,7 @@
 <link rel="alternate" type="application/rss+xml" title="BareBoard &mdash; What&apos;s New" href="/feed.xml">
 <link rel="stylesheet" href="/i18n.css">
 <link rel="stylesheet" href="/quotes.css">
+<link rel="stylesheet" href="/computing-search.css">
 </head>
 <body>
 <header class="site-nav">
@@ -178,11 +179,25 @@
 Lenovo&rsquo;s business laptops, the machines that filled a
 decade of offices and then flooded the second-hand market, where
 they are now cheap, tough, and worth keeping alive.</p>
+<div class="csearch" data-csearch>
+<form class="csearch-form" role="search" action="/computing/not-found.html" method="get">
+<label class="csearch-label" for="csearch-q">Find a laptop, or a number off a board</label>
+<input class="csearch-input" id="csearch-q" name="q" type="search" role="combobox"
+aria-expanded="false" aria-controls="csearch-list" aria-autocomplete="list"
+placeholder="Try T420, a sticker number like 4177, or a board number like 04W2045"
+autocomplete="off" spellcheck="false">
+<ul class="csearch-list" id="csearch-list" role="listbox" hidden></ul>
+</form>
+</div>
 <ul>
 <li><a href="/computing/laptops/lenovo/">Lenovo</a> &mdash;
 <a href="/computing/laptops/lenovo/thinkpad-t-series-2011-2013/">ThinkPad
 T series, 2011&ndash;2013</a>: the T420, T420s, T430, and
 T430s.</li>
+<li><a href="/computing/laptops/lenovo/thinkpad-w-series-2011-2013/">ThinkPad
+W series</a> &mdash; the workstations, the W520 in full.</li>
+<li><a href="/computing/laptops/lenovo/thinkpad-x-series-2011-2013/">ThinkPad
+X series</a> &mdash; the small ones, the X220 in full.</li>
 </ul>
 <p>Coming at it from a different direction? The same laptops are
 filed <a href="/computing/years/">by year</a>,
@@ -215,5 +230,6 @@ boards</a>.</p>
 <script src="/search.js" defer></script>
 <script src="/i18n.js" defer></script>
 <script src="/quotes.js" defer></script>
+<script src="/computing-search.js" defer></script>
 </body>
 </html>

@@ -16,6 +16,7 @@
 <link rel="alternate" type="application/rss+xml" title="BareBoard &mdash; What&apos;s New" href="/feed.xml">
 <link rel="stylesheet" href="/i18n.css">
 <link rel="stylesheet" href="/quotes.css">
+<link rel="stylesheet" href="/computing-search.css">
 </head>
 <body>
 <header class="site-nav">
@@ -177,6 +178,16 @@
 <p class="lede">Lenovo publishes the service manuals for its
 ThinkPads, free, and always has. That one decent habit is why
 this brand is on the shelf first.</p>
+<div class="csearch" data-csearch>
+<form class="csearch-form" role="search" action="/computing/not-found.html" method="get">
+<label class="csearch-label" for="csearch-q">Find a laptop, or a number off a board</label>
+<input class="csearch-input" id="csearch-q" name="q" type="search" role="combobox"
+aria-expanded="false" aria-controls="csearch-list" aria-autocomplete="list"
+placeholder="Try T420, a sticker number like 4177, or a board number like 04W2045"
+autocomplete="off" spellcheck="false">
+<ul class="csearch-list" id="csearch-list" role="listbox" hidden></ul>
+</form>
+</div>
 <h2>The laptops</h2>
 <ul>
 <li><a href="/computing/laptops/lenovo/thinkpad-t420/">ThinkPad
@@ -185,9 +196,19 @@ T420</a> (2011)</li>
 T420s</a> (2011)</li>
 <li><a href="/computing/laptops/lenovo/thinkpad-t430/">ThinkPad
 T430</a> (2012)</li>
+<li><a href="/computing/laptops/lenovo/thinkpad-t520/">ThinkPad
+T520</a> (2011)</li>
+<li><a href="/computing/laptops/lenovo/thinkpad-w520/">ThinkPad
+W520</a> (2011)</li>
+<li><a href="/computing/laptops/lenovo/thinkpad-x220/">ThinkPad
+X220</a> (2011)</li>
 <li><a href="/computing/laptops/lenovo/thinkpad-t430s/">ThinkPad
 T430s</a> (2012)</li>
 </ul>
+<p>And started pages for the other 71 ThinkPads in
+Lenovo&rsquo;s 2005&ndash;2013 specification book &mdash; every
+one of them in <a href="/computing/models/">the model list</a>,
+being filled in one manual at a time.</p>
 <p>More about how Lenovo numbers its laptops and its parts:
 <a href="/computing/laptops/lenovo/">the Lenovo laptop
 shelf</a>. Or skip straight to
@@ -218,5 +239,6 @@ shelf</a>. Or skip straight to
 <script src="/search.js" defer></script>
 <script src="/i18n.js" defer></script>
 <script src="/quotes.js" defer></script>
+<script src="/computing-search.js" defer></script>
 </body>
 </html>

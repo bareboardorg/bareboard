@@ -16,6 +16,7 @@
 <link rel="alternate" type="application/rss+xml" title="BareBoard &mdash; What&apos;s New" href="/feed.xml">
 <link rel="stylesheet" href="/i18n.css">
 <link rel="stylesheet" href="/quotes.css">
+<link rel="stylesheet" href="/computing-search.css">
 </head>
 <body>
 <header class="site-nav">
@@ -176,9 +177,19 @@
 <h1>Pick a brand</h1>
 <p class="lede">One brand so far. The shelf is young, and it
 would rather be honest than look bigger than it is.</p>
+<div class="csearch" data-csearch>
+<form class="csearch-form" role="search" action="/computing/not-found.html" method="get">
+<label class="csearch-label" for="csearch-q">Find a laptop, or a number off a board</label>
+<input class="csearch-input" id="csearch-q" name="q" type="search" role="combobox"
+aria-expanded="false" aria-controls="csearch-list" aria-autocomplete="list"
+placeholder="Try T420, a sticker number like 4177, or a board number like 04W2045"
+autocomplete="off" spellcheck="false">
+<ul class="csearch-list" id="csearch-list" role="listbox" hidden></ul>
+</form>
+</div>
 <ul>
-<li><a href="/computing/brands/lenovo/">Lenovo</a> &mdash; 4
-laptops, 6 main boards, 34 printed board numbers.</li>
+<li><a href="/computing/brands/lenovo/">Lenovo</a> &mdash; 78
+laptops, 11 main boards, 98 printed board numbers.</li>
 </ul>
 <p>Looking for a brand that is not here yet?
 <a href="/computing/not-found.html">Tell us</a> &mdash; requests
@@ -209,5 +220,6 @@ are the queue.</p>
 <script src="/search.js" defer></script>
 <script src="/i18n.js" defer></script>
 <script src="/quotes.js" defer></script>
+<script src="/computing-search.js" defer></script>
 </body>
 </html>
