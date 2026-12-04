@@ -127,6 +127,12 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://www.bareboard.org/computing/boards/lenovo-thinkpad-t530-planar/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://www.bareboard.org/computing/boards/lenovo-thinkpad-w520-planar-quadro-1000m/</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
@@ -139,7 +145,31 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://www.bareboard.org/computing/boards/lenovo-thinkpad-w530-planar/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.bareboard.org/computing/boards/lenovo-thinkpad-x1-carbon-planar/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://www.bareboard.org/computing/boards/lenovo-thinkpad-x220-planar/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.bareboard.org/computing/boards/lenovo-thinkpad-x230-planar/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.bareboard.org/computing/boards/lenovo-thinkpad-x230-tablet-planar/</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
@@ -397,6 +427,12 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://www.bareboard.org/computing/laptops/lenovo/thinkpad-t530/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://www.bareboard.org/computing/laptops/lenovo/thinkpad-t60/</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
@@ -451,6 +487,12 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://www.bareboard.org/computing/laptops/lenovo/thinkpad-w530/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://www.bareboard.org/computing/laptops/lenovo/thinkpad-w700/</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
@@ -476,6 +518,12 @@
   </url>
   <url>
     <loc>https://www.bareboard.org/computing/laptops/lenovo/thinkpad-x-series-2011-2013/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.bareboard.org/computing/laptops/lenovo/thinkpad-x1-carbon/</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
@@ -548,6 +596,18 @@
   </url>
   <url>
     <loc>https://www.bareboard.org/computing/laptops/lenovo/thinkpad-x220/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.bareboard.org/computing/laptops/lenovo/thinkpad-x230-tablet/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.bareboard.org/computing/laptops/lenovo/thinkpad-x230/</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>

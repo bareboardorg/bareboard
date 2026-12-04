@@ -1591,6 +1591,116 @@
    ]
   },
   {
+   "t": "ThinkPad T530",
+   "u": "/computing/laptops/lenovo/thinkpad-t530/",
+   "k": "Laptop",
+   "terms": [
+    "ThinkPad T530",
+    "T530",
+    "Lenovo ThinkPad T530",
+    "ThinkPadT530",
+    "ThinkPad T530i",
+    "T530i",
+    "2359",
+    "2392",
+    "2393",
+    "2394",
+    "2429",
+    "2430",
+    "2434",
+    "Mobile Intel QM77 Express",
+    "QM77"
+   ]
+  },
+  {
+   "t": "ThinkPad W530",
+   "u": "/computing/laptops/lenovo/thinkpad-w530/",
+   "k": "Laptop",
+   "terms": [
+    "ThinkPad W530",
+    "W530",
+    "Lenovo ThinkPad W530",
+    "ThinkPadW530",
+    "2436",
+    "2438",
+    "2439",
+    "2441",
+    "2447",
+    "2449",
+    "2463",
+    "Mobile Intel QM77 Express",
+    "QM77"
+   ]
+  },
+  {
+   "t": "ThinkPad X230",
+   "u": "/computing/laptops/lenovo/thinkpad-x230/",
+   "k": "Laptop",
+   "terms": [
+    "ThinkPad X230",
+    "X230",
+    "Lenovo ThinkPad X230",
+    "ThinkPadX230",
+    "ThinkPad X230i",
+    "X230i",
+    "2306",
+    "2320",
+    "2322",
+    "2324",
+    "2325",
+    "2330",
+    "2333",
+    "Mobile Intel QM77 Express",
+    "QM77"
+   ]
+  },
+  {
+   "t": "ThinkPad X230 Tablet",
+   "u": "/computing/laptops/lenovo/thinkpad-x230-tablet/",
+   "k": "Laptop",
+   "terms": [
+    "ThinkPad X230 Tablet",
+    "X230 Tablet",
+    "Lenovo ThinkPad X230 Tablet",
+    "X230Tablet",
+    "ThinkPadX230Tablet",
+    "ThinkPad X230i Tablet",
+    "X230i Tablet",
+    "3434",
+    "3435",
+    "3436",
+    "3437",
+    "3438",
+    "3441",
+    "3442",
+    "Mobile Intel QM77 Express",
+    "QM77"
+   ]
+  },
+  {
+   "t": "ThinkPad X1 Carbon (1st Gen)",
+   "u": "/computing/laptops/lenovo/thinkpad-x1-carbon/",
+   "k": "Laptop",
+   "terms": [
+    "ThinkPad X1 Carbon (1st Gen)",
+    "X1 Carbon (1st Gen)",
+    "Lenovo ThinkPad X1 Carbon (1st Gen)",
+    "X1Carbon(1stGen)",
+    "ThinkPadX1Carbon(1stGen)",
+    "ThinkPad X1 Carbon",
+    "X1 Carbon",
+    "3443",
+    "3444",
+    "3446",
+    "3448",
+    "3460",
+    "3462",
+    "3463",
+    "Mobile Intel QS77 Express",
+    "QS77"
+   ]
+  },
+  {
    "t": "AMD A50M FCH Chipset",
    "u": "/computing/components/system-board/",
    "k": "Chipset",
@@ -1761,6 +1871,15 @@
    "terms": [
     "Mobile Intel QS57 Express Chipset",
     "QS57"
+   ]
+  },
+  {
+   "t": "Mobile Intel QS77 Express",
+   "u": "/computing/components/system-board/",
+   "k": "Chipset",
+   "terms": [
+    "Mobile Intel QS77 Express",
+    "QS77"
    ]
   }
  ]
