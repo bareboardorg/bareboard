@@ -1,9 +1,9 @@
 {
   "version": 1,
   "generated": "2026-12-04",
-  "total": 638,
+  "total": 639,
   "counts": {
-    "manual": 190,
+    "manual": 191,
     "schematic": 10,
     "documentation": 10,
     "datasheet": 126,
@@ -972,6 +972,19 @@
       "url": "/library/collected-public-docs/pmd/pride_jazzy-air-2_owner.pdf",
       "source_url": "https://determined-curie.31-97-77-231.plesk.page/wp-content/uploads/2025/07/US_UK_AU_Jazzy-Air-Series_om_RevC_Nov23_4922-1_compressed.pdf",
       "bytes": 3834748,
+      "basis": "Manufacturer-published document, posted with attribution under fair use.",
+      "link_only": false
+    },
+    {
+      "title": "Pride Jazzy Carbon Owner's Manual (INFMANUI-GOUK/Rev A/0, July 2020)",
+      "maker": "Pride Mobility / Zhejiang Innuovo Rehabilitation Devices Co., Ltd",
+      "model": "Jazzy Carbon",
+      "platform": "PMD",
+      "category": "manual",
+      "doc_type": "owner",
+      "url": "/library/collected-public-docs/pmd/pride_jazzy-carbon_owner.pdf",
+      "source_url": "https://www.pridemobility.com/pdf/owners_manuals/us_jazzy/us_jazzy_carbon_om.pdf",
+      "bytes": 15133297,
       "basis": "Manufacturer-published document, posted with attribution under fair use.",
       "link_only": false
     },

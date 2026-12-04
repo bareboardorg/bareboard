@@ -87,6 +87,8 @@ CHAIRS = [
      ["Jazzy 623"]),
     ("pmd-exploded-jazzy-air-2.html", "jazzy-air-2", "Pride Jazzy Air 2",
      ["Jazzy Air 2"]),
+    ("pmd-exploded-jazzy-carbon.html", "jazzy-carbon", "Pride Jazzy Carbon",
+     ["Jazzy Carbon"]),
     ("pmd-exploded-jazzy-evo-613.html", "jazzy-evo-613", "Pride Jazzy EVO 613",
      ["Jazzy EVO 613", "Jazzy EVO 613 / EVO 613 Li"]),
     ("pmd-exploded-m3-corpus.html", "m3-corpus", "Permobil M3 Corpus",
