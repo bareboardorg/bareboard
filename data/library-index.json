@@ -1,16 +1,16 @@
 {
   "version": 1,
-  "generated": "2026-11-25",
-  "total": 633,
+  "generated": "2026-12-04",
+  "total": 638,
   "counts": {
-    "manual": 189,
+    "manual": 190,
     "schematic": 10,
     "documentation": 10,
     "datasheet": 126,
     "lawsuit": 30,
     "fda": 170,
     "fcc": 88,
-    "other": 10
+    "other": 14
   },
   "documents": [
     {
@@ -243,7 +243,7 @@
       "doc_type": "User manual (PDF, 54 pages)",
       "url": "/library/collected-public-docs/018-gp2x-caanoo-user-manual-v1-1-english.pdf",
       "source_url": "https://www.video-games-museum.com/screenshots/Caanoo/doc/Caanoo%20User%20Manual%20(English).pdf",
-      "bytes": 39861366,
+      "bytes": 13511392,
       "basis": "Manufacturer-published document, posted with attribution under fair use. Collected 2026-11-25: the surviving public copy is v1.1, not the v1.0 the worklist seeks — the file name says so, and page 1 reads 'User Manual Version 1.1'.",
       "link_only": false
     },
@@ -972,6 +972,19 @@
       "url": "/library/collected-public-docs/pmd/pride_jazzy-air-2_owner.pdf",
       "source_url": "https://determined-curie.31-97-77-231.plesk.page/wp-content/uploads/2025/07/US_UK_AU_Jazzy-Air-Series_om_RevC_Nov23_4922-1_compressed.pdf",
       "bytes": 3834748,
+      "basis": "Manufacturer-published document, posted with attribution under fair use.",
+      "link_only": false
+    },
+    {
+      "title": "Pride Jazzy EVO 614 Owner's Manual (INFMANU5238 Rev. A)",
+      "maker": "Pride Mobility",
+      "model": "Jazzy EVO 614",
+      "platform": "PMD",
+      "category": "manual",
+      "doc_type": "owner",
+      "url": "/library/collected-public-docs/pmd/pride_jazzy-evo-614_owner.pdf",
+      "source_url": "https://www.pridemobility.com",
+      "bytes": 6753474,
       "basis": "Manufacturer-published document, posted with attribution under fair use.",
       "link_only": false
     },
@@ -8226,6 +8239,58 @@
       "url": "/library/collected-public-docs/pmd/pride_jazzy-1107_troubleshooting.pdf",
       "source_url": "https://archive.org/download/manualsbase-id-626525/626525.pdf",
       "bytes": 23747,
+      "basis": "Manufacturer-published document, posted with attribution under fair use.",
+      "link_only": false
+    },
+    {
+      "title": "Pride Jazzy EVO 614 Illustrated Parts Breakdown (INFMANU5319 Rev. B)",
+      "maker": "Pride Mobility",
+      "model": "Jazzy EVO 614",
+      "platform": "PMD",
+      "category": "other",
+      "doc_type": "ipb",
+      "url": "/library/collected-public-docs/pmd/pride_jazzy-evo-614_ipb.pdf",
+      "source_url": "https://mobilemobilityservices.com",
+      "bytes": 14277026,
+      "basis": "Manufacturer-published document, posted with attribution under fair use.",
+      "link_only": false
+    },
+    {
+      "title": "Pride Jazzy EVO 614 Order Form (INFINFB4483 Rev. K)",
+      "maker": "Pride Mobility",
+      "model": "Jazzy EVO 614",
+      "platform": "PMD",
+      "category": "other",
+      "doc_type": "order-form",
+      "url": "/library/collected-public-docs/pmd/pride_jazzy-evo-614_order-form.pdf",
+      "source_url": "https://www.pridemobility.com",
+      "bytes": 711609,
+      "basis": "Manufacturer-published document, posted with attribution under fair use.",
+      "link_only": false
+    },
+    {
+      "title": "Pride Jazzy EVO 614 Specification Sheet (0004518-022323)",
+      "maker": "Pride Mobility",
+      "model": "Jazzy EVO 614",
+      "platform": "PMD",
+      "category": "other",
+      "doc_type": "specs",
+      "url": "/library/collected-public-docs/pmd/pride_jazzy-evo-614_specs.pdf",
+      "source_url": "https://www.pridemobility.com",
+      "bytes": 422813,
+      "basis": "Manufacturer-published document, posted with attribution under fair use.",
+      "link_only": false
+    },
+    {
+      "title": "Pride Jazzy EVO 614HD Specification Sheet (0005619-082823)",
+      "maker": "Pride Mobility",
+      "model": "Jazzy EVO 614HD",
+      "platform": "PMD",
+      "category": "other",
+      "doc_type": "specs",
+      "url": "/library/collected-public-docs/pmd/pride_jazzy-evo-614hd_specs.pdf",
+      "source_url": "https://www.pridemobility.com",
+      "bytes": 422367,
       "basis": "Manufacturer-published document, posted with attribution under fair use.",
       "link_only": false
     },
