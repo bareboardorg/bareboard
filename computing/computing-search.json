@@ -1881,6 +1881,172 @@
     "Mobile Intel QS77 Express",
     "QS77"
    ]
+  },
+  {
+   "t": "Motherboards",
+   "u": "/computing/motherboards/",
+   "k": "Shelf",
+   "terms": [
+    "Motherboards",
+    "Motherboard",
+    "Main board",
+    "Retail motherboards",
+    "Motherboard shelf"
+   ]
+  },
+  {
+   "t": "ASUS motherboards",
+   "u": "/computing/motherboards/asus/",
+   "k": "Brand",
+   "terms": [
+    "ASUS",
+    "ASUSTeK",
+    "ASUS motherboards"
+   ]
+  },
+  {
+   "t": "ASUS ROG motherboards",
+   "u": "/computing/motherboards/asus/rog/",
+   "k": "Shelf",
+   "terms": [
+    "ASUS ROG",
+    "ROG",
+    "Republic of Gamers",
+    "ROG Strix",
+    "Maximus",
+    "Crosshair"
+   ]
+  },
+  {
+   "t": "ASUS Prime motherboards",
+   "u": "/computing/motherboards/asus/prime/",
+   "k": "Shelf",
+   "terms": [
+    "ASUS Prime",
+    "Prime"
+   ]
+  },
+  {
+   "t": "ASUS TUF motherboards",
+   "u": "/computing/motherboards/asus/tuf/",
+   "k": "Shelf",
+   "terms": [
+    "ASUS TUF",
+    "TUF",
+    "TUF Gaming",
+    "Sabertooth",
+    "The Ultimate Force"
+   ]
+  },
+  {
+   "t": "ASUS P/I-P55T2P4",
+   "u": "/computing/motherboards/asus/p-i-p55t2p4/",
+   "k": "Motherboard",
+   "terms": [
+    "ASUS P/I-P55T2P4",
+    "P/I-P55T2P4",
+    "P55T2P4",
+    "Socket 7",
+    "Intel 430HX",
+    "430HX",
+    "Pentium motherboard"
+   ]
+  },
+  {
+   "t": "ASUS P8Z77-V",
+   "u": "/computing/motherboards/asus/p8z77-v/",
+   "k": "Motherboard",
+   "terms": [
+    "ASUS P8Z77-V",
+    "P8Z77-V",
+    "P8Z77V",
+    "LGA1155",
+    "Intel Z77",
+    "Z77",
+    "MemOK"
+   ]
+  },
+  {
+   "t": "Gigabyte motherboards",
+   "u": "/computing/motherboards/gigabyte/",
+   "k": "Brand",
+   "terms": [
+    "Gigabyte",
+    "GIGABYTE",
+    "AORUS",
+    "Gigabyte motherboards"
+   ]
+  },
+  {
+   "t": "Gigabyte B550 AORUS ELITE V2",
+   "u": "/computing/motherboards/gigabyte/b550-aorus-elite-v2/",
+   "k": "Motherboard",
+   "terms": [
+    "Gigabyte B550 AORUS ELITE V2",
+    "B550 AORUS ELITE V2",
+    "B550 AORUS ELITE",
+    "AORUS ELITE",
+    "Socket AM4",
+    "AM4",
+    "AMD B550",
+    "B550"
+   ]
+  },
+  {
+   "t": "Socket 7",
+   "u": "/computing/socket/socket-7/",
+   "k": "Socket",
+   "terms": [
+    "Socket 7",
+    "Socket7"
+   ]
+  },
+  {
+   "t": "LGA1155",
+   "u": "/computing/socket/lga1155/",
+   "k": "Socket",
+   "terms": [
+    "LGA1155",
+    "LGA 1155",
+    "Socket 1155"
+   ]
+  },
+  {
+   "t": "Socket AM4",
+   "u": "/computing/socket/am4/",
+   "k": "Socket",
+   "terms": [
+    "Socket AM4",
+    "AM4"
+   ]
+  },
+  {
+   "t": "Intel 430HX",
+   "u": "/computing/chipset/intel-430hx/",
+   "k": "Chipset",
+   "terms": [
+    "Intel 430HX",
+    "430HX"
+   ]
+  },
+  {
+   "t": "Intel Z77",
+   "u": "/computing/chipset/intel-z77/",
+   "k": "Chipset",
+   "terms": [
+    "Intel Z77",
+    "Z77",
+    "Intel Z77 Express"
+   ]
+  },
+  {
+   "t": "AMD B550",
+   "u": "/computing/chipset/amd-b550/",
+   "k": "Chipset",
+   "terms": [
+    "AMD B550",
+    "B550"
+   ]
   }
  ]
 }
