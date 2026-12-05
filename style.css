@@ -341,7 +341,7 @@ html:not(.js) .site-nav .has-children:focus-within .dropdown-inner {
 }
 
 .colnav-col-head {
-  color: var(--tertiary);
+  color: var(--secondary);
   font-size: 0.66rem;
   font-weight: 600;
   letter-spacing: 0.07em;
@@ -401,7 +401,7 @@ html:not(.js) .site-nav .has-children:focus-within .dropdown-inner {
 }
 
 .colnav-col > li.has-kids > a::after {
-  color: var(--tertiary);
+  color: var(--secondary);
   content: "\203a";
   font-size: 1.05rem;
   line-height: 1;
@@ -474,7 +474,7 @@ html:not(.js) .colnav ul ul a {
 }
 
 #site-search::placeholder {
-  color: var(--tertiary);
+  color: var(--secondary);
   font-weight: 500;
 }
 
@@ -535,7 +535,7 @@ html:not(.js) .colnav ul ul a {
 }
 
 .search-results .res-url {
-  color: var(--tertiary);
+  color: var(--secondary);
   display: block;
   font-family: var(--mono);
   font-size: 0.72rem;
@@ -1790,4 +1790,81 @@ main img {
 
 .ev-unconfirmed {
   color: #888;
+}
+
+/* ============================================================
+ * Phase 4 additions (print, save-for-offline, skip link)
+ * ============================================================ */
+
+/* --- A. Print (Phase 4, channel fix) -------------------------
+ * A printed exploded view is a real use case: a tech with greasy
+ * hands prints the page. Print gets black on white, no chrome,
+ * no nav/search/footer/quotes/tarpit bait, figures and callout
+ * tables unbroken where possible, and document links spelled
+ * out so a paper reader can find the file again. */
+@media print {
+  .site-nav, .search-panel, .epigraph, .bb-quote, footer,
+  .hp-link, .bb-offline-save, #hub-cat-filter, .pills {
+    display: none !important;
+  }
+  html { font-size: 12pt; }
+  body { background: #fff; color: #000; }
+  a { color: #000; text-decoration: underline; }
+  main a[href^="/library/"]::after,
+  main a[href$=".pdf"]::after {
+    content: " (bareboard.org" attr(href) ")";
+    font-size: 9pt;
+  }
+  figure, table { break-inside: avoid; }
+  h1, h2, h3 { break-after: avoid; }
+  img { max-width: 100%; }
+}
+
+/* --- B. Save-for-offline button (Phase 4 addendum) ---------- */
+.bb-offline-save {
+  align-items: center;
+  display: flex;
+  gap: 12px;
+  margin: 24px 0 8px;
+}
+.bb-offline-btn {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 980px;
+  color: var(--accent-ink);
+  cursor: pointer;
+  font: inherit;
+  font-size: 15px;
+  padding: 8px 18px;
+}
+.bb-offline-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.bb-offline-btn[disabled] {
+  color: var(--secondary);
+  cursor: default;
+}
+.bb-offline-state {
+  color: var(--secondary);
+  font-size: 15px;
+}
+
+/* Skip link (Phase 4, disability fix) — pairs with the chrome
+ * insertion: <a class="skip-link" href="#main">Skip to content</a>
+ * as the first element inside <body>, and id="main" on <main>,
+ * both applied in the same fleet sweep as the manifest link. */
+.skip-link {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--accent-ink);
+  left: 12px;
+  padding: 8px 14px;
+  position: absolute;
+  top: -60px;
+  z-index: 100;
+}
+.skip-link:focus-visible {
+  top: 12px;
 }

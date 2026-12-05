@@ -542,6 +542,7 @@
   }
 
   function translatePage(code, run) {
+    if (!window.fetch || !window.Promise) return;
     var targets = gatherTargets();
     var waiting = {};
     targets.forEach(function (target) {
@@ -877,3 +878,29 @@
     init();
   }
 })();
+
+/* BareBoard — service worker registration.
+ *
+ * Placement at ship time: append verbatim to i18n.js, the one script
+ * every authored page loads, and mirror the identical append into
+ * ~/workspace/bareboard-runtime/i18n.js so the QC byte-identity check
+ * between the two copies keeps passing.
+ *
+ * Known exceptions (pages that load no scripts, so they never register;
+ * the worker still serves them from cache once another page has
+ * registered it):
+ *  - projects/ai-crawler-defense/index.html — CSP script-src 'none' by
+ *    design. Deliberate; do not "fix".
+ *
+ * Registration is same-origin and the registering script is same-origin,
+ * so the site CSP (script-src 'self') permits it on every page that
+ * loads scripts at all. Feature-detected and fail-silent: a browser
+ * without service workers, or a failed registration, changes nothing.
+ */
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", function () {
+    navigator.serviceWorker.register("/sw.js").catch(function () {
+      /* Fail silent by design. */
+    });
+  });
+}
