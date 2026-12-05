@@ -937,6 +937,12 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://bareboard.org/devices/arduino/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://bareboard.org/devices/apple-tv/</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
