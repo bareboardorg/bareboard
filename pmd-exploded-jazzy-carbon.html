@@ -442,6 +442,90 @@
   </section>
 
   <section>
+    <h2 id="talk">Talk to it</h2>
+    <p>Talking to the Carbon means asking its controller what it knows — first
+    of all whether it is healthy. What the chair exposes: the joystick unit,
+    its battery-gauge LEDs, and the horn it uses to sound faults as beeps.
+    What it does not expose, anywhere in the manual: a fault-code display, a
+    Bluetooth module, or a USB or serial port you can plug a computer into.
+    The 3-pin charger socket on the battery pack and on the controller is
+    power only — it carries charging current and is never a data port. One
+    honest conflict first: the manual never names the controller it ships
+    with; Pride&rsquo;s US specification page names a &ldquo;40 amp, PG VR2
+    controller&rdquo;. Everything below about programming is the VR2 path, and
+    it only applies if the chair you are holding carries that controller —
+    read the label on the chair.</p>
+    <h3>Without extra hardware</h3>
+    <p>Turn the chair on at the joystick. A healthy chair lights its battery
+    gauge and stays quiet; after 20 minutes unused the controller cuts the
+    power to save the battery — turn it on again to ride. A fault announces
+    itself: the controller flashes the LEDs and sounds two beeps, a pause,
+    then a counted number of beeps through the horn. That beep count is the
+    handshake, and it costs nothing — the manual&rsquo;s Table 3 decodes all
+    nine, printed in the section above. There is no Bluetooth module
+    documented for this chair, so there is nothing to pair a phone or
+    computer with, and no on-screen menu to open.</p>
+    <p><strong>Windows, macOS, Linux, ChromeOS, Android, iOS — without extra
+    hardware:</strong> there is nothing to plug in and nothing to pair, so
+    there is no terminal command to run. That is the honest answer for this
+    chair, not a missing step.</p>
+    <h3>With basic hardware</h3>
+    <p>Changing drive parameters needs the maker&rsquo;s own programmer. For a
+    PG VR2 chair that is the hand-held DTT programmer, or the PC programmer
+    USB dongle used with PG&rsquo;s Windows software. These are dealer tools;
+    no generic cable replaces them, and the manual itself says not to change
+    the controller settings yourself — have the service provider check them
+    every 6&ndash;12 months. When the dongle is plugged into a computer it
+    enumerates as a USB serial device. These commands prove the computer can
+    see it. Run them first, then plug the dongle in and watch for the new
+    entry — that new entry is the dongle. The first exchange is always
+    read-only: identify the device before any command that changes a
+    setting.</p>
+    <p><strong>Windows</strong> (PowerShell, built in):</p>
+    <pre class="bash-box">Get-PnpDevice -Class Ports
+[System.IO.Ports.SerialPort]::GetPortNames()
+mode</pre>
+    <p>The first command lists the serial ports Windows sees; the second lists
+    their COM names; the third shows their settings. The dongle appears as a
+    new COM port after you plug it in. Device Manager (<code>devmgmt.msc</code>)
+    shows the same list with names.</p>
+    <p><strong>macOS</strong> (Terminal, built in):</p>
+    <pre class="bash-box">system_profiler SPUSBDataType
+ls /dev/cu.*</pre>
+    <p>The first command lists every USB device by name — the dongle shows up
+    here. The second lists the serial ports; the dongle&rsquo;s port appears
+    after you plug it in.</p>
+    <p><strong>Linux</strong> (Terminal):</p>
+    <pre class="bash-box">lsusb
+dmesg -w
+ls /dev/ttyUSB* /dev/ttyACM* /dev/serial/by-id/</pre>
+    <p><code>lsusb</code> names the dongle. Run <code>dmesg -w</code> first,
+    then plug the dongle in and watch the new lines appear — they name the
+    port it was given. The last command lists that port. If the port exists
+    but will not open, the account usually needs the serial group:
+    <code>sudo usermod -aG dialout $USER</code>, then log out and back in.
+    The maker&rsquo;s software does the rest — it is Windows software, run
+    under Windows.</p>
+    <p><strong>ChromeOS:</strong> no serial terminal ships with the OS, so
+    there is no command box for the dongle here. A Linux terminal exists
+    (Settings &rarr; Advanced &rarr; Developers &rarr; Linux development
+    environment); inside it <code>lsusb</code> and
+    <code>ls /dev/tty*</code> work for devices the system has been told to
+    share with Linux — the share prompt appears when the dongle is plugged
+    in. Anything beyond that is not available, not worked around.</p>
+    <p><strong>Android:</strong> no terminal ships with the OS and USB serial
+    devices are not shown to the user. Bluetooth pairing is the only built-in
+    path, and this chair documents no Bluetooth module — so there is nothing
+    to pair. Pairing, where a module exists on another chair, lets the chair
+    be driven or app-connected; it does not open programming.</p>
+    <p><strong>iOS:</strong> no terminal, and apps cannot open USB serial
+    devices. The built-in path is Bluetooth only (Settings &rarr;
+    Bluetooth), and this chair documents no Bluetooth module — so there is
+    nothing to pair. Pairing, where a module exists on another chair, does
+    not open programming.</p>
+  </section>
+
+  <section>
     <h2 id="full-record">The full record</h2>
     <p><strong>Clearance.</strong> The Jazzy Carbon was cleared by the FDA under 510(k) K220747: device name &ldquo;Power Wheelchair (N5515B)&rdquo;, applicant Zhejiang Innuovo Rehabilitation Devices Co., Ltd of Dongyang, Zhejiang, China &mdash; the same manufacturer, at the same address, that the manual&rsquo;s back page names. Product code ITI, Class II, decision substantially equivalent on 12 May 2022. The database entry is at <a href="https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K220747">FDA accessdata, K220747</a>. Pride Mobility is the US seller; the clearance is the manufacturer&rsquo;s.</p>
     <p><strong>Recalls.</strong> No FDA recall names the Jazzy Carbon (OpenFDA enforcement search, product description &ldquo;Jazzy Carbon&rdquo;, 4 December 2026: no matches).</p>
