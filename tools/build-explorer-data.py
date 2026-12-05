@@ -7,7 +7,7 @@ Reads the site's device content and writes:
 
 Sources, all the site's own verified material:
   - PMD exploded pages (pmd-exploded-*.html + pmd-q6-edge-3.html):
-    24 chairs, component tables keyed by the callout printed on the
+    28 chairs, component tables keyed by the callout printed on the
     manufacturer's diagram, plus the 325-model census.
   - Device hubs (devices/*/index.html): the Step sections' part tables,
     plus model tables where the hub has one.
@@ -91,6 +91,8 @@ CHAIRS = [
      ["Jazzy Carbon"]),
     ("pmd-exploded-jazzy-evo-613.html", "jazzy-evo-613", "Pride Jazzy EVO 613",
      ["Jazzy EVO 613", "Jazzy EVO 613 / EVO 613 Li"]),
+    ("pmd-exploded-jazzy-evo-614.html", "jazzy-evo-614", "Pride Jazzy EVO 614",
+     ["Jazzy EVO 614", "Jazzy EVO 614HD"]),
     ("pmd-exploded-m3-corpus.html", "m3-corpus", "Permobil M3 Corpus",
      ["M3 Corpus"]),
     ("pmd-exploded-m5-corpus.html", "m5-corpus", "Permobil M5 Corpus",
@@ -410,6 +412,10 @@ class PageParser(HTMLParser):
                               "category")):
             return None
         if "callout" in h or "pos" in h:
+            return "callout"
+        if h[0] == "item" and any("part no" in x for x in h):
+            # Newer boilerplate names the callout column "Item"
+            # (Jazzy EVO 614): Item | Part No. | Name | Qty | What it does.
             return "callout"
         if h[0].startswith("part"):
             return "parts-list"

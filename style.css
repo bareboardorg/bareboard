@@ -1868,3 +1868,22 @@ main img {
 .skip-link:focus-visible {
   top: 12px;
 }
+/* Design polish — apple.com-standard refinements, 2026-12-05.
+   Progressive enhancement only: no rule here moves layout, and
+   every one degrades silently on engines that do not know it. */
+html {
+  -webkit-tap-highlight-color: transparent;
+  scroll-padding-top: 72px;
+}
+
+h1, h2 {
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+table {
+  font-variant-numeric: tabular-nums;
+}
