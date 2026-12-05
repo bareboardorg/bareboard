@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "generated": "2026-12-04",
-  "total": 639,
+  "generated": "2026-12-05",
+  "total": 640,
   "counts": {
     "manual": 191,
     "schematic": 10,
@@ -10,7 +10,7 @@
     "lawsuit": 30,
     "fda": 170,
     "fcc": 88,
-    "other": 14
+    "other": 15
   },
   "documents": [
     {
@@ -8214,6 +8214,19 @@
       "source_url": "https://amylior.com/wp-content/uploads/bsk-pdf-manager/Amylior_Livre_de_piece_R09_sec_3_FR-CA_web.pdf",
       "bytes": 16279821,
       "basis": "Manufacturer-published document, posted with attribution under fair use.",
+      "link_only": false
+    },
+    {
+      "title": "Choices for Increased Mobility Act of 2026 (Public Law 119-140, H.R. 1703)",
+      "maker": "U.S. Congress / U.S. Government Publishing Office",
+      "model": "Ultralightweight manual wheelchairs (Medicare Part B)",
+      "platform": "PMD",
+      "category": "other",
+      "doc_type": "statute",
+      "url": "/library/collected-public-docs/pmd/us_plaw-119-140_choices-mobility-act.pdf",
+      "source_url": "https://www.govinfo.gov/content/pkg/PLAW-119publ140/pdf/PLAW-119publ140.pdf",
+      "bytes": 202136,
+      "basis": "U.S. government public record (public law) - collected and posted under the publishing rights gate.",
       "link_only": false
     },
     {
