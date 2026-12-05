@@ -51,7 +51,28 @@ Disallow: /
 
 # Tarpit: /tarpit/ is a trap for scrapers. Compliant bots stay out (below);
 # rogue crawlers that ignore robots.txt follow the hidden footer links in.
+# Content signals (Cloudflare Content Signals Policy, CC0): as a condition of
+# accessing this website, you agree to abide by the following content signals:
+# (a) If a content-signal = yes, you may collect content for the corresponding use.
+# (b) If a content-signal = no, you may not collect content for the corresponding use.
+# (c) If no content signal is included for a use, the operator neither grants nor
+# restricts permission via content signal for that use.
+# search: building a search index and providing search results (hyperlinks and
+# short excerpts). Search does not include providing AI-generated search summaries.
+# ai-input: inputting content into AI models (RAG, grounding, generative answers).
+# ai-train: training or fine-tuning AI models.
+# ANY RESTRICTIONS EXPRESSED VIA CONTENT SIGNALS ARE EXPRESS RESERVATIONS OF
+# RIGHTS UNDER ARTICLE 4 OF EU DIRECTIVE 2019/790.
 User-agent: *
+Content-Signal: search=yes, ai-input=no, ai-train=no
+Disallow: /tarpit/
+
+# The Internet Archive is explicitly welcome everywhere except the tarpit —
+# its crawlers honor robots.txt, and the trap is not for them.
+User-agent: ia_archiver
+Disallow: /tarpit/
+
+User-agent: archive.org_bot
 Disallow: /tarpit/
 
 User-agent: meta-externalagent
@@ -188,4 +209,149 @@ User-agent: img2dataset
 Disallow: /
 
 # Point legitimate search engines at the sitemap
+# --- Added 2026-12-05: defensive hardening pass ---
+# Shared AI-training usage-policy token (OpenAI/Google/Microsoft/Anthropic, Oct 2026)
+User-agent: __usage_ai-training
+Disallow: /
+
+# Anthropic agent crawler
+User-agent: Claude-Agent
+Disallow: /
+
+# Allen Institute deep-research evaluation crawler
+User-agent: AI2Bot-DeepResearchEval
+Disallow: /
+
+# Google Vertex AI crawlers
+User-agent: CloudVertexBot
+Disallow: /
+
+User-agent: Google-CloudVertexBot
+Disallow: /
+
+# DeepSeek crawler
+User-agent: DeepSeekBot
+Disallow: /
+
+# Huawei Pangu crawler
+User-agent: PanguBot
+Disallow: /
+
+# SB Intuitions crawler
+User-agent: SBIntuitionsBot
+Disallow: /
+
+# xAI crawlers
+User-agent: GrokBot
+Disallow: /
+
+User-agent: xAI-Grok
+Disallow: /
+
+# Alibaba Qwen / Tongyi crawlers
+User-agent: QwenBot
+Disallow: /
+
+User-agent: TongyiBot
+Disallow: /
+
+# Zhipu ChatGLM crawler
+User-agent: ChatGLM-Spider
+Disallow: /
+
+# ByteDance Doubao crawler
+User-agent: DoubaoBot
+Disallow: /
+
+# Baidu ERNIE AI crawler (Baiduspider search is unaffected and welcome)
+User-agent: ERNIEBot
+Disallow: /
+
+# Moonshot generic crawler and Kimi agent fetcher
+User-agent: MoonshotBot
+Disallow: /
+
+User-agent: Kimi-Agent
+Disallow: /
+
+# Yandex AI-training crawlers (YandexBot search is unaffected and welcome)
+User-agent: YandexAdditional
+Disallow: /
+
+User-agent: YandexAdditionalBot
+Disallow: /
+
+# Exa AI search crawlers and user fetcher
+User-agent: ExaBot
+Disallow: /
+
+User-agent: ExaSearchBot
+Disallow: /
+
+User-agent: ExaUser
+Disallow: /
+
+# Tavily AI search crawler
+User-agent: TavilyBot
+Disallow: /
+
+# Phind crawler
+User-agent: PhindBot
+Disallow: /
+
+# Linkup AI search crawler
+User-agent: LinkupBot
+Disallow: /
+
+# Diffbot user-triggered fetcher
+User-agent: Diffbot-User
+Disallow: /
+
+# Scraping-service infrastructure (Apify, Crawl4AI)
+User-agent: ApifyBot
+Disallow: /
+
+User-agent: ApifyWebsiteContentCrawler
+Disallow: /
+
+User-agent: Crawl4AI
+Disallow: /
+
+# Dataset builders (LAION family)
+User-agent: LAIONDownloader
+Disallow: /
+
+User-agent: laion-huggingface-processor
+Disallow: /
+
+# Research / data-broker harvesters
+User-agent: ICC-Crawler
+Disallow: /
+
+User-agent: FriendlyCrawler
+Disallow: /
+
+User-agent: WARDBot
+Disallow: /
+
+User-agent: Panscient
+Disallow: /
+
+# Generic scraping framework token (self-identified Scrapy crawlers)
+User-agent: Scrapy
+Disallow: /
+
+# Bulk SEO backlink harvesters — heavy crawlers that return no readers
+User-agent: SemrushBot
+Disallow: /
+
+User-agent: AhrefsBot
+Disallow: /
+
+User-agent: MJ12bot
+Disallow: /
+
+User-agent: DotBot
+Disallow: /
+
 Sitemap: https://www.bareboard.org/sitemap.xml
