@@ -1,1333 +1,2149 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://www.bareboard.org/</loc>
+    <loc>https://bareboard.org/</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://www.bareboard.org/about.html</loc>
+    <loc>https://bareboard.org/about.html</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://www.bareboard.org/archive.html</loc>
+    <loc>https://bareboard.org/archive.html</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.bareboard.org/autopsy.html</loc>
+    <loc>https://bareboard.org/autopsy.html</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
   </url>
   <url>
-    <loc>https://www.bareboard.org/autopsy/</loc>
+    <loc>https://bareboard.org/autopsy/</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://www.bareboard.org/autopsy/s7-300-cpu-315-2dp.html</loc>
+    <loc>https://bareboard.org/autopsy/s7-300-cpu-315-2dp.html</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
   </url>
   <url>
-    <loc>https://www.bareboard.org/autopsy/xfinity-xb3/</loc>
+    <loc>https://bareboard.org/autopsy/xfinity-xb3/</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://www.bareboard.org/car-software-locks.html</loc>
+    <loc>https://bareboard.org/car-software-locks.html</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.bareboard.org/changelog.html</loc>
+    <loc>https://bareboard.org/changelog.html</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://www.bareboard.org/chips.html</loc>
+    <loc>https://bareboard.org/chips.html</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://www.bareboard.org/choices-for-increased-mobility-act.html</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://www.bareboard.org/colophon.html</loc>
+    <loc>https://bareboard.org/colophon.html</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
-    <loc>https://www.bareboard.org/contribute.html</loc>
+    <loc>https://bareboard.org/computing/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bareboard.org/computing/boards/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bareboard.org/computing/boards/lenovo-thinkpad-t420-planar-discrete/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bareboard.org/computing/boards/lenovo-thinkpad-t420-planar-integrated/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bareboard.org/computing/boards/lenovo-thinkpad-t420s-planar-integrated/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bareboard.org/computing/boards/lenovo-thinkpad-t420s-planar-optimus/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bareboard.org/computing/boards/lenovo-thinkpad-t430-planar/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bareboard.org/computing/boards/lenovo-thinkpad-t430s-planar/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bareboard.org/computing/boards/lenovo-thinkpad-t520-planar-integrated/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bareboard.org/computing/boards/lenovo-thinkpad-t520-planar-optimus/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bareboard.org/computing/boards/lenovo-thinkpad-t530-planar/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bareboard.org/computing/boards/lenovo-thinkpad-w520-planar-quadro-1000m/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bareboard.org/computing/boards/lenovo-thinkpad-w520-planar-quadro-2000m/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bareboard.org/computing/boards/lenovo-thinkpad-w530-planar/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bareboard.org/computing/boards/lenovo-thinkpad-x1-carbon-planar/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bareboard.org/computing/boards/lenovo-thinkpad-x220-planar/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bareboard.org/computing/boards/lenovo-thinkpad-x230-planar/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bareboard.org/computing/boards/lenovo-thinkpad-x230-tablet-planar/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bareboard.org/computing/brands/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bareboard.org/computing/brands/lenovo/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bareboard.org/computing/chipset/amd-b550/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bareboard.org/computing/chipset/intel-430hx/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bareboard.org/computing/chipset/intel-z77/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bareboard.org/computing/components/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bareboard.org/computing/components/system-board/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bareboard.org/computing/laptops/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bareboard.org/computing/laptops/lenovo/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bareboard.org/computing/laptops/lenovo/thinkpad-g40/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bareboard.org/computing/laptops/lenovo/thinkpad-g41/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bareboard.org/computing/laptops/lenovo/thinkpad-l412/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bareboard.org/computing/laptops/lenovo/thinkpad-l420/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bareboard.org/computing/laptops/lenovo/thinkpad-l512/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bareboard.org/computing/laptops/lenovo/thinkpad-l520/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bareboard.org/computing/laptops/lenovo/thinkpad-r40/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bareboard.org/computing/laptops/lenovo/thinkpad-r400/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bareboard.org/computing/laptops/lenovo/thinkpad-r40e/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bareboard.org/computing/laptops/lenovo/thinkpad-r500/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bareboard.org/computing/laptops/lenovo/thinkpad-r50e/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bareboard.org/computing/laptops/lenovo/thinkpad-r51/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bareboard.org/computing/laptops/lenovo/thinkpad-r51e/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bareboard.org/computing/laptops/lenovo/thinkpad-r52/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bareboard.org/computing/laptops/lenovo/thinkpad-r60/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bareboard.org/computing/laptops/lenovo/thinkpad-r60e/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bareboard.org/computing/laptops/lenovo/thinkpad-r61/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bareboard.org/computing/laptops/lenovo/thinkpad-r61e/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bareboard.org/computing/laptops/lenovo/thinkpad-t-series-2011-2013/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bareboard.org/computing/laptops/lenovo/thinkpad-t400/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bareboard.org/computing/laptops/lenovo/thinkpad-t400s/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bareboard.org/computing/laptops/lenovo/thinkpad-t41/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bareboard.org/computing/laptops/lenovo/thinkpad-t410/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bareboard.org/computing/laptops/lenovo/thinkpad-t410s/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bareboard.org/computing/laptops/lenovo/thinkpad-t41p/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bareboard.org/computing/laptops/lenovo/thinkpad-t42/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bareboard.org/computing/laptops/lenovo/thinkpad-t420/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bareboard.org/computing/laptops/lenovo/thinkpad-t420s/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bareboard.org/computing/laptops/lenovo/thinkpad-t42p/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bareboard.org/computing/laptops/lenovo/thinkpad-t43/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bareboard.org/computing/laptops/lenovo/thinkpad-t430/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bareboard.org/computing/laptops/lenovo/thinkpad-t430s/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bareboard.org/computing/laptops/lenovo/thinkpad-t43p/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bareboard.org/computing/laptops/lenovo/thinkpad-t500/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bareboard.org/computing/laptops/lenovo/thinkpad-t510/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bareboard.org/computing/laptops/lenovo/thinkpad-t520/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bareboard.org/computing/laptops/lenovo/thinkpad-t530/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bareboard.org/computing/laptops/lenovo/thinkpad-t60/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bareboard.org/computing/laptops/lenovo/thinkpad-t60p/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bareboard.org/computing/laptops/lenovo/thinkpad-t61/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bareboard.org/computing/laptops/lenovo/thinkpad-t61p/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bareboard.org/computing/laptops/lenovo/thinkpad-tablet/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bareboard.org/computing/laptops/lenovo/thinkpad-w-series-2011-2013/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bareboard.org/computing/laptops/lenovo/thinkpad-w500/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bareboard.org/computing/laptops/lenovo/thinkpad-w510/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bareboard.org/computing/laptops/lenovo/thinkpad-w520/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bareboard.org/computing/laptops/lenovo/thinkpad-w530/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bareboard.org/computing/laptops/lenovo/thinkpad-w700/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bareboard.org/computing/laptops/lenovo/thinkpad-w700ds/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bareboard.org/computing/laptops/lenovo/thinkpad-w701/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bareboard.org/computing/laptops/lenovo/thinkpad-w701ds/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bareboard.org/computing/laptops/lenovo/thinkpad-x-series-2011-2013/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bareboard.org/computing/laptops/lenovo/thinkpad-x1-carbon/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bareboard.org/computing/laptops/lenovo/thinkpad-x1/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bareboard.org/computing/laptops/lenovo/thinkpad-x100e/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bareboard.org/computing/laptops/lenovo/thinkpad-x120e/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bareboard.org/computing/laptops/lenovo/thinkpad-x130e/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bareboard.org/computing/laptops/lenovo/thinkpad-x200-tablet/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bareboard.org/computing/laptops/lenovo/thinkpad-x200/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bareboard.org/computing/laptops/lenovo/thinkpad-x200s/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bareboard.org/computing/laptops/lenovo/thinkpad-x201-tablet/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bareboard.org/computing/laptops/lenovo/thinkpad-x201/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bareboard.org/computing/laptops/lenovo/thinkpad-x201s/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bareboard.org/computing/laptops/lenovo/thinkpad-x220-tablet/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bareboard.org/computing/laptops/lenovo/thinkpad-x220/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bareboard.org/computing/laptops/lenovo/thinkpad-x230-tablet/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bareboard.org/computing/laptops/lenovo/thinkpad-x230/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bareboard.org/computing/laptops/lenovo/thinkpad-x300/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bareboard.org/computing/laptops/lenovo/thinkpad-x301/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bareboard.org/computing/laptops/lenovo/thinkpad-x31/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bareboard.org/computing/laptops/lenovo/thinkpad-x32/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bareboard.org/computing/laptops/lenovo/thinkpad-x40/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bareboard.org/computing/laptops/lenovo/thinkpad-x41-tablet/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bareboard.org/computing/laptops/lenovo/thinkpad-x41/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bareboard.org/computing/laptops/lenovo/thinkpad-x60-tablet/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bareboard.org/computing/laptops/lenovo/thinkpad-x60/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bareboard.org/computing/laptops/lenovo/thinkpad-x60s/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bareboard.org/computing/laptops/lenovo/thinkpad-x61-tablet/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bareboard.org/computing/laptops/lenovo/thinkpad-x61/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bareboard.org/computing/laptops/lenovo/thinkpad-x61s/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bareboard.org/computing/laptops/lenovo/thinkpad-z60m/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bareboard.org/computing/laptops/lenovo/thinkpad-z60t/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bareboard.org/computing/laptops/lenovo/thinkpad-z61e/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bareboard.org/computing/laptops/lenovo/thinkpad-z61m/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bareboard.org/computing/laptops/lenovo/thinkpad-z61p/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bareboard.org/computing/laptops/lenovo/thinkpad-z61t/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bareboard.org/computing/models/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bareboard.org/computing/motherboards/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bareboard.org/computing/motherboards/asus/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bareboard.org/computing/motherboards/asus/p-i-p55t2p4/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bareboard.org/computing/motherboards/asus/p8z77-v/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bareboard.org/computing/motherboards/asus/prime/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bareboard.org/computing/motherboards/asus/rog/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bareboard.org/computing/motherboards/asus/tuf/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bareboard.org/computing/motherboards/gigabyte/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bareboard.org/computing/motherboards/gigabyte/b550-aorus-elite-v2/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bareboard.org/computing/not-found.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://bareboard.org/computing/socket/am4/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bareboard.org/computing/socket/lga1155/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bareboard.org/computing/socket/socket-7/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bareboard.org/computing/years/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bareboard.org/computing/years/2004/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bareboard.org/computing/years/2005/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bareboard.org/computing/years/2006/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bareboard.org/computing/years/2007/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bareboard.org/computing/years/2008/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bareboard.org/computing/years/2009/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bareboard.org/computing/years/2010/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bareboard.org/computing/years/2011/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bareboard.org/computing/years/2012/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bareboard.org/contribute.html</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
   </url>
   <url>
-    <loc>https://www.bareboard.org/copyright.html</loc>
+    <loc>https://bareboard.org/copyright.html</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
-    <loc>https://www.bareboard.org/database/</loc>
+    <loc>https://bareboard.org/database/</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.bareboard.org/datasheets.html</loc>
+    <loc>https://bareboard.org/datasheets.html</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.bareboard.org/device-explorer.html</loc>
+    <loc>https://bareboard.org/device-explorer.html</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.bareboard.org/devices/</loc>
+    <loc>https://bareboard.org/devices/</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.bareboard.org/devices/airpods/</loc>
+    <loc>https://bareboard.org/devices/airpods/</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.bareboard.org/devices/apple-tv/</loc>
+    <loc>https://bareboard.org/devices/apple-tv/</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.bareboard.org/devices/apple-watch/</loc>
+    <loc>https://bareboard.org/devices/apple-watch/</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.bareboard.org/devices/chromebooks/</loc>
+    <loc>https://bareboard.org/devices/chromebooks/</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.bareboard.org/devices/cpap/</loc>
+    <loc>https://bareboard.org/devices/cpap/</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.bareboard.org/devices/dji-drones/</loc>
+    <loc>https://bareboard.org/devices/dji-drones/</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.bareboard.org/devices/e-readers/</loc>
+    <loc>https://bareboard.org/devices/e-readers/</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.bareboard.org/devices/ebike-controllers/</loc>
+    <loc>https://bareboard.org/devices/ebike-controllers/</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.bareboard.org/devices/echo-dot/</loc>
+    <loc>https://bareboard.org/devices/echo-dot/</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://www.bareboard.org/devices/esp32/</loc>
+    <loc>https://bareboard.org/devices/esp32/</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://www.bareboard.org/devices/ev-chargers/</loc>
+    <loc>https://bareboard.org/devices/ev-chargers/</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.bareboard.org/devices/flipper-zero/</loc>
+    <loc>https://bareboard.org/devices/flipper-zero/</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://www.bareboard.org/devices/gopro/</loc>
+    <loc>https://bareboard.org/devices/gopro/</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.bareboard.org/devices/hearing-aids/</loc>
+    <loc>https://bareboard.org/devices/hearing-aids/</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.bareboard.org/devices/ipad/</loc>
+    <loc>https://bareboard.org/devices/ipad/</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.bareboard.org/devices/iphone/</loc>
+    <loc>https://bareboard.org/devices/iphone/</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.bareboard.org/devices/kasa-hs103/</loc>
+    <loc>https://bareboard.org/devices/kasa-hs103/</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://www.bareboard.org/devices/mesh-wifi/</loc>
+    <loc>https://bareboard.org/devices/mesh-wifi/</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.bareboard.org/devices/nest-mini/</loc>
+    <loc>https://bareboard.org/devices/nest-mini/</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://www.bareboard.org/devices/nintendo-switch/</loc>
+    <loc>https://bareboard.org/devices/nintendo-switch/</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://www.bareboard.org/devices/pico-w/</loc>
+    <loc>https://bareboard.org/devices/pico-w/</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://www.bareboard.org/devices/playstation/</loc>
+    <loc>https://bareboard.org/devices/playstation/</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://www.bareboard.org/devices/raspberry-pi/</loc>
+    <loc>https://bareboard.org/devices/raspberry-pi/</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://www.bareboard.org/devices/robot-vacuums/</loc>
+    <loc>https://bareboard.org/devices/robot-vacuums/</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.bareboard.org/devices/smart-locks/</loc>
+    <loc>https://bareboard.org/devices/smart-locks/</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.bareboard.org/devices/smart-thermostats/</loc>
+    <loc>https://bareboard.org/devices/smart-thermostats/</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.bareboard.org/devices/smart-tv/</loc>
+    <loc>https://bareboard.org/devices/smart-tv/</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.bareboard.org/devices/solar-basics/</loc>
+    <loc>https://bareboard.org/devices/solar-basics/</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.bareboard.org/devices/sonoff-basic-r3/</loc>
+    <loc>https://bareboard.org/devices/sonoff-basic-r3/</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://www.bareboard.org/devices/ti-84-plus/</loc>
+    <loc>https://bareboard.org/devices/ti-84-plus/</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://www.bareboard.org/devices/windows-pcs/</loc>
+    <loc>https://bareboard.org/devices/windows-pcs/</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.bareboard.org/devices/wyze-cam-v3/</loc>
+    <loc>https://bareboard.org/devices/wyze-cam-v3/</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://www.bareboard.org/devices/xbox/</loc>
+    <loc>https://bareboard.org/devices/xbox/</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.bareboard.org/devices/xfinity-xb3/</loc>
+    <loc>https://bareboard.org/devices/xfinity-xb3/</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://www.bareboard.org/dmca-1201-medical-devices.html</loc>
+    <loc>https://bareboard.org/dmca-1201-medical-devices.html</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.bareboard.org/dmca.html</loc>
+    <loc>https://bareboard.org/dmca.html</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
-    <loc>https://www.bareboard.org/domains.html</loc>
+    <loc>https://bareboard.org/domains.html</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.bareboard.org/eras.html</loc>
+    <loc>https://bareboard.org/eras.html</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
   </url>
   <url>
-    <loc>https://www.bareboard.org/eu-right-to-repair.html</loc>
+    <loc>https://bareboard.org/eu-right-to-repair.html</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.bareboard.org/foundry.html</loc>
+    <loc>https://bareboard.org/foundry.html</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.bareboard.org/glossary.html</loc>
+    <loc>https://bareboard.org/glossary.html</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
   </url>
   <url>
-    <loc>https://www.bareboard.org/gpu-12vhpwr-failure.html</loc>
+    <loc>https://bareboard.org/gpu-12vhpwr-failure.html</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.bareboard.org/gpu-amd-radeon.html</loc>
+    <loc>https://bareboard.org/gpu-amd-radeon.html</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.bareboard.org/gpu-fake-spotting.html</loc>
+    <loc>https://bareboard.org/gpu-fake-spotting.html</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.bareboard.org/gpu-repair.html</loc>
+    <loc>https://bareboard.org/gpu-repair.html</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.bareboard.org/harmful-authorized-service.html</loc>
+    <loc>https://bareboard.org/harmful-authorized-service.html</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.bareboard.org/harmful-cloud.html</loc>
+    <loc>https://bareboard.org/harmful-cloud.html</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.bareboard.org/harmful-dealer-dongles.html</loc>
+    <loc>https://bareboard.org/harmful-dealer-dongles.html</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.bareboard.org/harmful-glued.html</loc>
+    <loc>https://bareboard.org/harmful-glued.html</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.bareboard.org/harmful-proprietary-batteries.html</loc>
+    <loc>https://bareboard.org/harmful-proprietary-batteries.html</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.bareboard.org/harmful-subscription-hardware.html</loc>
+    <loc>https://bareboard.org/harmful-subscription-hardware.html</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.bareboard.org/harmful.html</loc>
+    <loc>https://bareboard.org/harmful.html</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.bareboard.org/hot-100.html</loc>
+    <loc>https://bareboard.org/hot-100.html</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.bareboard.org/level-0-silicon/</loc>
+    <loc>https://bareboard.org/level-0-silicon/</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://www.bareboard.org/level-0-silicon/lithography-nodes.html</loc>
+    <loc>https://bareboard.org/level-0-silicon/lithography-nodes.html</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://www.bareboard.org/level-0-silicon/secure-elements.html</loc>
+    <loc>https://bareboard.org/level-0-silicon/secure-elements.html</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://www.bareboard.org/level-1-interconnect/</loc>
+    <loc>https://bareboard.org/level-1-interconnect/</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://www.bareboard.org/level-1-interconnect/bus-standards.html</loc>
+    <loc>https://bareboard.org/level-1-interconnect/bus-standards.html</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://www.bareboard.org/level-2-controllers/</loc>
+    <loc>https://bareboard.org/level-2-controllers/</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://www.bareboard.org/level-2-controllers/firmware-flash.html</loc>
+    <loc>https://bareboard.org/level-2-controllers/firmware-flash.html</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://www.bareboard.org/level-3-systems/</loc>
+    <loc>https://bareboard.org/level-3-systems/</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://www.bareboard.org/level-3-systems/autopsy-001-s7-300.html</loc>
+    <loc>https://bareboard.org/level-3-systems/autopsy-001-s7-300.html</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://www.bareboard.org/level-3-systems/autopsy-002-intellivue.html</loc>
+    <loc>https://bareboard.org/level-3-systems/autopsy-002-intellivue.html</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://www.bareboard.org/level-3-systems/autopsy-003-controllogix.html</loc>
+    <loc>https://bareboard.org/level-3-systems/autopsy-003-controllogix.html</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://www.bareboard.org/library-hub.html</loc>
+    <loc>https://bareboard.org/library-hub.html</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.bareboard.org/library.html</loc>
+    <loc>https://bareboard.org/library.html</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
   </url>
   <url>
-    <loc>https://www.bareboard.org/library/collected-public-docs/pmd-fda/recall_Z-0005-2018.html</loc>
+    <loc>https://bareboard.org/library/collected-public-docs/pmd-fda/recall_Z-0005-2018.html</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
-    <loc>https://www.bareboard.org/library/collected-public-docs/pmd-fda/recall_Z-0006-2018.html</loc>
+    <loc>https://bareboard.org/library/collected-public-docs/pmd-fda/recall_Z-0006-2018.html</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
-    <loc>https://www.bareboard.org/library/collected-public-docs/pmd-fda/recall_Z-0039-2007.html</loc>
+    <loc>https://bareboard.org/library/collected-public-docs/pmd-fda/recall_Z-0039-2007.html</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
-    <loc>https://www.bareboard.org/library/collected-public-docs/pmd-fda/recall_Z-0040-2007.html</loc>
+    <loc>https://bareboard.org/library/collected-public-docs/pmd-fda/recall_Z-0040-2007.html</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
-    <loc>https://www.bareboard.org/library/collected-public-docs/pmd-fda/recall_Z-0303-06.html</loc>
+    <loc>https://bareboard.org/library/collected-public-docs/pmd-fda/recall_Z-0303-06.html</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
-    <loc>https://www.bareboard.org/library/collected-public-docs/pmd-fda/recall_Z-0342-04.html</loc>
+    <loc>https://bareboard.org/library/collected-public-docs/pmd-fda/recall_Z-0342-04.html</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
-    <loc>https://www.bareboard.org/library/collected-public-docs/pmd-fda/recall_Z-0343-04.html</loc>
+    <loc>https://bareboard.org/library/collected-public-docs/pmd-fda/recall_Z-0343-04.html</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
-    <loc>https://www.bareboard.org/library/collected-public-docs/pmd-fda/recall_Z-0344-04.html</loc>
+    <loc>https://bareboard.org/library/collected-public-docs/pmd-fda/recall_Z-0344-04.html</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
-    <loc>https://www.bareboard.org/library/collected-public-docs/pmd-fda/recall_Z-0445-2022.html</loc>
+    <loc>https://bareboard.org/library/collected-public-docs/pmd-fda/recall_Z-0445-2022.html</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
-    <loc>https://www.bareboard.org/library/collected-public-docs/pmd-fda/recall_Z-0446-2022.html</loc>
+    <loc>https://bareboard.org/library/collected-public-docs/pmd-fda/recall_Z-0446-2022.html</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
-    <loc>https://www.bareboard.org/library/collected-public-docs/pmd-fda/recall_Z-0447-2022.html</loc>
+    <loc>https://bareboard.org/library/collected-public-docs/pmd-fda/recall_Z-0447-2022.html</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
-    <loc>https://www.bareboard.org/library/collected-public-docs/pmd-fda/recall_Z-0518-06.html</loc>
+    <loc>https://bareboard.org/library/collected-public-docs/pmd-fda/recall_Z-0518-06.html</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
-    <loc>https://www.bareboard.org/library/collected-public-docs/pmd-fda/recall_Z-0574-03.html</loc>
+    <loc>https://bareboard.org/library/collected-public-docs/pmd-fda/recall_Z-0574-03.html</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
-    <loc>https://www.bareboard.org/library/collected-public-docs/pmd-fda/recall_Z-0579-2010.html</loc>
+    <loc>https://bareboard.org/library/collected-public-docs/pmd-fda/recall_Z-0579-2010.html</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
-    <loc>https://www.bareboard.org/library/collected-public-docs/pmd-fda/recall_Z-0682-03.html</loc>
+    <loc>https://bareboard.org/library/collected-public-docs/pmd-fda/recall_Z-0682-03.html</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
-    <loc>https://www.bareboard.org/library/collected-public-docs/pmd-fda/recall_Z-0803-05.html</loc>
+    <loc>https://bareboard.org/library/collected-public-docs/pmd-fda/recall_Z-0803-05.html</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
-    <loc>https://www.bareboard.org/library/collected-public-docs/pmd-fda/recall_Z-0804-05.html</loc>
+    <loc>https://bareboard.org/library/collected-public-docs/pmd-fda/recall_Z-0804-05.html</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
-    <loc>https://www.bareboard.org/library/collected-public-docs/pmd-fda/recall_Z-0834-03.html</loc>
+    <loc>https://bareboard.org/library/collected-public-docs/pmd-fda/recall_Z-0834-03.html</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
-    <loc>https://www.bareboard.org/library/collected-public-docs/pmd-fda/recall_Z-0901-05.html</loc>
+    <loc>https://bareboard.org/library/collected-public-docs/pmd-fda/recall_Z-0901-05.html</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
-    <loc>https://www.bareboard.org/library/collected-public-docs/pmd-fda/recall_Z-0902-05.html</loc>
+    <loc>https://bareboard.org/library/collected-public-docs/pmd-fda/recall_Z-0902-05.html</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
-    <loc>https://www.bareboard.org/library/collected-public-docs/pmd-fda/recall_Z-0903-05.html</loc>
+    <loc>https://bareboard.org/library/collected-public-docs/pmd-fda/recall_Z-0903-05.html</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
-    <loc>https://www.bareboard.org/library/collected-public-docs/pmd-fda/recall_Z-0930-2009.html</loc>
+    <loc>https://bareboard.org/library/collected-public-docs/pmd-fda/recall_Z-0930-2009.html</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
-    <loc>https://www.bareboard.org/library/collected-public-docs/pmd-fda/recall_Z-0942-2017.html</loc>
+    <loc>https://bareboard.org/library/collected-public-docs/pmd-fda/recall_Z-0942-2017.html</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
-    <loc>https://www.bareboard.org/library/collected-public-docs/pmd-fda/recall_Z-0966-2007.html</loc>
+    <loc>https://bareboard.org/library/collected-public-docs/pmd-fda/recall_Z-0966-2007.html</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
-    <loc>https://www.bareboard.org/library/collected-public-docs/pmd-fda/recall_Z-1117-2025.html</loc>
+    <loc>https://bareboard.org/library/collected-public-docs/pmd-fda/recall_Z-1117-2025.html</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
-    <loc>https://www.bareboard.org/library/collected-public-docs/pmd-fda/recall_Z-1130-2022.html</loc>
+    <loc>https://bareboard.org/library/collected-public-docs/pmd-fda/recall_Z-1130-2022.html</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
-    <loc>https://www.bareboard.org/library/collected-public-docs/pmd-fda/recall_Z-1137-2015.html</loc>
+    <loc>https://bareboard.org/library/collected-public-docs/pmd-fda/recall_Z-1137-2015.html</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
-    <loc>https://www.bareboard.org/library/collected-public-docs/pmd-fda/recall_Z-1138-2015.html</loc>
+    <loc>https://bareboard.org/library/collected-public-docs/pmd-fda/recall_Z-1138-2015.html</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
-    <loc>https://www.bareboard.org/library/collected-public-docs/pmd-fda/recall_Z-1139-2015.html</loc>
+    <loc>https://bareboard.org/library/collected-public-docs/pmd-fda/recall_Z-1139-2015.html</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
-    <loc>https://www.bareboard.org/library/collected-public-docs/pmd-fda/recall_Z-1201-2012.html</loc>
+    <loc>https://bareboard.org/library/collected-public-docs/pmd-fda/recall_Z-1201-2012.html</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
-    <loc>https://www.bareboard.org/library/collected-public-docs/pmd-fda/recall_Z-1376-05.html</loc>
+    <loc>https://bareboard.org/library/collected-public-docs/pmd-fda/recall_Z-1376-05.html</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
-    <loc>https://www.bareboard.org/library/collected-public-docs/pmd-fda/recall_Z-1400-06.html</loc>
+    <loc>https://bareboard.org/library/collected-public-docs/pmd-fda/recall_Z-1400-06.html</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
-    <loc>https://www.bareboard.org/library/collected-public-docs/pmd-fda/recall_Z-1504-2021.html</loc>
+    <loc>https://bareboard.org/library/collected-public-docs/pmd-fda/recall_Z-1504-2021.html</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
-    <loc>https://www.bareboard.org/library/collected-public-docs/pmd-fda/recall_Z-1531-2008.html</loc>
+    <loc>https://bareboard.org/library/collected-public-docs/pmd-fda/recall_Z-1531-2008.html</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
-    <loc>https://www.bareboard.org/library/collected-public-docs/pmd-fda/recall_Z-1532-2008.html</loc>
+    <loc>https://bareboard.org/library/collected-public-docs/pmd-fda/recall_Z-1532-2008.html</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
-    <loc>https://www.bareboard.org/library/collected-public-docs/pmd-fda/recall_Z-1826-2026.html</loc>
+    <loc>https://bareboard.org/library/collected-public-docs/pmd-fda/recall_Z-1826-2026.html</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
-    <loc>https://www.bareboard.org/library/collected-public-docs/pmd-fda/recall_Z-1905-2012.html</loc>
+    <loc>https://bareboard.org/library/collected-public-docs/pmd-fda/recall_Z-1905-2012.html</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
-    <loc>https://www.bareboard.org/library/collected-public-docs/pmd-fda/recall_Z-1947-2020.html</loc>
+    <loc>https://bareboard.org/library/collected-public-docs/pmd-fda/recall_Z-1947-2020.html</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
-    <loc>https://www.bareboard.org/library/collected-public-docs/pmd-fda/recall_Z-2004-2023.html</loc>
+    <loc>https://bareboard.org/library/collected-public-docs/pmd-fda/recall_Z-2004-2023.html</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
-    <loc>https://www.bareboard.org/library/collected-public-docs/pmd-fda/recall_Z-2005-2023.html</loc>
+    <loc>https://bareboard.org/library/collected-public-docs/pmd-fda/recall_Z-2005-2023.html</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
-    <loc>https://www.bareboard.org/library/collected-public-docs/pmd-fda/recall_Z-2091-2014.html</loc>
+    <loc>https://bareboard.org/library/collected-public-docs/pmd-fda/recall_Z-2091-2014.html</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
-    <loc>https://www.bareboard.org/library/collected-public-docs/pmd-fda/recall_Z-2270-2013.html</loc>
+    <loc>https://bareboard.org/library/collected-public-docs/pmd-fda/recall_Z-2270-2013.html</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
-    <loc>https://www.bareboard.org/library/collected-public-docs/pmd-fda/recall_Z-2339-2008.html</loc>
+    <loc>https://bareboard.org/library/collected-public-docs/pmd-fda/recall_Z-2339-2008.html</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
-    <loc>https://www.bareboard.org/library/collected-public-docs/pmd-fda/recall_Z-2539-2025.html</loc>
+    <loc>https://bareboard.org/library/collected-public-docs/pmd-fda/recall_Z-2539-2025.html</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
-    <loc>https://www.bareboard.org/library/collected-public-docs/pmd-fda/recall_Z-2540-2025.html</loc>
+    <loc>https://bareboard.org/library/collected-public-docs/pmd-fda/recall_Z-2540-2025.html</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
-    <loc>https://www.bareboard.org/library/collected-public-docs/pmd-fda/recall_Z-2618-2010.html</loc>
+    <loc>https://bareboard.org/library/collected-public-docs/pmd-fda/recall_Z-2618-2010.html</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
-    <loc>https://www.bareboard.org/library/collected-public-docs/pmd-fda/recall_Z-2805-2026.html</loc>
+    <loc>https://bareboard.org/library/collected-public-docs/pmd-fda/recall_Z-2805-2026.html</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
-    <loc>https://www.bareboard.org/library/collected-public-docs/pmd-fda/recall_Z-2842-2026.html</loc>
+    <loc>https://bareboard.org/library/collected-public-docs/pmd-fda/recall_Z-2842-2026.html</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
-    <loc>https://www.bareboard.org/library/collected-public-docs/pmd-fda/recall_Z-2844-2026.html</loc>
+    <loc>https://bareboard.org/library/collected-public-docs/pmd-fda/recall_Z-2844-2026.html</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
-    <loc>https://www.bareboard.org/library/collected-public-docs/pmd-fda/recall_Z-2845-2026.html</loc>
+    <loc>https://bareboard.org/library/collected-public-docs/pmd-fda/recall_Z-2845-2026.html</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
-    <loc>https://www.bareboard.org/library/collected-public-docs/pmd-fda/recall_Z-2846-2026.html</loc>
+    <loc>https://bareboard.org/library/collected-public-docs/pmd-fda/recall_Z-2846-2026.html</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
-    <loc>https://www.bareboard.org/library/collected-public-docs/pmd-fda/recall_Z-2847-2026.html</loc>
+    <loc>https://bareboard.org/library/collected-public-docs/pmd-fda/recall_Z-2847-2026.html</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
-    <loc>https://www.bareboard.org/library/collected-public-docs/pmd-fda/recall_Z-2848-2026.html</loc>
+    <loc>https://bareboard.org/library/collected-public-docs/pmd-fda/recall_Z-2848-2026.html</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
-    <loc>https://www.bareboard.org/library/collected-public-docs/pmd-fda/recall_Z-2849-2026.html</loc>
+    <loc>https://bareboard.org/library/collected-public-docs/pmd-fda/recall_Z-2849-2026.html</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
-    <loc>https://www.bareboard.org/library/collected-public-docs/pmd-fda/recall_Z-2850-2026.html</loc>
+    <loc>https://bareboard.org/library/collected-public-docs/pmd-fda/recall_Z-2850-2026.html</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
-    <loc>https://www.bareboard.org/library/collected-public-docs/pmd-fda/recall_Z-2851-2026.html</loc>
+    <loc>https://bareboard.org/library/collected-public-docs/pmd-fda/recall_Z-2851-2026.html</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
-    <loc>https://www.bareboard.org/library/collected-public-docs/pmd-fda/recall_Z-2852-2026.html</loc>
+    <loc>https://bareboard.org/library/collected-public-docs/pmd-fda/recall_Z-2852-2026.html</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
-    <loc>https://www.bareboard.org/library/collected-public-docs/pmd-fda/recall_Z-2853-2026.html</loc>
+    <loc>https://bareboard.org/library/collected-public-docs/pmd-fda/recall_Z-2853-2026.html</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
-    <loc>https://www.bareboard.org/library/collected-public-docs/pmd-fda/recall_Z-3178-2018.html</loc>
+    <loc>https://bareboard.org/library/collected-public-docs/pmd-fda/recall_Z-3178-2018.html</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
-    <loc>https://www.bareboard.org/military-right-to-repair-ndaa.html</loc>
+    <loc>https://bareboard.org/military-right-to-repair-ndaa.html</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.bareboard.org/most-wanted.html</loc>
+    <loc>https://bareboard.org/most-wanted.html</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://www.bareboard.org/nintendo-access.html</loc>
+    <loc>https://bareboard.org/nintendo-access.html</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.bareboard.org/notes/</loc>
+    <loc>https://bareboard.org/notes/</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://www.bareboard.org/obsolescence.html</loc>
+    <loc>https://bareboard.org/obsolescence.html</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://www.bareboard.org/playstation-access.html</loc>
+    <loc>https://bareboard.org/playstation-access.html</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.bareboard.org/pmd-alt-controls.html</loc>
+    <loc>https://bareboard.org/pmd-alt-controls.html</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.bareboard.org/pmd-attendant.html</loc>
+    <loc>https://bareboard.org/pmd-attendant.html</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.bareboard.org/pmd-batteries.html</loc>
+    <loc>https://bareboard.org/pmd-batteries.html</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.bareboard.org/pmd-control.html</loc>
+    <loc>https://bareboard.org/pmd-control.html</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.bareboard.org/pmd-exploded-4front-2.html</loc>
+    <loc>https://bareboard.org/pmd-exploded-4front-2.html</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.bareboard.org/pmd-exploded-alltrack-m3.html</loc>
+    <loc>https://bareboard.org/pmd-exploded-alltrack-m3.html</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.bareboard.org/pmd-exploded-aviva-fx.html</loc>
+    <loc>https://bareboard.org/pmd-exploded-aviva-fx.html</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.bareboard.org/pmd-exploded-c300.html</loc>
+    <loc>https://bareboard.org/pmd-exploded-c300.html</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.bareboard.org/pmd-exploded-f3-corpus.html</loc>
+    <loc>https://bareboard.org/pmd-exploded-f3-corpus.html</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.bareboard.org/pmd-exploded-f5-corpus.html</loc>
+    <loc>https://bareboard.org/pmd-exploded-f5-corpus.html</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.bareboard.org/pmd-exploded-jazzy-1107.html</loc>
+    <loc>https://bareboard.org/pmd-exploded-jazzy-1107.html</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.bareboard.org/pmd-exploded-jazzy-1450.html</loc>
+    <loc>https://bareboard.org/pmd-exploded-jazzy-1450.html</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.bareboard.org/pmd-exploded-jazzy-600-es.html</loc>
+    <loc>https://bareboard.org/pmd-exploded-jazzy-600-es.html</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.bareboard.org/pmd-exploded-jazzy-600.html</loc>
+    <loc>https://bareboard.org/pmd-exploded-jazzy-600.html</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.bareboard.org/pmd-exploded-jazzy-614-hd.html</loc>
+    <loc>https://bareboard.org/pmd-exploded-jazzy-614-hd.html</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.bareboard.org/pmd-exploded-jazzy-623.html</loc>
+    <loc>https://bareboard.org/pmd-exploded-jazzy-623.html</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.bareboard.org/pmd-exploded-jazzy-air-2.html</loc>
+    <loc>https://bareboard.org/pmd-exploded-jazzy-air-2.html</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.bareboard.org/pmd-exploded-jazzy-carbon.html</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://www.bareboard.org/pmd-exploded-jazzy-evo-613.html</loc>
+    <loc>https://bareboard.org/pmd-exploded-jazzy-carbon.html</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.bareboard.org/pmd-exploded-jazzy-evo-614.html</loc>
+    <loc>https://bareboard.org/pmd-exploded-jazzy-evo-613.html</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.bareboard.org/pmd-exploded-m3-corpus.html</loc>
+    <loc>https://bareboard.org/pmd-exploded-jazzy-evo-614.html</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.bareboard.org/pmd-exploded-m5-corpus.html</loc>
+    <loc>https://bareboard.org/pmd-exploded-m3-corpus.html</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.bareboard.org/pmd-exploded-q500-m.html</loc>
+    <loc>https://bareboard.org/pmd-exploded-m5-corpus.html</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.bareboard.org/pmd-exploded-q6-edge-2.html</loc>
+    <loc>https://bareboard.org/pmd-exploded-q500-m.html</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.bareboard.org/pmd-exploded-q6-edge-3-stretto.html</loc>
+    <loc>https://bareboard.org/pmd-exploded-q6-edge-2.html</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.bareboard.org/pmd-exploded-q6-edge-3.html</loc>
+    <loc>https://bareboard.org/pmd-exploded-q6-edge-3-stretto.html</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.bareboard.org/pmd-exploded-q6-edge-4.html</loc>
+    <loc>https://bareboard.org/pmd-exploded-q6-edge-3.html</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.bareboard.org/pmd-exploded-q6-edge.html</loc>
+    <loc>https://bareboard.org/pmd-exploded-q6-edge-4.html</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.bareboard.org/pmd-exploded-q700-m.html</loc>
+    <loc>https://bareboard.org/pmd-exploded-q6-edge.html</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.bareboard.org/pmd-exploded-quickie-pulse-6.html</loc>
+    <loc>https://bareboard.org/pmd-exploded-q700-m.html</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.bareboard.org/pmd-exploded-tdx-sp.html</loc>
+    <loc>https://bareboard.org/pmd-exploded-quickie-pulse-6.html</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.bareboard.org/pmd-exploded-tdx-sp2.html</loc>
+    <loc>https://bareboard.org/pmd-exploded-tdx-sp.html</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.bareboard.org/pmd-exploded.html</loc>
+    <loc>https://bareboard.org/pmd-exploded-tdx-sp2.html</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.bareboard.org/pmd-fault-codes-2.html</loc>
+    <loc>https://bareboard.org/pmd-exploded.html</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.bareboard.org/pmd-fault-codes-qlogic.html</loc>
+    <loc>https://bareboard.org/pmd-fault-codes-2.html</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.bareboard.org/pmd-fault-codes.html</loc>
+    <loc>https://bareboard.org/pmd-fault-codes-qlogic.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bareboard.org/pmd-fault-codes.html</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://www.bareboard.org/pmd-fixes.html</loc>
+    <loc>https://bareboard.org/pmd-fixes.html</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://www.bareboard.org/pmd-insurance.html</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://www.bareboard.org/pmd-legacy-pg.html</loc>
+    <loc>https://bareboard.org/pmd-insurance.html</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.bareboard.org/pmd-motors.html</loc>
+    <loc>https://bareboard.org/pmd-legacy-pg.html</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.bareboard.org/pmd-onboard.html</loc>
+    <loc>https://bareboard.org/pmd-motors.html</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.bareboard.org/pmd-parts.html</loc>
+    <loc>https://bareboard.org/pmd-onboard.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bareboard.org/pmd-parts.html</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://www.bareboard.org/pmd-programmers.html</loc>
+    <loc>https://bareboard.org/pmd-programmers.html</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.bareboard.org/pmd-q6-edge-3.html</loc>
+    <loc>https://bareboard.org/pmd-q6-edge-3.html</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.bareboard.org/pmd-reading.html</loc>
+    <loc>https://bareboard.org/pmd-reading.html</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://www.bareboard.org/pmd-repairs.html</loc>
+    <loc>https://bareboard.org/pmd-repairs.html</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.bareboard.org/pmd-scooters.html</loc>
+    <loc>https://bareboard.org/pmd-scooters.html</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.bareboard.org/pmd-seating.html</loc>
+    <loc>https://bareboard.org/pmd-seating.html</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.bareboard.org/pmd-settings.html</loc>
+    <loc>https://bareboard.org/pmd-settings.html</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://www.bareboard.org/pmd-start.html</loc>
+    <loc>https://bareboard.org/pmd-start.html</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.bareboard.org/pmd-telematics.html</loc>
+    <loc>https://bareboard.org/pmd-telematics.html</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.bareboard.org/pmd-travel.html</loc>
+    <loc>https://bareboard.org/pmd-travel.html</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.bareboard.org/pmd.html</loc>
+    <loc>https://bareboard.org/pmd.html</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://www.bareboard.org/privacy.html</loc>
+    <loc>https://bareboard.org/privacy.html</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
-    <loc>https://www.bareboard.org/projects/ai-crawler-defense/</loc>
+    <loc>https://bareboard.org/projects/ai-crawler-defense/</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
   </url>
   <url>
-    <loc>https://www.bareboard.org/protocols.html</loc>
+    <loc>https://bareboard.org/protocols.html</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://www.bareboard.org/rare-manuals.html</loc>
+    <loc>https://bareboard.org/rare-manuals.html</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.bareboard.org/registry.html</loc>
+    <loc>https://bareboard.org/registry.html</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
   </url>
   <url>
-    <loc>https://www.bareboard.org/repair-demand-letter.html</loc>
+    <loc>https://bareboard.org/repair-demand-letter.html</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.bareboard.org/repair-economics.html</loc>
+    <loc>https://bareboard.org/repair-economics.html</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.bareboard.org/repair-rights.html</loc>
+    <loc>https://bareboard.org/repair-rights.html</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.bareboard.org/repair.html</loc>
+    <loc>https://bareboard.org/repair.html</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://www.bareboard.org/resources/</loc>
+    <loc>https://bareboard.org/resources/</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.bareboard.org/speedcontrol-dial-settlement.html</loc>
+    <loc>https://bareboard.org/speedcontrol-dial-settlement.html</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.bareboard.org/start-here.html</loc>
+    <loc>https://bareboard.org/start-here.html</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://www.bareboard.org/staying-up.html</loc>
+    <loc>https://bareboard.org/staying-up.html</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.bareboard.org/support.html</loc>
+    <loc>https://bareboard.org/support.html</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://www.bareboard.org/terms.html</loc>
+    <loc>https://bareboard.org/terms.html</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
-    <loc>https://www.bareboard.org/texas-right-to-repair.html</loc>
+    <loc>https://bareboard.org/texas-right-to-repair.html</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.bareboard.org/tpm-hello-again.html</loc>
+    <loc>https://bareboard.org/tpm-hello-again.html</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.bareboard.org/watchmen.html</loc>
+    <loc>https://bareboard.org/watchmen.html</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
   </url>
   <url>
-    <loc>https://www.bareboard.org/watchmen/</loc>
+    <loc>https://bareboard.org/watchmen/</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.bareboard.org/watchmen/audit-checklist.html</loc>
+    <loc>https://bareboard.org/watchmen/audit-checklist.html</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
