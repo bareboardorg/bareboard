@@ -1,5 +1,12 @@
 #!/usr/bin/env node
-/* Rebuild sitemap.xml and refresh feed.xml (the "What's New" feed).
+/* Rebuild sitemap.xml. NOTE (2026-12-05): this tool's feed.xml half is
+   SUPERSEDED by tools/build-feed.py and must not be used for the feed:
+   it caps the feed at 25 items (the verified feed has more) and never
+   refreshes item text from the pages. Its feed code is left in place
+   only so the sitemap half keeps working; the cap below was raised to
+   50 so an accidental run cannot silently drop items. See
+   ~/workspace/bareboard-head-sweep/CONTENT-ENGINE-RUNBOOK.md. */
+/* (Original header:) Rebuild sitemap.xml and refresh feed.xml (the "What's New" feed).
    Dependency-free. Usage: node tools/build-sitemap.mjs [--check]
    With --check, the tool only reports what would change.
 
@@ -156,7 +163,7 @@ for (const [relPath, pubDate] of FEED_PAGES) {
 }
 const feedList = [...feedByLink.values()]
   .sort((a, b) => Date.parse(b.pubDate) - Date.parse(a.pubDate))
-  .slice(0, 25);
+  .slice(0, 50);
 const newestDate = feedList.length ? feedList[0].pubDate : "Wed, 11 Nov 2026 00:00:00 +0000";
 
 function feedEntry(item) {

@@ -589,6 +589,21 @@ section + section {
   margin-top: 0.9rem;
 }
 
+/* Dictionary-entry boilerplate: the one canonical definition of BareBoard. */
+.bb-dict {
+  font-size: 1.06rem;
+  margin: 1.2rem 0;
+}
+
+.bb-dict-name {
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+footer .bb-dict-name {
+  font-weight: 700;
+}
+
 .mission {
   border-left: 2px solid var(--line);
   color: var(--text);
@@ -1433,6 +1448,12 @@ pre.term a {
   font-size: 0.85rem;
   font-weight: 600;
   margin: 0 0 0.5rem;
+}
+
+.hot-move {
+  color: #6e6e73;
+  font-size: 0.85rem;
+  margin: 0.15rem 0;
 }
 
 .guide-btn {
