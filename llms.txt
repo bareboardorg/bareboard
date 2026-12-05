@@ -16,7 +16,7 @@ We can't open their hardware, so we open our findings.
 - Level 2 — Controllers: /level-2-controllers/
 - Level 3 — Systems: /level-3-systems/
 - Start here, no experience needed: /start-here.html
-- Top 100 devices: /hot-100.html
+- The BareBoard Top 100 — the 100 most-used consumer electronic devices still in use today, ranked by user demand: what needs the most help to let people fix their devices first: /hot-100.html
 - Most Wanted: /most-wanted.html
 
 ## Open hardware

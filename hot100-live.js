@@ -1,7 +1,10 @@
 /* Hot 100 — card grid for the curated hardware ranking, fed by
    hot100-live.json (or the JSON named in the grid's data-json attribute).
    Category pills plus a search box filter the grid; cards always sort by
-   rank. The list is editorial and static: nothing here pretends to move. */
+   rank. Each card carries its chart position and its movement versus the
+   previous preserved edition. v4.0 is the baseline edition (the first
+   whose data is preserved), so every entry honestly reads "baseline":
+   no movement exists to report yet, and none is invented. */
 (function () {
   "use strict";
 
@@ -48,6 +51,33 @@
     return guide.archive_url || guide.source_url || null;
   }
 
+  /* Chart movement versus the previous preserved edition. The data
+     carries previous_rank / movement per device; until a second edition
+     is preserved, movement is "baseline" for every entry and the card
+     says so instead of inventing arrows. */
+  function movementRow(device) {
+    var since = device.charted_since || "v4.0";
+    if (device.movement === "up" && device.previous_rank) {
+      return '<p class="hot-move">Up from #' + BB.esc(device.previous_rank) +
+        " &mdash; charted since " + BB.esc(since) + "</p>";
+    }
+    if (device.movement === "down" && device.previous_rank) {
+      return '<p class="hot-move">Down from #' + BB.esc(device.previous_rank) +
+        " &mdash; charted since " + BB.esc(since) + "</p>";
+    }
+    if (device.movement === "same" && device.previous_rank) {
+      return '<p class="hot-move">No change from #' + BB.esc(device.previous_rank) +
+        " &mdash; charted since " + BB.esc(since) + "</p>";
+    }
+    if (device.movement === "new") {
+      return '<p class="hot-move">New entry &mdash; charted since ' +
+        BB.esc(since) + "</p>";
+    }
+    return '<p class="hot-move">Baseline entry &mdash; charted since ' +
+      BB.esc(since) + ", the first edition with preserved data, so no " +
+      "movement is shown yet.</p>";
+  }
+
   function guideRow(device) {
     var url = verifiedGuideUrl(device);
     if (!url) {
@@ -80,6 +110,7 @@
       '<p class="hot-meta">' + BB.esc(device.manufacturer) + " &middot; " + BB.esc(device.category) +
       " &middot; " + evidencePill(device.evidence) + "</p>" +
       demand +
+      movementRow(device) +
       guideRow(device) +
       '<p class="hot-sources">' + sourceLinks(device.sources) + "</p>" +
       "</div></article>";
@@ -161,6 +192,10 @@
       showMethodology(data);
     },
     function () {
-      grid.innerHTML = '<p class="lede">Could not load rankings.</p>';
+      /* Keep the static cards already in the grid: they are the full
+         chart, so a failed fetch must not erase them. */
+      if (updatedLine) {
+        updatedLine.textContent = "Showing the static chart (live data could not be loaded).";
+      }
     });
 })();

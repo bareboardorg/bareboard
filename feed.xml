@@ -17,7 +17,7 @@
       <title>Exploded View: Pride Jazzy Carbon</title>
       <link>https://bareboard.org/pmd-exploded-jazzy-carbon.html</link>
       <guid>https://bareboard.org/pmd-exploded-jazzy-carbon.html</guid>
-      <description>Pride publishes no parts breakdown for the folding Jazzy Carbon openly. This page reproduces every labeled diagram from the owner’s manual Pride hosts, prints the manual’s and Pride’s US specification tables side by side, and names where they disagree.</description>
+      <description>Pride publishes no parts breakdown for the folding Jazzy Carbon openly. This page reproduces every labeled diagram from the owner's manual Pride hosts, prints the manual's and Pride's US specification tables side by side, and names where they disagree.</description>
       <pubDate>Fri, 04 Dec 2026 00:00:00 +0000</pubDate>
     </item>
     <item>
@@ -175,24 +175,31 @@
       <pubDate>Wed, 11 Nov 2026 00:00:00 +0000</pubDate>
     </item>
     <item>
-      <title>W³ — The Amassed Bench</title>
+      <title>The BareBoard Top 100</title>
+      <link>https://bareboard.org/hot-100.html</link>
+      <guid>https://bareboard.org/hot-100.html</guid>
+      <description>The BareBoard Top 100: the 100 most-used consumer electronic devices still in use today, ranked by user demand: what needs the most help to let people fix their devices first. Every entry sourced, with a repair guide. Methodology v4.0.</description>
+      <pubDate>Thu, 15 Oct 2026 00:00:00 +0000</pubDate>
+    </item>
+    <item>
+      <title>W³ — Who Watches the Watchmen</title>
       <link>https://bareboard.org/watchmen.html</link>
       <guid>https://bareboard.org/watchmen.html</guid>
-      <description>28 bench tools examined the W³ way — pictures, FCC IDs, datasheets, litigation checks, and a basic DIY audit for each.</description>
+      <description>W³ — Who Watches the Watchmen. BareBoard examines its own tools: what is inside the logic analyzers, debug probes, and programmers we trust, and can it be verified?</description>
       <pubDate>Wed, 14 Oct 2026 00:00:00 +0000</pubDate>
     </item>
     <item>
       <title>Chip Database</title>
       <link>https://bareboard.org/chips.html</link>
       <guid>https://bareboard.org/chips.html</guid>
-      <description>95 chips mapped across 47 devices — every chip traced to the device it ships in, sourced from public teardowns with evidence labels.</description>
+      <description>Every chip mapped to the device it ships in, sourced from public teardowns.</description>
       <pubDate>Wed, 07 Oct 2026 00:00:00 +0000</pubDate>
     </item>
     <item>
       <title>Planned Obsolescence Archive</title>
       <link>https://bareboard.org/obsolescence.html</link>
       <guid>https://bareboard.org/obsolescence.html</guid>
-      <description>7 documented cases of updates and policies bricking or degrading owned hardware, each with evidence URLs and outcomes.</description>
+      <description>Documented cases of updates and policies bricking or degrading owned hardware.</description>
       <pubDate>Wed, 07 Oct 2026 00:00:00 +0000</pubDate>
     </item>
   </channel>

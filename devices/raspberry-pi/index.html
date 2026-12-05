@@ -8,7 +8,7 @@
   <meta name="tdm-reservation" content="1">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Raspberry Pi Family — BareBoard — Free Hardware Education</title>
-<meta name="description" content="Raspberry Pi models, Broadcom SoCs, and the supply chain controversies.">
+<meta name="description" content="Raspberry Pi models, Broadcom SoCs, closed boot firmware, the shortage allocation, the price rises, the firmware RAM lock, and the full record.">
 <meta name="theme-color" content="#fbfbfc">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="BareBoard">
@@ -29,7 +29,7 @@
   "@context": "https://schema.org",
   "@type": "WebPage",
   "name": "Raspberry Pi Family",
-  "description": "Raspberry Pi models, Broadcom SoCs, and the supply chain controversies."
+  "description": "Raspberry Pi models, Broadcom SoCs, closed boot firmware, the shortage allocation, the price rises, the firmware RAM lock, and the full record."
 }
 </script>
 <link rel="stylesheet" href="/i18n.css">
@@ -226,6 +226,36 @@
   </section>
 
   <section>
+    <h2 id="exploded">Exploded view &mdash; the assemblies in build order</h2>
+    <p>A Raspberry Pi is one board, not a stack of modules &mdash; but it still comes apart in a definite order, and goes back together in the reverse one. The order below follows the Raspberry Pi 5; earlier boards differ in the details noted.</p>
+    <ol>
+      <li><strong>Case and active cooler.</strong> The official case splits into base, board tray, and lid with an integrated fan. The standalone Active Cooler &mdash; a blower and heatsink on a sprung bracket &mdash; clips over the SoC and plugs into the board&rsquo;s dedicated fan connector. On the Pi 5, sustained full load without one ends in thermal throttling; the cooler is an expectation, not an accessory, at full tilt.</li>
+      <li><strong>The main board.</strong> One PCB carries everything. Nothing on it is socketed except the cards and cables that plug into it.</li>
+      <li><strong>BCM2712 SoC.</strong> The Broadcom application processor (quad-core Arm Cortex-A76 at 2.4 GHz on the Pi 5) is soldered down. It has no socket and no upgrade path.</li>
+      <li><strong>LPDDR4X RAM.</strong> Soldered beside the SoC &mdash; 1, 2, 4, 8, or 16 GB depending on the variant bought. The size is chosen at the factory, forever: the chips are BGA-soldered, and since late 2024 the firmware itself refuses a different size (see Controversies &amp; Legal).</li>
+      <li><strong>RP1 I/O controller.</strong> New on the Pi 5: Raspberry Pi&rsquo;s own southbridge chip handles USB, Ethernet, MIPI, and GPIO, connected to the SoC over PCI Express. It is the first mainline Pi silicon designed in-house, and it has a public datasheet &mdash; see Key Chips.</li>
+      <li><strong>Power.</strong> USB-C in, through a power-management chip that negotiates 5 V at up to 5 A on the Pi 5. The board also carries a power button &mdash; a first for the full-size Pi &mdash; and a real-time-clock battery connector.</li>
+      <li><strong>Wireless.</strong> A shielded radio module (Wi-Fi and Bluetooth) with its antenna built into the board&rsquo;s edge. On the Pi 5 the antenna sits in a milled keep-out at the board corner.</li>
+      <li><strong>Ports.</strong> Two USB 3 and two USB 2 ports, Gigabit Ethernet (with a Power-over-Ethernet header), two micro-HDMI outputs, a microSD slot, and the 40-pin GPIO header &mdash; all soldered.</li>
+      <li><strong>Connectors that changed.</strong> The Pi 5 replaced the old 15-way camera/display flex connectors with two smaller 22-way MIPI connectors (the same style as the Compute Module I/O board), so Pi 4-era camera cables need an adapter cable. A new 4-lane-capable PCIe FPC connector exposes a single PCIe 2.0 lane (3.0 speeds are possible but not certified) for HATs and NVMe adapters.</li>
+      <li><strong>Boot media.</strong> microSD by default; USB and network boot are firmware options, and the Pi 5 can boot from an NVMe SSD through the PCIe connector.</li>
+    </ol>
+    <p><em>Generational notes: Pi 1&ndash;3 boot entirely from the SD card and have no onboard bootloader flash. The Pi 4 moved the second-stage bootloader into a socketed-class SPI EEPROM chip on the board, updatable from the OS. The Pi 5 keeps the EEPROM design and adds the RP1, the power button, the RTC connector, and the PCIe connector.</em></p>
+  </section>
+
+  <section>
+    <h2 id="diagnosis">Diagnosis &amp; faults</h2>
+    <ul>
+      <li><strong>ACT LED blink codes.</strong> The green activity LED is the board&rsquo;s own fault display: on the Pi 4 and 5, a pattern of long and short flashes at power-on reports the failure class (for example, SDRAM failure, or a start file that is missing or invalid). Count the flashes before reaching for parts &mdash; the pattern is documented in Raspberry Pi&rsquo;s bootloader documentation.</li>
+      <li><strong>No boot, solid red LED.</strong> Power is present but the firmware got nowhere: wrong or corrupt boot media is first on the list, then a damaged EEPROM image on Pi 4/5 (recoverable with the official EEPROM recovery image on a spare card).</li>
+      <li><strong>Undervoltage.</strong> The lightning-bolt warning (older OS) or a logged &ldquo;under-voltage detected&rdquo; means the 5 V rail sagged &mdash; a charger-grade supply or a thin cable. On the Pi 5, a supply that cannot offer 5 A caps USB peripheral current and warns at boot; the official supply is 27 W for a reason.</li>
+      <li><strong>Dead microSD.</strong> The most common Pi failure of all: the card wears out from logging and swap. A board that corrupts cards repeatedly is usually being fed bad power; a card that simply died is a consumable, not a board fault.</li>
+      <li><strong>Thermal throttling.</strong> Sustained load without airflow folds clock speeds back (the SoC defends itself at 85 &deg;C). A &ldquo;slow Pi&rdquo; that benchmarks fine for the first minute is a hot Pi.</li>
+      <li><strong>RAM faults.</strong> Because the RAM is soldered and, since late 2024, firmware-matched to the board, a failed RAM chip is effectively the end of the board for almost everyone &mdash; see Repair reality.</li>
+    </ul>
+  </section>
+
+  <section>
     <h2 id="we-reveal">What we reveal</h2>
     <p>The FCC tells you what a device emits. We tell you what&rsquo;s inside and how it works.</p>
     <ul>
@@ -249,7 +279,7 @@
       <tr><td>Pico / Pico W</td><td>2021/2022</td><td>RP2040 (in-house)</td><td>264 KB</td><td>$4 / $6</td></tr>
       <tr><td>Pico 2 / Pico 2 W</td><td>2024</td><td>RP2350 (in-house)</td><td>520 KB</td><td>$5 / $7</td></tr>
     </table>
-    <p><em>Compute Module variants (CM3, CM4, CM5) target industrial users and share SoCs with their full-size counterparts.</em></p>
+    <p><em>Compute Module variants (CM3, CM4, CM5) target industrial users and share SoCs with their full-size counterparts. Prices above are launch prices. The Pi 5 16 GB variant followed in January 2025 at $120. Several prices no longer hold: a series of memory-driven rises in 2025&ndash;2026 took the 16 GB Pi 5 to $385 by November 2026 &mdash; see Controversies &amp; Legal.</em></p>
   </section>
 
   <section>
@@ -257,9 +287,20 @@
     <ul>
       <li><strong><a href="/datasheets.html#B">Broadcom BCM2835/2837/2711/2712</a></strong> &mdash; the application processors. Broadcom does not publish full public datasheets; documentation comes via Raspberry Pi&rsquo;s own releases.</li>
       <li><strong><a href="https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf">RP2040</a> / <a href="/datasheets.html#hc-R">RP2350</a></strong> &mdash; Raspberry Pi&rsquo;s in-house microcontrollers. Fully documented &mdash; <a href="https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf">RP2040 datasheet (PDF)</a> is a model of open hardware documentation.</li>
+      <li><strong>RP1 (Pi 5 I/O controller)</strong> &mdash; Raspberry Pi&rsquo;s own southbridge silicon, and a genuine openness marker: the RP1 datasheet is published in full on the Raspberry Pi datasheets site, register-level, no NDA.</li>
       <li><strong>Wireless:</strong> Cypress/Infineon CYW43455 (Pi 3B+, 4), CYW43439 (Pi Zero 2W) for Wi-Fi/Bluetooth.</li>
     </ul>
     <p><em>FCC IDs vary by model &mdash; see the list above. Check the label on your board and fccid.io for your specific revision.</em></p>
+  </section>
+
+  <section>
+    <h2 id="repair">Repair reality</h2>
+    <ul>
+      <li><strong>What an owner can actually fix:</strong> the microSD card (a consumable), the power supply and cable (the cause of most &ldquo;dead Pi&rdquo; reports), the case and cooler fans, and anything plugged into the ports and headers. A corrupted Pi 4/5 bootloader EEPROM can be reflashed from a recovery image &mdash; one of the few firmware repairs any vendor makes this routine.</li>
+      <li><strong>What takes a bench:</strong> port and connector replacement (hot-air rework), and component-level diagnosis of the power stages. Raspberry Pi publishes <em>reduced</em> schematics for its boards &mdash; enough to trace power and major signals, not the full design &mdash; and no boardview files.</li>
+      <li><strong>What is closed:</strong> the SoC and RAM are BGA-soldered. A failed SoC ends the board. A failed RAM chip now meets a second wall: since late 2024 the firmware locks each board to the RAM size and memory attributes it shipped with, so even a successful BGA swap to a larger or merely different chip is refused at boot (see Controversies &amp; Legal). The company&rsquo;s stated reason is fraud prevention &mdash; resellers were upgrading low-memory boards and selling them as higher models &mdash; and its engineer&rsquo;s advice to owners who try is on the record: &ldquo;don&rsquo;t waste your time trying &ndash; it won&rsquo;t work.&rdquo;</li>
+      <li><strong>The honest summary:</strong> a Pi is cheap enough that the manufacturer treats the board itself as the spare part. The repair story is excellent at the level of media, power, and software, and nearly nonexistent at the level of the silicon &mdash; and the 2024 firmware lock moved one previously possible bench repair (RAM swaps were a known community practice) from &ldquo;hard&rdquo; to &ldquo;refused.&rdquo;</li>
+    </ul>
   </section>
 
   <section>
@@ -277,6 +318,22 @@
 
     <h3>Commercial prioritization</h3>
     <p>During shortages, Raspberry Pi prioritized industrial/commercial customers (Compute Module) over hobbyist retail, drawing criticism from the maker community that had built the brand. The company argued that commercial contracts kept the lights on during the crisis.</p>
+    <p>That is not the community&rsquo;s paraphrase &mdash; it is the company&rsquo;s own position, stated by Eben Upton in April 2022: individual customers could not be served first because, for commercial customers, &ldquo;people&rsquo;s livelihoods are at stake,&rdquo; and there was enough supply to meet those customers&rsquo; needs. The December 12, 2022 supply update set aside &ldquo;a little over a hundred thousand units&rdquo; for single-unit (hobbyist) sales as a deliberate exception, while commercial and industrial allocation continued to be actively managed through 2023. The same update raised the price of the Pi Zero from $5 to $10 and the Zero W from $10 to $15. Sources: <a href="https://www.tomshardware.com/news/raspberry-pi-adds-100000-units-to-supply-chain-back-to-pre-pandemic-levels-in-2023">Tom&rsquo;s Hardware &mdash; December 2022 supply update</a>, <a href="https://www.theregister.com/on-prem/2022/12/12/raspberry-pi-shortage-is-abating-just-in-time-for-holidays/1118598">The Register &mdash; shortage coverage</a></p>
+
+    <h3>The closed boot: the GPU is king</h3>
+    <p>Every Raspberry Pi boots backwards. The ARM cores everyone programs sit in reset while the Broadcom VideoCore GPU runs first: on Pi 1&ndash;3, a ROM in the SoC loads <em>bootcode.bin</em> from the SD card, which loads <em>start.elf</em> &mdash; a closed-source firmware blob, several megabytes, running a proprietary RTOS on the GPU &mdash; and only that blob initialises the RAM and releases the ARM cores to start Linux. The Pi 4 moved the second stage into an updatable SPI EEPROM (updated by the <em>rpi-eeprom</em> tools); the Pi 5 keeps that design. Updatable is better than fused, but the code itself remains a binary: the firmware license permits redistribution unchanged, for Raspberry Pi devices, and no source is published. A community project, rpi-open-firmware, once replaced <em>bootcode.bin</em> on early boards well enough to wake the ARM core into a minimal Linux &mdash; no video, no power management &mdash; and is on indefinite hold; no equivalent exists for Pi 4 or 5. The result: the most popular &ldquo;open&rdquo; computer in history cannot start without proprietary code that its owner cannot inspect, on a processor the owner does not control. Sources: <a href="https://web.eece.maine.edu/~vweaver/classes/ece471/ece471_lec21.pdf">University of Maine ECE 471 lecture notes &mdash; Pi boot process (PDF)</a>, <a href="https://www.raspberrypi.com/news/a-birthday-present-from-broadcom/">Raspberry Pi &mdash; the blob, in the company&rsquo;s own words</a></p>
+
+    <h3>Broadcom documentation gatekeeping &mdash; and the one real opening</h3>
+    <p>Broadcom sells the Pi&rsquo;s SoCs, and Broadcom&rsquo;s normal rule is documentation under NDA. What the public actually has for the BCM2835 generation is a partial peripherals document &mdash; the registers Raspberry Pi chose to publish &mdash; not a full datasheet; the VideoCore GPU was, for the first two years, documented almost entirely by reverse engineering. The exception is real and belongs on the record: on February 28, 2014, Broadcom released full documentation for the VideoCore IV 3D core and the complete graphics-stack source under a BSD licence. Raspberry Pi&rsquo;s own announcement is candid about the starting point &mdash; using the GPU &ldquo;requires a block of closed-source binary driver code (a &lsquo;blob&rsquo;)&rdquo; &mdash; and about the limits: the source targeted a different chip (the BCM21553 phone SoC), and porting it was left to the community, with a $10,000 bounty for the first blob-free Quake III demo (claimed by Simon Hall in April 2014). The open Mesa VC4/V3D drivers that followed are why the Pi&rsquo;s graphics are usable without the blob today; the boot firmware (above) was never part of the opening. Source: <a href="https://www.raspberrypi.com/news/a-birthday-present-from-broadcom/">Raspberry Pi &mdash; &ldquo;A birthday present from Broadcom&rdquo; (2014)</a></p>
+
+    <h3>The price rises did not stop in 2021</h3>
+    <p>The 2021 increase above was reversed as supply recovered &mdash; and then the pattern returned, larger. In October 2025 Raspberry Pi raised Compute Module prices on memory costs; on December 1, 2025 it extended rises to Pi 4 and Pi 5 boards (Pi 5: 2 GB $50&rarr;$55, 4 GB $60&rarr;$70, 8 GB $80&rarr;$95, 16 GB $120&rarr;$145) and launched a new 1 GB Pi 5 at $45 to hold a lower price point. Through 2026 the rises compounded as LPDDR4 prices climbed on AI datacentre demand: the 16 GB Pi 5 went to $205 in February, $305 in April, and $385 in November 2026 &mdash; more than three times its January 2025 launch price &mdash; while the 2 GB Pi 4 reached $67.50, against the $35 the model name is famous for. The company states each round is temporary and says it looks forward to reversing them when memory costs fall; Micron, a major memory maker, has warned shortages may persist into 2028. Sources: <a href="https://www.raspberrypi.com/news/1gb-raspberry-pi-5-now-available-at-45-and-memory-driven-price-rises/">Raspberry Pi &mdash; December 2025 price announcement</a>, <a href="https://www.theregister.com/personal-tech/2026/10/02/once-a-35-computer-the-2-gb-raspberry-pi-4-now-costs-6750/5300774">The Register &mdash; October 2026 rises</a>, <a href="https://www.theregister.com/personal-tech/2026/11/03/raspberry-pi-hikes-prices-again-barely-a-month-after-the-last-round/5307004">The Register &mdash; November 2026 rises</a></p>
+
+    <h3>The firmware RAM lock (2024&ndash;)</h3>
+    <p>Since late 2024, Raspberry Pi&rsquo;s firmware has locked each board to the RAM size it shipped with &mdash; and, because memory timing and organisation attributes are now programmed per board, even a same-size swap with a different chip is not guaranteed to work. The policy surfaced publicly in 2026, when a Compute Module 5 owner replaced a failed 2 GB package with a known-good 4 GB chip and the board still reported 2 GB; Raspberry Pi engineer Phil Elwell confirmed the lock on the official forum and gave the reason in writing: resellers were buying low-memory boards, fitting cheaper memory, and reselling them as higher-capacity units, leaving Raspberry Pi holding the support cost. &ldquo;We therefore remove the commercial incentive by locking devices to their original RAM size,&rdquo; he wrote &mdash; and, to owners: &ldquo;don&rsquo;t waste your time trying &ndash; it won&rsquo;t work.&rdquo; Reporting at the time noted the change had not been announced in the bootloader release notes when it shipped. Whatever the fraud merits, the effect on owners is exact: a repair technique the community had used for years &mdash; BGA RAM replacement &mdash; was disabled by a silent firmware change, on the most famously hackable computer ever sold. Sources: <a href="https://www.theregister.com/a/5298600">The Register &mdash; the RAM lock</a>, <a href="https://www.notebookcheck.net/Raspberry-Pi-is-intentionally-blocking-RAM-capacity-upgrades.1404979.0.html">Notebookcheck &mdash; firmware blocks RAM upgrades</a></p>
+
+    <h3>Pi 5 friction, stated plainly</h3>
+    <p>The Pi 5 (October 2023) is the strongest Pi and the least forgiving: it expects a 5 V/5 A (27 W) supply and warns or limits USB current on lesser ones; sustained load wants the official active cooler; the analogue audio jack is gone; the camera and display connectors shrank to the 22-way style, so existing camera cables need adapters; and the new PCIe connector speaks through add-on HATs rather than a standard slot. None of this is hidden &mdash; it is all in the product documentation &mdash; but each item is a small toll on the parts drawer the community had accumulated since 2012. Source: <a href="https://datasheets.raspberrypi.com/">Raspberry Pi datasheets &mdash; Pi 5 product brief and documentation</a></p>
   </section>
 
   <section>
@@ -289,6 +346,11 @@
       <tr><td>2021</td><td><strong>The first price increase in Raspberry Pi history.</strong> On October 20, 2021, Raspberry Pi moved the 2GB Pi 4 from $35 back to $45 and reintroduced the 1GB model at $35, citing shortage-driven cost increases, and stressed the change was temporary. (Details in Controversies &amp; Legal above.)</td><td><a href="https://www.raspberrypi.com/news/supply-chain-shortages-and-our-first-ever-price-increase/">Raspberry Pi &mdash; supply chain announcement</a></td></tr>
       <tr><td>2021&ndash;2023</td><td><strong>Shortages, caps, and commercial prioritisation.</strong> Raspberry Pi made about 7 million units in 2021 &mdash; flat against 2020 despite much higher demand &mdash; and its own allocation guidance prioritised Compute Module and industrial lines while hobbyist boards stayed scarce and reseller prices spiked. Supply recovered through 2023. (Details in Controversies &amp; Legal above.)</td><td><a href="https://www.raspberrypi.com/news/supply-chain-shortages-and-our-first-ever-price-increase/">Raspberry Pi &mdash; supply chain announcement</a></td></tr>
       <tr><td>2024</td><td><strong>Raspberry Pi goes public.</strong> Raspberry Pi Holdings plc listed on the London Stock Exchange on June 11, 2024, priced at &pound;2.80 per share &mdash; a market capitalisation of about &pound;541.6 million (about $690 million) and an offer size of &pound;166 million. Shares surged to about &pound;3.90 in early conditional trading; the Raspberry Pi Foundation remained the majority shareholder.</td><td><a href="https://www.theregister.com/on-prem/2024/06/11/raspberry-pi-stock-surges-after-london-ipo/906760?td=readmore">The Register &mdash; IPO pricing and debut</a></td></tr>
+      <tr><td>2014</td><td><strong>Broadcom opens the graphics core &mdash; partially.</strong> On the Pi&rsquo;s second birthday, Broadcom published full VideoCore IV 3D documentation and the graphics-stack source (BSD) &mdash; for the BCM21553 phone chip, with the port to the Pi left to the community and a $10,000 Quake III bounty on it. The boot firmware blob was not part of the release and never has been. (Details in Controversies &amp; Legal above.)</td><td><a href="https://www.raspberrypi.com/news/a-birthday-present-from-broadcom/">Raspberry Pi &mdash; Broadcom announcement</a></td></tr>
+      <tr><td>2019</td><td><strong>The bootloader moves into EEPROM.</strong> The Pi 4 put the second-stage bootloader in an on-board SPI EEPROM, updatable from the running OS &mdash; the first Pi whose boot code could be patched, recovered, and rolled back by its owner. The code remained closed-source; what changed was that it could be maintained.</td><td><a href="https://web.eece.maine.edu/~vweaver/classes/ece471/ece471_lec21.pdf">University of Maine ECE 471 &mdash; Pi boot process (PDF)</a></td></tr>
+      <tr><td>2023</td><td><strong>Pi 5: in-house I/O silicon, new tolls.</strong> The Pi 5 (October 2023) added the RP1 southbridge &mdash; Raspberry Pi&rsquo;s own chip, with a full public datasheet &mdash; a power button, an RTC battery connector, and a PCIe FPC port, while dropping the audio jack, shrinking the camera/display connectors (existing cables need adapters), and expecting a 27 W supply and active cooling at full load. (Details in Controversies &amp; Legal above.)</td><td><a href="https://datasheets.raspberrypi.com/">Raspberry Pi datasheets</a></td></tr>
+      <tr><td>2024&ndash;2026</td><td><strong>Firmware locks boards to their factory RAM size.</strong> A change shipped in bootloader firmware from late 2024 &mdash; not announced in its release notes &mdash; makes boards refuse RAM configurations other than the one they shipped with, ending community BGA RAM upgrades and complicating even like-for-like RAM repair. Raspberry Pi confirmed the policy publicly in 2026, citing reseller fraud. (Details in Controversies &amp; Legal above.)</td><td><a href="https://www.theregister.com/a/5298600">The Register &mdash; the RAM lock</a></td></tr>
+      <tr><td>2025&ndash;2026</td><td><strong>The memory price rises.</strong> Compute Module rises in October 2025, Pi 4/5 rises on December 1, 2025, then repeated rounds through 2026 as LPDDR4 prices surged on AI demand: the 16 GB Pi 5 reached $385 in November 2026, 3.2&times; its launch price, and the 2 GB Pi 4 reached $67.50. The company calls the rises temporary and says it intends to reverse them. (Details in Controversies &amp; Legal above.)</td><td><a href="https://www.raspberrypi.com/news/1gb-raspberry-pi-5-now-available-at-45-and-memory-driven-price-rises/">Raspberry Pi &mdash; December 2025 announcement</a></td></tr>
     </table>
   </section>
 
@@ -300,6 +362,16 @@
       <li><strong>Students named the space Pis.</strong> The two Astro Pi Mark II computers on the ISS were named Nikola Tesla and Marie Sk&#322;odowska-Curie by Mission Zero participants in 2022. Source: <a href="https://astro-pi.org/about/">Astro Pi &mdash; about the computers</a>.</li>
       <li><strong>Over 77 million Raspberry Pis have now been sold.</strong> Raspberry Pi Holdings&rsquo; H1 2026 interim results (September 2026) state cumulative sales of over 77 million units to date; the October 29, 2026 PDMR filing states the same figure. (A November 2, 2026 TVR filing still carries the older 73-million boilerplate figure.) Source: <a href="https://polaris.brighterir.com/public/raspberry_pi/news/rns/story/rm9l48x">Raspberry Pi Holdings plc &mdash; H1 2026 interim results (RNS)</a>.</li>
       <li><strong>It is the third best-selling general-purpose computer platform in history.</strong> Behind only the PC and the Mac &mdash; a ranking reached before the 2024 IPO, on the strength of 60 million-plus units. Source: <a href="https://colossus.com/article/raspberry-pi-eben-upton/">Colossus &mdash; A Foundation Model in Your Pocket</a>.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2 id="documents">Documents &amp; deep dive</h2>
+    <ul>
+      <li><a href="https://datasheets.raspberrypi.com/">Raspberry Pi datasheets index</a> &mdash; product briefs, the RP2040 and RP2350 datasheets, the RP1 datasheet, and the published (reduced) board schematics. The microcontroller documentation is the openness high-water mark; the SoC documentation is where the gate stands.</li>
+      <li><a href="https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf">RP2040 datasheet (PDF)</a> &mdash; the full, public, register-level manual for the in-house chip.</li>
+      <li><a href="/datasheets.html">BareBoard datasheet index</a> &mdash; RP2040, RP2350, and Broadcom references as collected here.</li>
+      <li><a href="/library.html">The BareBoard Library</a> &mdash; preserved copies of the manuals and filings behind this page.</li>
     </ul>
   </section>
 
@@ -318,7 +390,7 @@
 <footer>
     <div class="epigraph" aria-hidden="true"><div class="epigraph-inner"><p class="epigraph-text"></p><p class="epigraph-by"></p></div></div>
     <a href="/tarpit/" class="hp-link" aria-hidden="true" tabindex="-1">device index</a>
-    <p>BareBoard &mdash; a free educational resource. Text and findings published under open terms; nothing here is for sale.</p>
+    <p><strong class="bb-dict-name">BareBoard</strong> /ˈbɛərˌbɔːrd/ (BAIR-bord) <em>noun</em> &mdash; free repair knowledge for everything with firmware. Text and findings published under open terms; nothing here is for sale.</p>
         <nav>
       <a href="/">Home</a> &middot; <a href="/about.html">About</a> &middot; <a href="/colophon.html">Colophon</a>
     </nav>

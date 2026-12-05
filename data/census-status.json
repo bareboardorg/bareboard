@@ -1,0 +1,3592 @@
+{
+ "ladder": [
+  "Submitted",
+  "Researching",
+  "Confirmed",
+  "Stalled"
+ ],
+ "total": 325,
+ "counts": {
+  "Submitted": 0,
+  "Researching": 44,
+  "Confirmed": 12,
+  "Stalled": 269
+ },
+ "models": [
+  {
+   "model": "Adventure A10",
+   "maker": "Alber",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "e-fix E35/E36",
+   "maker": "Alber",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "e-motion",
+   "maker": "Alber",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "SMOOV one O10",
+   "maker": "Alber",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "twion",
+   "maker": "Alber",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "Alltrack M3",
+   "maker": "Amylior",
+   "status": "Researching",
+   "stalled_reason": null,
+   "evidence": {
+    "exploded_page": "pmd-exploded-alltrack-m3.html",
+    "manual": false,
+    "doc_links": 2
+   }
+  },
+  {
+   "model": "Alltrack M3-HD",
+   "maker": "Amylior",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "Alltrack P3",
+   "maker": "Amylior",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "Alltrack R3 Hybrid",
+   "maker": "Amylior",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "Alltrack R3-HD Hybrid",
+   "maker": "Amylior",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "SANGO Advanced",
+   "maker": "Dietz Power",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "SANGO Slimline",
+   "maker": "Dietz Power",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "SANGO XXL",
+   "maker": "Dietz Power",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "Cirrus Plus EC",
+   "maker": "Drive Medical",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "Cirrus Plus EC (CPN16/18/20FBA)",
+   "maker": "Drive Medical",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "Cirrus Plus HD",
+   "maker": "Drive Medical",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "Cirrus Plus HD (CPN22FBA)",
+   "maker": "Drive Medical",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "Cirrus Plus LT",
+   "maker": "Drive Medical",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "Cobalt",
+   "maker": "Drive Medical",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "Cobalt X23",
+   "maker": "Drive Medical",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "Geo",
+   "maker": "Drive Medical",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "Image EC",
+   "maker": "Drive Medical",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "Image GT",
+   "maker": "Drive Medical",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "Intrepid",
+   "maker": "Drive Medical",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "Sunfire General",
+   "maker": "Drive Medical",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "Sunfire Plus EC",
+   "maker": "Drive Medical",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "Sunfire Plus GT",
+   "maker": "Drive Medical",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "Titan AXS",
+   "maker": "Drive Medical",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "Titan LTE",
+   "maker": "Drive Medical",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "Titan X23",
+   "maker": "Drive Medical",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "Trident HD",
+   "maker": "Drive Medical",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "Metro Power",
+   "maker": "Everest & Jennings",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "Navigator",
+   "maker": "Everest & Jennings",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "Power Drive Wheelchair",
+   "maker": "Everest & Jennings",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "Alante",
+   "maker": "Golden Technologies",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "Alante Sport GP205",
+   "maker": "Golden Technologies",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "Compass HD GP620",
+   "maker": "Golden Technologies",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "Compass Sport GP605",
+   "maker": "Golden Technologies",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "Compass TRO GP615",
+   "maker": "Golden Technologies",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "Golden Spyder GS-300",
+   "maker": "Golden Technologies",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "LiteRider Envy GP162",
+   "maker": "Golden Technologies",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "HP6 Allure",
+   "maker": "Heartway",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "HP7 Sahara",
+   "maker": "Heartway",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "Rumba S HP4",
+   "maker": "Heartway",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "Rumba SR P4R",
+   "maker": "Heartway",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "E100",
+   "maker": "Hoveround",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "LX-5",
+   "maker": "Hoveround",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "MPV",
+   "maker": "Hoveround",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "MPV5",
+   "maker": "Hoveround",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "Teknique",
+   "maker": "Hoveround",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "Teknique FWD mk4",
+   "maker": "Hoveround",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "Teknique HD6 MKII",
+   "maker": "Hoveround",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "Teknique XHD",
+   "maker": "Hoveround",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "3G Storm Series Torque SP",
+   "maker": "Invacare",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "Action Storm",
+   "maker": "Invacare",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "Action Storm Ranger Ii, Action Storm Power 9000",
+   "maker": "Invacare",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "Action Tiger",
+   "maker": "Invacare",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "Arrow Front Wheel Drive Power Wheelchair",
+   "maker": "Invacare",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "At'm",
+   "maker": "Invacare",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "AVIVA FX",
+   "maker": "Invacare",
+   "status": "Researching",
+   "stalled_reason": null,
+   "evidence": {
+    "exploded_page": "pmd-exploded-aviva-fx.html",
+    "manual": true,
+    "doc_links": 1
+   }
+  },
+  {
+   "model": "AVIVA RX",
+   "maker": "Invacare",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "AVIVA STORM RX",
+   "maker": "Invacare",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "FDX",
+   "maker": "Invacare",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "Nutron R51",
+   "maker": "Invacare",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "Power 9000",
+   "maker": "Invacare",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "Power Tiger",
+   "maker": "Invacare",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "Pronto 31",
+   "maker": "Invacare",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "Pronto Air",
+   "maker": "Invacare",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "Pronto M41",
+   "maker": "Invacare",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "Pronto M51",
+   "maker": "Invacare",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "Pronto M51 / M51-R / M51-CG",
+   "maker": "Invacare",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "Pronto M61",
+   "maker": "Invacare",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "Pronto M71",
+   "maker": "Invacare",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "Pronto M91",
+   "maker": "Invacare",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "Pronto M91 / M91-R / M91-TS",
+   "maker": "Invacare",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "Pronto M94",
+   "maker": "Invacare",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "Ranger II MWD",
+   "maker": "Invacare",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "Storm RX",
+   "maker": "Invacare",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "Storm Series Arrow",
+   "maker": "Invacare",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "Storm Series Ranger X",
+   "maker": "Invacare",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "Storm Series Torque 3",
+   "maker": "Invacare",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "Storm Series Torque SE",
+   "maker": "Invacare",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "Storm Series Torque SP",
+   "maker": "Invacare",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "TDX 3",
+   "maker": "Invacare",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "TDX 4",
+   "maker": "Invacare",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "TDX 5",
+   "maker": "Invacare",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "TDX SC",
+   "maker": "Invacare",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "TDX SI",
+   "maker": "Invacare",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "TDX SP",
+   "maker": "Invacare",
+   "status": "Confirmed",
+   "stalled_reason": null,
+   "evidence": {
+    "exploded_page": "pmd-exploded-tdx-sp.html",
+    "manual": true,
+    "doc_links": 2
+   }
+  },
+  {
+   "model": "TDX SP / TDX SR / TDX SI Power Wheelchair",
+   "maker": "Invacare",
+   "status": "Researching",
+   "stalled_reason": null,
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "TDX SP2",
+   "maker": "Invacare",
+   "status": "Confirmed",
+   "stalled_reason": null,
+   "evidence": {
+    "exploded_page": "pmd-exploded-tdx-sp2.html",
+    "manual": true,
+    "doc_links": 2
+   }
+  },
+  {
+   "model": "TDX SP2 HD",
+   "maker": "Invacare",
+   "status": "Researching",
+   "stalled_reason": null,
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "TDX SR",
+   "maker": "Invacare",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "Xterra GT",
+   "maker": "Invacare",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "KP-25",
+   "maker": "Karma",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "KP-40",
+   "maker": "Karma",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "XO-202",
+   "maker": "Karman Healthcare",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "XO-505",
+   "maker": "Karman Healthcare",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "Smart Chair PL001",
+   "maker": "KD Healthcare",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "C3",
+   "maker": "Levo",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "Combi",
+   "maker": "Levo",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "LCEV",
+   "maker": "Levo",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "Atlantis P710",
+   "maker": "Merits",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "AXCEL",
+   "maker": "Merits",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "Dualer P312",
+   "maker": "Merits",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "EZ-GO P321",
+   "maker": "Merits",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "Gemini P301",
+   "maker": "Merits",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "Junior P320",
+   "maker": "Merits",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "MP-3",
+   "maker": "Merits",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "MP3CF",
+   "maker": "Merits",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "MP3HD Big Boy",
+   "maker": "Merits",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "MP3U",
+   "maker": "Merits",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "P335",
+   "maker": "Merits",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "Regal P310",
+   "maker": "Merits",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "Renegade",
+   "maker": "Merits",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "Travel-Ease P101",
+   "maker": "Merits",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "Ultra 3A P325",
+   "maker": "Merits",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "Vector HD P323",
+   "maker": "Merits",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "Velocity",
+   "maker": "Merits",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "Vision CF P322",
+   "maker": "Merits",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "Vision CF P322A",
+   "maker": "Merits",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "Vision Sport P326",
+   "maker": "Merits",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "Vision Super P327",
+   "maker": "Merits",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "Vision Ultra",
+   "maker": "Merits",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "Vision Ultra P325",
+   "maker": "Merits",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "Merits Wheelchair",
+   "maker": "Merits Health Products",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "Modification To Mp-3 Power Base Chair",
+   "maker": "Merits Health Products",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "Merits Model R Series Positioning System For Powered Wheelchair",
+   "maker": "Merits Health Products Co., Ltd.",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "ROVI X3",
+   "maker": "Motion Composites",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "B400",
+   "maker": "Ottobock",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "B600",
+   "maker": "Ottobock",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "C1000 DS",
+   "maker": "Ottobock",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "Juvo B4",
+   "maker": "Ottobock",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "Juvo B5",
+   "maker": "Ottobock",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "Juvo B6",
+   "maker": "Ottobock",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "C200",
+   "maker": "Permobil",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "C300",
+   "maker": "Permobil",
+   "status": "Confirmed",
+   "stalled_reason": null,
+   "evidence": {
+    "exploded_page": "pmd-exploded-c300.html",
+    "manual": true,
+    "doc_links": 1
+   }
+  },
+  {
+   "model": "C350",
+   "maker": "Permobil",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "C400",
+   "maker": "Permobil",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "C500",
+   "maker": "Permobil",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "C500 VS",
+   "maker": "Permobil",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "Chairman",
+   "maker": "Permobil",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "Chairman 2K",
+   "maker": "Permobil",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "Electro",
+   "maker": "Permobil",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "Explorer Magellan",
+   "maker": "Permobil",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "Explorer Mini",
+   "maker": "Permobil",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "F3 Corpus",
+   "maker": "Permobil",
+   "status": "Researching",
+   "stalled_reason": null,
+   "evidence": {
+    "exploded_page": "pmd-exploded-f3-corpus.html",
+    "manual": true,
+    "doc_links": 1
+   }
+  },
+  {
+   "model": "F5 Corpus",
+   "maker": "Permobil",
+   "status": "Researching",
+   "stalled_reason": null,
+   "evidence": {
+    "exploded_page": "pmd-exploded-f5-corpus.html",
+    "manual": true,
+    "doc_links": 1
+   }
+  },
+  {
+   "model": "F5 Corpus VS",
+   "maker": "Permobil",
+   "status": "Researching",
+   "stalled_reason": null,
+   "evidence": {
+    "exploded_page": "pmd-exploded-f5-corpus.html",
+    "manual": true,
+    "doc_links": 1
+   }
+  },
+  {
+   "model": "K300 PS Jr.",
+   "maker": "Permobil",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "K300 PS Jr. (C300)",
+   "maker": "Permobil",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "K450 MX",
+   "maker": "Permobil",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "Koala",
+   "maker": "Permobil",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "M Corpus VS",
+   "maker": "Permobil",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "M1",
+   "maker": "Permobil",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "M3 Corpus",
+   "maker": "Permobil",
+   "status": "Researching",
+   "stalled_reason": null,
+   "evidence": {
+    "exploded_page": "pmd-exploded-m3-corpus.html",
+    "manual": true,
+    "doc_links": 1
+   }
+  },
+  {
+   "model": "M300",
+   "maker": "Permobil",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "M300 Corpus HD",
+   "maker": "Permobil",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "M300 PS Jr.",
+   "maker": "Permobil",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "M400",
+   "maker": "Permobil",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "M5 Corpus",
+   "maker": "Permobil",
+   "status": "Researching",
+   "stalled_reason": null,
+   "evidence": {
+    "exploded_page": "pmd-exploded-m5-corpus.html",
+    "manual": true,
+    "doc_links": 1
+   }
+  },
+  {
+   "model": "Permobil 1280",
+   "maker": "Permobil",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "Street",
+   "maker": "Permobil",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "Street Corpus",
+   "maker": "Permobil",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "Trax",
+   "maker": "Permobil",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "Permobil F3 FWD Powered Wheelchair",
+   "maker": "Permobil AB",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "Go Chair",
+   "maker": "Pride Mobility",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "Go Chair MED",
+   "maker": "Pride Mobility",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "Jazzy",
+   "maker": "Pride Mobility",
+   "status": "Researching",
+   "stalled_reason": null,
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "Jazzy 100",
+   "maker": "Pride Mobility",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "Jazzy 1100",
+   "maker": "Pride Mobility",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "Jazzy 1101",
+   "maker": "Pride Mobility",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "Jazzy 1103",
+   "maker": "Pride Mobility",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "Jazzy 1103 Ultra",
+   "maker": "Pride Mobility",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "Jazzy 1104",
+   "maker": "Pride Mobility",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "Jazzy 1107",
+   "maker": "Pride Mobility",
+   "status": "Researching",
+   "stalled_reason": null,
+   "evidence": {
+    "exploded_page": "pmd-exploded-jazzy-1107.html",
+    "manual": true,
+    "doc_links": 2
+   }
+  },
+  {
+   "model": "Jazzy 1113",
+   "maker": "Pride Mobility",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "Jazzy 1120-2000",
+   "maker": "Pride Mobility",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "Jazzy 1121",
+   "maker": "Pride Mobility",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "Jazzy 1122",
+   "maker": "Pride Mobility",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "Jazzy 1143",
+   "maker": "Pride Mobility",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "Jazzy 1143 Ultra",
+   "maker": "Pride Mobility",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "Jazzy 1170 XL",
+   "maker": "Pride Mobility",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "Jazzy 1170 XL Plus",
+   "maker": "Pride Mobility",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "Jazzy 1420",
+   "maker": "Pride Mobility",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "Jazzy 1450",
+   "maker": "Pride Mobility",
+   "status": "Confirmed",
+   "stalled_reason": null,
+   "evidence": {
+    "exploded_page": "pmd-exploded-jazzy-1450.html",
+    "manual": true,
+    "doc_links": 4
+   }
+  },
+  {
+   "model": "Jazzy 1650",
+   "maker": "Pride Mobility",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "Jazzy 200",
+   "maker": "Pride Mobility",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "Jazzy 300",
+   "maker": "Pride Mobility",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "Jazzy 400",
+   "maker": "Pride Mobility",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "Jazzy 600",
+   "maker": "Pride Mobility",
+   "status": "Researching",
+   "stalled_reason": null,
+   "evidence": {
+    "exploded_page": "pmd-exploded-jazzy-600.html",
+    "manual": true,
+    "doc_links": 2
+   }
+  },
+  {
+   "model": "Jazzy 600 ES",
+   "maker": "Pride Mobility",
+   "status": "Researching",
+   "stalled_reason": null,
+   "evidence": {
+    "exploded_page": "pmd-exploded-jazzy-600-es.html",
+    "manual": true,
+    "doc_links": 2
+   }
+  },
+  {
+   "model": "Jazzy 600 XL",
+   "maker": "Pride Mobility",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "Jazzy 610",
+   "maker": "Pride Mobility",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "Jazzy 614",
+   "maker": "Pride Mobility",
+   "status": "Researching",
+   "stalled_reason": null,
+   "evidence": {
+    "exploded_page": "pmd-exploded-jazzy-614-hd.html",
+    "manual": true,
+    "doc_links": 1
+   }
+  },
+  {
+   "model": "Jazzy 614 HD",
+   "maker": "Pride Mobility",
+   "status": "Researching",
+   "stalled_reason": null,
+   "evidence": {
+    "exploded_page": "pmd-exploded-jazzy-614-hd.html",
+    "manual": false,
+    "doc_links": 1
+   }
+  },
+  {
+   "model": "Jazzy 623",
+   "maker": "Pride Mobility",
+   "status": "Confirmed",
+   "stalled_reason": null,
+   "evidence": {
+    "exploded_page": "pmd-exploded-jazzy-623.html",
+    "manual": true,
+    "doc_links": 1
+   }
+  },
+  {
+   "model": "Jazzy Air",
+   "maker": "Pride Mobility",
+   "status": "Researching",
+   "stalled_reason": null,
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "Jazzy Air 2",
+   "maker": "Pride Mobility",
+   "status": "Confirmed",
+   "stalled_reason": null,
+   "evidence": {
+    "exploded_page": "pmd-exploded-jazzy-air-2.html",
+    "manual": true,
+    "doc_links": 2
+   }
+  },
+  {
+   "model": "Jazzy Air MED",
+   "maker": "Pride Mobility",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "Jazzy Carbon",
+   "maker": "Pride Mobility",
+   "status": "Researching",
+   "stalled_reason": null,
+   "evidence": {
+    "exploded_page": "pmd-exploded-jazzy-carbon.html",
+    "manual": true,
+    "doc_links": 1
+   }
+  },
+  {
+   "model": "Jazzy Carbon 27",
+   "maker": "Pride Mobility",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "Jazzy Carbon 27X",
+   "maker": "Pride Mobility",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "Jazzy Carbon HD",
+   "maker": "Pride Mobility",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "Jazzy Elite 14",
+   "maker": "Pride Mobility",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "Jazzy Elite 6",
+   "maker": "Pride Mobility",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "Jazzy Elite ES",
+   "maker": "Pride Mobility",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "Jazzy Elite HD",
+   "maker": "Pride Mobility",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "Jazzy EVO 613",
+   "maker": "Pride Mobility",
+   "status": "Researching",
+   "stalled_reason": null,
+   "evidence": {
+    "exploded_page": "pmd-exploded-jazzy-evo-613.html",
+    "manual": true,
+    "doc_links": 3
+   }
+  },
+  {
+   "model": "Jazzy EVO 613 / EVO 613 Li",
+   "maker": "Pride Mobility",
+   "status": "Researching",
+   "stalled_reason": null,
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "Jazzy EVO 614",
+   "maker": "Pride Mobility",
+   "status": "Confirmed",
+   "stalled_reason": null,
+   "evidence": {
+    "exploded_page": "pmd-exploded-jazzy-evo-614.html",
+    "manual": true,
+    "doc_links": 4
+   }
+  },
+  {
+   "model": "Jazzy EVO 614HD",
+   "maker": "Pride Mobility",
+   "status": "Researching",
+   "stalled_reason": null,
+   "evidence": {
+    "exploded_page": "pmd-exploded-jazzy-evo-614.html",
+    "manual": false,
+    "doc_links": 1
+   }
+  },
+  {
+   "model": "Jazzy Frontie",
+   "maker": "Pride Mobility",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "Jazzy Passport",
+   "maker": "Pride Mobility",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "Jazzy Select",
+   "maker": "Pride Mobility",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "Jazzy Select 6",
+   "maker": "Pride Mobility",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "Jazzy Select Elite",
+   "maker": "Pride Mobility",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "Jazzy Ultra Light",
+   "maker": "Pride Mobility",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "Jet 1",
+   "maker": "Pride Mobility",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "Jet 10",
+   "maker": "Pride Mobility",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "Jet 10 Ultra",
+   "maker": "Pride Mobility",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "Jet 12",
+   "maker": "Pride Mobility",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "Jet 2",
+   "maker": "Pride Mobility",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "Jet 2 HD",
+   "maker": "Pride Mobility",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "Jet 3",
+   "maker": "Pride Mobility",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "Jet 3 Ultra",
+   "maker": "Pride Mobility",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "Jet 7",
+   "maker": "Pride Mobility",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "Synergy Ultimate",
+   "maker": "Pride Mobility",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "Z-Chair",
+   "maker": "Pride Mobility",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "4Front",
+   "maker": "Quantum Rehab",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "4Front 2",
+   "maker": "Quantum Rehab",
+   "status": "Confirmed",
+   "stalled_reason": null,
+   "evidence": {
+    "exploded_page": "pmd-exploded-4front-2.html",
+    "manual": true,
+    "doc_links": 2
+   }
+  },
+  {
+   "model": "4Front 2 HD",
+   "maker": "Quantum Rehab",
+   "status": "Researching",
+   "stalled_reason": null,
+   "evidence": {
+    "exploded_page": "pmd-exploded-4front-2.html",
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "J4E",
+   "maker": "Quantum Rehab",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "J6",
+   "maker": "Quantum Rehab",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "Kozmo",
+   "maker": "Quantum Rehab",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "Kozmo / Kozmo HD",
+   "maker": "Quantum Rehab",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "Kozmo HD",
+   "maker": "Quantum Rehab",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "Q6 Edge",
+   "maker": "Quantum Rehab",
+   "status": "Confirmed",
+   "stalled_reason": null,
+   "evidence": {
+    "exploded_page": "pmd-exploded-q6-edge.html",
+    "manual": true,
+    "doc_links": 4
+   }
+  },
+  {
+   "model": "Q6 Edge 2.0",
+   "maker": "Quantum Rehab",
+   "status": "Researching",
+   "stalled_reason": null,
+   "evidence": {
+    "exploded_page": "pmd-exploded-q6-edge-2.html",
+    "manual": true,
+    "doc_links": 2
+   }
+  },
+  {
+   "model": "Q6 Edge 2.0 X",
+   "maker": "Quantum Rehab",
+   "status": "Researching",
+   "stalled_reason": null,
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "Q6 Edge 3",
+   "maker": "Quantum Rehab",
+   "status": "Confirmed",
+   "stalled_reason": null,
+   "evidence": {
+    "exploded_page": "pmd-exploded-q6-edge-3.html",
+    "manual": true,
+    "doc_links": 1
+   }
+  },
+  {
+   "model": "Q6 Edge 3 Stretto",
+   "maker": "Quantum Rehab",
+   "status": "Confirmed",
+   "stalled_reason": null,
+   "evidence": {
+    "exploded_page": "pmd-exploded-q6-edge-3-stretto.html",
+    "manual": true,
+    "doc_links": 1
+   }
+  },
+  {
+   "model": "Q6 Edge 4",
+   "maker": "Quantum Rehab",
+   "status": "Confirmed",
+   "stalled_reason": null,
+   "evidence": {
+    "exploded_page": "pmd-exploded-q6-edge-4.html",
+    "manual": true,
+    "doc_links": 1
+   }
+  },
+  {
+   "model": "Q6 Edge HD",
+   "maker": "Quantum Rehab",
+   "status": "Researching",
+   "stalled_reason": null,
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "Q6 Edge Z",
+   "maker": "Quantum Rehab",
+   "status": "Researching",
+   "stalled_reason": null,
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "Quantum 1450",
+   "maker": "Quantum Rehab",
+   "status": "Researching",
+   "stalled_reason": null,
+   "evidence": {
+    "exploded_page": "pmd-exploded-jazzy-1450.html",
+    "manual": true,
+    "doc_links": 4
+   }
+  },
+  {
+   "model": "Quantum 500",
+   "maker": "Quantum Rehab",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "Quantum 600",
+   "maker": "Quantum Rehab",
+   "status": "Researching",
+   "stalled_reason": null,
+   "evidence": {
+    "exploded_page": "pmd-exploded-jazzy-600.html",
+    "manual": true,
+    "doc_links": 2
+   }
+  },
+  {
+   "model": "Quantum 6000",
+   "maker": "Quantum Rehab",
+   "status": "Researching",
+   "stalled_reason": null,
+   "evidence": {
+    "exploded_page": null,
+    "manual": true,
+    "doc_links": 1
+   }
+  },
+  {
+   "model": "Quantum 6000Z",
+   "maker": "Quantum Rehab",
+   "status": "Researching",
+   "stalled_reason": null,
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "Quantum 6000Z HD",
+   "maker": "Quantum Rehab",
+   "status": "Researching",
+   "stalled_reason": null,
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "Quantum 600E",
+   "maker": "Quantum Rehab",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "Quantum 610",
+   "maker": "Quantum Rehab",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "Quantum 614",
+   "maker": "Quantum Rehab",
+   "status": "Researching",
+   "stalled_reason": null,
+   "evidence": {
+    "exploded_page": "pmd-exploded-jazzy-614-hd.html",
+    "manual": true,
+    "doc_links": 1
+   }
+  },
+  {
+   "model": "Quantum 6400Z",
+   "maker": "Quantum Rehab",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "Quantum Bariatric 451",
+   "maker": "Quantum Rehab",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "Quantum Blast",
+   "maker": "Quantum Rehab",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "Quantum Blast 650",
+   "maker": "Quantum Rehab",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "Quantum Blast 850",
+   "maker": "Quantum Rehab",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "Quantum Dynamo",
+   "maker": "Quantum Rehab",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "Quantum Dynamo 1107",
+   "maker": "Quantum Rehab",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "Quantum Dynamo ATS",
+   "maker": "Quantum Rehab",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "Quantum Outback",
+   "maker": "Quantum Rehab",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "Quantum R-4000",
+   "maker": "Quantum Rehab",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "Quantum R44",
+   "maker": "Quantum Rehab",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "Quantum Rival",
+   "maker": "Quantum Rehab",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "R-TRAK",
+   "maker": "Quantum Rehab",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "Rival 1450",
+   "maker": "Quantum Rehab",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "Solo",
+   "maker": "Ranger All Season",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "Chief 107D",
+   "maker": "Redman Power Chair",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "6Runner 10 888WNLM",
+   "maker": "Shoprider",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "6Runner 10 Deluxe 858WM",
+   "maker": "Shoprider",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "6Runner 14 888WNLLHD",
+   "maker": "Shoprider",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "Quickie Interchange Fwd W/Lift Power Wheelchair",
+   "maker": "Sunrise Medical",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "Quickie P100 / P200 / P300 Series",
+   "maker": "Sunrise Medical",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "Quickie Pulse and Zippie ZM-310 (earlier clearance)",
+   "maker": "Sunrise Medical",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "Zippie Q300 M Mini",
+   "maker": "Sunrise Medical",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "Freestyle",
+   "maker": "Sunrise Medical (Quickie)",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "Groove",
+   "maker": "Sunrise Medical (Quickie)",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "P110",
+   "maker": "Sunrise Medical (Quickie)",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "P120",
+   "maker": "Sunrise Medical (Quickie)",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "P200",
+   "maker": "Sunrise Medical (Quickie)",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "P220",
+   "maker": "Sunrise Medical (Quickie)",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "P222 SE",
+   "maker": "Sunrise Medical (Quickie)",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "Pulse 5",
+   "maker": "Sunrise Medical (Quickie)",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "Pulse 6",
+   "maker": "Sunrise Medical (Quickie)",
+   "status": "Researching",
+   "stalled_reason": null,
+   "evidence": {
+    "exploded_page": "pmd-exploded-quickie-pulse-6.html",
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "Q100 R",
+   "maker": "Sunrise Medical (Quickie)",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "Q200 R",
+   "maker": "Sunrise Medical (Quickie)",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "Q300 M Mini",
+   "maker": "Sunrise Medical (Quickie)",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "Q300 R",
+   "maker": "Sunrise Medical (Quickie)",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "Q400 F",
+   "maker": "Sunrise Medical (Quickie)",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "Q400 M",
+   "maker": "Sunrise Medical (Quickie)",
+   "status": "Researching",
+   "stalled_reason": null,
+   "evidence": {
+    "exploded_page": null,
+    "manual": true,
+    "doc_links": 1
+   }
+  },
+  {
+   "model": "Q400 R",
+   "maker": "Sunrise Medical (Quickie)",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "Q50 R",
+   "maker": "Sunrise Medical (Quickie)",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "Q50 R Carbon",
+   "maker": "Sunrise Medical (Quickie)",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "Q500 F",
+   "maker": "Sunrise Medical (Quickie)",
+   "status": "Researching",
+   "stalled_reason": null,
+   "evidence": {
+    "exploded_page": null,
+    "manual": true,
+    "doc_links": 1
+   }
+  },
+  {
+   "model": "Q500 H",
+   "maker": "Sunrise Medical (Quickie)",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "Q500 M",
+   "maker": "Sunrise Medical (Quickie)",
+   "status": "Researching",
+   "stalled_reason": null,
+   "evidence": {
+    "exploded_page": "pmd-exploded-q500-m.html",
+    "manual": true,
+    "doc_links": 2
+   }
+  },
+  {
+   "model": "Q500 R",
+   "maker": "Sunrise Medical (Quickie)",
+   "status": "Researching",
+   "stalled_reason": null,
+   "evidence": {
+    "exploded_page": null,
+    "manual": true,
+    "doc_links": 1
+   }
+  },
+  {
+   "model": "Q700 F",
+   "maker": "Sunrise Medical (Quickie)",
+   "status": "Researching",
+   "stalled_reason": null,
+   "evidence": {
+    "exploded_page": null,
+    "manual": true,
+    "doc_links": 2
+   }
+  },
+  {
+   "model": "Q700 M",
+   "maker": "Sunrise Medical (Quickie)",
+   "status": "Researching",
+   "stalled_reason": null,
+   "evidence": {
+    "exploded_page": "pmd-exploded-q700-m.html",
+    "manual": true,
+    "doc_links": 2
+   }
+  },
+  {
+   "model": "Q700 R",
+   "maker": "Sunrise Medical (Quickie)",
+   "status": "Researching",
+   "stalled_reason": null,
+   "evidence": {
+    "exploded_page": null,
+    "manual": true,
+    "doc_links": 1
+   }
+  },
+  {
+   "model": "Q700-UP F",
+   "maker": "Sunrise Medical (Quickie)",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "Q700-UP M",
+   "maker": "Sunrise Medical (Quickie)",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "QM-710",
+   "maker": "Sunrise Medical (Quickie)",
+   "status": "Researching",
+   "stalled_reason": null,
+   "evidence": {
+    "exploded_page": null,
+    "manual": true,
+    "doc_links": 1
+   }
+  },
+  {
+   "model": "QM-715",
+   "maker": "Sunrise Medical (Quickie)",
+   "status": "Researching",
+   "stalled_reason": null,
+   "evidence": {
+    "exploded_page": null,
+    "manual": true,
+    "doc_links": 1
+   }
+  },
+  {
+   "model": "QM-720",
+   "maker": "Sunrise Medical (Quickie)",
+   "status": "Researching",
+   "stalled_reason": null,
+   "evidence": {
+    "exploded_page": null,
+    "manual": true,
+    "doc_links": 1
+   }
+  },
+  {
+   "model": "Rhythm",
+   "maker": "Sunrise Medical (Quickie)",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "S-525",
+   "maker": "Sunrise Medical (Quickie)",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "S-626",
+   "maker": "Sunrise Medical (Quickie)",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "S-636",
+   "maker": "Sunrise Medical (Quickie)",
+   "status": "Researching",
+   "stalled_reason": null,
+   "evidence": {
+    "exploded_page": null,
+    "manual": true,
+    "doc_links": 1
+   }
+  },
+  {
+   "model": "S-646 SE",
+   "maker": "Sunrise Medical (Quickie)",
+   "status": "Researching",
+   "stalled_reason": null,
+   "evidence": {
+    "exploded_page": null,
+    "manual": true,
+    "doc_links": 1
+   }
+  },
+  {
+   "model": "ZM-310",
+   "maker": "Sunrise Medical (Zippie)",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "Express",
+   "maker": "Vermeiren",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "Forest 3",
+   "maker": "Vermeiren",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "Forest 3 SU",
+   "maker": "Vermeiren",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "Navix",
+   "maker": "Vermeiren",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "Springer",
+   "maker": "Vermeiren",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "Model A",
+   "maker": "WHILL",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "Model C",
+   "maker": "WHILL",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "Model C2",
+   "maker": "WHILL",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "Model Ci",
+   "maker": "WHILL",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "Model F",
+   "maker": "WHILL",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "Model M",
+   "maker": "WHILL",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  },
+  {
+   "model": "WHILL (WHILL Model C2)",
+   "maker": "WHILL",
+   "status": "Stalled",
+   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "evidence": {
+    "exploded_page": null,
+    "manual": false,
+    "doc_links": 0
+   }
+  }
+ ]
+}

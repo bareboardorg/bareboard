@@ -1,6 +1,12 @@
 {
  "version": "v4.0",
  "updated": "2026-10-15",
+ "movement_tracking": {
+  "baseline_edition": "v4.0",
+  "baseline_date": "2026-10-15",
+  "previous_edition_preserved": false,
+  "note": "v4.0 is the first edition whose data is preserved on disk; every copy of the earlier editions was overwritten in place, so no earlier ranking exists to diff against. Every entry is therefore a baseline entry: previous_rank is null and movement is baseline for all 100 entries. Movement (up / down / new) will be computed only from the next preserved edition onward. No movement has been fabricated."
+ },
  "definition": "Owner-settled 2026-10-15. Eligibility: devices most sold, most used, and still in rotation. Ranking: user demand — what needs the most help to let users fix their devices first. Scope: any device people genuinely need (kitchen appliances, washers and dryers, baby monitors — not gadgets only).",
  "scoring": {
   "formula": "UDS = 0.40*Demand + 0.25*Consequence + 0.35*Lockout (each 1-10)",
@@ -16,6 +22,9 @@
  "devices": [
   {
    "rank": 1,
+   "previous_rank": null,
+   "movement": "baseline",
+   "charted_since": "v4.0",
    "name": "Powered Wheelchair",
    "category": "Mobility & Assistive",
    "manufacturer": "Multiple (Permobil, Sunrise Medical, Invacare, Pride)",
@@ -69,6 +78,9 @@
   },
   {
    "rank": 2,
+   "previous_rank": null,
+   "movement": "baseline",
+   "charted_since": "v4.0",
    "name": "iPhone 12",
    "category": "Smartphones",
    "manufacturer": "Apple",
@@ -115,6 +127,9 @@
   },
   {
    "rank": 3,
+   "previous_rank": null,
+   "movement": "baseline",
+   "charted_since": "v4.0",
    "name": "iPhone 14",
    "category": "Smartphones",
    "manufacturer": "Apple",
@@ -161,6 +176,9 @@
   },
   {
    "rank": 4,
+   "previous_rank": null,
+   "movement": "baseline",
+   "charted_since": "v4.0",
    "name": "iPhone 15 Pro",
    "category": "Smartphones",
    "manufacturer": "Apple",
@@ -213,6 +231,9 @@
   },
   {
    "rank": 5,
+   "previous_rank": null,
+   "movement": "baseline",
+   "charted_since": "v4.0",
    "name": "Samsung Galaxy S24",
    "category": "Smartphones",
    "manufacturer": "Samsung",
@@ -256,6 +277,9 @@
   },
   {
    "rank": 6,
+   "previous_rank": null,
+   "movement": "baseline",
+   "charted_since": "v4.0",
    "name": "iPhone SE (2022)",
    "category": "Smartphones",
    "manufacturer": "Apple",
@@ -298,6 +322,9 @@
   },
   {
    "rank": 7,
+   "previous_rank": null,
+   "movement": "baseline",
+   "charted_since": "v4.0",
    "name": "Google Pixel 7",
    "category": "Smartphones",
    "manufacturer": "Google",
@@ -341,6 +368,9 @@
   },
   {
    "rank": 8,
+   "previous_rank": null,
+   "movement": "baseline",
+   "charted_since": "v4.0",
    "name": "Google Pixel 8 Pro",
    "category": "Smartphones",
    "manufacturer": "Google",
@@ -384,6 +414,9 @@
   },
   {
    "rank": 9,
+   "previous_rank": null,
+   "movement": "baseline",
+   "charted_since": "v4.0",
    "name": "OnePlus 11",
    "category": "Smartphones",
    "manufacturer": "OnePlus",
@@ -427,6 +460,9 @@
   },
   {
    "rank": 10,
+   "previous_rank": null,
+   "movement": "baseline",
+   "charted_since": "v4.0",
    "name": "Nothing Phone (2)",
    "category": "Smartphones",
    "manufacturer": "Nothing",
@@ -475,6 +511,9 @@
   },
   {
    "rank": 11,
+   "previous_rank": null,
+   "movement": "baseline",
+   "charted_since": "v4.0",
    "name": "Nothing Phone (1)",
    "category": "Smartphones",
    "manufacturer": "Nothing",
@@ -523,6 +562,9 @@
   },
   {
    "rank": 12,
+   "previous_rank": null,
+   "movement": "baseline",
+   "charted_since": "v4.0",
    "name": "SHIFTphone 8",
    "category": "Smartphones",
    "manufacturer": "SHIFT GmbH",
@@ -572,6 +614,9 @@
   },
   {
    "rank": 13,
+   "previous_rank": null,
+   "movement": "baseline",
+   "charted_since": "v4.0",
    "name": "PinePhone",
    "category": "Smartphones",
    "manufacturer": "PINE64",
@@ -621,6 +666,9 @@
   },
   {
    "rank": 14,
+   "previous_rank": null,
+   "movement": "baseline",
+   "charted_since": "v4.0",
    "name": "Fitbit Charge 6",
    "category": "Wearables",
    "manufacturer": "Fitbit",
@@ -664,6 +712,9 @@
   },
   {
    "rank": 15,
+   "previous_rank": null,
+   "movement": "baseline",
+   "charted_since": "v4.0",
    "name": "Kindle Paperwhite (5th gen)",
    "category": "Tablets & E-Readers",
    "manufacturer": "Amazon",
@@ -708,6 +759,9 @@
   },
   {
    "rank": 16,
+   "previous_rank": null,
+   "movement": "baseline",
+   "charted_since": "v4.0",
    "name": "iPad Pro (M4, 2024)",
    "category": "Tablets & E-Readers",
    "manufacturer": "Apple",
@@ -751,6 +805,9 @@
   },
   {
    "rank": 17,
+   "previous_rank": null,
+   "movement": "baseline",
+   "charted_since": "v4.0",
    "name": "Samsung Galaxy Tab S9",
    "category": "Tablets & E-Readers",
    "manufacturer": "Samsung",
@@ -794,6 +851,9 @@
   },
   {
    "rank": 18,
+   "previous_rank": null,
+   "movement": "baseline",
+   "charted_since": "v4.0",
    "name": "Apple Watch Ultra 2",
    "category": "Wearables",
    "manufacturer": "Apple",
@@ -847,6 +907,9 @@
   },
   {
    "rank": 19,
+   "previous_rank": null,
+   "movement": "baseline",
+   "charted_since": "v4.0",
    "name": "Garmin Fenix 7",
    "category": "Wearables",
    "manufacturer": "Garmin",
@@ -890,6 +953,9 @@
   },
   {
    "rank": 20,
+   "previous_rank": null,
+   "movement": "baseline",
+   "charted_since": "v4.0",
    "name": "Fairphone 5",
    "category": "Smartphones",
    "manufacturer": "Fairphone",
@@ -938,6 +1004,9 @@
   },
   {
    "rank": 21,
+   "previous_rank": null,
+   "movement": "baseline",
+   "charted_since": "v4.0",
    "name": "Fairphone 4",
    "category": "Smartphones",
    "manufacturer": "Fairphone",
@@ -986,6 +1055,9 @@
   },
   {
    "rank": 22,
+   "previous_rank": null,
+   "movement": "baseline",
+   "charted_since": "v4.0",
    "name": "AirPods Pro (2nd gen)",
    "category": "Audio",
    "manufacturer": "Apple",
@@ -1034,6 +1106,9 @@
   },
   {
    "rank": 23,
+   "previous_rank": null,
+   "movement": "baseline",
+   "charted_since": "v4.0",
    "name": "reMarkable 2",
    "category": "Tablets & E-Readers",
    "manufacturer": "reMarkable",
@@ -1082,6 +1157,9 @@
   },
   {
    "rank": 24,
+   "previous_rank": null,
+   "movement": "baseline",
+   "charted_since": "v4.0",
    "name": "Kobo Clara 2E",
    "category": "Tablets & E-Readers",
    "manufacturer": "Kobo",
@@ -1131,6 +1209,9 @@
   },
   {
    "rank": 25,
+   "previous_rank": null,
+   "movement": "baseline",
+   "charted_since": "v4.0",
    "name": "Onyx Boox Note Air",
    "category": "Tablets & E-Readers",
    "manufacturer": "Onyx",
@@ -1180,6 +1261,9 @@
   },
   {
    "rank": 26,
+   "previous_rank": null,
+   "movement": "baseline",
+   "charted_since": "v4.0",
    "name": "Supernote A5 X2 Manta",
    "category": "Tablets & E-Readers",
    "manufacturer": "Supernote",
@@ -1230,6 +1314,9 @@
   },
   {
    "rank": 27,
+   "previous_rank": null,
+   "movement": "baseline",
+   "charted_since": "v4.0",
    "name": "Samsung Galaxy Watch 6",
    "category": "Wearables",
    "manufacturer": "Samsung",
@@ -1273,6 +1360,9 @@
   },
   {
    "rank": 28,
+   "previous_rank": null,
+   "movement": "baseline",
+   "charted_since": "v4.0",
    "name": "Refrigerator",
    "category": "Kitchen Appliances",
    "manufacturer": "Multiple (Whirlpool, GE, Samsung, LG, Frigidaire)",
@@ -1325,6 +1415,9 @@
   },
   {
    "rank": 29,
+   "previous_rank": null,
+   "movement": "baseline",
+   "charted_since": "v4.0",
    "name": "MacBook Air (M2, 2022)",
    "category": "Laptops & Computers",
    "manufacturer": "Apple",
@@ -1373,6 +1466,9 @@
   },
   {
    "rank": 30,
+   "previous_rank": null,
+   "movement": "baseline",
+   "charted_since": "v4.0",
    "name": "Sony WH-1000X series",
    "category": "Audio",
    "manufacturer": "Sony",
@@ -1417,6 +1513,9 @@
   },
   {
    "rank": 31,
+   "previous_rank": null,
+   "movement": "baseline",
+   "charted_since": "v4.0",
    "name": "Sonos Era 100",
    "category": "Audio",
    "manufacturer": "Sonos",
@@ -1460,6 +1559,9 @@
   },
   {
    "rank": 32,
+   "previous_rank": null,
+   "movement": "baseline",
+   "charted_since": "v4.0",
    "name": "JBL Flip 6",
    "category": "Audio",
    "manufacturer": "JBL",
@@ -1503,6 +1605,9 @@
   },
   {
    "rank": 33,
+   "previous_rank": null,
+   "movement": "baseline",
+   "charted_since": "v4.0",
    "name": "MacBook Pro 14 (M3, 2023)",
    "category": "Laptops & Computers",
    "manufacturer": "Apple",
@@ -1546,6 +1651,9 @@
   },
   {
    "rank": 34,
+   "previous_rank": null,
+   "movement": "baseline",
+   "charted_since": "v4.0",
    "name": "ThinkPad X1 Carbon Gen 11",
    "category": "Laptops & Computers",
    "manufacturer": "Lenovo",
@@ -1590,6 +1698,9 @@
   },
   {
    "rank": 35,
+   "previous_rank": null,
+   "movement": "baseline",
+   "charted_since": "v4.0",
    "name": "StarLabTop Mk IV",
    "category": "Laptops & Computers",
    "manufacturer": "Star Labs",
@@ -1639,6 +1750,9 @@
   },
   {
    "rank": 36,
+   "previous_rank": null,
+   "movement": "baseline",
+   "charted_since": "v4.0",
    "name": "Samsung Galaxy Buds",
    "category": "Audio",
    "manufacturer": "Samsung",
@@ -1689,6 +1803,9 @@
   },
   {
    "rank": 37,
+   "previous_rank": null,
+   "movement": "baseline",
+   "charted_since": "v4.0",
    "name": "Netgear Nighthawk RAX50",
    "category": "Networking",
    "manufacturer": "Netgear",
@@ -1733,6 +1850,9 @@
   },
   {
    "rank": 38,
+   "previous_rank": null,
+   "movement": "baseline",
+   "charted_since": "v4.0",
    "name": "Ring Video Doorbell",
    "category": "IoT & Smart Home",
    "manufacturer": "Ring",
@@ -1776,6 +1896,9 @@
   },
   {
    "rank": 39,
+   "previous_rank": null,
+   "movement": "baseline",
+   "charted_since": "v4.0",
    "name": "Philips Hue Bridge v2",
    "category": "IoT & Smart Home",
    "manufacturer": "Philips Hue",
@@ -1819,6 +1942,9 @@
   },
   {
    "rank": 40,
+   "previous_rank": null,
+   "movement": "baseline",
+   "charted_since": "v4.0",
    "name": "Google Nest Thermostat",
    "category": "IoT & Smart Home",
    "manufacturer": "Google",
@@ -1862,6 +1988,9 @@
   },
   {
    "rank": 41,
+   "previous_rank": null,
+   "movement": "baseline",
+   "charted_since": "v4.0",
    "name": "IKEA Dirigera",
    "category": "IoT & Smart Home",
    "manufacturer": "IKEA",
@@ -1906,6 +2035,9 @@
   },
   {
    "rank": 42,
+   "previous_rank": null,
+   "movement": "baseline",
+   "charted_since": "v4.0",
    "name": "HomePod mini",
    "category": "Audio",
    "manufacturer": "Apple",
@@ -1949,6 +2081,9 @@
   },
   {
    "rank": 43,
+   "previous_rank": null,
+   "movement": "baseline",
+   "charted_since": "v4.0",
    "name": "XREAL Air 2",
    "category": "VR/AR",
    "manufacturer": "XREAL",
@@ -1997,6 +2132,9 @@
   },
   {
    "rank": 44,
+   "previous_rank": null,
+   "movement": "baseline",
+   "charted_since": "v4.0",
    "name": "Korg NTS-1",
    "category": "Audio",
    "manufacturer": "Korg",
@@ -2046,6 +2184,9 @@
   },
   {
    "rank": 45,
+   "previous_rank": null,
+   "movement": "baseline",
+   "charted_since": "v4.0",
    "name": "Teenage Engineering OP-1",
    "category": "Audio",
    "manufacturer": "Teenage Engineering",
@@ -2095,6 +2236,9 @@
   },
   {
    "rank": 46,
+   "previous_rank": null,
+   "movement": "baseline",
+   "charted_since": "v4.0",
    "name": "Teenage Engineering OP-Z",
    "category": "Audio",
    "manufacturer": "Teenage Engineering",
@@ -2144,6 +2288,9 @@
   },
   {
    "rank": 47,
+   "previous_rank": null,
+   "movement": "baseline",
+   "charted_since": "v4.0",
    "name": "Pinebook Pro",
    "category": "Laptops & Computers",
    "manufacturer": "Pine64",
@@ -2193,6 +2340,9 @@
   },
   {
    "rank": 48,
+   "previous_rank": null,
+   "movement": "baseline",
+   "charted_since": "v4.0",
    "name": "Librem 14",
    "category": "Laptops & Computers",
    "manufacturer": "Purism",
@@ -2242,6 +2392,9 @@
   },
   {
    "rank": 49,
+   "previous_rank": null,
+   "movement": "baseline",
+   "charted_since": "v4.0",
    "name": "ClockworkPi DevTerm",
    "category": "Laptops & Computers",
    "manufacturer": "ClockworkPi",
@@ -2286,6 +2439,9 @@
   },
   {
    "rank": 50,
+   "previous_rank": null,
+   "movement": "baseline",
+   "charted_since": "v4.0",
    "name": "Ubiquiti UniFi Dream Machine",
    "category": "Networking",
    "manufacturer": "Ubiquiti",
@@ -2340,6 +2496,9 @@
   },
   {
    "rank": 51,
+   "previous_rank": null,
+   "movement": "baseline",
+   "charted_since": "v4.0",
    "name": "Amazon Echo Dot (5th gen)",
    "category": "IoT & Smart Home",
    "manufacturer": "Amazon",
@@ -2389,6 +2548,9 @@
   },
   {
    "rank": 52,
+   "previous_rank": null,
+   "movement": "baseline",
+   "charted_since": "v4.0",
    "name": "Google Nest Mini (2nd gen)",
    "category": "IoT & Smart Home",
    "manufacturer": "Google",
@@ -2432,6 +2594,9 @@
   },
   {
    "rank": 53,
+   "previous_rank": null,
+   "movement": "baseline",
+   "charted_since": "v4.0",
    "name": "Wyze Cam v3",
    "category": "IoT & Smart Home",
    "manufacturer": "Wyze",
@@ -2480,6 +2645,9 @@
   },
   {
    "rank": 54,
+   "previous_rank": null,
+   "movement": "baseline",
+   "charted_since": "v4.0",
    "name": "Amazon Echo Show 15",
    "category": "IoT & Smart Home",
    "manufacturer": "Amazon",
@@ -2523,6 +2691,9 @@
   },
   {
    "rank": 55,
+   "previous_rank": null,
+   "movement": "baseline",
+   "charted_since": "v4.0",
    "name": "Aqara Hub M3",
    "category": "IoT & Smart Home",
    "manufacturer": "Aqara",
@@ -2572,6 +2743,9 @@
   },
   {
    "rank": 56,
+   "previous_rank": null,
+   "movement": "baseline",
+   "charted_since": "v4.0",
    "name": "Apple Vision Pro",
    "category": "VR/AR",
    "manufacturer": "Apple",
@@ -2615,6 +2789,9 @@
   },
   {
    "rank": 57,
+   "previous_rank": null,
+   "movement": "baseline",
+   "charted_since": "v4.0",
    "name": "PlayStation 5",
    "category": "Game Consoles & Handhelds",
    "manufacturer": "Sony",
@@ -2667,6 +2844,9 @@
   },
   {
    "rank": 58,
+   "previous_rank": null,
+   "movement": "baseline",
+   "charted_since": "v4.0",
    "name": "GL.iNet GL-MT6000 (Flint 2)",
    "category": "Networking",
    "manufacturer": "GL.iNet",
@@ -2721,6 +2901,9 @@
   },
   {
    "rank": 59,
+   "previous_rank": null,
+   "movement": "baseline",
+   "charted_since": "v4.0",
    "name": "Linksys WRT3200ACM",
    "category": "Networking",
    "manufacturer": "Linksys",
@@ -2765,6 +2948,9 @@
   },
   {
    "rank": 60,
+   "previous_rank": null,
+   "movement": "baseline",
+   "charted_since": "v4.0",
    "name": "Anbernic RG35XX",
    "category": "Game Consoles & Handhelds",
    "manufacturer": "Anbernic",
@@ -2809,6 +2995,9 @@
   },
   {
    "rank": 61,
+   "previous_rank": null,
+   "movement": "baseline",
+   "charted_since": "v4.0",
    "name": "Miyoo Mini Plus",
    "category": "Game Consoles & Handhelds",
    "manufacturer": "Miyoo",
@@ -2852,6 +3041,9 @@
   },
   {
    "rank": 62,
+   "previous_rank": null,
+   "movement": "baseline",
+   "charted_since": "v4.0",
    "name": "AYN Odin 2",
    "category": "Game Consoles & Handhelds",
    "manufacturer": "AYN",
@@ -2901,6 +3093,9 @@
   },
   {
    "rank": 63,
+   "previous_rank": null,
+   "movement": "baseline",
+   "charted_since": "v4.0",
    "name": "GL-AXT1800 (Slate AX)",
    "category": "Networking",
    "manufacturer": "GL.iNet",
@@ -2945,6 +3140,9 @@
   },
   {
    "rank": 64,
+   "previous_rank": null,
+   "movement": "baseline",
+   "charted_since": "v4.0",
    "name": "PlayStation VR2",
    "category": "VR/AR",
    "manufacturer": "Sony",
@@ -2988,6 +3186,9 @@
   },
   {
    "rank": 65,
+   "previous_rank": null,
+   "movement": "baseline",
+   "charted_since": "v4.0",
    "name": "Framework Laptop 13",
    "category": "Laptops & Computers",
    "manufacturer": "Framework",
@@ -3042,6 +3243,9 @@
   },
   {
    "rank": 66,
+   "previous_rank": null,
+   "movement": "baseline",
+   "charted_since": "v4.0",
    "name": "Framework Laptop 16",
    "category": "Laptops & Computers",
    "manufacturer": "Framework",
@@ -3091,6 +3295,9 @@
   },
   {
    "rank": 67,
+   "previous_rank": null,
+   "movement": "baseline",
+   "charted_since": "v4.0",
    "name": "Xbox Series X",
    "category": "Game Consoles & Handhelds",
    "manufacturer": "Microsoft",
@@ -3138,6 +3345,9 @@
   },
   {
    "rank": 68,
+   "previous_rank": null,
+   "movement": "baseline",
+   "charted_since": "v4.0",
    "name": "Xbox Series S",
    "category": "Game Consoles & Handhelds",
    "manufacturer": "Microsoft",
@@ -3180,6 +3390,9 @@
   },
   {
    "rank": 69,
+   "previous_rank": null,
+   "movement": "baseline",
+   "charted_since": "v4.0",
    "name": "Turris Omnia",
    "category": "Networking",
    "manufacturer": "CZ.NIC",
@@ -3224,6 +3437,9 @@
   },
   {
    "rank": 70,
+   "previous_rank": null,
+   "movement": "baseline",
+   "charted_since": "v4.0",
    "name": "Sonoff Basic R4",
    "category": "IoT & Smart Home",
    "manufacturer": "ITEAD",
@@ -3268,6 +3484,9 @@
   },
   {
    "rank": 71,
+   "previous_rank": null,
+   "movement": "baseline",
+   "charted_since": "v4.0",
    "name": "Shelly 1",
    "category": "IoT & Smart Home",
    "manufacturer": "Shelly",
@@ -3316,6 +3535,9 @@
   },
   {
    "rank": 72,
+   "previous_rank": null,
+   "movement": "baseline",
+   "charted_since": "v4.0",
    "name": "SONOFF Zigbee 3.0 USB Dongle Plus",
    "category": "IoT & Smart Home",
    "manufacturer": "Sonoff",
@@ -3365,6 +3587,9 @@
   },
   {
    "rank": 73,
+   "previous_rank": null,
+   "movement": "baseline",
+   "charted_since": "v4.0",
    "name": "Shelly 1PM Mini Gen3",
    "category": "IoT & Smart Home",
    "manufacturer": "Shelly",
@@ -3413,6 +3638,9 @@
   },
   {
    "rank": 74,
+   "previous_rank": null,
+   "movement": "baseline",
+   "charted_since": "v4.0",
    "name": "PineTime",
    "category": "Wearables",
    "manufacturer": "Pine64",
@@ -3462,6 +3690,9 @@
   },
   {
    "rank": 75,
+   "previous_rank": null,
+   "movement": "baseline",
+   "charted_since": "v4.0",
    "name": "Meta Quest 2",
    "category": "VR/AR",
    "manufacturer": "Meta",
@@ -3505,6 +3736,9 @@
   },
   {
    "rank": 76,
+   "previous_rank": null,
+   "movement": "baseline",
+   "charted_since": "v4.0",
    "name": "Meta Quest 3",
    "category": "VR/AR",
    "manufacturer": "Meta",
@@ -3548,6 +3782,9 @@
   },
   {
    "rank": 77,
+   "previous_rank": null,
+   "movement": "baseline",
+   "charted_since": "v4.0",
    "name": "Washing Machine",
    "category": "Laundry",
    "manufacturer": "Multiple (Whirlpool, Samsung, LG, GE, Speed Queen)",
@@ -3600,6 +3837,9 @@
   },
   {
    "rank": 78,
+   "previous_rank": null,
+   "movement": "baseline",
+   "charted_since": "v4.0",
    "name": "Nintendo Switch",
    "category": "Game Consoles & Handhelds",
    "manufacturer": "Nintendo",
@@ -3652,6 +3892,9 @@
   },
   {
    "rank": 79,
+   "previous_rank": null,
+   "movement": "baseline",
+   "charted_since": "v4.0",
    "name": "Nintendo Switch OLED",
    "category": "Game Consoles & Handhelds",
    "manufacturer": "Nintendo",
@@ -3694,6 +3937,9 @@
   },
   {
    "rank": 80,
+   "previous_rank": null,
+   "movement": "baseline",
+   "charted_since": "v4.0",
    "name": "Nintendo Switch Lite",
    "category": "Game Consoles & Handhelds",
    "manufacturer": "Nintendo",
@@ -3735,6 +3981,9 @@
   },
   {
    "rank": 81,
+   "previous_rank": null,
+   "movement": "baseline",
+   "charted_since": "v4.0",
    "name": "Nintendo Game Boy Advance",
    "category": "Game Consoles & Handhelds",
    "manufacturer": "Nintendo",
@@ -3778,6 +4027,9 @@
   },
   {
    "rank": 82,
+   "previous_rank": null,
+   "movement": "baseline",
+   "charted_since": "v4.0",
    "name": "Nintendo Game Boy",
    "category": "Game Consoles & Handhelds",
    "manufacturer": "Nintendo",
@@ -3821,6 +4073,9 @@
   },
   {
    "rank": 83,
+   "previous_rank": null,
+   "movement": "baseline",
+   "charted_since": "v4.0",
    "name": "ASUS ROG Ally",
    "category": "Game Consoles & Handhelds",
    "manufacturer": "ASUS",
@@ -3864,6 +4119,9 @@
   },
   {
    "rank": 84,
+   "previous_rank": null,
+   "movement": "baseline",
+   "charted_since": "v4.0",
    "name": "Lenovo Legion Go",
    "category": "Game Consoles & Handhelds",
    "manufacturer": "Lenovo",
@@ -3907,6 +4165,9 @@
   },
   {
    "rank": 85,
+   "previous_rank": null,
+   "movement": "baseline",
+   "charted_since": "v4.0",
    "name": "Home Assistant Yellow",
    "category": "IoT & Smart Home",
    "manufacturer": "Nabu Casa",
@@ -3957,6 +4218,9 @@
   },
   {
    "rank": 86,
+   "previous_rank": null,
+   "movement": "baseline",
+   "charted_since": "v4.0",
    "name": "Bangle.js 2",
    "category": "Wearables",
    "manufacturer": "Espruino",
@@ -4006,6 +4270,9 @@
   },
   {
    "rank": 87,
+   "previous_rank": null,
+   "movement": "baseline",
+   "charted_since": "v4.0",
    "name": "Analogue Pocket",
    "category": "Game Consoles & Handhelds",
    "manufacturer": "Analogue",
@@ -4055,6 +4322,9 @@
   },
   {
    "rank": 88,
+   "previous_rank": null,
+   "movement": "baseline",
+   "charted_since": "v4.0",
    "name": "Clothes Dryer",
    "category": "Laundry",
    "manufacturer": "Multiple (Whirlpool, Samsung, LG, GE, Maytag)",
@@ -4106,6 +4376,9 @@
   },
   {
    "rank": 89,
+   "previous_rank": null,
+   "movement": "baseline",
+   "charted_since": "v4.0",
    "name": "Dishwasher",
    "category": "Kitchen Appliances",
    "manufacturer": "Multiple (Bosch, Whirlpool, GE, KitchenAid, Samsung)",
@@ -4157,6 +4430,9 @@
   },
   {
    "rank": 90,
+   "previous_rank": null,
+   "movement": "baseline",
+   "charted_since": "v4.0",
    "name": "Baby Monitor",
    "category": "Baby & Child Care",
    "manufacturer": "Multiple (Nanit, Owlet, Motorola, Philips, VTech)",
@@ -4210,6 +4486,9 @@
   },
   {
    "rank": 91,
+   "previous_rank": null,
+   "movement": "baseline",
+   "charted_since": "v4.0",
    "name": "DJI Mini 4 Pro",
    "category": "Drones",
    "manufacturer": "DJI",
@@ -4253,6 +4532,9 @@
   },
   {
    "rank": 92,
+   "previous_rank": null,
+   "movement": "baseline",
+   "charted_since": "v4.0",
    "name": "DJI Mavic 3",
    "category": "Drones",
    "manufacturer": "DJI",
@@ -4296,6 +4578,9 @@
   },
   {
    "rank": 93,
+   "previous_rank": null,
+   "movement": "baseline",
+   "charted_since": "v4.0",
    "name": "DJI Avata 2",
    "category": "Drones",
    "manufacturer": "DJI",
@@ -4339,6 +4624,9 @@
   },
   {
    "rank": 94,
+   "previous_rank": null,
+   "movement": "baseline",
+   "charted_since": "v4.0",
    "name": "Parrot Anafi",
    "category": "Drones",
    "manufacturer": "Parrot",
@@ -4382,6 +4670,9 @@
   },
   {
    "rank": 95,
+   "previous_rank": null,
+   "movement": "baseline",
+   "charted_since": "v4.0",
    "name": "EMAX Tinyhawk III",
    "category": "Drones",
    "manufacturer": "EMAX",
@@ -4431,6 +4722,9 @@
   },
   {
    "rank": 96,
+   "previous_rank": null,
+   "movement": "baseline",
+   "charted_since": "v4.0",
    "name": "BetaFPV Cetus X",
    "category": "Drones",
    "manufacturer": "BetaFPV",
@@ -4480,6 +4774,9 @@
   },
   {
    "rank": 97,
+   "previous_rank": null,
+   "movement": "baseline",
+   "charted_since": "v4.0",
    "name": "BetaFPV Cetus Pro",
    "category": "Drones",
    "manufacturer": "BetaFPV",
@@ -4529,6 +4826,9 @@
   },
   {
    "rank": 98,
+   "previous_rank": null,
+   "movement": "baseline",
+   "charted_since": "v4.0",
    "name": "iFlight Nazgul Evoque F5 V3",
    "category": "Drones",
    "manufacturer": "iFlight",
@@ -4578,6 +4878,9 @@
   },
   {
    "rank": 99,
+   "previous_rank": null,
+   "movement": "baseline",
+   "charted_since": "v4.0",
    "name": "Microwave Oven",
    "category": "Kitchen Appliances",
    "manufacturer": "Multiple (Panasonic, Samsung, LG, GE, Whirlpool)",
@@ -4629,6 +4932,9 @@
   },
   {
    "rank": 100,
+   "previous_rank": null,
+   "movement": "baseline",
+   "charted_since": "v4.0",
    "name": "Steam Deck",
    "category": "Game Consoles & Handhelds",
    "manufacturer": "Valve",
