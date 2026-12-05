@@ -552,7 +552,102 @@
     </table>
   </section>
 
-  <section>
+    <section>
+    <h2 id="talk">Talk to it</h2>
+    <p>Talking to the Air 2 means asking its controller what it knows &mdash;
+    first of all whether it is healthy. The parts book names the system
+    exactly: a 40-amp VR2 controller assembly (CTL1807519) and a 6-key VR2
+    joystick module (CTLDC1498; Penny &amp; Giles part D50680) &mdash; VR2 is
+    Curtiss-Wright&rsquo;s control system, and the joystick unit is what your
+    hand talks to. What the chair exposes: that joystick unit and its battery
+    gauge lights. What it does not expose, anywhere in the parts book: a
+    screen with words or numbers, a Bluetooth module, or a USB or serial port
+    you can plug a computer into.</p>
+    <h3>Without extra hardware</h3>
+    <p>Turn the chair on at the joystick. A healthy chair lights its battery
+    gauge and drives. When a VR2 chair trips, the battery gauge lights flash
+    &mdash; count how many bars are flashing, and that count is the code. One
+    bar is a low battery; two and four are a disconnected motor, left then
+    right; seven is usually your own hand resting on the joystick at
+    switch-on. The full translated table is on this site:
+    <a href="/pmd-fault-codes.html#vr2">VR2 fault codes, translated</a>. That
+    flash count is the handshake, and it costs nothing. There is no on-screen
+    menu to open on this joystick.</p>
+    <p><strong>Windows, macOS, Linux, ChromeOS, Android, iOS &mdash; without extra
+    hardware:</strong> there is nothing to plug in and nothing to pair, so
+    there is no terminal command to run. That is the honest answer for this
+    chair, not a missing step.</p>
+    <h3>With basic hardware</h3>
+    <p>Changing drive parameters &mdash; the numbers that set speed, acceleration,
+    and steering feel &mdash; needs the maker&rsquo;s own programmer. For
+    Curtiss-Wright systems there are two. A hand-held programmer &mdash;
+    Curtiss-Wright&rsquo;s PP1A or PP1B &mdash; plugs into the chair and works
+    through menus on its own small screen; it needs no computer at all. Or a
+    computer runs the R-net PC Programmer software, connecting to the chair
+    through the charging socket &mdash; the same round 3-pin socket the charger
+    uses &mdash; through a programming dongle. The hand-helds and the dongle are
+    level-built: &lsquo;A&rsquo; level is the dealer level, &lsquo;B&rsquo; level is the
+    engineering level held by chair manufacturers, and some parameters cannot
+    be changed below &lsquo;B&rsquo;. If you do not have &lsquo;B&rsquo; access,
+    Curtiss-Wright&rsquo;s answer is to send the controller back to them. The
+    full tier map is on <a href="/pmd-programmers.html">The Keys</a>. No generic
+    cable replaces these tools.</p>
+    <p>When the dongle is plugged into a computer it enumerates as a USB
+    serial device. These commands prove the computer can see it. Run them
+    first, then plug the dongle in and watch for the new entry &mdash; that new
+    entry is the dongle. The first exchange is always read-only: identify the
+    device and read its settings and fault history before any command that
+    changes a setting. Before anyone swaps a module, ask for your settings
+    exported and handed to you &mdash; that file is your fit, and
+    <a href="/pmd-programmers.html">The Keys</a> lists what to demand.</p>
+
+    <p><strong>Windows</strong> (PowerShell, built in):</p>
+    <pre class="bash-box">Get-PnpDevice -Class Ports
+[System.IO.Ports.SerialPort]::GetPortNames()
+mode</pre>
+    <p>The first command lists the serial ports Windows sees; the second lists
+    their COM names; the third shows their settings. The dongle appears as a
+    new COM port after you plug it in. Device Manager (<code>devmgmt.msc</code>)
+    shows the same list with names.</p>
+    <p><strong>macOS</strong> (Terminal, built in):</p>
+    <pre class="bash-box">system_profiler SPUSBDataType
+ls /dev/cu.*</pre>
+    <p>The first command lists every USB device by name &mdash; the dongle shows up
+    here. The second lists the serial ports; the dongle&rsquo;s port appears
+    after you plug it in. The maker&rsquo;s PC software is Windows software, run under Windows.</p>
+    <p><strong>Linux</strong> (Terminal):</p>
+    <pre class="bash-box">lsusb
+dmesg -w
+ls /dev/ttyUSB* /dev/ttyACM* /dev/serial/by-id/</pre>
+    <p><code>lsusb</code> names the dongle. Run <code>dmesg -w</code> first,
+    then plug the dongle in and watch the new lines appear &mdash; they name the
+    port it was given. The last command lists that port. If the port exists
+    but will not open, the account usually needs the serial group:
+    <code>sudo usermod -aG dialout $USER</code>, then log out and back in.</p>
+    <p><strong>ChromeOS:</strong> no serial terminal ships with the OS, so
+    there is no command box for the dongle here. A Linux terminal exists
+    (Settings &rarr; Advanced &rarr; Developers &rarr; Linux development
+    environment); inside it <code>lsusb</code> and
+    <code>ls /dev/tty*</code> work for devices the system has been told to
+    share with Linux &mdash; the share prompt appears when the dongle is plugged
+    in. Anything beyond that is not available, not worked around.</p>
+    <p><strong>Android:</strong> no terminal ships with the OS and USB serial
+    devices are not shown to the user. Bluetooth pairing is the only built-in
+    path, and no Bluetooth module is documented for this chair &mdash; so there is
+    nothing to pair.</p>
+    <p><strong>iOS:</strong> no terminal, and apps cannot open USB serial
+    devices. The built-in path is Bluetooth only (Settings &rarr;
+    Bluetooth), and no Bluetooth module is documented for this chair &mdash; so
+    there is nothing to pair. Pairing, where a module exists on another chair,
+    does not open programming.</p>
+    <p><strong>Safety.</strong> A changed drive parameter changes how the
+    chair moves &mdash; treat every write as a driving change, not a computer
+    setting. Read first, change one thing at a time, and test at low speed in
+    an open space. <a href="/pmd-settings.html">The settings page</a> names the
+    one setting that can break hardware; do not learn it by experiment.</p>
+  </section>
+
+<section>
     <h2>What this page is</h2>
     <p>Every diagram and every part number above comes from Pride&rsquo;s own IPB &mdash; nothing is redrawn and nothing is guessed. The &ldquo;What this part does&rdquo; column is ours, written in plain language. If a row ever disagrees with the diagram, the guide wins &mdash; and the guide is one click away in the source block.</p>
     <p><a href="/pmd-exploded.html">&larr; All exploded views</a> &middot; <a href="/pmd.html">PMD section</a></p>
@@ -560,7 +655,7 @@
 <footer>
     <div class="epigraph" aria-hidden="true"><div class="epigraph-inner"><p class="epigraph-text"></p><p class="epigraph-by"></p></div></div>
     <a href="/tarpit/" class="hp-link" aria-hidden="true" tabindex="-1">device index</a>
-    <p>BareBoard &mdash; a free educational resource. Text and findings published under open terms; nothing here is for sale.</p>
+    <p><strong class="bb-dict-name">BareBoard</strong> /ˈbɛərˌbɔːrd/ (BAIR-bord) <em>noun</em> &mdash; free repair knowledge for everything with firmware. Text and findings published under open terms; nothing here is for sale.</p>
         <nav>
       <a href="/">Home</a> &middot; <a href="/about.html">About</a> &middot; <a href="/colophon.html">Colophon</a> &middot; <a href="/terms.html">The Tee-O-Ess</a> &middot; <a href="/dmca.html">DMCA</a> &middot; <a href="/copyright.html">Copyright</a> &middot; <a href="/privacy.html">Privacy</a>
     </nav>

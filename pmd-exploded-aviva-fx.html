@@ -331,7 +331,77 @@
     <p>What it does not contain is the parts list. Its own introduction (&sect;1.2) sends the reader to the spare parts catalogue for ordering &mdash; and no spare parts catalogue for the AVIVA FX is published openly. The battery synchronization procedure it requires after a battery change lives in the LiNX service manual, not in this one &mdash; that manual is held in <a href="/library/collected-public-docs/pmd/invacare_linx_service.pdf">this site&rsquo;s library</a>.</p>
   </section>
 
-  <section>
+    <section>
+    <h2 id="talk">Talk to it</h2>
+    <p>Talking to the AVIVA FX means asking its LiNX electronics what they
+    know &mdash; first of all whether the chair is healthy. LiNX is Dynamic
+    Controls&rsquo; control system; on this chair the LiNX power module stays
+    attached to the battery door assembly, as the drive stage above describes,
+    and the site&rsquo;s library holds the manual that governs it:
+    <a href="/library/collected-public-docs/pmd/invacare_linx_service.pdf">Invacare&rsquo;s
+    LiNX Service Manual</a>. What the chair exposes: the remote and its status
+    light. What it does not expose, anywhere in the user or service manuals:
+    a screen that shows fault words to the owner, or a USB or serial port you
+    can plug a computer into.</p>
+    <h3>Without extra hardware</h3>
+    <p>Turn the chair on at the remote. On LiNX chairs, the light inside the
+    round on/off button flashes red when there is a fault: a number of
+    flashes, a pause, then it repeats &mdash; count the flashes, and that count
+    is the code. One flash is a remote error (check the bus cable into the
+    remote first); five and six are the left and right park brakes &mdash; check
+    the freewheel levers are in DRIVE before anything else. The full
+    translated table is on this site:
+    <a href="/pmd-fault-codes.html#linx">LiNX fault codes, translated</a>.
+    That flash count is the handshake, and it costs nothing. If the chair
+    will not move, the user manual&rsquo;s troubleshooting chapter (&sect;12)
+    is the other owner-level door, as the numbers section above notes.</p>
+    <p><strong>Windows, macOS, Linux, ChromeOS, Android, iOS &mdash; without extra
+    hardware:</strong> there is nothing to plug into the chair and nothing on
+    the chair to pair with. One thing a computer or phone <em>can</em> do with
+    no key at all is in the next section: open your own configuration file,
+    read-only.</p>
+    <h3>With basic hardware</h3>
+    <p>Changing drive parameters needs Dynamic Controls&rsquo; LiNX Access
+    tools &mdash; and here the app is not the tool. The LiNX Access app (iPhone
+    and iPad) and the LiNX Access PC tool are given away free. What connects
+    them to a live chair is the LiNX Access Key, a hardware key that plugs
+    into the chair through its XLR (charger-style) port. Dynamic&rsquo;s own
+    documentation defines three levels. <strong>Default</strong> (no key): you
+    can receive a chair&rsquo;s configuration file &mdash; a .lci file, the
+    chair&rsquo;s whole setup as one file &mdash; by email or file transfer, and
+    view its distributor-level configuration and diagnostics, read-only; you
+    cannot connect to a live chair. <strong>Distributor</strong> (key
+    DLX-HKEY01-A): connects to a live chair and configures the basic
+    performance parameters &mdash; the dealer key. <strong>Manufacturer</strong>
+    (key DLX-HKEY02-A): connects and configures the high-level parameters
+    &mdash; the chair-maker key. Dynamic&rsquo;s authorised users are
+    manufacturers and their approved channels &mdash; dealers, providers,
+    therapists, and service technicians. The owner of the chair is not on the
+    list. The full tier map is on <a href="/pmd-programmers.html">The
+    Keys</a>. This chair adds one documented warning: the FDA recall in the record below (Z-0446-2022, LiNX Gyro firmware 6.1.2) instructed that firmware 6.1.2 stop being used on programming tools and stored media, and that the LiNX Access tools be updated to the latest version &mdash; check the tool&rsquo;s version before it touches a gyro-equipped chair.</p>
+    <p>The first exchange is always read-only: identify the chair and read
+    its configuration and diagnostics before any command that changes a
+    setting. And use the one crack in the wall: because the Default level
+    exists, a dealer can email you your own .lci file and you can open it,
+    read every setting in it, and keep it forever &mdash; free, with no key. Ask
+    for that file by name, before anyone swaps a module.</p>
+    <p><strong>Windows:</strong> the LiNX Access PC tool is the documented
+    path &mdash; free to install, read-only at Default level, live only through
+    an Access Key. <strong>iOS (iPhone / iPad):</strong> the LiNX Access app is
+    the documented path, on the same terms. <strong>Android, macOS, Linux,
+    ChromeOS:</strong> no LiNX Access version for these systems is documented
+    anywhere on this site, so there is nothing to install and no terminal
+    command to run &mdash; the .lci file can still reach you by email or file
+    transfer on any of them, as a file to keep.</p>
+
+    <p><strong>Safety.</strong> A changed drive parameter changes how the
+    chair moves &mdash; treat every write as a driving change, not a computer
+    setting. Read first, change one thing at a time, and test at low speed in
+    an open space. <a href="/pmd-settings.html">The settings page</a> names the
+    one setting that can break hardware; do not learn it by experiment.</p>
+  </section>
+
+<section>
     <h2>The record on this chair</h2>
     <p>The AVIVA FX is, in the FDA&rsquo;s own words, a front-wheel-drive version of the previously cleared Invacare TDX SP2 with LiNX electronics and the Ultra Low Maxx seating system &mdash; cleared 2 January 2020 as a Class II powered wheelchair (21 CFR 890.3860, product code ITI). It is a 24-volt chair with two 12-volt batteries and two 4-pole single-stage drive motors, a rigid non-folding base, two casters at the rear, and two anti-tippers at the front.</p>
     <p>One recall touches this chair. On 12 November 2021 the FDA classified recall Z-0446-2022: AVIVA FX chairs fitted with a LiNX Gyro module (DLX-GRY100-A or DLX-GRY101-A) running firmware version 6.1.2 could decelerate harder than the programmed rate, because the system followed the wrong deceleration profile &mdash; a software-design cause, with potential injury. Invacare issued an urgent medical device letter the same day and a field correction through its recall portal: stop using firmware 6.1.2 on programming tools and stored media, and update the LiNX Access tools to the latest version. If your FX has a gyro module, check which firmware version it is running.</p>
@@ -345,7 +415,7 @@
 <footer>
     <div class="epigraph" aria-hidden="true"><div class="epigraph-inner"><p class="epigraph-text"></p><p class="epigraph-by"></p></div></div>
     <a href="/tarpit/" class="hp-link" aria-hidden="true" tabindex="-1">device index</a>
-    <p>BareBoard &mdash; a free educational resource. Text and findings published under open terms; nothing here is for sale.</p>
+    <p><strong class="bb-dict-name">BareBoard</strong> /ˈbɛərˌbɔːrd/ (BAIR-bord) <em>noun</em> &mdash; free repair knowledge for everything with firmware. Text and findings published under open terms; nothing here is for sale.</p>
         <nav>
       <a href="/">Home</a> &middot; <a href="/about.html">About</a> &middot; <a href="/colophon.html">Colophon</a> &middot; <a href="/terms.html">The Tee-O-Ess</a> &middot; <a href="/dmca.html">DMCA</a> &middot; <a href="/copyright.html">Copyright</a> &middot; <a href="/privacy.html">Privacy</a>
     </nav>

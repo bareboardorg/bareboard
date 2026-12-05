@@ -2389,7 +2389,85 @@
     </table>
   </section>
 
-  <section>
+    <section>
+    <h2 id="talk">Talk to it</h2>
+    <p>Talking to the Q6 Edge 4 means asking its controller what it knows &mdash;
+    first of all whether it is healthy. The electronics stage above names the
+    system on every plate: Q-Logic 3, Quantum&rsquo;s electronics, built by
+    Curtis Instruments &mdash; Q-Logic 3 EX joystick assemblies, the Q-Logic 3e
+    assemblies for the 7 mph motors, the stand-alone joystick, and the
+    Q-Logic 3 power modules. What the chair exposes: the hand control and its
+    colour screen. Unlike most chairs on this site, this one also documents a
+    wireless door: Q-Logic 3 has built-in Bluetooth, and it is the programming
+    tool &mdash; not the owner &mdash; that uses it, as the second half of this
+    section sets out.</p>
+    <h3>Without extra hardware</h3>
+    <p>Turn the chair on at the hand control. The Q-Logic 3 hand control has
+    a colour LCD screen (LCD = the flat display), and it speaks in words: an
+    error appears as a number with a short text &mdash; &ldquo;#1 &mdash; Motor 1 not
+    connected&rdquo; is the first of them. Trust the words first and the number
+    second, and write down both: Quantum&rsquo;s guides do not all number two
+    joystick codes the same way. The chair also warns before a fault &mdash;
+    pop-up screens at 50%, 30%, and 15% battery, and a protective slowdown
+    (thermal rollback) if the electronics get too hot. The full translated
+    table is on this site:
+    <a href="/pmd-fault-codes-qlogic.html#qlogic3">Q-Logic 3, translated</a>.
+    That readout is the handshake, and it costs nothing.</p>
+    <p>The same hand control carries an owner Settings screen, documented in
+    the Q-Logic 3 Basic Operation Instructions: push the Home Screen button,
+    push the joystick left to enter Settings, and work through display,
+    sound, and clock subjects. The boundary is printed in the manual: you
+    choose among up to four drive profiles; &ldquo;Drive profiles are set by your
+    Quantum Rehab Provider.&rdquo; The profiles&rsquo; contents are not yours to
+    edit &mdash; <a href="/pmd-onboard.html">the on-board page</a> walks the menu
+    in full.</p>
+    <p><strong>Windows, macOS, Linux, ChromeOS, Android &mdash; without the
+    programming tool:</strong> there is nothing to plug into the chair. The
+    Bluetooth door exists, but it opens for the maker&rsquo;s programming app
+    and its authorised users only &mdash; see below.</p>
+    <h3>With basic hardware</h3>
+    <p>The programming tool for Q-Logic 3 is ECON, by Curtis Instruments:
+    ECON-W on a Windows computer and ECON-i on an iPhone or iPad, both
+    connecting by the chair&rsquo;s built-in Bluetooth. Quantum UK&rsquo;s ECON
+    page describes it as a tool that lets clinicians and service technicians
+    customise and configure Q-Logic 3 chairs, with access to diagnostics and
+    data logs &mdash; and the ECON-i app&rsquo;s own listing names its authorised
+    users: manufacturers (OEMs) and approved dealers/providers, therapists,
+    and wheelchair service technicians. The owner of the chair is not on the
+    list. There is also a handheld programmer (HHP) &mdash; Quantum&rsquo;s own
+    programming-parameters article names the required equipment as
+    &ldquo;Handheld programmer (HHP), Econ-W or Econ-I&rdquo; &mdash; and the generic
+    Curtis programmers, the 1313 hand-held and the 1314 PC Programming
+    Station, each sold in four versions (User, Service, Dealer, OEM), where
+    the version is the permission: each works at its own level and every level
+    below it. The full tier map is on <a href="/pmd-programmers.html">The
+    Keys</a>. Quantum Canada&rsquo;s Interactive Assist goes one step further:
+    it gives a provider a live remote connection to your chair&rsquo;s
+    electronics, including its error-code history. You cannot open that
+    history yourself.</p>
+    <p>Two owner moves survive the gate. First, the first exchange is always
+    read-only: identify the chair and read its settings and fault history
+    before any command that changes a setting. Second, Q-Logic 3 stores its
+    programming files &mdash; XPA files, the chair&rsquo;s whole setup as files,
+    with revisions kept &mdash; in the chair itself, so a lost dealer copy is not
+    the only copy. Ask, in those words, for your XPA files to be exported and
+    handed to you before any module is swapped.</p>
+    <p><strong>Windows:</strong> ECON-W is the documented computer path &mdash;
+    for authorised users. <strong>iOS (iPhone / iPad):</strong> ECON-i is the
+    documented app path, on the same terms; pairing is through the
+    chair&rsquo;s built-in Bluetooth. <strong>Android, macOS, Linux,
+    ChromeOS:</strong> no ECON version for these systems is documented
+    anywhere on this site, so there is nothing to install and no terminal
+    command to run.</p>
+
+    <p><strong>Safety.</strong> A changed drive parameter changes how the
+    chair moves &mdash; treat every write as a driving change, not a computer
+    setting. Read first, change one thing at a time, and test at low speed in
+    an open space. <a href="/pmd-settings.html">The settings page</a> names the
+    one setting that can break hardware; do not learn it by experiment.</p>
+  </section>
+
+<section>
     <h2>What this page is</h2>
     <p>Every diagram and every part number above comes from Quantum&rsquo;s own IPB — nothing redrawn, nothing guessed. The &lsquo;What this part does&rsquo; column is ours. If a part on your chair does not match the book, your chair is a different revision — check the document number before you order.</p>
     <p><a href="/pmd-exploded.html">&larr; All exploded views</a> &middot; <a href="/pmd.html">PMD section</a></p>
@@ -2397,7 +2475,7 @@
 <footer>
     <div class="epigraph" aria-hidden="true"><div class="epigraph-inner"><p class="epigraph-text"></p><p class="epigraph-by"></p></div></div>
     <a href="/tarpit/" class="hp-link" aria-hidden="true" tabindex="-1">device index</a>
-    <p>BareBoard &mdash; a free educational resource. Text and findings published under open terms; nothing here is for sale.</p>
+    <p><strong class="bb-dict-name">BareBoard</strong> /ˈbɛərˌbɔːrd/ (BAIR-bord) <em>noun</em> &mdash; free repair knowledge for everything with firmware. Text and findings published under open terms; nothing here is for sale.</p>
         <nav>
       <a href="/">Home</a> &middot; <a href="/about.html">About</a> &middot; <a href="/colophon.html">Colophon</a> &middot; <a href="/terms.html">The Tee-O-Ess</a> &middot; <a href="/dmca.html">DMCA</a> &middot; <a href="/copyright.html">Copyright</a> &middot; <a href="/privacy.html">Privacy</a>
     </nav>

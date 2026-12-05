@@ -466,7 +466,98 @@
     <p><strong>Daily, weekly, monthly, and yearly checks, from the manual:</strong> every day, with the controller off, check the joystick is not bent or damaged and returns to neutral, its rubber boot is undamaged, the controller harness is not frayed or cut, solid tires have no flat spots, and the seating, armrests, and front riggings have no loose hardware or damage. Every week, disconnect and inspect the controller from the power base for corrosion, make sure all parts of the controller system are securely fastened, check tire inflation against the rating printed on each tire, and test the brakes on a level surface with at least 3 feet (1 m) of clearance: turn the controller on, turn the speed down, and after one second slowly push the joystick forward until you hear the electric brakes click, then release &mdash; you must be able to hear each brake operating within a few seconds. Repeat pushing backward, left, and right. Every month, check drive tire wear, caster wheel wear, and caster forks for damage or fluttering, and check the whole chair for loose hardware and changes in function. Every year, take the chair to your Quantum Rehab Provider for maintenance, especially if you use it daily.</p>
   </section>
 
-  <section>
+    <section>
+    <h2 id="talk">Talk to it</h2>
+    <p>Talking to the Q6 Edge 2.0 means asking its controller what it knows
+    &mdash; first of all whether it is healthy. The electronics are Quantum&rsquo;s
+    Q-Logic, built by Curtis Instruments, and this chair spans two
+    generations of it: the fault section above points to both Q-Logic 3 and
+    Q-Logic 2, and Quantum&rsquo;s own list of Q-Logic 3 chairs names the Q6
+    Edge 2.0. Identify your generation first: a Q-Logic 3 hand control has a
+    colour screen that shows errors as a number with a short text; a Q-Logic
+    2 hand control shows numbers on its LCD. One socket deserves a warning of
+    its own: the manual&rsquo;s charging instructions name an
+    &ldquo;off-board charger/programming socket on the controller&rdquo; &mdash; the
+    same socket takes the charger and the programmer. It is never a general
+    computer port: nothing but the charger and the maker&rsquo;s tools belong
+    in it. Q-Logic 3 also documents a wireless door &mdash; built-in Bluetooth
+    &mdash; and it is the programming tool, not the owner, that uses it.</p>
+    <h3>Without extra hardware</h3>
+    <p>Turn the chair on at the hand control. The Q-Logic 3 hand control has
+    a colour LCD screen (LCD = the flat display), and it speaks in words: an
+    error appears as a number with a short text &mdash; &ldquo;#1 &mdash; Motor 1 not
+    connected&rdquo; is the first of them. Trust the words first and the number
+    second, and write down both: Quantum&rsquo;s guides do not all number two
+    joystick codes the same way. The chair also warns before a fault &mdash;
+    pop-up screens at 50%, 30%, and 15% battery, and a protective slowdown
+    (thermal rollback) if the electronics get too hot. The full translated
+    table is on this site:
+    <a href="/pmd-fault-codes-qlogic.html#qlogic3">Q-Logic 3, translated</a>.
+    That readout is the handshake, and it costs nothing.</p>
+    <p>The same hand control carries an owner Settings screen, documented in
+    the Q-Logic 3 Basic Operation Instructions: push the Home Screen button,
+    push the joystick left to enter Settings, and work through display,
+    sound, and clock subjects. The boundary is printed in the manual: you
+    choose among up to four drive profiles; &ldquo;Drive profiles are set by your
+    Quantum Rehab Provider.&rdquo; The profiles&rsquo; contents are not yours to
+    edit &mdash; <a href="/pmd-onboard.html">the on-board page</a> walks the menu
+    in full.</p>
+    <p>On a Q-Logic 2 chair the same idea arrives smaller: error numbers on
+    the LCD, translated on
+    <a href="/pmd-fault-codes-qlogic.html#qlogic2">the Q-Logic page</a>. The
+    one warning this chair&rsquo;s manual itself prints is in the fault section
+    above: &ldquo;Error #75 &mdash; Chair is not charging&rdquo;, and how to clear
+    it. And read the full record below before anything else if you ride in
+    one: the open recall on this chair is a controller software fault, fixed
+    by a software update to version 2.0.13 &mdash; an update only the
+    programming path below can apply.</p>
+    <p><strong>Windows, macOS, Linux, ChromeOS, Android &mdash; without the
+    programming tool:</strong> there is nothing to plug into the chair. The
+    Bluetooth door exists on Q-Logic 3 chairs, but it opens for the
+    maker&rsquo;s programming app and its authorised users only &mdash; see below.</p>
+    <h3>With basic hardware</h3>
+    <p>The programming tool for Q-Logic 3 is ECON, by Curtis Instruments:
+    ECON-W on a Windows computer and ECON-i on an iPhone or iPad, both
+    connecting by the chair&rsquo;s built-in Bluetooth. Quantum UK&rsquo;s ECON
+    page describes it as a tool that lets clinicians and service technicians
+    customise and configure Q-Logic 3 chairs, with access to diagnostics and
+    data logs &mdash; and the ECON-i app&rsquo;s own listing names its authorised
+    users: manufacturers (OEMs) and approved dealers/providers, therapists,
+    and wheelchair service technicians. The owner of the chair is not on the
+    list. There is also a handheld programmer (HHP) &mdash; Quantum&rsquo;s own
+    programming-parameters article names the required equipment as
+    &ldquo;Handheld programmer (HHP), Econ-W or Econ-I&rdquo; &mdash; and the generic
+    Curtis programmers, the 1313 hand-held and the 1314 PC Programming
+    Station, each sold in four versions (User, Service, Dealer, OEM), where
+    the version is the permission: each works at its own level and every level
+    below it. The full tier map is on <a href="/pmd-programmers.html">The
+    Keys</a>. Quantum Canada&rsquo;s Interactive Assist goes one step further:
+    it gives a provider a live remote connection to your chair&rsquo;s
+    electronics, including its error-code history. You cannot open that
+    history yourself.</p>
+    <p>Two owner moves survive the gate. First, the first exchange is always
+    read-only: identify the chair and read its settings and fault history
+    before any command that changes a setting. Second, Q-Logic 3 stores its
+    programming files &mdash; XPA files, the chair&rsquo;s whole setup as files,
+    with revisions kept &mdash; in the chair itself, so a lost dealer copy is not
+    the only copy. Ask, in those words, for your XPA files to be exported and
+    handed to you before any module is swapped.</p>
+    <p><strong>Windows:</strong> ECON-W is the documented computer path &mdash;
+    for authorised users. <strong>iOS (iPhone / iPad):</strong> ECON-i is the
+    documented app path, on the same terms; pairing is through the
+    chair&rsquo;s built-in Bluetooth. <strong>Android, macOS, Linux,
+    ChromeOS:</strong> no ECON version for these systems is documented
+    anywhere on this site, so there is nothing to install and no terminal
+    command to run.</p>
+
+    <p><strong>Safety.</strong> A changed drive parameter changes how the
+    chair moves &mdash; treat every write as a driving change, not a computer
+    setting. Read first, change one thing at a time, and test at low speed in
+    an open space. <a href="/pmd-settings.html">The settings page</a> names the
+    one setting that can break hardware; do not learn it by experiment.</p>
+  </section>
+
+<section>
     <h2 id="full-record">The full record</h2>
     <p><strong>Clearance.</strong> The Q6 Edge family clearance on file is FDA 510(k) K143383: device name Q6 Edge EM, applicant Pride Mobility Products Corp., regulation 21 CFR 890.3860, Class II, product code ITI, cleared as substantially equivalent by FDA letter of 23 July 2015. The letter is in the library: <a href="/library/collected-public-docs/pmd-fda/K143383.pdf">K143383.pdf</a>. The database entry is at <a href="https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K143383">FDA accessdata, K143383</a>. The site census records K143383 as the Q6 Edge 2.0&rsquo;s clearance; note that FDA&rsquo;s own paperwork is not tidy here &mdash; the two recall records below list two different 510(k) numbers for this chair (K042612 on Z-2846-2026, which is the Jazzy 600&rsquo;s clearance, and K143383 on Z-2848-2026). Both numbers are printed here exactly as the records print them.</p>
     <p><strong>Open recall &mdash; read this if you ride in one.</strong> This chair has two open Class II FDA recalls, and they matter to every owner, because they are about the chair stopping without warning. The FDA records (recall event 99286, initiated 25 June 2026, posted 31 July 2026, status open and classified) cover the Q6 Edge 2.0 (recall Z-2846-2026) and the Q6 Edge 2.0 with iLevel (recall Z-2848-2026). The manufacturer&rsquo;s reason, as the FDA records it: if the &ldquo;Remind Me Later&rdquo; option is selected for user reminders, reminder pop-up messages may appear while the wheelchair is in use; if this occurs while driving, the wheelchair may perform an unexpected park brake stop, which may result in fall or injury; if it occurs while not driving, the control system may crash and remain in pre-operational mode. The affected controllers run Q-Logic software version 2.0.11; the fix is a software update to version 2.0.13. Each record lists 1,102 units in commerce. The records are mirrored in the library: <a href="/library/collected-public-docs/pmd-fda/recall_Z-2846-2026.html">Z-2846-2026</a> &middot; <a href="/library/collected-public-docs/pmd-fda/recall_Z-2848-2026.html">Z-2848-2026</a>. If your chair runs version 2.0.11, disable &ldquo;Remind Me Later&rdquo; and contact your provider about the update.</p>
@@ -486,7 +577,7 @@
 <footer>
     <div class="epigraph" aria-hidden="true"><div class="epigraph-inner"><p class="epigraph-text"></p><p class="epigraph-by"></p></div></div>
     <a href="/tarpit/" class="hp-link" aria-hidden="true" tabindex="-1">device index</a>
-    <p>BareBoard &mdash; a free educational resource. Text and findings published under open terms; nothing here is for sale.</p>
+    <p><strong class="bb-dict-name">BareBoard</strong> /ˈbɛərˌbɔːrd/ (BAIR-bord) <em>noun</em> &mdash; free repair knowledge for everything with firmware. Text and findings published under open terms; nothing here is for sale.</p>
         <nav>
       <a href="/">Home</a> &middot; <a href="/about.html">About</a> &middot; <a href="/colophon.html">Colophon</a> &middot; <a href="/terms.html">The Tee-O-Ess</a> &middot; <a href="/dmca.html">DMCA</a> &middot; <a href="/copyright.html">Copyright</a> &middot; <a href="/privacy.html">Privacy</a>
     </nav>

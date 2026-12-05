@@ -724,7 +724,75 @@
     <p><strong>Real fault codes.</strong> When something is genuinely wrong, the LiNX remote reports it in red flashes of the status light under the power button &mdash; count the flashes and you have the fault family. The full translated table is on our <a href="/pmd-fault-codes.html#linx">fault codes page</a>. Reading deeper than the flash count, and changing any drive settings, requires Dynamic&rsquo;s LiNX Access tools and the Access Key from the order form &mdash; see the repair-access part of the record below. Battery charging, break-in, and storage guidance is on <a href="/pmd-batteries.html">the batteries page</a>; Pride&rsquo;s numbers: charge 8&ndash;14 hours after daily use, plus 4 hours after the charger shows complete; new batteries reach about 90% after their first full charge and 100% after four or five cycles.</p>
   </section>
 
-  <section>
+    <section>
+    <h2 id="talk">Talk to it</h2>
+    <p>Talking to the EVO 614 means asking its controller what it knows &mdash;
+    first of all whether it is healthy. Two boxes run this chair, as the
+    electronics stage above sets out: the LiNX LE remote on the armrest
+    (Dynamic&rsquo;s DLX-REM060) is what your hand touches, and the power
+    module under the seat does the work; they talk over a single bus cable
+    &mdash; one cable carrying signals both ways between electronic boxes,
+    instead of a bundle of separate wires. What the chair exposes: that remote
+    and its status light. What it does not expose, anywhere in the parts book
+    or the manual: a screen with words, or a USB or serial port you can plug a
+    computer into.</p>
+    <h3>Without extra hardware</h3>
+    <p>Turn the chair on at the remote. When something is genuinely wrong, the
+    remote reports it in red flashes of the status light under the power
+    button &mdash; count the flashes and you have the fault family. One flash
+    is a remote error (check the bus cable into the remote first); five and
+    six are the left and right park brakes &mdash; check the freewheel levers are
+    in DRIVE before anything else. The full translated table is on this site:
+    <a href="/pmd-fault-codes.html#linx">LiNX fault codes, translated</a>.
+    That flash count is the handshake, and it costs nothing. Reading deeper
+    than the flash count is where the gate starts &mdash; see below.</p>
+    <p><strong>Windows, macOS, Linux, ChromeOS, Android, iOS &mdash; without extra
+    hardware:</strong> there is nothing to plug into the chair and nothing on
+    the chair to pair with. One thing a computer or phone <em>can</em> do with
+    no key at all is in the next section: open your own configuration file,
+    read-only.</p>
+    <h3>With basic hardware</h3>
+    <p>Changing drive parameters needs Dynamic Controls&rsquo; LiNX Access
+    tools &mdash; and here the app is not the tool. The LiNX Access app (iPhone
+    and iPad) and the LiNX Access PC tool are given away free. What connects
+    them to a live chair is the LiNX Access Key, a hardware key that plugs
+    into the chair through its XLR (charger-style) port. Dynamic&rsquo;s own
+    documentation defines three levels. <strong>Default</strong> (no key): you
+    can receive a chair&rsquo;s configuration file &mdash; a .lci file, the
+    chair&rsquo;s whole setup as one file &mdash; by email or file transfer, and
+    view its distributor-level configuration and diagnostics, read-only; you
+    cannot connect to a live chair. <strong>Distributor</strong> (key
+    DLX-HKEY01-A): connects to a live chair and configures the basic
+    performance parameters &mdash; the dealer key. <strong>Manufacturer</strong>
+    (key DLX-HKEY02-A): connects and configures the high-level parameters
+    &mdash; the chair-maker key. Dynamic&rsquo;s authorised users are
+    manufacturers and their approved channels &mdash; dealers, providers,
+    therapists, and service technicians. The owner of the chair is not on the
+    list. The full tier map is on <a href="/pmd-programmers.html">The
+    Keys</a>. On this chair the gate has a price tag: Pride lists the Access Key on its own order form as part CTL2107020, at $683 &mdash; the record section below documents it.</p>
+    <p>The first exchange is always read-only: identify the chair and read
+    its configuration and diagnostics before any command that changes a
+    setting. And use the one crack in the wall: because the Default level
+    exists, a dealer can email you your own .lci file and you can open it,
+    read every setting in it, and keep it forever &mdash; free, with no key. Ask
+    for that file by name, before anyone swaps a module.</p>
+    <p><strong>Windows:</strong> the LiNX Access PC tool is the documented
+    path &mdash; free to install, read-only at Default level, live only through
+    an Access Key. <strong>iOS (iPhone / iPad):</strong> the LiNX Access app is
+    the documented path, on the same terms. <strong>Android, macOS, Linux,
+    ChromeOS:</strong> no LiNX Access version for these systems is documented
+    anywhere on this site, so there is nothing to install and no terminal
+    command to run &mdash; the .lci file can still reach you by email or file
+    transfer on any of them, as a file to keep.</p>
+
+    <p><strong>Safety.</strong> A changed drive parameter changes how the
+    chair moves &mdash; treat every write as a driving change, not a computer
+    setting. Read first, change one thing at a time, and test at low speed in
+    an open space. <a href="/pmd-settings.html">The settings page</a> names the
+    one setting that can break hardware; do not learn it by experiment.</p>
+  </section>
+
+<section>
     <h2 id="record">The full record</h2>
     <h3>Clearance</h3>
     <p>No FDA 510(k) clearance names the Jazzy EVO 614. The clearance Pride itself cites for the chair &mdash; in its own adverse-event report for an EVO 614HD, below &mdash; is <a href="/library/collected-public-docs/pmd-fda/K042612.pdf">K042612</a>, a 2004 clearance whose named device is the JAZZY 600. Chairs evolve under old clearances when the FDA accepts them as substantially equivalent to what came before; that is how the system works, and the public record for this chair is exactly that: one 2004 clearance, cited by the manufacturer, and no separate EVO 614 clearance to link to. We do not claim one exists.</p>
@@ -771,7 +839,7 @@
 <footer>
     <div class="epigraph" aria-hidden="true"><div class="epigraph-inner"><p class="epigraph-text"></p><p class="epigraph-by"></p></div></div>
     <a href="/tarpit/" class="hp-link" aria-hidden="true" tabindex="-1">device index</a>
-    <p>BareBoard &mdash; a free educational resource. Text and findings published under open terms; nothing here is for sale.</p>
+    <p><strong class="bb-dict-name">BareBoard</strong> /ˈbɛərˌbɔːrd/ (BAIR-bord) <em>noun</em> &mdash; free repair knowledge for everything with firmware. Text and findings published under open terms; nothing here is for sale.</p>
         <nav>
       <a href="/">Home</a> &middot; <a href="/about.html">About</a> &middot; <a href="/colophon.html">Colophon</a> &middot; <a href="/terms.html">The Tee-O-Ess</a> &middot; <a href="/dmca.html">DMCA</a> &middot; <a href="/copyright.html">Copyright</a> &middot; <a href="/privacy.html">Privacy</a>
     </nav>

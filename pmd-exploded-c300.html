@@ -3429,7 +3429,108 @@
     <p>If the seat lift does not work because the batteries are discharged or the actuator is defective, the seat can be raised or lowered manually with the seat lift crank supplied (manual p. 22). The manual&rsquo;s warning is quoted in the Safety section below.</p>
   </section>
 
-  <section id="full-record">
+    <section>
+    <h2 id="talk">Talk to it</h2>
+    <p>Talking to the C300 means asking its electronics what they know &mdash;
+    first of all whether the chair is healthy. This chair is the
+    identification problem in person: as the catalog sections above set out,
+    four electronics generations fit it &mdash; VSI, Pilot+, VR2, and R-net with
+    the ICS seating bus. There is no single answer for &ldquo;the C300&rdquo;;
+    there is an answer for the generation on your chair, and finding it comes
+    before everything else. The generations are told apart by their hand
+    controls, as the glossary below defines them: VSI packs the controller
+    into the joystick panel; Pilot+ uses a separate controller and SLS drive
+    stage; VR2 uses a power module; R-net uses a power module plus a bus
+    linking the joystick, seating, and other modules.</p>
+    <h3>Without extra hardware</h3>
+    <p>Turn the chair on at the control panel. Every generation reports a
+    fault on the panel itself, each in its own language. VSI and VR2 flash
+    the battery gauge lights &mdash; count the flashing bars. Pilot+ speaks in
+    its bar patterns, translated on
+    <a href="/pmd-legacy-pg.html">the legacy PG page</a>. R-net, on a
+    colour-screen joystick, shows the module that complained, a short text,
+    and a 4-digit code. The service manual&rsquo;s own example, quoted in the
+    section above: lights 1&ndash;7 blinking rapidly on start-up means a
+    control-panel fault &mdash; make sure the joystick is not actuated at
+    switch-on. Fault signals are not displayed while the chair is being
+    driven; they appear the next time it is restarted. The translated tables
+    are on this site: <a href="/pmd-fault-codes.html">Fault Codes,
+    Translated</a> (R-net, VSI, VR2) and
+    <a href="/pmd-legacy-pg.html">the legacy PG page</a> (Pilot+). That
+    readout is the handshake, and it costs nothing.</p>
+    <p><strong>Windows, macOS, Linux, ChromeOS, Android, iOS &mdash; without extra
+    hardware:</strong> there is nothing to plug in and nothing to pair, so
+    there is no terminal command to run. That is the honest answer for this
+    chair, not a missing step.</p>
+    <h3>With basic hardware</h3>
+    <p>Programming follows the generation you identified. For the
+    Curtiss-Wright generations (VSI, VR2, R-net), the tools are the PP1A /
+    PP1B hand-held programmers, which plug into the chair and need no
+    computer, or the R-net PC Programmer software on a computer, connecting
+    through the charging socket via a programming dongle &mdash; with
+    &lsquo;A&rsquo; (dealer) and &lsquo;B&rsquo; (engineering) levels deciding what can
+    be changed, as <a href="/pmd-programmers.html">The Keys</a> maps in full.
+    An R-net colour-screen joystick may also carry on-board programming (OBP)
+    built into the joystick itself, if the factory programming left it
+    enabled &mdash; <a href="/pmd-onboard.html">the on-board page</a> gives the
+    doors. For Pilot+, the legacy generation, this site&rsquo;s coverage is its
+    fault tables and the SP1 hand programmer&rsquo;s trip-code layer on
+    <a href="/pmd-legacy-pg.html">the legacy PG page</a>; no PC path for
+    Pilot+ is documented on this site, so none is claimed here.</p>
+    <p>When a programming dongle is plugged into a computer it enumerates as
+    a USB serial device. These commands prove the computer can see it. Run
+    them first, then plug the dongle in and watch for the new entry. The first
+    exchange is always read-only: identify the device and read its settings
+    and fault history before any command that changes a setting. Before
+    anyone swaps a module, ask for your settings exported and handed to you
+    &mdash; <a href="/pmd-programmers.html">The Keys</a> lists what to demand.</p>
+    <p><strong>Windows</strong> (PowerShell, built in):</p>
+    <pre class="bash-box">Get-PnpDevice -Class Ports
+[System.IO.Ports.SerialPort]::GetPortNames()
+mode</pre>
+    <p>The first command lists the serial ports Windows sees; the second lists
+    their COM names; the third shows their settings. The dongle appears as a
+    new COM port after you plug it in. Device Manager (<code>devmgmt.msc</code>)
+    shows the same list with names.</p>
+    <p><strong>macOS</strong> (Terminal, built in):</p>
+    <pre class="bash-box">system_profiler SPUSBDataType
+ls /dev/cu.*</pre>
+    <p>The first command lists every USB device by name &mdash; the dongle shows up
+    here. The second lists the serial ports; the dongle&rsquo;s port appears
+    after you plug it in. The maker&rsquo;s PC software is Windows software, run under Windows.</p>
+    <p><strong>Linux</strong> (Terminal):</p>
+    <pre class="bash-box">lsusb
+dmesg -w
+ls /dev/ttyUSB* /dev/ttyACM* /dev/serial/by-id/</pre>
+    <p><code>lsusb</code> names the dongle. Run <code>dmesg -w</code> first,
+    then plug the dongle in and watch the new lines appear &mdash; they name the
+    port it was given. The last command lists that port. If the port exists
+    but will not open, the account usually needs the serial group:
+    <code>sudo usermod -aG dialout $USER</code>, then log out and back in.</p>
+    <p><strong>ChromeOS:</strong> no serial terminal ships with the OS, so
+    there is no command box for the dongle here. A Linux terminal exists
+    (Settings &rarr; Advanced &rarr; Developers &rarr; Linux development
+    environment); inside it <code>lsusb</code> and
+    <code>ls /dev/tty*</code> work for devices the system has been told to
+    share with Linux &mdash; the share prompt appears when the dongle is plugged
+    in. Anything beyond that is not available, not worked around.</p>
+    <p><strong>Android:</strong> no terminal ships with the OS and USB serial
+    devices are not shown to the user. Bluetooth pairing is the only built-in
+    path, and no Bluetooth module is documented for this chair &mdash; so there is
+    nothing to pair.</p>
+    <p><strong>iOS:</strong> no terminal, and apps cannot open USB serial
+    devices. The built-in path is Bluetooth only (Settings &rarr;
+    Bluetooth), and no Bluetooth module is documented for this chair &mdash; so
+    there is nothing to pair. Pairing, where a module exists on another chair,
+    does not open programming.</p>
+    <p><strong>Safety.</strong> A changed drive parameter changes how the
+    chair moves &mdash; treat every write as a driving change, not a computer
+    setting. Read first, change one thing at a time, and test at low speed in
+    an open space. <a href="/pmd-settings.html">The settings page</a> names the
+    one setting that can break hardware; do not learn it by experiment.</p>
+  </section>
+
+<section id="full-record">
     <h2>The full record</h2>
     <p><strong>No 510(k) clearance</strong> was found for the Permobil C300 in the FDA&rsquo;s database (checked through OpenFDA, 22 November 2026). The nearest clearance, K071650, names the C350 powered wheelchair, cleared 12 September 2007 &mdash; it is not this chair&rsquo;s clearance, and this page does not claim it as one. The K-numbers printed on the recall records below (K041219, K071650, K991658, K123290) name other Permobil chairs; they are the recalls&rsquo; listed numbers, not the C300&rsquo;s.</p>
     <p><strong>Three FDA recalls name the C300.</strong> All three are terminated:</p>
@@ -3530,7 +3631,7 @@
 <footer>
     <div class="epigraph" aria-hidden="true"><div class="epigraph-inner"><p class="epigraph-text"></p><p class="epigraph-by"></p></div></div>
     <a href="/tarpit/" class="hp-link" aria-hidden="true" tabindex="-1">device index</a>
-    <p>BareBoard &mdash; a free educational resource. Text and findings published under open terms; nothing here is for sale.</p>
+    <p><strong class="bb-dict-name">BareBoard</strong> /ˈbɛərˌbɔːrd/ (BAIR-bord) <em>noun</em> &mdash; free repair knowledge for everything with firmware. Text and findings published under open terms; nothing here is for sale.</p>
         <nav>
       <a href="/">Home</a> &middot; <a href="/about.html">About</a> &middot; <a href="/colophon.html">Colophon</a> &middot; <a href="/terms.html">The Tee-O-Ess</a> &middot; <a href="/dmca.html">DMCA</a> &middot; <a href="/copyright.html">Copyright</a> &middot; <a href="/privacy.html">Privacy</a>
     </nav>
