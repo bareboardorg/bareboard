@@ -17,7 +17,7 @@ BareBoard collects the knowledge to repair your own hardware and puts it in one 
 ## What's here
 
 - **212 pages** of repair and hardware education
-- **905 manufacturer diagrams**, including exploded views — the spine of the site. Every device is broken down to component level, backed by the manufacturer's own guides.
+- **947 manufacturer diagrams**, including exploded views — the spine of the site. Every device is broken down to component level, backed by the manufacturer's own guides.
 - **325-model power-mobility-device census** — every power mobility device in existence, as the checklist all PMD coverage is measured against
 - **633-document library** — manuals, schematics, documentation, records, and filings, preserved and linked so readers never leave the site to hunt a source
 - **In-browser translation (251 languages)** — the site translates in the visitor's browser, in the language they choose
