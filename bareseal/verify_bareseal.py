@@ -736,6 +736,14 @@ CHUNK = 1024 * 1024
 # exactly these two root-level names (SPEC.md, "Self-exclusion").
 UNSEALED_NAMES = ("site.bareseal", "bareseal.pub")
 
+# Paths the host never serves, so no copy of the *served* site can ever
+# contain them: everything under .github/ is repository machinery (CI
+# workflows), and GitHub Pages returns 404 for the whole prefix. Sealer
+# and verifier skip exactly this prefix (SPEC.md, "Host exclusion").
+# The rule is deliberately narrow: dot-paths the host does serve
+# (.nojekyll, .well-known/) stay sealed like any other file.
+UNSEALED_PREFIXES = (".github/",)
+
 
 def load_public_key(data):
     """Extract the 32-byte public key from a bareseal.pub file's bytes.
@@ -814,6 +822,8 @@ def collect_tree_paths(tree):
             full = os.path.join(dirpath, name)
             rel = os.path.relpath(full, tree).replace(os.sep, "/")
             if "/" not in rel and rel in UNSEALED_NAMES:
+                continue
+            if rel.startswith(UNSEALED_PREFIXES):
                 continue
             found.append(rel)
     found.sort(key=lambda p: p.encode("utf-8"))
