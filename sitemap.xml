@@ -926,7 +926,7 @@
   </url>
   <url>
     <loc>https://bareboard.org/device-explorer.html</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -1388,19 +1388,19 @@
   </url>
   <url>
     <loc>https://bareboard.org/library/collected-public-docs/pmd-fda/recall_Z-0445-2022.html</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
     <loc>https://bareboard.org/library/collected-public-docs/pmd-fda/recall_Z-0446-2022.html</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
     <loc>https://bareboard.org/library/collected-public-docs/pmd-fda/recall_Z-0447-2022.html</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.3</priority>
   </url>
@@ -1490,7 +1490,7 @@
   </url>
   <url>
     <loc>https://bareboard.org/library/collected-public-docs/pmd-fda/recall_Z-1130-2022.html</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.3</priority>
   </url>
@@ -1514,7 +1514,7 @@
   </url>
   <url>
     <loc>https://bareboard.org/library/collected-public-docs/pmd-fda/recall_Z-1201-2012.html</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.3</priority>
   </url>
@@ -1791,6 +1791,12 @@
   <url>
     <loc>https://bareboard.org/pmd-exploded-alltrack-m3.html</loc>
     <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bareboard.org/pmd-exploded-amylior-alltrack-m3-hd.html</loc>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
