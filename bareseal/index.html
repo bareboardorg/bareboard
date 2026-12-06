@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://translate.googleapis.com https://cloudflareinsights.com; img-src 'self' data:; style-src 'self'; script-src 'self' https://static.cloudflareinsights.com; object-src 'none'; frame-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noai, noimageai">
+  <meta name="tdm-reservation" content="1">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BareSeal — BareBoard</title>
+<meta name="description" content="BareSeal is BareBoard's own sealing language, written from scratch: every file on this site is listed in a signed manifest that anyone can check.">
+<meta name="theme-color" content="#fbfbfc">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BareBoard">
+<meta property="og:title" content="BareSeal">
+<meta property="og:description" content="Every file on this site, listed in a signed manifest written in our own sealing language — and the tools to check it yourself.">
+<meta property="og:url" content="https://bareboard.org/bareseal/">
+<meta property="og:image" content="https://bareboard.org/img/frank-clean.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://bareboard.org/bareseal/">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='14'%20fill='%231d1d1f'/%3E%3Ctext%20x='32'%20y='45'%20font-family='system-ui,-apple-system,sans-serif'%20font-size='36'%20font-weight='700'%20fill='white'%20text-anchor='middle'%3EB%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/mobile.css" media="(max-width: 820px)">
+<link rel="alternate" type="application/rss+xml" title="BareBoard &mdash; What&apos;s New" href="/feed.xml">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "BareSeal",
+  "description": "BareSeal is BareBoard's own sealing language, written from scratch: every file on this site is listed in a signed manifest that anyone can check.",
+  "url": "https://bareboard.org/bareseal/",
+  "isPartOf": {
+    "@id": "https://bareboard.org/#site"
+  }
+}
+</script>
+<link rel="stylesheet" href="/i18n.css">
+<link rel="stylesheet" href="/quotes.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-nav">
+  <div class="nav-inner">
+    <nav aria-label="Primary">
+      <ul>
+        <li><a href="/" class="brand-word">BareBoard</a></li>
+        <li class="has-children"><a href="/hot-100.html" aria-haspopup="true" aria-expanded="false">Top 100</a>
+          <div class="col-panel">
+            <div class="dropdown-inner">
+              <div class="colnav">
+                <ul class="colnav-col">
+                <li class="colnav-col-head">Top 100</li>
+                <li><a href="/hot-100.html">The Top 100</a></li>
+                <li><a href="/devices/">Device Hubs</a></li>
+                <li><a href="/device-explorer.html">Device Explorer</a></li>
+                <li><a href="/autopsy/">Autopsies</a></li>
+                <li><a href="/eras.html">Eras</a></li>
+                </ul>
+              </div>
+            </div>
+          </div></li>
+        <li class="has-children"><a href="/most-wanted.html" aria-haspopup="true" aria-expanded="false">Most Wanted</a>
+          <div class="col-panel">
+            <div class="dropdown-inner">
+              <div class="colnav">
+                <ul class="colnav-col">
+                <li class="colnav-col-head">Most Wanted</li>
+                <li><a href="/most-wanted.html#board">The Board</a></li>
+                <li><a href="/registry.html">Registry</a></li>
+                <li><a href="/contribute.html">Contribute</a></li>
+                </ul>
+              </div>
+            </div>
+          </div></li>
+        <li class="has-children"><a href="/watchmen.html" aria-haspopup="true" aria-expanded="false">W&sup3;</a>
+          <div class="col-panel">
+            <div class="dropdown-inner">
+              <div class="colnav">
+                <ul class="colnav-col">
+                <li class="colnav-col-head">W³</li>
+                <li><a href="/watchmen.html">The Watchmen</a></li>
+                <li><a href="/watchmen.html#amassed-bench">The Amassed Bench</a></li>
+                <li><a href="/glossary.html">Glossary</a></li>
+                <li><a href="/protocols.html">Protocols</a></li>
+                </ul>
+              </div>
+            </div>
+          </div></li>
+        <li class="has-children"><a href="/foundry.html" aria-haspopup="true" aria-expanded="false">Foundry</a>
+          <div class="col-panel">
+            <div class="dropdown-inner">
+              <div class="colnav">
+                <ul class="colnav-col">
+                <li class="colnav-col-head">Foundry</li>
+                <li><a href="/foundry.html">The Foundry</a></li>
+                <li><a href="/datasheets.html">Datasheet Index</a></li>
+                <li><a href="/chips.html">Chip Database</a></li>
+                <li><a href="/obsolescence.html">Planned Obsolescence</a></li>
+                <li><a href="/harmful.html">Considered Harmful</a></li>
+                <li><a href="/repair.html">Repair Guides</a></li>
+                </ul>
+              </div>
+            </div>
+          </div></li>
+        <li class="has-children"><a href="/datasheets.html#gpus-ai-accelerators-what-s-actually-public" aria-haspopup="true" aria-expanded="false">GPU</a>
+          <div class="col-panel">
+            <div class="dropdown-inner">
+              <div class="colnav">
+                <ul class="colnav-col">
+                <li class="colnav-col-head">GPU</li>
+                <li><a href="/gpu-repair.html">GPU Repair</a></li>
+                <li><a href="/datasheets.html#gpus-ai-accelerators-what-s-actually-public">GPUs &amp; AI Accelerators</a></li>
+                <li><a href="/devices/nintendo-switch/">Nintendo Switch — Tegra X1</a></li>
+                <li><a href="/devices/playstation/">PlayStation — AMD Graphics</a></li>
+                <li><a href="/level-0-silicon/lithography-nodes.html">Fabs &amp; Lithography Nodes</a></li>
+                </ul>
+              </div>
+            </div>
+          </div></li>
+        <li class="has-children"><a href="/rare-manuals.html" aria-haspopup="true" aria-expanded="false">Rare Manuals</a>
+          <div class="col-panel">
+            <div class="dropdown-inner">
+              <div class="colnav">
+                <ul class="colnav-col">
+                <li class="colnav-col-head">Rare Manuals</li>
+                <li><a href="/rare-manuals.html">Rare Manuals</a></li>
+                <li><a href="/library.html">The Library</a></li>
+                </ul>
+              </div>
+            </div>
+          </div></li>
+        <li class="has-children"><a href="/support.html" aria-haspopup="true" aria-expanded="false">Support</a>
+          <div class="col-panel">
+            <div class="dropdown-inner">
+              <div class="colnav">
+                <ul class="colnav-col">
+                <li class="colnav-col-head">Support</li>
+                <li><a href="/support.html#mission">Mission</a></li>
+                <li><a href="/support.html#chip-in">Donate</a></li>
+                <li><a href="/support.html#allies">Allies</a></li>
+                <li><a href="/start-here.html">Start Here</a></li>
+                <li><a href="/about.html">About</a></li>
+                </ul>
+              </div>
+            </div>
+          </div></li>
+        <li class="has-children"><a href="/terms.html" aria-haspopup="true" aria-expanded="false">Legal</a>
+          <div class="col-panel">
+            <div class="dropdown-inner">
+              <div class="colnav">
+                <ul class="colnav-col">
+                <li class="colnav-col-head">Legal</li>
+                <li><a href="/terms.html">Terms</a></li>
+                <li><a href="/privacy.html">Privacy</a></li>
+                <li><a href="/dmca.html">DMCA</a></li>
+                <li><a href="/copyright.html">Copyright</a></li>
+                </ul>
+              </div>
+            </div>
+          </div></li>
+        <li class="has-children"><a href="/pmd.html" aria-haspopup="true" aria-expanded="false">PMD</a>
+          <div class="col-panel">
+            <div class="dropdown-inner">
+              <div class="colnav">
+                <ul class="colnav-col">
+                <li class="colnav-col-head">PMD</li>
+                <li><a href="/pmd.html">Power Mobility Devices</a></li>
+                <li><a href="/pmd-start.html">Start Here: Your Chair Stopped</a></li>
+                <li><a href="/pmd-fault-codes.html">Fault Codes, Translated</a></li>
+                <li><a href="/pmd-settings.html">The Settings</a></li>
+                <li><a href="/pmd-fixes.html">The Cheap Fixes</a></li>
+                <li><a href="/pmd-parts.html">Parts, Not Assemblies</a></li>
+                <li><a href="/pmd-reading.html">Reading the Chair</a></li>
+                <li><a href="/pmd.html#honest-limits">Honest Limits</a></li>
+                <li><a href="/pmd.html#the-law">The Law</a></li>
+                </ul>
+              </div>
+            </div>
+          </div></li>
+        <li class="nav-search-item">
+          <button type="button" class="search-toggle" aria-label="Search BareBoard" aria-expanded="false" aria-controls="search-panel"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="7" cy="7" r="5.2" stroke="currentColor" stroke-width="1.7"/><line x1="11.2" y1="11.2" x2="14.6" y2="14.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
+        </li>
+</ul>
+    </nav>
+  </div>
+  <div class="search-panel" id="search-panel" hidden>
+    <div class="search-inner">
+      <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true" class="search-icon"><circle cx="7" cy="7" r="5.2" stroke="currentColor" stroke-width="1.7"/><line x1="11.2" y1="11.2" x2="14.6" y2="14.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+      <input type="search" id="site-search" placeholder="Search BareBoard" aria-label="Search BareBoard" autocomplete="off" spellcheck="false">
+      <button type="button" class="search-close" aria-label="Close search">&times;</button>
+    </div>
+    <ul class="search-results" id="search-results" aria-live="polite"></ul>
+  </div>
+</header>
+
+<main id="main">
+  <h1>BareSeal</h1>
+  <p class="bb-dict"><strong class="bb-dict-name">BareSeal</strong> /ˈbɛərˌsiːl/ (BAIR-seel) <em>noun</em> &mdash; BareBoard&rsquo;s own sealing language: a signed list of every file on this site, written from scratch, that anyone can check.</p>
+  <p>Every file published on this site &mdash; every page, manual, photograph, and datasheet &mdash; is named in one list, together with its exact size and a fingerprint of its contents. The list is signed with a key only BareBoard holds. That list is called a <strong>manifest</strong>, the fingerprinting and signing language is called <strong>BareSeal</strong>, and it means you never have to take our word for what you downloaded: you can check, yourself, that the bytes you got are the exact bytes we published.</p>
+
+  <section>
+    <h2 id="why">Why we built our own</h2>
+    <p>A seal is a promise in mathematical form: <em>these files, exactly these, are ours.</em> The usual way to make that promise is to rent it &mdash; use a company&rsquo;s signing service, a platform&rsquo;s verified badge, a tool whose inner workings you cannot read. BareBoard&rsquo;s whole purpose is that knowledge and tools belong in everyone&rsquo;s hands, so the seal had to be ours the same way the rest of this site is ours: written from scratch, readable by anyone, and dependent on no one&rsquo;s permission. The mathematics underneath is not new &mdash; it is the published, public mathematics described below, implemented by us, line by line, from the specifications themselves. No cryptographic library is involved in making or checking a seal.</p>
+  </section>
+
+  <section>
+    <h2 id="the-seal">The seal itself</h2>
+    <p>The manifest lives at <a href="/site.bareseal">/site.bareseal</a>. It is a plain text file &mdash; open it in any editor and read it. Its first lines say which site it seals, the exact moment it was sealed (in UTC), and which key signed it. Then comes one line per file: the file&rsquo;s path, its size in bytes, and its SHA-256 fingerprint. The whole list is tied together by a single root fingerprint, and the file ends with an Ed25519 signature covering every byte above it. Change one byte of one listed file, or one character of the list, and the seal no longer holds &mdash; and the checker below tells you exactly which file failed.</p>
+    <p>Three small files are the whole system:</p>
+    <ul>
+      <li><a href="/site.bareseal"><strong>site.bareseal</strong></a> &mdash; the signed manifest: the list itself.</li>
+      <li><a href="/bareseal/bareseal.pub"><strong>bareseal.pub</strong></a> &mdash; the public key: the half of the key that is meant to be shared, used to check signatures.</li>
+      <li><a href="/bareseal/verify_bareseal.py"><strong>verify_bareseal.py</strong></a> &mdash; the checker: one self-contained file, needing only Python 3 from the standard library. Nothing to install, no account, no network needed while it runs.</li>
+    </ul>
+    <p>The signing key is identified by its fingerprint &mdash; the SHA-256 of the public key:</p>
+    <p><code>sha256:898f851cc01cbbe4b9ff18f9cf2a57b89f87920c9f333e1aadbbcb6823b622c9</code></p>
+    <p>The private half of the key is a small file on the owner&rsquo;s own machine. It has never been published, sent anywhere, or stored in any repository. If a manifest ever appears under a different fingerprint, it is not ours, whatever it claims.</p>
+  </section>
+
+  <section>
+    <h2 id="check">Check it yourself &mdash; three steps</h2>
+    <ol>
+      <li><strong>Download the three files above</strong>, and keep a copy of whatever part of this site you want to check &mdash; a single manual, a page, or the whole site tree.</li>
+      <li><strong>Run one command</strong>, pointing the checker at your copy:
+        <p><code>python3 verify_bareseal.py /path/to/your/site-copy --key bareseal.pub --manifest site.bareseal</code></p></li>
+      <li><strong>Read the verdict.</strong> The checker re-fingerprints every file with its own from-specification code, confirms the list&rsquo;s root and the signature, and prints one line per file &mdash; <strong>OK</strong> or <strong>FAIL</strong> &mdash; followed by a single final word: <strong>SEALED</strong> if everything matches, <strong>BROKEN</strong> if anything does not, naming the file or check that failed.</li>
+    </ol>
+    <p>One thing that surprises people: the seal is remade every time the site changes, so an old manifest checked against newer files reports BROKEN and names the files that changed. That is the system working, not failing &mdash; a seal that waved through changed files would be worthless. Always check against the current manifest, the one beside the files you downloaded.</p>
+  </section>
+
+  <section>
+    <h2 id="limits">What the seal proves, and what it does not</h2>
+    <p><strong>What it proves:</strong> the files you checked are byte-for-byte the files the holder of the BareSeal key published, and the list itself was not altered after signing. If a mirror, a cache, or anyone in between changed, dropped, or added a file, the check catches it and says which one.</p>
+    <p><strong>What it does not do:</strong> it does not replace the padlock in your browser. The connection between you and this site is still protected by ordinary TLS, the standard system every browser speaks, with certificates from the public certificate authorities &mdash; today issued through our hosting platform. BareSeal proves <em>whose bytes these are</em>; TLS proves <em>which server handed them to you</em>. Both statements matter, and neither one implies the other, so the site keeps both and pretends neither does the other&rsquo;s job.</p>
+    <p><strong>The one file not in the list:</strong> the manifest cannot list itself &mdash; writing its own fingerprint into it would change the fingerprint. So <code>site.bareseal</code> is the single file the list does not cover. Everything else &mdash; this page, the checker, and the public key included &mdash; is listed and sealed like any other file.</p>
+  </section>
+
+  <section>
+    <h2 id="full-record">The full record</h2>
+    <p>BareSeal&rsquo;s rules are written down in a public specification (format name <code>bareseal/1</code>) precise enough that a stranger could write their own checker from it alone &mdash; the one above is the reference, not the only possible one. The manifest grammar is strict on purpose: one exact format, no optional fields, no comments, and a checker must reject anything that deviates rather than guess at it. Ambiguity is where forged seals hide.</p>
+    <ul>
+      <li><strong>File fingerprints:</strong> SHA-256, implemented from FIPS 180-4.</li>
+      <li><strong>List root:</strong> SHA-512, from the same specification, over the file lines exactly as written.</li>
+      <li><strong>Signatures:</strong> Ed25519, implemented from RFC 8032. Keyed hashing (HMAC, RFC 2104) is part of the language for the parts of our stack that need it.</li>
+      <li><strong>Proof, not promises:</strong> the implementations are tested against the specifications&rsquo; own published examples &mdash; the FIPS 180-4 example digests, RFC 4231 HMAC test cases 1&ndash;2, and RFC 8032 section 7.1 test vectors 1&ndash;3 &mdash; and cross-checked against a reference implementation on random inputs. A test also fails the build if any core module imports a cryptographic library.</li>
+      <li><strong>Stated plainly, because this page states everything plainly:</strong> our Ed25519 code is not constant-time &mdash; pure Python cannot honestly promise that. It does not need to be: sealing happens offline, on the owner&rsquo;s machine, over public data (a website), and checking a seal involves no secrets at all.</li>
+      <li><strong>Key rotation:</strong> if the key is ever replaced, a new keypair makes a new seal, and manifests name their key by fingerprint &mdash; so an old seal stays checkable against the old published key, forever distinguishable from the new one.</li>
+      <li><strong>Beyond this site:</strong> the same seal format signs our archive catalogue (so a restored library can be checked against the day it was preserved), our code-mirror snapshots, and our own software releases &mdash; one language for every layer we own.</li>
+    </ul>
+    <p>Corrections and questions about the seal: <a href="mailto:contact@bareboard.org">contact@bareboard.org</a>.</p>
+  </section>
+
+<footer>
+    <div class="epigraph" aria-hidden="true"><div class="epigraph-inner"><p class="epigraph-text"></p><p class="epigraph-by"></p></div></div>
+    <a href="/tarpit/" class="hp-link" aria-hidden="true" tabindex="-1">device index</a>
+    <p><strong class="bb-dict-name">BareBoard</strong> /ˈbɛərˌbɔːrd/ (BAIR-bord) <em>noun</em> &mdash; free repair knowledge for everything with firmware. Text and findings published under open terms; nothing here is for sale.</p>
+        <nav>
+      <a href="/">Home</a> &middot; <a href="/about.html">About</a> &middot; <a href="/colophon.html">Colophon</a>
+    </nav>
+
+    <div class="legal-framework">
+      <p><strong>BareBoard Legal Framework &amp; Declarations</strong></p>
+      <ul>
+      <li><strong>No AI training:</strong> All text, findings, and original photography on this site are copyrighted. Automated scraping for AI model training is prohibited. Crawlers that ignore robots.txt are trespassing.</li>
+        <li><strong>Educational nature:</strong> BareBoard operates exclusively as a non-commercial, open educational resource. All material is compiled for academic evaluation, hardware preservation, and technical literacy under 17 U.S.C. &sect; 107 (fair use).</li>
+        <li><strong>Zero-leak / no-binary clause:</strong> This site does not host, distribute, or mirror proprietary firmware binaries, encrypted operating system keys, or weaponizable exploits. Documentation covers only the public, physical realities of circuit hardware.</li>
+        <li><strong>Property verification:</strong> Every hardware autopsy is performed on personally owned, legally acquired equipment. No rented or third-party infrastructure is used.</li>
+        <li><strong>Public source sourcing:</strong> Comparative and regulatory data is aggregated from official public filings, including the U.S. Federal Communications Commission equipment authorization database.</li>
+      </ul>
+      <p class="legal-note"><em>BareBoard &mdash; open hardware allies, documented in alignment with the <a href="https://oshwa.org">Open Source Hardware Association</a> framework. Text and original photography published under open terms; nothing here is for sale.</em></p>
+    </div>
+  </footer>
+</main>
+
+<script src="/nav.js" defer></script>
+<script src="/search.js" defer></script>
+<script src="/i18n.js" defer></script>
+<script src="/quotes.js" defer></script>
+</body>
+</html>

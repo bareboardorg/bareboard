@@ -6,7 +6,9 @@
 
    Index rules:
    - Every *.html in the tree is indexed, except tarpit/ (a scraper trap,
-     never advertised) and 404.html (the error page itself). Library
+     never advertised), 404.html (the error page itself), and
+     offline.html (the PWA offline fallback — kept out so the site
+     search index and the sitemap name the same URL set). Library
      mirrors are indexed: their recall text is content worth finding.
    - An index.html stands for its directory URL; the root index is /.
    - Each entry: {url, title, headings, text}. title is the page's own
@@ -70,7 +72,7 @@ function readEntry(relPath) {
 
 const pages = collectHtml(root, [])
   .map((full) => relative(root, full).split(sep).join("/"))
-  .filter((relPath) => !relPath.startsWith("tarpit/") && relPath !== "404.html");
+  .filter((relPath) => !relPath.startsWith("tarpit/") && relPath !== "404.html" && relPath !== "offline.html");
 
 const entries = pages.map(readEntry);
 entries.sort((a, b) => {

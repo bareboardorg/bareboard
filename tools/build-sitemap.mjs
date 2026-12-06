@@ -12,10 +12,15 @@
 
    Sitemap rules:
    - Every *.html in the tree is listed, except tarpit/ (a scraper trap,
-     never advertised) and 404.html (the error page itself).
+     never advertised), 404.html (the error page itself), and
+     offline.html (the PWA offline fallback — a utility page, not
+     content; excluded 2026-12-05 by the discoverability audit).
    - An index.html stands for its directory URL; the root index is /.
-   - The canonical host is https://www.bareboard.org, matching each
-     page's og:url. Older sitemaps mixed hosts; this tool normalizes.
+   - The canonical host is https://bareboard.org (apex), matching each
+     page's canonical link and og:url — both verified 100% apex across
+     the tree on 2026-12-05. www 301-redirects to the apex; the sitemap
+     must name the apex or it advertises a redirect as the canonical
+     URL. (This tool previously emitted www on a mistaken comment.)
    - lastmod comes from the file's modification date (YYYY-MM-DD).
    - changefreq/priority carry over from the previous sitemap for URLs
      already listed (matched by path). New URLs get defaults by kind:
@@ -38,7 +43,7 @@ import { decodeEntities } from "./html-entities.mjs";
 import { collectHtml } from "./site-files.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-const HOST = "https://www.bareboard.org";
+const HOST = "https://bareboard.org";
 const checkOnly = process.argv.includes("--check");
 
 /* Editorial feed additions: [page path, RFC-822 pubDate]. The list need
@@ -92,7 +97,7 @@ if (existsSync(sitemapFile)) {
 
 const pages = collectHtml(root, [])
   .map((full) => relative(root, full).split(sep).join("/"))
-  .filter((relPath) => !relPath.startsWith("tarpit/") && relPath !== "404.html");
+  .filter((relPath) => !relPath.startsWith("tarpit/") && relPath !== "404.html" && relPath !== "offline.html");
 
 const entries = pages.map((relPath) => {
   const loc = pageUrl(relPath);
