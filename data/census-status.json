@@ -8,9 +8,9 @@
  "total": 325,
  "counts": {
   "Submitted": 0,
-  "Researching": 49,
+  "Researching": 50,
   "Confirmed": 12,
-  "Stalled": 264
+  "Stalled": 263
  },
  "models": [
   {
@@ -82,10 +82,10 @@
   {
    "model": "Alltrack M3-HD",
    "maker": "Amylior",
-   "status": "Stalled",
-   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "status": "Researching",
+   "stalled_reason": null,
    "evidence": {
-    "exploded_page": null,
+    "exploded_page": "pmd-exploded-amylior-alltrack-m3-hd.html",
     "manual": false,
     "doc_links": 0
    }

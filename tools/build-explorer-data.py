@@ -66,6 +66,8 @@ CHAIRS = [
      ["4Front 2", "4Front 2 HD"]),
     ("pmd-exploded-alltrack-m3.html", "alltrack-m3", "Amylior Alltrack M3",
      ["Alltrack M3"]),
+    ("pmd-exploded-amylior-alltrack-m3-hd.html", "alltrack-m3-hd",
+     "Amylior Alltrack M3-HD", ["Alltrack M3-HD"]),
     ("pmd-exploded-aviva-fx.html", "aviva-fx", "Invacare Aviva FX",
      ["AVIVA FX"]),
     ("pmd-exploded-c300.html", "c300", "Permobil C300", ["C300"]),

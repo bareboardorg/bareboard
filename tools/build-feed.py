@@ -50,6 +50,7 @@ FEED_PAGES = [
     ["pmd-repairs.html", "Wed, 11 Nov 2026 00:00:00 +0000"],
     ["pmd-fault-codes-2.html", "Wed, 11 Nov 2026 00:00:00 +0000"],
     ["staying-up.html", "Wed, 11 Nov 2026 00:00:00 +0000"],
+    ["pmd-exploded-amylior-alltrack-m3-hd.html", "Sun, 06 Dec 2026 00:00:00 +0000"],
 ]
 
 ITEM_RE = re.compile(
