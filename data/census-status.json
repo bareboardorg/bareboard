@@ -8,18 +8,18 @@
  "total": 325,
  "counts": {
   "Submitted": 0,
-  "Researching": 44,
+  "Researching": 49,
   "Confirmed": 12,
-  "Stalled": 269
+  "Stalled": 264
  },
  "models": [
   {
    "model": "Adventure A10",
    "maker": "Alber",
-   "status": "Stalled",
-   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "status": "Researching",
+   "stalled_reason": null,
    "evidence": {
-    "exploded_page": null,
+    "exploded_page": "pmd-exploded-alber-adventure-a10.html",
     "manual": false,
     "doc_links": 0
    }
@@ -27,10 +27,10 @@
   {
    "model": "e-fix E35/E36",
    "maker": "Alber",
-   "status": "Stalled",
-   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "status": "Researching",
+   "stalled_reason": null,
    "evidence": {
-    "exploded_page": null,
+    "exploded_page": "pmd-exploded-alber-e-fix-e35-e36.html",
     "manual": false,
     "doc_links": 0
    }
@@ -38,10 +38,10 @@
   {
    "model": "e-motion",
    "maker": "Alber",
-   "status": "Stalled",
-   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "status": "Researching",
+   "stalled_reason": null,
    "evidence": {
-    "exploded_page": null,
+    "exploded_page": "pmd-exploded-alber-e-motion.html",
     "manual": false,
     "doc_links": 0
    }
@@ -49,10 +49,10 @@
   {
    "model": "SMOOV one O10",
    "maker": "Alber",
-   "status": "Stalled",
-   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "status": "Researching",
+   "stalled_reason": null,
    "evidence": {
-    "exploded_page": null,
+    "exploded_page": "pmd-exploded-alber-smoov-one-o10.html",
     "manual": false,
     "doc_links": 0
    }
@@ -60,10 +60,10 @@
   {
    "model": "twion",
    "maker": "Alber",
-   "status": "Stalled",
-   "stalled_reason": "Searched for and not found: the hunt list records searches of manufacturer sites and public manual libraries through 2026-12-04, and no public manual or parts catalogue was found for this model. That means uncollected, not proven nonexistent -- a deeper per-model archive hunt has not yet been run for this model.",
+   "status": "Researching",
+   "stalled_reason": null,
    "evidence": {
-    "exploded_page": null,
+    "exploded_page": "pmd-exploded-alber-twion.html",
     "manual": false,
     "doc_links": 0
    }
