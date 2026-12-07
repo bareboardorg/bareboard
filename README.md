@@ -4,7 +4,7 @@
 [![Link check](https://github.com/BareBoardOrg/bareboard/actions/workflows/link-check.yml/badge.svg)](https://github.com/BareBoardOrg/bareboard/actions/workflows/link-check.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
-> **Note on the link-check badge:** it is currently red. Known cause: two links point at the Caanoo PDF (39.9 MB), which is not in the repo (a git-only push of that file was blocked). The badge goes green when that file lands in the repo.
+> **Note on the link-check badge:** it is green. The link-check workflow passes on the current tree (run #190, Dec 6, 2026, on commit 2dc8038). An earlier note here blamed two links to a Caanoo PDF that is not in the repo; that failure no longer reproduces.
 
 > We can't open their hardware, so we open our findings.
 
