@@ -399,7 +399,7 @@
 <tr><td><strong>F</strong> &mdash; Power</td><td>TI TPS54328 buck regulator, power inductors, bulk electrolytic capacitors. 115 VAC mains input at rear edge, feeding an internal power supply (there is no external 12 V barrel adapter on this unit).</td><td><code>img/board-top.jpg</code> (near power input)</td></tr>
 <tr><td><strong>G</strong> &mdash; Ethernet</td><td>Broadcom BCM53124S switch, 4&times; Ethernet magnetics (date-coded 1741), 4&times; RJ-45 jacks.</td><td><code>img/board-top.jpg</code> (rear edge)</td></tr>
 <tr><td><strong>H</strong> &mdash; Telephony</td><td>DSP Group DCX81 DECT/VoIP SoC, 2&times; RJ-11 jacks. SLIC/DAA analog frontend (unidentified).</td><td><code>img/board-bottom.jpg</code> (DCX81 on underside)</td></tr>
-<tr><td><strong>I</strong> &mdash; Storage</td><td>eMMC (MMC256, ~231 MB usable). U-Boot + Linux images live here.</td><td><code>img/board-top.jpg</code></td></tr>
+<tr><td><strong>I</strong> &mdash; Storage</td><td>Storage reported by this unit's boot log as eMMC (MMC256, ~231 MB usable) — unconfirmed; public records list raw NAND for this model (see the revision note below).</td><td><code>img/board-top.jpg</code></td></tr>
 </table>
 
 <p><strong>Reading this map:</strong> Zones A and B are soldered RF shield cans — the chips inside were identified from public hardware databases, not by removing the shields. Zone H's DCX81 sits on the board underside. Everything else was visually confirmed on this unit.</p>
@@ -429,7 +429,7 @@
 <tr><th>#</th><th>Component</th><th>Manufacturer</th><th>Part number</th><th>Function</th><th>Confidence &amp; basis</th><th>Datasheet / reference</th></tr>
 <tr><td>1</td><td><strong>Main SoC</strong></td><td>Intel</td><td>DHCE2652 (S R278 stepping), Puma 6 / "Cat Mountain D0"</td><td>Atom 652 (1 core / 2 threads) @ 1.2 GHz + ARM1176-class ARMv6 core @ ~450 MHz (DOCSIS side); DOCSIS 3.0 24&times;8</td><td><strong>Confirmed</strong> &mdash; boot log names Puma 6; part from board family records</td><td><a href="https://www.intel.com/content/www/us/en/content-details/707080/intel-puma-6-family-intel-atom-processors-ce5300-intel-chipsets-x99-c612-4732-mdds.html">Intel MDDS (public)</a> &middot; <a href="https://deviwiki.com/wiki/Intel/Intel_Puma">DevIWiki &mdash; Intel Puma</a> &middot; <a href="https://boxmatrix.info/wiki/Property:Puma6">BoxMatrix &mdash; Puma 6</a> &middot; <a href="https://happytrees.org/chips/Intel_-_DHCE2652">CPU Grave Yard &mdash; DHCE2652</a><br><em>No public full datasheet exists; OEM/NDA-gated.</em></td></tr>
 <tr><td>2</td><td><strong>DRAM</strong> (2&times;)</td><td>Samsung</td><td>K4B2G1646B-HCK0 &times; 2</td><td>256 MB usable DDR3 system memory (2&times; 256 MB packages fitted &mdash; each K4B2G1646B is a 2 Gb part; 512 MB nominal silicon, 2014 revision)</td><td><strong>Confirmed</strong> &mdash; Samsung datasheet (K4B2G1646B = 2 Gb DDR3 SDRAM); U-Boot reports <code>DRAM: 256 MB</code> for the ARM-side view &mdash; see the comparison table below</td><td><a href="https://www.samsung.com/semiconductor/dram/ddr3/">Samsung DDR3 family</a> &middot; <a href="https://web.archive.org/web/2018*/https://www.samsung.com/us/business/oem-solutions/pdfs/K4B2G1646B-HCH9.pdf">Archive.org datasheet copy</a> &middot; <a href="https://techinfodepot.shoutwiki.com/wiki/Arris_TG1682G">TechInfoDepot &mdash; TG1682G</a></td></tr>
-<tr><td>3</td><td><strong>eMMC storage</strong></td><td>&mdash;</td><td>Board label "MMC256"</td><td>~231 MB usable eMMC; holds U-Boot + Linux images (<code>root=/dev/mmcblk0p5</code>)</td><td><strong>Confirmed</strong> &mdash; boot log reports eMMC boot, <code>Flash: 0 kB</code> (no raw NAND)</td><td><a href="https://www.jedec.org/standards-documents/docs/jesd84-b51">JEDEC JESD84-B51 (eMMC 5.1)</a></td></tr>
+<tr><td>3</td><td><strong>eMMC storage</strong></td><td>&mdash;</td><td>Board label "MMC256"</td><td>~231 MB usable eMMC; holds U-Boot + Linux images (<code>root=/dev/mmcblk0p5</code>)</td><td><strong>Unconfirmed</strong> &mdash; this unit's boot log reports eMMC boot and <code>Flash: 0 kB</code>, but no public source confirms an eMMC TG1682G revision; public records list 128 MB Spansion raw NAND</td><td><a href="https://www.jedec.org/standards-documents/docs/jesd84-b51">JEDEC JESD84-B51 (eMMC 5.1)</a></td></tr>
 <tr><td>4</td><td><strong>Buck regulator</strong></td><td>Texas Instruments</td><td>TPS54328</td><td>Step-down regulator feeding Wi-Fi radio modules; 8-pin package, enable (EN) on Pin 1 &mdash; Pin 8 is VIN (TI datasheet SLVSAN2D)</td><td><strong>Confirmed</strong> &mdash; independently identified with measurements on same-family board</td><td><a href="https://www.ti.com/product/TPS54328">TI product page</a> &middot; <a href="https://www.ti.com/lit/ds/symlink/tps54328.pdf">Datasheet (PDF)</a></td></tr>
 </table>
 
@@ -448,7 +448,7 @@
 
 <table>
 <tr><th>Component</th><th>2014 revision (FCC photos)</th><th>This 2017 REV G board</th><th>Source</th></tr>
-<tr><td>Flash storage</td><td>Spansion S34ML01G200TFI00 (128 MB raw NAND)</td><td>eMMC "MMC256" (~231 MB); <strong>no raw NAND</strong></td><td>Boot log (this unit) vs <a href="https://techinfodepot.shoutwiki.com/wiki/Arris_TG1682G">TechInfoDepot</a></td></tr>
+<tr><td>Flash storage</td><td>Spansion S34ML01G200TFI00 (128 MB raw NAND)</td><td>Boot log on this unit reports eMMC "MMC256" (~231 MB) and no raw NAND — <strong>unconfirmed</strong>; no public source confirms an eMMC revision</td><td>Boot log (this unit) vs <a href="https://techinfodepot.shoutwiki.com/wiki/Arris_TG1682G">TechInfoDepot</a></td></tr>
 <tr><td>DRAM total</td><td>512 MB (2&times; 256 MB per TechInfoDepot)</td><td>256 MB (boot log reports <code>DRAM: 256 MB</code>)</td><td>Boot log (this unit) vs <a href="https://wikidevi.wi-cat.ru/Arris_TG1682G">WikiDevi</a></td></tr>
 </table>
 
@@ -505,7 +505,7 @@
 
 <h2 id="boot-log">What the boot log says &mdash; listening to the hardware wake up</h2>
 
-<p>The J3 header is a UART serial console: the chip's internal text output channel, narrating everything it does from power-on to full boot. Think of it as pressing your ear to a wall: you hear everything on the other side, but you don't interact with it.</p>
+<p>The J3 header is a UART serial console: a two-way text channel, narrating everything the chip does from power-on to full boot. A UART console accepts input as well as output — the screen and minicom sessions elsewhere on this page are interactive. On this unit the capture was receive-only and no shell was obtained, so nothing was sent to it here.</p>
 
 <p>The boot sequence runs: Boot ROM memory/parameter dump &rarr; U-Boot loading from eMMC &rarr; kernel decompression &rarr; Linux 3.12.14 boot on the Puma 6. U-Boot reports Board-Type: harborpark-mg. The machine boots the UBFI1 image from eMMC.</p>
 
@@ -513,7 +513,7 @@
 
 <p><strong>The kernel build date is July 24, 2020</strong> &mdash; three years after this board's manufacture date. Comcast continued pushing software updates to XB3 units long after the hardware stopped shipping, keeping the software current on deployed units. This is why the board date (2017) and the software date (2020) are different.</p>
 
-<p><strong>The Flash: 0 kB entry in the boot log</strong> is significant. Earlier public hardware records for the TG1682G family list a raw NAND flash chip. This 2017 board revision reports zero raw NAND and boots entirely from eMMC. That is a documented internal hardware revision between the FCC filing generation (2014&ndash;2015) and this unit's manufacture date (2017).</p>
+<p><strong>The Flash: 0 kB entry in the boot log</strong> is noted, with a warning. This unit's boot log reports zero raw NAND and an eMMC boot, but that reading is <strong>unconfirmed</strong>: no public source confirms an eMMC revision of the TG1682G, and public hardware records for this model (TechInfoDepot; this site's own /devices/xfinity-xb3/ page) list a 128 MB Spansion S34ML01G200TFI00 raw NAND. Until a public source confirms an eMMC revision, do not treat this board as eMMC-only.</p>
 
 <p><strong>The Puma 6 runs two operating systems simultaneously.</strong> The Puma 6 runs two Linux instances simultaneously &mdash; one on the ARM core (DOCSIS modem stack, inherited from the TI lineage) and one on the Atom core (routing, NAT, Wi-Fi management, web interface). The ARM Linux and the Atom Linux communicate over an internal IPC bus. When U-Boot says "Linux 3.12.14 (ARM)," it is reporting the ARM-side kernel. The Atom-side may run a different kernel version. The boot log capture covers the ARM side.</p>
 

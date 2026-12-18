@@ -328,13 +328,13 @@
 <pre class="term"><code><span class="p">$</span> lspci | grep -i wireless
 03:00.0 Network controller: Intel Corporation Wi-Fi 6 AX200
 <span class="p">$</span> lsusb
-Bus 001 Device 003: ID 8087:0026 Intel Corp. AX201 Bluetooth
+Bus 001 Device 003: ID 8087:0029 Intel Corp. AX200 Bluetooth
 <span class="p">$</span> cat /proc/cpuinfo | grep "model name" | head -1
 model name	: Intel(R) Core(TM) i5-8250U CPU @ 1.60GHz</code></pre>
 
 <p><span class="mono">lspci</span> lists everything on the PCI bus (Wi-Fi cards, graphics). <span class="mono">lsusb</span> lists USB devices. <span class="mono">/proc/cpuinfo</span> describes the processor. The names you see here are the same ones in the table above.</p>
 
-<p>One caution about the example above: those three outputs come from <em>different</em> machines — no single laptop reports all of them. The AX200 is a standalone PCIe Wi-Fi card; the AX201 is a CNVi module whose Wi-Fi half rides the processor&rsquo;s built-in controller, so only its Bluetooth half (8087:0026) shows up, under USB. An AX200 machine&rsquo;s Bluetooth reports as AX200, not AX201.</p>
+<p>One caution about IDs: the AX200 is a standalone PCIe Wi-Fi card, and its Bluetooth half shows up under USB as 8087:0029. The similar AX201 is a CNVi module whose Bluetooth half is 8087:0026 — a different ID for a different card, so do not mix the two when reading a session like the one above.</p>
 </section>
 <section>
 <h2>IoT spotlight: the ESP32</h2>
