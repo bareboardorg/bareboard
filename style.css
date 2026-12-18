@@ -1823,9 +1823,25 @@ main img {
  * no nav/search/footer/quotes/tarpit bait, figures and callout
  * tables unbroken where possible, and document links spelled
  * out so a paper reader can find the file again. */
+/* Surpass Wave S7: bench-sheet page box. @page sits outside the
+ * print block by spec; it can only ever affect printed output. */
+@page { margin: 14mm 12mm; }
 @media print {
   .site-nav, .search-panel, .epigraph, .bb-quote, footer,
   .hp-link, .bb-offline-save, #hub-cat-filter, .pills {
+    display: none !important;
+  }
+  /* S7: the rest of the interactive/JS furniture. .bb-lang is the
+   * language switcher i18n.js builds (its panel, list, and veil —
+   * .bb-lang-veil is appended to <body>, outside the .bb-lang wrap);
+   * the switcher's footer home is inside <footer>, already hidden
+   * above. .bb-offline-save (the save-for-offline row) is already
+   * in the hide list above; confirmed, not duplicated here.
+   * .bb-deep is forward-looking: a depth-layering class a later
+   * wave adds to exemplar pages. Deep-record blocks are deliberately
+   * excluded from bench sheets, so the rule lands now, before the
+   * class exists in any page. */
+  .search-toggle, .skip-link, .bb-lang, .bb-lang-veil, .bb-deep {
     display: none !important;
   }
   html { font-size: 12pt; }
@@ -1836,9 +1852,40 @@ main img {
     content: " (bareboard.org" attr(href) ")";
     font-size: 9pt;
   }
+  /* S7: source links a paper reader can use, in the Further
+   * Reading / sources sections. Markup as verified in the tree:
+   * device pages carry <h2 id="reading"> followed by a sibling
+   * <ul>, and <h2 id="documents"> followed by sibling <p>/<ul>;
+   * other pages carry <section id="sources">, and one autopsy page
+   * carries <h2 id="sources"> followed by a sibling sources
+   * <table>. (ID specificity makes these win over the .pdf rule
+   * above where both match, spelling the full URL.) */
+  #sources a[href^="http"]::after,
+  #sources ~ table a[href^="http"]::after,
+  #reading ~ ul a[href^="http"]::after,
+  #documents ~ p a[href^="http"]::after,
+  #documents ~ ul a[href^="http"]::after {
+    content: " (" attr(href) ")";
+    font-size: 9pt;
+  }
+  /* S7: bash boxes print as text — wrapped, boxed, small, and
+   * kept whole where the engine supports break-inside. */
+  pre {
+    white-space: pre-wrap;
+    word-wrap: break-word;
+    border: 1px solid #000;
+    font-size: 9.5pt;
+    break-inside: avoid;
+  }
   figure, table { break-inside: avoid; }
+  /* S7: fault tables read at 10pt across the full page width, and
+   * a long table repeats its header row on each printed page. */
+  table { font-size: 10pt; width: 100%; }
+  thead { display: table-header-group; }
   h1, h2, h3 { break-after: avoid; }
-  img { max-width: 100%; }
+  img { max-width: 100%; height: auto; }
+  /* .bb-last-verified is content, not chrome: no rule here hides
+   * it, deliberately — the verification line prints. */
 }
 
 /* --- B. Save-for-offline button (Phase 4 addendum) ---------- */
