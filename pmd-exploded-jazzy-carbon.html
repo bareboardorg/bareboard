@@ -198,6 +198,19 @@
     <p><strong>Coverage: manual-only.</strong> No Illustrated Parts Breakdown (the maker&rsquo;s exploded parts catalog, part numbers included) for the Jazzy Carbon is published openly that we could find, so there are no public part numbers for this chair&rsquo;s motors, wheels, or frame pieces. What the manual does publish is a complete labeled picture of the chair (its figure 1), the folding and adjustment figures, the joystick panel, the charging figures, a full specification table, and a fault table the chair announces with beeps. A <strong>controller</strong> is the electronics that drive the chair: the joystick unit you hold and the power electronics that connect it to the motors and the battery. <strong>Freewheel mode</strong> means the motors are disconnected so the chair can be pushed by hand; the manual calls the same lever the <strong>brake lever</strong>.</p>
     <p><strong>Not the Carbon 27, 27X, or Carbon HD.</strong> Pride later added lighter and heavier variants with their own manuals and their own census entries. This page is the original Jazzy Carbon only &mdash; the chair cleared by the FDA in 2022 under the model code N5515B.</p>
   </section>
+<!-- bb-rollout-v1 -->
+  <section class="bb-rollout">
+    <h2 id="approach">Approach &mdash; start here</h2>
+    <p>You are here because your Pride Jazzy Carbon stopped answering to you. This page is the whole job in five steps &mdash; <strong>Approach</strong> (this section), <strong>Probe</strong>, <strong>Present</strong>, <strong>Listen</strong>, <strong>End</strong> &mdash; and everything already documented for this device sits inside that shape, below. Nothing on this page asks you to stay: find the step you need, do the work, go back to your people.</p>
+    <p>Already documented on this page: <a href="#faults">Faults and troubleshooting</a> (this page&rsquo;s Probe material); &ldquo;Build order&rdquo;; <a href="#full-record">The full record</a>.</p>
+    <h3 id="hazards">Hazards &mdash; read before you open anything</h3>
+    <ul>
+      <li>Disconnect power before opening the device. A device that is still connected to power is not a shortcut; it is the accident.</li>
+      <li>This device&rsquo;s record involves a battery. Do not puncture, crush, bend, or short it. If a battery is swollen, stop, keep it away from heat and anything that burns, and treat it as damaged goods, not a part.</li>
+      <li>Mains voltage is part of this device&rsquo;s story. Bench work happens with mains physically disconnected &mdash; unplugged, not just switched off &mdash; and low-voltage probing happens on a bench supply or with mains disconnected and verified, exactly as this page&rsquo;s own sections describe.</li>
+      <li>Before any work at a battery terminal on this chair, read this site&rsquo;s battery-safety guidance &mdash; <a href="/pmd-batteries.html">PMD batteries &amp; chargers</a> &mdash; which covers insulating the terminals, working on one terminal at a time, and removing jewellery first. It is linked, not repeated, so the guidance lives in one place and cannot drift into two versions.</li>
+    </ul>
+  </section>
 
   <section>
     <h2>The sources</h2>
@@ -541,6 +554,37 @@ ls /dev/ttyUSB* /dev/ttyACM* /dev/serial/by-id/</pre>
   <section>
     <h2>What is missing, in the open</h2>
     <p>An Illustrated Parts Breakdown with part numbers, a service manual, a wiring diagram, and a named controller in the manual itself: <strong>not published openly</strong>. The manual never names the controller it ships with, gives no part number for any component &mdash; not even the battery it tells you to replace &ldquo;with same specification&rdquo; &mdash; and its own specification table disagrees with the seller&rsquo;s US page on the battery, the controller, and the warranty. Every fact on this page comes from the manual Pride hosts, Pride&rsquo;s US specification page, and the FDA record; where those sources conflict, this page prints the conflict rather than smoothing it over. If Pride publishes a parts breakdown openly, this page gets the full exploded treatment the same week.</p>
+  </section>
+  <section class="bb-rollout">
+    <h2 id="probe">Probe &mdash; what&rsquo;s yours doing?</h2>
+    <p>The fault-by-fault material already on this page &mdash; <a href="#faults">Faults and troubleshooting</a> &mdash; is this page&rsquo;s Probe step: match what yours is doing to the fault list before any tool comes out. A symptom checklist written for this exact device is not yet documented; the fault list is what the record supports today.</p>
+    <h2 id="present">Present &mdash; the work itself</h2>
+    <p>The procedure material already on this page &mdash; &ldquo;Build order&rdquo; &mdash; is this page&rsquo;s Present step. A single numbered start-to-finish procedure for this device is not yet documented; what exists is the documented material at that heading, and nothing has been padded around it.</p>
+    <h3 id="bash-box">Bash box</h3>
+    <p>This page&rsquo;s verified copy-paste commands live in its command blocks &mdash; 3 blocks on this page, set in the site&rsquo;s terminal style. They are reproduced exactly as documented for this device; no command has been added, completed, or &ldquo;improved&rdquo; by this rollout.</p>
+    <h2 id="firmware">Firmware</h2>
+    <p>Firmware access for this device is documented where this page already documents it &mdash; <a href="#talk">Talk to it</a>. The checklist below states only what that record supports.</p>
+    <h3>Hardware-state checklist</h3>
+    <ul>
+      <li><strong>Target voltage:</strong> not yet documented for this device.</li>
+      <li><strong>Write-protect state:</strong> not yet documented for this device.</li>
+      <li><strong>Expected-signature stop condition:</strong> not yet documented for this device. Until it is, any tool output that does not match what a procedure on this page describes is a stop, not a suggestion.</li>
+    </ul>
+    <h3>Silicon reality check</h3>
+    <p>Whether this device&rsquo;s silicon is fused, encrypted, or read-protected is not yet documented on this page. No claim is made either way.</p>
+    <h2 id="listen">Listen &mdash; troubleshooting &amp; objections</h2>
+    <p>Troubleshooting on this page lives with the faults: <a href="#faults">Faults and troubleshooting</a> pairs the failure with how you know. A separate symptom &rarr; cause &rarr; fix table for this device is not yet documented.</p>
+    <p><strong>Stuck?</strong> Write to <a href="mailto:contact@bareboard.org">contact@bareboard.org</a> with what the device does, word for word. The exact symptom is the diagnosis half the time.</p>
+    <h2 id="end">End &mdash; verify, preserve, go live your life</h2>
+    <p>Reassembly and verification for this device follow the order the documented material above was written in; a dedicated verify-it-worked checklist is not yet documented for this page. When the device answers to you again, you are done &mdash; close the tab and go live your life.</p>
+    <p>Preserved documents and background live with this page&rsquo;s <a href="#full-record">The full record</a> and in <a href="/library.html">the Library</a>.</p>
+    <h3 id="doesnt-cover">What this page doesn&rsquo;t cover</h3>
+    <ul>
+      <li>No component pages linked from this page yet.</li>
+      <li>No device-specific safety section beyond the hazards list above.</li>
+      <li>No step-by-step reassembly and post-repair verification procedure.</li>
+    </ul>
+    <p class="bb-last-verified">Last verified: 2026-12-06.</p>
   </section>
 </main>
 

@@ -221,6 +221,19 @@
 
 <hr>
 
+<!-- bb-rollout-v1 -->
+  <section class="bb-rollout">
+    <h2 id="approach">Approach &mdash; start here</h2>
+    <p>You are here because your Xfinity XB3 (Arris TG1682G) stopped answering to you. This page is the whole job in five steps &mdash; <strong>Approach</strong> (this section), <strong>Probe</strong>, <strong>Present</strong>, <strong>Listen</strong>, <strong>End</strong> &mdash; and everything already documented for this device sits inside that shape, below. Nothing on this page asks you to stay: find the step you need, do the work, go back to your people.</p>
+    <p>Already documented on this page: <a href="#troubleshooting">Troubleshooting quick reference</a> (this page&rsquo;s Probe material); <a href="#communicate">How to communicate with this device &mdash; tools, procedures, and legal limits</a>; <a href="#sources">All sources &mdash; annotated</a>.</p>
+    <h3 id="hazards">Hazards &mdash; read before you open anything</h3>
+    <ul>
+      <li>Disconnect power before opening the device. A device that is still connected to power is not a shortcut; it is the accident.</li>
+      <li>This device&rsquo;s record involves a battery. Do not puncture, crush, bend, or short it. If a battery is swollen, stop, keep it away from heat and anything that burns, and treat it as damaged goods, not a part.</li>
+      <li>Mains voltage is part of this device&rsquo;s story. Bench work happens with mains physically disconnected &mdash; unplugged, not just switched off &mdash; and low-voltage probing happens on a bench supply or with mains disconnected and verified, exactly as this page&rsquo;s own sections describe.</li>
+      <li>Capacitors can hold a charge after power is removed. Give the board a moment after unplugging, and do not bridge capacitor terminals with tools or jewellery.</li>
+    </ul>
+  </section>
 <h2 id="fcc">Before you read anything else: what the FCC found</h2>
 
 <p>Every wireless device sold legally in the United States must be tested and authorized by the Federal Communications Commission before it ships. That authorization is public record. This box has three:</p>
@@ -665,10 +678,10 @@ Option A &mdash; Solder: Insert a 4-pin 2.54 mm breakaway male header strip into
 <p>In minicom (Linux): <code>minicom -D /dev/ttyUSB0 -b 115200</code></p>
 
 <p>What you type &mdash; connect with screen:</p>
-<pre class="term"><code>$ screen /dev/ttyUSB0 115200</code></pre>
+<pre class="term bb-term-dark"><code>$ screen /dev/ttyUSB0 115200</code></pre>
 
 <p>What you type &mdash; connect with minicom (install it first if your system does not have it):</p>
-<pre class="term"><code>$ apt install minicom
+<pre class="term bb-term-dark"><code>$ apt install minicom
 $ minicom -D /dev/ttyUSB0 -b 115200</code></pre>
 
 <p><strong>Step 6 &mdash; Power on the XB3 and capture</strong></p>
@@ -689,7 +702,7 @@ $ minicom -D /dev/ttyUSB0 -b 115200</code></pre>
 </ol>
 
 <p>Expected output &mdash; the same boot sequence as it appears in the terminal, in order (the whole sequence takes about 30&ndash;60 seconds, then the console goes quiet):</p>
-<pre class="term"><code>Boot ROM initialization messages from the Puma 6
+<pre class="term bb-term-dark"><code>Boot ROM initialization messages from the Puma 6
 U-Boot banner: version, build date, board identification ("harborpark-mg")
 Memory initialization and DRAM size report ("DRAM: 256 MB")
 eMMC detection and partition table scan
@@ -916,6 +929,38 @@ eBay, thrift stores, e-waste recyclers. They sell for almost nothing because the
 
 <p>Serial numbers, MAC addresses, Wi-Fi passwords, and QR codes are redacted in all published photographs. Raw originals remain private.</p>
 
+  <section class="bb-rollout">
+    <h2 id="probe">Probe &mdash; what&rsquo;s yours doing?</h2>
+    <p>The fault-by-fault material already on this page &mdash; <a href="#troubleshooting">Troubleshooting quick reference</a> &mdash; is this page&rsquo;s Probe step: match what yours is doing to the fault list before any tool comes out. A symptom checklist written for this exact device is not yet documented; the fault list is what the record supports today.</p>
+    <h2 id="present">Present &mdash; the work itself</h2>
+    <p>The procedure material already on this page &mdash; <a href="#communicate">How to communicate with this device &mdash; tools, procedures, and legal limits</a> &mdash; is this page&rsquo;s Present step. A single numbered start-to-finish procedure for this device is not yet documented; what exists is the documented material at that heading, and nothing has been padded around it.</p>
+    <h3 id="bash-box">Bash box</h3>
+    <p>This page&rsquo;s verified copy-paste commands live in its command blocks &mdash; 3 blocks on this page, set in the site&rsquo;s terminal style. They are reproduced exactly as documented for this device; no command has been added, completed, or &ldquo;improved&rdquo; by this rollout.</p>
+    <h2 id="firmware">Firmware</h2>
+    <p>Firmware access for this device is documented where this page already documents it &mdash; <a href="#communicate">How to communicate with this device &mdash; tools, procedures, and legal limits</a>. The checklist below states only what that record supports.</p>
+    <h3>Hardware-state checklist</h3>
+    <ul>
+      <li><strong>Target voltage:</strong> this page&rsquo;s own procedures use a 3.3&nbsp;V serial adapter. Treat any other voltage as not yet documented for this device.</li>
+      <li><strong>Write-protect state:</strong> not yet documented for this device.</li>
+      <li><strong>Expected-signature stop condition:</strong> not yet documented for this device. Until it is, any tool output that does not match what a procedure on this page describes is a stop, not a suggestion.</li>
+    </ul>
+    <h3>Silicon reality check</h3>
+    <p>Whether this device&rsquo;s silicon is fused, encrypted, or read-protected is not yet documented on this page. No claim is made either way.</p>
+    <h2 id="listen">Listen &mdash; troubleshooting &amp; objections</h2>
+    <p>Troubleshooting on this page lives with the faults: <a href="#troubleshooting">Troubleshooting quick reference</a> pairs the failure with how you know. A separate symptom &rarr; cause &rarr; fix table for this device is not yet documented.</p>
+    <p><strong>Stuck?</strong> Write to <a href="mailto:contact@bareboard.org">contact@bareboard.org</a> with what the device does, word for word. The exact symptom is the diagnosis half the time.</p>
+    <h2 id="end">End &mdash; verify, preserve, go live your life</h2>
+    <p>Reassembly and verification for this device follow the order the documented material above was written in; a dedicated verify-it-worked checklist is not yet documented for this page. When the device answers to you again, you are done &mdash; close the tab and go live your life.</p>
+    <p>Preserved documents and background live with this page&rsquo;s <a href="#sources">All sources &mdash; annotated</a> and in <a href="/library.html">the Library</a>.</p>
+    <h3 id="doesnt-cover">What this page doesn&rsquo;t cover</h3>
+    <ul>
+      <li>No exploded view.</li>
+      <li>No component pages linked from this page yet.</li>
+      <li>No device-specific safety section beyond the hazards list above.</li>
+      <li>No step-by-step reassembly and post-repair verification procedure.</li>
+    </ul>
+    <p class="bb-last-verified">Last verified: 2026-12-18.</p>
+  </section>
 <blockquote class="bb-quote"><p>&ldquo;Premature optimization, that’s like a sneeze. Premature abstraction is like ebola; it makes my eyes bleed.&rdquo;</p><p class="bb-quote-by">&mdash; Christer Ericson</p></blockquote>
 <footer class="bb-footer-note">
     <div class="epigraph" aria-hidden="true"><div class="epigraph-inner"><p class="epigraph-text"></p><p class="epigraph-by"></p></div></div>
