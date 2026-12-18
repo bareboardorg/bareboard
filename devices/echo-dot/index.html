@@ -8,12 +8,12 @@
   <meta name="tdm-reservation" content="1">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Amazon Echo Dot (5th Gen) &mdash; BareBoard &mdash; Free Hardware Education</title>
-<meta name="description" content="Amazon Echo Dot 5th generation: AZ2 Neural Edge processor, chip identification, FCC ID 2A4DH-0821, and debug access.">
+<meta name="description" content="Amazon Echo Dot 5th generation: AZ2 Neural Edge processor, chip identification, model C2N6L4, and debug access.">
 <meta name="theme-color" content="#fbfbfc">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="BareBoard">
 <meta property="og:title" content="Amazon Echo Dot (5th Gen)">
-<meta property="og:description" content="Amazon Echo Dot 5th generation: AZ2 Neural Edge processor, chip identification, FCC ID, and debug access.">
+<meta property="og:description" content="Amazon Echo Dot 5th generation: AZ2 Neural Edge processor, chip identification, model C2N6L4, and debug access.">
 <meta property="og:url" content="https://bareboard.org/devices/echo-dot/">
 <meta property="og:image" content="https://bareboard.org/img/frank-clean.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -29,7 +29,7 @@
   "@context": "https://schema.org",
   "@type": "WebPage",
   "name": "Amazon Echo Dot (5th Gen)",
-  "description": "Amazon Echo Dot 5th generation: AZ2 Neural Edge processor, chip identification, FCC ID 2A4DH-0821, and debug access."
+  "description": "Amazon Echo Dot 5th generation: AZ2 Neural Edge processor, chip identification, model C2N6L4, and debug access."
 }
 </script>
 <link rel="stylesheet" href="/i18n.css">
@@ -203,12 +203,13 @@
   </figure>
 
   <section>
-    <h2 id="fcc">FCC ID</h2>
-    <p><strong>FCC ID: <a href="https://fccid.io/2A4DH0821">2A4DH-0821</a></strong> (Grantee: 2A4DH = Amazon.com Services LLC) for the 5th-generation Echo Dot.</p>
+    <h2 id="fcc">Model &amp; FCC ID</h2>
+    <p><strong>Model: C2N6L4</strong> &mdash; the 5th-generation Echo Dot&rsquo;s model number, confirmed by Amazon&rsquo;s own compliance documentation and by the label on the device.</p>
+    <p><strong>FCC ID: not yet verified.</strong> This page previously carried an FCC ID for this device that we cannot stand behind &mdash; the ID in our device index belonged to an unrelated product (an industrial PDA), and it has been removed everywhere it appeared. The correct ID goes up only when it has been confirmed against the FCC&rsquo;s own grant records (the EAS database). Third-party ID listings for this model conflict with each other, and we don&rsquo;t print guesses.</p>
   </section>
   <section>
-    <h2 id="fcc-revealed">What the FCC filing revealed</h2>
-    <p>The FCC filing for this device includes the documents manufacturers are required to submit: external photos, internal photos, test setup photos, RF test reports, and the user manual. These are public record at <a href="https://fccid.io/">fccid.io</a>.</p>
+    <h2 id="fcc-revealed">What an FCC filing reveals</h2>
+    <p>An FCC filing includes the documents manufacturers are required to submit: external photos, internal photos, test setup photos, RF test reports, and the user manual. These are public record at <a href="https://fccid.io/">fccid.io</a>. When this device&rsquo;s grant is confirmed, its filing will be linked here.</p>
     <p>What you can typically find:</p>
     <ul>
       <li><strong>Internal photos</strong> &mdash; board layout, chip placement, shielding, antenna design</li>
@@ -237,6 +238,7 @@
       <li><strong><a href="http://www.briandorey.com/post/echo-dot-5th-gen-smart-speaker-teardown">SK Hynix H54926AY</a></strong> &mdash; 0.5 GB DRAM.</li>
       <li><strong><a href="http://www.briandorey.com/post/echo-dot-5th-gen-smart-speaker-teardown">Maxim MAX98396EWB</a></strong> &mdash; digital-input mono Class-DG audio amplifier driving the speaker (20 W into 8 &Omega;).</li>
       <li><strong><a href="http://www.briandorey.com/post/echo-dot-5th-gen-smart-speaker-teardown">MediaTek MT6398BN</a></strong> &mdash; multi-rail DC-DC power management IC.</li>
+      <li><strong><a href="http://www.briandorey.com/post/echo-dot-5th-gen-smart-speaker-teardown">W4970</a></strong> &mdash; RGB LED driver IC running the twelve-LED light ring.</li>
     </ul>
   </section>
 
@@ -247,24 +249,28 @@
       <li>Inside, the main PCB mounts to a cast metal housing &mdash; the metal doubles as a heatsink and RF shield. A small ribbon cable links the processor board to the button/microphone/LED board at the top.</li>
       <li>The speaker connects to the main board through spring-loaded metal prongs touching metalized pads &mdash; no wires to desolder, a genuinely serviceable touch.</li>
       <li>Twelve RGB LEDs ring the perimeter of the main PCB, producing the familiar light ring through the fabric.</li>
+      <li>Three microphones on the top board &mdash; one fewer than the previous generation. The board still carries a fourth microphone position, unpopulated (per the Brian Dorey teardown).</li>
+      <li>The 5th generation adds a built-in temperature sensor &mdash; the one Alexa Routines can act on. Which chip it is has not been identified in any teardown we can check; when somebody names it with a source, it goes on this page.</li>
     </ul>
   </section>
 
   <section>
     <h2 id="entry">Simple Entry Points</h2>
     <h3>The debug header under the base</h3>
-    <p><strong>You need:</strong> A 3.3 V USB-to-serial adapter (about $3), Dupont wires, and a T5 Torx driver.</p>
+    <p><strong>You need:</strong> A 3.3 V USB-to-serial adapter (about $3), a multimeter, Dupont wires, and a T5 Torx driver.</p>
     <ol>
       <li>Remove the rubber base and the four T5 Torx screws to separate the enclosure.</li>
       <li>Locate the recessed nine-pin header on the bottom of the main PCB &mdash; documented by community teardowns as a likely debug/programming port.</li>
-      <li>With the device powered off, connect GND first, then try each remaining pin as TX at 115200 baud while watching for boot output. Never connect VCC from your adapter &mdash; let the Echo Dot power itself.</li>
-      <li>A serial console here would show the bootloader and kernel messages, which identify the firmware layout and available recovery options.</li>
+      <li>Find ground with the meter, before anything is connected: device powered off, meter in continuity mode &mdash; the ground pin is the one that beeps against any known ground (the USB shield, a shield can, a mounting-screw post). Mark it.</li>
+      <li>Find the power pins the same way, before they find you: power the Dot from its own supply &mdash; never from your adapter &mdash; and measure DC volts on each remaining pin. A pin sitting at a steady rail voltage is power. Mark it, and stay off it.</li>
+      <li>Probe what&rsquo;s left for TX: a UART transmit pin idles high (around 3.3 V) and wiggles while the device boots. Connect the adapter&rsquo;s GND to the ground pin and the adapter&rsquo;s RX to one unmarked pin, open the terminal at 115200 baud, and power-cycle the Dot while watching for boot text. Work through the remaining unmarked pins the same way &mdash; receive-only, with your adapter&rsquo;s TX disconnected until a pin proves it talks.</li>
+      <li>Whether this header carries a working console is <strong>unverified</strong> &mdash; no confirmed boot log from it has been published that we can check. If it does carry one, expect the bootloader and kernel messages, which identify the firmware layout and available recovery options.</li>
     </ol>
 <pre class="term bb-term-dark"><code>$ ls /dev/ttyUSB*
 /dev/ttyUSB0
 $ screen /dev/ttyUSB0 115200
 # (boot log appears here if the header carries a console)</code></pre>
-    <p><em>Pin functions on this header are not officially documented; identifying TX/RX/GND requires a multimeter and patience. This is normal reverse-engineering practice on hardware you own.</em></p>
+    <p><em>Pin functions on this header are not officially documented, and a working console on it is unverified. Ground and power get identified with a meter before a single wire lands &mdash; that order is the whole game. This is normal reverse-engineering practice on hardware you own.</em></p>
   </section>
 
   <section>

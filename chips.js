@@ -67,7 +67,11 @@
       render();
     },
     function (err) {
-      rowsEl.innerHTML = '<tr><td colspan="6">Could not load chip-database.json (' +
-        BB.esc(err.message) + ").</td></tr>";
+      /* The full table is rendered into the static HTML, so a failed load
+         loses only the live filters — never the table itself. Leave the
+         static rows standing and say so in the count line. */
+      var total = rowsEl.getElementsByTagName("tr").length;
+      countEl.textContent = "Showing " + total + " of " + total +
+        " chips (live filters unavailable).";
     });
 })();

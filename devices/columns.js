@@ -487,10 +487,10 @@
           url: "/devices/echo-dot/",
           status: "Published",
           title: "Amazon Echo Dot (5th Gen)",
-          blurb: "Amazon Echo Dot (5th generation): AZ2 Neural Edge processor, chip identification, FCC ID QD5-DOTH-500, and debug access.",
+          blurb: "Amazon Echo Dot (5th generation): AZ2 Neural Edge processor, chip identification, model C2N6L4, and debug access.",
           facts: [
             "AZ2 Neural Edge processor for on-device speech processing",
-            "FCC ID QD5-DOTH-500",
+            "Model C2N6L4 — FCC ID not yet verified",
             "MediaTek MT7653BSN \u2014 Wi-Fi/Bluetooth combo on a small daughterboard",
             "A debug header hides under the rubber base"
           ]
