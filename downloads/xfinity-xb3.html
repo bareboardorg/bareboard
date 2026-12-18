@@ -1,0 +1,3417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://translate.googleapis.com; img-src 'self' data:; style-src 'self'; script-src 'self'; object-src 'none'; frame-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noai, noimageai">
+  <meta name="tdm-reservation" content="1">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Xfinity XB3 (Arris TG1682G) — BareBoard — Free Hardware Education</title>
+<meta name="description" content="Xfinity XB3 gateway: specs, Puma 6 chipset, FCC ID, and controversies.">
+<meta name="theme-color" content="#fbfbfc">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BareBoard">
+<meta property="og:title" content="Xfinity XB3 (Arris TG1682G)">
+<meta property="og:description" content="Xfinity XB3 gateway: specs, Puma 6 chipset, FCC ID, and documentation.">
+<meta property="og:url" content="https://bareboard.org/devices/xfinity-xb3/">
+<meta property="og:image" content="https://bareboard.org/img/frank-clean.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://bareboard.org/devices/xfinity-xb3/">
+<link rel="manifest" href="https://bareboard.org/manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='14'%20fill='%231d1d1f'/%3E%3Ctext%20x='32'%20y='45'%20font-family='system-ui,-apple-system,sans-serif'%20font-size='36'%20font-weight='700'%20fill='white'%20text-anchor='middle'%3EB%3C/text%3E%3C/svg%3E">
+<style>/* BareBoard — the site stylesheet, rewritten. Quiet, confident,
+   no frameworks, no build step. Rules stay in cascade order: the
+   order is part of the design. Inside each rule the declarations
+   are alphabetical; same-property fallbacks keep their order. */
+
+/* Design tokens — palette, type stacks, motion, glass. */
+:root {
+  --accent: #0066cc;
+  --accent-ink: #004a99;
+  --bg: #fbfbfc;
+  --ease: cubic-bezier(0.28, 0.11, 0.32, 1);
+  --glass: rgba(252, 252, 253, 0.62);
+  --glass-edge: rgba(255, 255, 255, 0.55);
+  --hairline: rgba(0, 0, 0, 0.08);
+  --line: #e8e8ea;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --secondary: #6e6e73;
+  --surface: #ffffff;
+  --tertiary: #aeaeb2;
+  --text: #1d1d1f;
+  color-scheme: light;
+}
+
+/* Reset and base type. The whole site is quiet, confident, and framework-free. */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  font-size: 17px;
+}
+
+body {
+  -webkit-font-smoothing: antialiased;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Inter, Helvetica, Arial, sans-serif;
+  line-height: 1.65;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: rgba(0, 102, 204, 0.14);
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+a:focus-visible {
+  border-radius: 4px;
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* Navigation bar — sticky frosted glass, top of every page. */
+.site-nav {
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  backdrop-filter: blur(20px) saturate(180%);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.28) 0%, rgba(255, 255, 255, 0.06) 100%), rgba(251, 251, 253, 0.72);
+  border-bottom: 1px solid var(--hairline);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+
+.nav-inner {
+  align-items: center;
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  margin: 0 auto;
+  max-width: 46rem;
+  padding: 0.6rem 1.5rem;
+}
+
+.site-nav .brand-word {
+  color: var(--text);
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: -0.005em;
+}
+
+.site-nav .brand-word:hover {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.site-nav nav > ul {
+  align-items: center;
+  display: flex;
+  gap: 0.25rem;
+  justify-content: center;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.site-nav nav > ul > li {
+  position: static;
+}
+
+.site-nav nav > ul > li > a {
+  border-radius: 7px;
+  color: var(--secondary);
+  display: inline-block;
+  font-size: 0.9rem;
+  letter-spacing: -0.005em;
+  padding: 0.35rem 0.7rem;
+  transition: color 0.18s ease, background-color 0.18s ease;
+}
+
+.site-nav nav > ul > li > a:hover {
+  color: var(--text);
+  text-decoration: none;
+}
+
+.site-nav nav > ul > li.selected > a {
+  background: rgba(0, 102, 204, 0.1);
+  color: var(--text);
+}
+
+/* The page you are on, marked in the bar and in dropdown columns. */
+.site-nav a[aria-current="page"] {
+  background: rgba(0, 102, 204, 0.1);
+  color: var(--text);
+}
+
+/* Search toggle in the bar. */
+.nav-search-item {
+  margin-left: 0.5rem;
+}
+
+.search-toggle {
+  align-items: center;
+  background: transparent;
+  border: none;
+  border-radius: 50%;
+  color: var(--secondary);
+  cursor: pointer;
+  display: inline-flex;
+  height: 2rem;
+  justify-content: center;
+  padding: 0;
+  transition: color 0.18s ease, background-color 0.18s ease;
+  width: 2rem;
+}
+
+.search-toggle:hover {
+  background: rgba(0, 0, 0, 0.05);
+  color: var(--text);
+}
+
+.search-toggle[aria-expanded="true"] {
+  background: rgba(0, 102, 204, 0.1);
+  color: var(--text);
+}
+
+/* Dropdown positioning layer: full-width and transparent. The glass lives on the card inside (.dropdown-inner), which floats under its trigger word, sized to its navigator columns. */
+.site-nav .col-panel {
+  left: 0;
+  pointer-events: none;
+  position: absolute;
+  right: 0;
+  top: 100%;
+  transition: visibility 0s linear 0.3s;
+  visibility: hidden;
+  z-index: 100;
+}
+
+.site-nav .has-children.open > .col-panel {
+  transition-delay: 0s;
+  visibility: visible;
+}
+
+/* The glass card: translucent, backdrop-blurred, 20px radius. One rule
+   serves both panels that wear it — the nav dropdown and the search
+   panel — so the finish is defined in exactly one place. */
+.site-nav .dropdown-inner,
+.site-nav .search-panel {
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  backdrop-filter: blur(24px) saturate(180%);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.42) 0%, rgba(255, 255, 255, 0.10) 46%, rgba(255, 255, 255, 0.03) 100%), var(--glass);
+  border: 1px solid var(--glass-edge);
+  border-radius: 20px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7), inset 0 -1px 0 rgba(0, 0, 0, 0.04), 0 24px 60px rgba(0, 0, 0, 0.18), 0 4px 16px rgba(0, 0, 0, 0.08);
+}
+
+.site-nav .dropdown-inner {
+  margin-top: 10px;
+  max-width: calc(100vw - 24px);
+  opacity: 0;
+  overflow: hidden;
+  padding: 0.35rem;
+  pointer-events: none;
+  transform: translateY(-8px) scale(0.995);
+  transform-origin: top left;
+  transition: opacity 0.26s var(--ease), transform 0.26s var(--ease);
+  width: fit-content;
+}
+
+.site-nav .has-children.open .dropdown-inner {
+  opacity: 1;
+  pointer-events: auto;
+  transform: none;
+}
+
+/* No-JavaScript fallback: hover or focus reveals the card, with the static column inside. */
+html:not(.js) .site-nav .has-children:hover > .col-panel,
+html:not(.js) .site-nav .has-children:focus-within > .col-panel {
+  transition-delay: 0s;
+  visibility: visible;
+}
+
+html:not(.js) .site-nav .has-children:hover .dropdown-inner,
+html:not(.js) .site-nav .has-children:focus-within .dropdown-inner {
+  opacity: 1;
+  pointer-events: auto;
+  transform: none;
+}
+
+/* No-JavaScript fallback for the bare-list panel variant. */
+.site-nav .dropdown-col {
+  list-style: none;
+  margin: 0;
+  min-width: 12rem;
+  padding: 0.45rem 0.3rem;
+}
+
+.site-nav .dropdown-col > li > a {
+  border-radius: 8px;
+  color: var(--text);
+  display: block;
+  font-size: 0.9rem;
+  padding: 0.4rem 0.75rem;
+  white-space: nowrap;
+}
+
+.site-nav .dropdown-col > li > a:hover {
+  background: rgba(0, 0, 0, 0.05);
+  text-decoration: none;
+}
+
+.site-nav .dropdown-col > li.dropdown-sub > a {
+  color: var(--secondary);
+  font-size: 0.86rem;
+  padding-left: 1.6rem;
+}
+
+/* Search panel: centered under the bar. The glass finish comes from
+   the shared rule above, next to the dropdown. */
+.site-nav .search-panel {
+  left: 50%;
+  opacity: 0;
+  overflow: hidden;
+  pointer-events: none;
+  position: absolute;
+  top: calc(100% + 10px);
+  transform: translate(-50%, -8px);
+  transition: opacity 0.26s var(--ease), transform 0.26s var(--ease), visibility 0s linear 0.26s;
+  visibility: hidden;
+  width: min(46rem, calc(100vw - 24px));
+  z-index: 100;
+}
+
+.site-nav .search-panel.open {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translate(-50%, 0);
+  transition: opacity 0.26s var(--ease), transform 0.26s var(--ease), visibility 0s;
+  visibility: visible;
+}
+
+/* Dimming curtain: while a dropdown is open, the page behind it blurs and dims. The panel itself is the glass — frosted, translucent, page showing through blurred. */
+.nav-curtain {
+  background: rgba(255, 255, 255, 0.14);
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  position: fixed;
+  transition: opacity 0.26s var(--ease), visibility 0s linear 0.26s;
+  visibility: hidden;
+  z-index: 40;
+}
+
+.nav-curtain.on {
+  -webkit-backdrop-filter: blur(3px) saturate(130%);
+  backdrop-filter: blur(3px) saturate(130%);
+  opacity: 1;
+  pointer-events: auto;
+  transition: opacity 0.26s var(--ease), visibility 0s;
+  visibility: visible;
+}
+
+/* Column navigator strip: the track holds one column per depth; each column scrolls on its own; picking an item cascades a new column in from the right. */
+.colnav {
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-behavior: smooth;
+  scrollbar-width: thin;
+}
+
+.colnav-track {
+  align-items: stretch;
+  display: flex;
+  min-width: 100%;
+  width: max-content;
+}
+
+.colnav-col {
+  animation: col-in 0.3s var(--ease) both;
+  flex: 0 0 auto;
+  list-style: none;
+  margin: 0;
+  max-height: 22rem;
+  max-width: 15.5rem;
+  min-width: 12.75rem;
+  overflow-y: auto;
+  padding: 0.45rem 0.3rem;
+}
+
+@keyframes col-in {
+  from {
+    opacity: 0;
+    transform: translateX(16px);
+  }
+}
+
+.colnav-col + .colnav-col {
+  border-left: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+.colnav-col-head {
+  color: var(--secondary);
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  overflow: hidden;
+  padding: 0.45rem 0.75rem 0.3rem;
+  text-overflow: ellipsis;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.colnav-col-head > a {
+  color: var(--secondary);
+}
+
+.colnav-col > li.colnav-col-head > a {
+  border-radius: 0;
+  display: inline;
+  font-size: inherit;
+  letter-spacing: inherit;
+  margin: 0;
+  padding: 0;
+}
+
+.colnav-col > li.colnav-col-head > a:hover {
+  background: none;
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.colnav-col > li > a {
+  align-items: center;
+  border-radius: 8px;
+  color: var(--text);
+  display: flex;
+  font-size: 0.9rem;
+  gap: 0.75rem;
+  justify-content: space-between;
+  letter-spacing: -0.005em;
+  margin: 0 0.15rem;
+  padding: 0.4rem 0.75rem;
+  transition: background-color 0.12s ease, color 0.12s ease;
+  white-space: nowrap;
+}
+
+.colnav-col > li > a:hover {
+  background: rgba(0, 0, 0, 0.05);
+  text-decoration: none;
+}
+
+.colnav-col > li > a:focus-visible {
+  outline-offset: -2px;
+}
+
+.colnav-col > li.selected > a {
+  background: var(--accent);
+  color: #fff;
+}
+
+.colnav-col > li.has-kids > a::after {
+  color: var(--secondary);
+  content: "\203a";
+  font-size: 1.05rem;
+  line-height: 1;
+}
+
+.colnav-col > li.selected.has-kids > a::after {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.colnav-back-row {
+  display: none;
+}
+
+.colnav-back {
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+  color: var(--accent);
+  cursor: pointer;
+  display: block;
+  font: inherit;
+  font-size: 0.95rem;
+  padding: 0.55rem 0.75rem;
+  text-align: left;
+  width: 100%;
+}
+
+html:not(.js) .colnav ul ul {
+  border-left: 1px solid var(--line);
+  list-style: none;
+  margin: 0.15rem 0 0.5rem 1.1rem;
+  padding-left: 0.7rem;
+}
+
+html:not(.js) .colnav ul ul a {
+  color: var(--secondary);
+  font-size: 0.86rem;
+}
+
+/* Search panel contents. */
+.search-inner {
+  align-items: center;
+  display: flex;
+  gap: 0.8rem;
+  margin: 0 auto;
+  max-width: 46rem;
+  padding: 1.1rem 1.5rem 0.4rem;
+}
+
+.search-inner .search-icon {
+  color: var(--secondary);
+  flex: 0 0 auto;
+}
+
+#site-search {
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid var(--line);
+  border-radius: 0;
+  color: var(--text);
+  flex: 1 1 auto;
+  font: inherit;
+  font-size: 1.35rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  min-width: 0;
+  outline: none;
+  padding: 0.5rem 0.1rem;
+  transition: border-color 0.18s ease;
+}
+
+#site-search::placeholder {
+  color: var(--secondary);
+  font-weight: 500;
+}
+
+#site-search:focus {
+  border-bottom-color: var(--accent);
+}
+
+.search-close {
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  color: var(--secondary);
+  cursor: pointer;
+  flex: 0 0 auto;
+  font-size: 1rem;
+  height: 2rem;
+  line-height: 1;
+  transition: color 0.15s ease, border-color 0.15s ease;
+  width: 2rem;
+}
+
+.search-close:hover {
+  border-color: var(--secondary);
+  color: var(--text);
+}
+
+.search-results {
+  list-style: none;
+  margin: 0 auto;
+  max-height: 46vh;
+  max-width: 46rem;
+  overflow-y: auto;
+  padding: 0.4rem 1.5rem 1.5rem;
+}
+
+.search-results li + li {
+  border-top: 1px solid var(--line);
+}
+
+.search-results a {
+  border-radius: 6px;
+  display: block;
+  padding: 0.75rem 0.2rem;
+  transition: background-color 0.12s ease;
+}
+
+.search-results a:hover {
+  background: rgba(0, 0, 0, 0.03);
+  text-decoration: none;
+}
+
+.search-results .res-title {
+  color: var(--text);
+  display: block;
+  font-size: 0.98rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.search-results .res-url {
+  color: var(--secondary);
+  display: block;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  margin-top: 0.15rem;
+}
+
+.search-results .res-snippet {
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  color: var(--secondary);
+  display: block;
+  display: -webkit-box;
+  font-size: 0.86rem;
+  margin-top: 0.25rem;
+  overflow: hidden;
+}
+
+.search-empty {
+  color: var(--secondary);
+  font-size: 0.92rem;
+  padding: 1rem 0.2rem;
+}
+
+/* Page layout. */
+main {
+  margin: 0 auto;
+  max-width: 46rem;
+  padding: 4rem 1.5rem 6rem;
+}
+
+section + section {
+  margin-top: 3.5rem;
+}
+
+/* Hero. */
+.hero {
+  padding: 2rem 0 1rem;
+}
+
+.wordmark {
+  font-size: clamp(2.9rem, 8vw, 4.4rem);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1.05;
+}
+
+.tagline {
+  color: var(--secondary);
+  font-size: 1.25rem;
+  letter-spacing: -0.015em;
+  margin-top: 0.9rem;
+}
+
+/* Dictionary-entry boilerplate: the one canonical definition of BareBoard. */
+.bb-dict {
+  font-size: 1.06rem;
+  margin: 1.2rem 0;
+}
+
+.bb-dict-name {
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+footer .bb-dict-name {
+  font-weight: 700;
+}
+
+.mission {
+  border-left: 2px solid var(--line);
+  color: var(--text);
+  font-size: 1.06rem;
+  margin-top: 2.2rem;
+  max-width: 38rem;
+  padding-left: 1.25rem;
+}
+
+.pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 1.6rem;
+}
+
+.pill {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--secondary);
+  font-size: 0.82rem;
+  letter-spacing: 0.01em;
+  padding: 0.3rem 0.85rem;
+}
+
+/* Headings and prose. */
+h1 {
+  font-size: 3rem;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1.12;
+  margin-bottom: 1rem;
+}
+
+h2 {
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  margin: 0 0 0.9rem;
+}
+
+h3 {
+  font-size: 1.1rem;
+  letter-spacing: -0.01em;
+  margin-bottom: 0.5rem;
+}
+
+p {
+  color: var(--text);
+  margin-bottom: 1.1rem;
+}
+
+p.lede {
+  color: var(--secondary);
+  font-size: 1.12rem;
+  letter-spacing: -0.008em;
+  max-width: 40rem;
+}
+
+ul {
+  margin: 0 0 1.2rem 1.25rem;
+}
+
+li {
+  margin-bottom: 0.65rem;
+}
+
+li::marker {
+  color: var(--tertiary);
+}
+
+strong {
+  font-weight: 600;
+}
+
+.mono, code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.92em;
+}
+
+/* Components — cards, methods, badges, calls to action. */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+  margin-bottom: 1.4rem;
+  padding: 1.6rem 1.7rem;
+}
+
+.card .kicker {
+  color: var(--accent-ink);
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  margin-bottom: 0.7rem;
+  text-transform: uppercase;
+}
+
+.card .status {
+  color: var(--secondary);
+  font-size: 0.95rem;
+}
+
+.method {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  color: var(--secondary);
+  font-size: 0.96rem;
+  margin: 1.8rem 0;
+  padding: 1.4rem 1.6rem;
+}
+
+.method strong {
+  color: var(--text);
+}
+
+.method p:last-child {
+  margin-bottom: 0;
+}
+
+.badge-prelim {
+  background: rgba(0, 102, 204, 0.08);
+  border: 1px solid rgba(0, 102, 204, 0.22);
+  border-radius: 999px;
+  color: var(--accent-ink);
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  margin-bottom: 1.1rem;
+  padding: 0.28rem 0.8rem;
+  text-transform: uppercase;
+}
+
+.cta {
+  font-weight: 600;
+  margin-top: 1.2rem;
+}
+
+.cta a {
+  letter-spacing: -0.005em;
+}
+
+/* Hot 100 table. */
+.table-wrap {
+  margin: 2rem -1.5rem 2.5rem;
+  overflow-x: auto;
+  padding: 0 1.5rem;
+}
+
+table.hot100 {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-collapse: collapse;
+  border-radius: 14px;
+  font-size: 0.9rem;
+  overflow: hidden;
+  width: 100%;
+}
+
+table.hot100 th, table.hot100 td {
+  border-bottom: 1px solid var(--line);
+  padding: 0.65rem 0.9rem;
+  text-align: left;
+  vertical-align: top;
+}
+
+table.hot100 thead th {
+  background: var(--surface);
+  color: var(--secondary);
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  position: sticky;
+  text-transform: uppercase;
+  top: 57px;
+  white-space: nowrap;
+}
+
+table.hot100 tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+table.hot100 tbody tr:hover td {
+  background: rgba(0, 0, 0, 0.018);
+}
+
+.rank {
+  color: var(--tertiary);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.85em;
+  white-space: nowrap;
+}
+
+.units {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.88em;
+  white-space: nowrap;
+}
+
+.src {
+  color: var(--tertiary);
+  display: block;
+  font-size: 0.82em;
+  margin-top: 0.2rem;
+}
+
+.cat {
+  color: var(--secondary);
+  font-size: 0.88em;
+  white-space: nowrap;
+}
+
+/* Wanted list. */
+ol.wanted {
+  margin: 0 0 1.5rem 1.4rem;
+  max-width: 40rem;
+}
+
+ol.wanted li {
+  margin-bottom: 1rem;
+}
+
+.formula-table {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+.formula-table td {
+  padding: 0.45rem 0.7rem 0.45rem 0;
+  vertical-align: top;
+}
+
+.formula-table td:first-child {
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* Footer. */
+footer {
+  border-top: 1px solid var(--line);
+  color: var(--secondary);
+  font-size: 0.88rem;
+  margin-top: 4rem;
+  padding-top: 1.8rem;
+}
+
+footer p {
+  color: var(--secondary);
+  margin-bottom: 0.4rem;
+}
+
+footer nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.2rem;
+  margin-top: 0.8rem;
+}
+
+footer nav a {
+  color: var(--secondary);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+footer nav a:hover {
+  color: var(--text);
+  text-decoration: none;
+}
+
+/* Page transitions. */
+@view-transition {
+  navigation: auto;
+}
+
+::view-transition-old(root) {
+  animation: vt-out 0.22s ease both;
+}
+
+::view-transition-new(root) {
+  animation: vt-in 0.34s ease both;
+}
+
+@keyframes vt-out {
+  to {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes vt-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+@keyframes page-in {
+  from {
+    opacity: 0;
+  }
+}
+
+body {
+  animation: page-in 0.35s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none;
+  }
+  body {
+    animation: none;
+  }
+  * {
+    transition: none !important;
+  }
+  .colnav-col {
+    animation: none;
+  }
+  .colnav {
+    scroll-behavior: auto;
+  }
+}
+
+
+/* Autopsy entries — figures and notes. */
+figure {
+  margin: 1.75rem 0;
+}
+
+figure img {
+  border-radius: 10px;
+  display: block;
+  height: auto;
+  max-width: 100%;
+}
+
+figcaption {
+  color: var(--secondary);
+  font-size: 0.92rem;
+  margin-top: 0.6rem;
+}
+
+p.kicker {
+  color: var(--secondary);
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  margin-bottom: 0.5rem;
+  text-transform: uppercase;
+}
+
+p.note {
+  border-left: 3px solid var(--accent, #888);
+  color: var(--secondary);
+  font-size: 0.95rem;
+  padding-left: 0.9rem;
+}
+
+/* Annotated board diagram. */
+.diagram {
+  background: #141416;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  line-height: 0;
+  margin: 1.5rem 0 1.25rem;
+  overflow: hidden;
+  position: relative;
+}
+
+.diagram img {
+  display: block;
+  height: auto;
+  margin: 0;
+  width: 100%;
+}
+
+.marker {
+  align-items: center;
+  background: rgba(0, 102, 204, 0.94);
+  border: 2px solid #fff;
+  border-radius: 50%;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+  color: #fff;
+  display: flex;
+  font-size: 14px;
+  font-weight: 700;
+  height: 30px;
+  justify-content: center;
+  line-height: 1;
+  margin: -15px 0 0 -15px;
+  position: absolute;
+  width: 30px;
+}
+
+.anatomy {
+  display: grid;
+  gap: 0.6rem;
+  list-style: none;
+  margin: 0 0 1.5rem;
+  padding: 0;
+}
+
+.anatomy li {
+  align-items: flex-start;
+  display: flex;
+  gap: 0.75rem;
+}
+
+.anatomy .n {
+  align-items: center;
+  background: var(--accent);
+  border-radius: 50%;
+  color: #fff;
+  display: inline-flex;
+  flex: 0 0 1.55rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  height: 1.55rem;
+  justify-content: center;
+  margin-top: 0.15rem;
+}
+
+/* Chip table. */
+.chips {
+  border-collapse: collapse;
+  font-size: 0.92rem;
+  min-width: 620px;
+  width: 100%;
+}
+
+.chips th, .chips td {
+  border-bottom: 1px solid var(--line);
+  padding: 0.7rem 0.75rem;
+  text-align: left;
+  vertical-align: top;
+}
+
+.chips th {
+  color: var(--secondary);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.chips tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.badge {
+  border-radius: 999px;
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 0.14rem 0.55rem;
+  white-space: nowrap;
+}
+
+.b-confirmed {
+  background: #e2f3e6;
+  color: #1c6b31;
+}
+
+.b-likely {
+  background: #fff3d1;
+  color: #8a6100;
+}
+
+/* History timeline. */
+.timeline {
+  border-left: 2px solid var(--line);
+  display: grid;
+  gap: 1.15rem;
+  list-style: none;
+  margin: 1.5rem 0;
+  padding: 0 0 0 1.15rem;
+}
+
+.timeline li {
+  padding-left: 0.9rem;
+  position: relative;
+}
+
+.timeline li::before {
+  background: var(--accent);
+  border-radius: 50%;
+  box-shadow: 0 0 0 3px var(--bg);
+  content: "";
+  height: 0.62rem;
+  left: -1.48rem;
+  position: absolute;
+  top: 0.42em;
+  width: 0.62rem;
+}
+
+.timeline .when {
+  color: var(--accent-ink);
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  margin-bottom: 0.15rem;
+  text-transform: uppercase;
+}
+
+.timeline .src {
+  color: var(--secondary);
+  font-size: 0.85rem;
+}
+
+/* Glossary. */
+.glossary {
+  display: grid;
+  gap: 0.55rem;
+  margin: 1.25rem 0;
+}
+
+.glossary div {
+  display: grid;
+  gap: 0.1rem;
+}
+
+.glossary dt {
+  font-weight: 700;
+}
+
+.glossary dd {
+  color: var(--text);
+  margin: 0;
+}
+
+/* Legal framework footer. */
+.legal-framework {
+  border-top: 1px solid var(--border, #ddd);
+  color: var(--secondary);
+  font-size: 0.85rem;
+  line-height: 1.6;
+  margin-top: 1.5rem;
+  padding-top: 1.2rem;
+}
+
+.legal-framework ul {
+  margin: 0.6rem 0;
+  padding-left: 1.4rem;
+}
+
+.legal-framework li {
+  margin-bottom: 0.4rem;
+}
+
+.legal-note {
+  margin-top: 0.8rem;
+}
+
+/* Honeypot links: invisible to humans, visible to scrapers. These links point at /tarpit/. They are 1px, clipped, offscreen, removed from keyboard tab order (tabindex="-1") and hidden from assistive tech (aria-hidden="true"). No human will ever see or activate them. Scrapers that follow every href walk straight into the tarpit. */
+.hp-link {
+  border: 0 !important;
+  clip: rect(0, 0, 0, 0) !important;
+  clip-path: inset(50%) !important;
+  height: 1px !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  padding: 0 !important;
+  pointer-events: none !important;
+  position: absolute !important;
+  white-space: nowrap !important;
+  width: 1px !important;
+}
+
+/* Frank meme. */
+.frank-meme {
+  margin: 2rem auto;
+  max-width: 720px;
+  text-align: center;
+}
+
+.frank-meme img {
+  border-radius: 4px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.15);
+  height: auto;
+  width: 100%;
+}
+
+.frank-meme figcaption {
+  color: #333;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  margin-top: 0.75rem;
+  padding: 0 0.5rem;
+  text-align: left;
+}
+
+/* Data pages — score badges and filters. */
+.score-bad {
+  background: #fbe4e4;
+  color: #a02020;
+}
+
+.score-mid {
+  background: #fff3d1;
+  color: #8a6100;
+}
+
+.score-ok {
+  background: #e2f3e6;
+  color: #1c6b31;
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 1.5rem;
+  margin: 1.2rem 0;
+}
+
+.filters label {
+  display: flex;
+  flex-direction: column;
+  font-size: 0.9rem;
+  font-weight: 600;
+  gap: 0.3rem;
+}
+
+.filters input[type="search"], .filters select {
+  border: 1px solid var(--line, #d9d9de);
+  border-radius: 8px;
+  font: inherit;
+  max-width: 16rem;
+  padding: 0.45rem 0.6rem;
+}
+
+#obs-cards .card h2, #repair-cards .card h2, #proto-cards .card h2 {
+  font-size: 1.25rem;
+  margin: 0.4rem 0 0.6rem;
+}
+
+#obs-cards .card h3, #repair-cards .card h3, #proto-cards .card h3 {
+  font-size: 1rem;
+  margin: 1rem 0 0.4rem;
+}
+
+/* Terminal blocks. */
+pre.term {
+  background: #1d1d1f;
+  border-radius: 10px;
+  color: #e9e9ec;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.88rem;
+  line-height: 1.6;
+  margin: 1.25rem 0;
+  overflow-x: auto;
+  padding: 1rem 1.25rem;
+}
+
+pre.term code {
+  background: none;
+  font-size: 1em;
+  padding: 0;
+}
+
+pre.term .p {
+  color: #7fb069;
+  font-weight: 700;
+}
+
+pre.term a {
+  color: #8ab4f8;
+}
+
+/* Datasheet index — search, category filters, hero. */
+.ds-lede {
+  max-width: 62ch;
+}
+
+.ds-hero {
+  margin: 1.5rem 0;
+  max-width: 62ch;
+}
+
+.ds-hero img {
+  border: 1px solid var(--line, #d9d9de);
+  border-radius: 10px;
+  height: auto;
+  width: 100%;
+}
+
+.ds-hero figcaption, .ds-photo-strip figcaption {
+  color: #555;
+  font-size: 0.8rem;
+  margin-top: 0.4rem;
+}
+
+.ds-photo-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin: 1rem 0 1.5rem;
+}
+
+.ds-photo-strip figure {
+  flex: 1 1 220px;
+  margin: 0;
+  max-width: 340px;
+}
+
+.ds-photo-strip img {
+  border: 1px solid var(--line, #d9d9de);
+  border-radius: 8px;
+  height: auto;
+  width: 100%;
+}
+
+.ds-filters {
+  margin: 1.2rem 0 0.5rem;
+}
+
+.ds-filters input[type="search"] {
+  border: 1px solid var(--line, #d9d9de);
+  border-radius: 8px;
+  box-sizing: border-box;
+  font: inherit;
+  max-width: 32rem;
+  padding: 0.5rem 0.7rem;
+  width: 100%;
+}
+
+.ds-cat-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.8rem;
+}
+
+.ds-cat-filter button {
+  background: #fff;
+  border: 1px solid var(--line, #d9d9de);
+  border-radius: 999px;
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.85rem;
+  padding: 0.35rem 0.75rem;
+}
+
+.ds-cat-filter button.active {
+  background: #1d1d1f;
+  border-color: #1d1d1f;
+  color: #fff;
+}
+
+.ds-count {
+  color: #555;
+  font-size: 0.9rem;
+  margin: 0.6rem 0 0;
+}
+
+.ds-no-results {
+  background: #f6f6f8;
+  border: 1px solid var(--line, #d9d9de);
+  border-radius: 8px;
+  font-size: 0.95rem;
+  max-width: 40rem;
+  padding: 0.8rem 1rem;
+}
+
+/* Hot 100 card grid (v2.0). */
+#hot100-grid {
+  display: block;
+  margin: 1.2rem auto 2rem;
+  max-width: 720px;
+}
+
+#hot100-grid .hot-card {
+  margin-bottom: 1.2rem;
+}
+
+.hot-card {
+  display: flex;
+  flex-direction: column;
+  padding: 1rem;
+  position: relative;
+}
+
+.hot-rank {
+  background: #1d1d1f;
+  border-radius: 8px;
+  color: #fff;
+  font-size: 0.9rem;
+  font-weight: 700;
+  left: 1.4rem;
+  padding: 0.2rem 0.6rem;
+  position: absolute;
+  top: 1.4rem;
+}
+
+.hot-thumb {
+  background: #ececf0;
+  border-radius: 8px;
+  display: block;
+  height: 160px;
+  object-fit: cover;
+  width: 100%;
+}
+
+.hot-thumb--none {
+  align-items: center;
+  color: #a9a9b3;
+  display: flex;
+  font-size: 2rem;
+  font-weight: 700;
+  justify-content: center;
+}
+
+.hot-card h2 {
+  font-size: 1.15rem;
+  margin: 0.8rem 0 0.25rem;
+}
+
+.hot-meta {
+  color: var(--secondary, #555);
+  font-size: 0.85rem;
+  margin: 0 0 0.5rem;
+}
+
+.hot-sources {
+  font-size: 0.8rem;
+  margin: 0;
+}
+
+.hot-guide {
+  margin: 0 0 0.5rem;
+}
+
+.hot-uds {
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin: 0 0 0.5rem;
+}
+
+.hot-move {
+  color: #6e6e73;
+  font-size: 0.85rem;
+  margin: 0.15rem 0;
+}
+
+.guide-btn {
+  border: 1px solid var(--accent, #0066cc);
+  border-radius: 999px;
+  color: var(--accent, #0066cc);
+  display: inline-block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 0.32rem 0.8rem;
+}
+
+.guide-btn:hover {
+  background: rgba(0, 102, 204, 0.08);
+  text-decoration: none;
+}
+
+.hot-guide--none {
+  color: var(--secondary, #555);
+  font-size: 0.85rem;
+  font-style: italic;
+}
+
+.pill--active {
+  background: #1d1d1f;
+  border-color: #1d1d1f;
+  color: #fff;
+}
+
+#hot100-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0.8rem 0;
+}
+
+#hot100-count {
+  color: var(--secondary, #555);
+  font-size: 0.9rem;
+}
+
+/* Tool examinations. */
+.tool-exam {
+  background: #fff;
+  border: 1px solid #e2e2e6;
+  border-radius: 8px;
+  margin: 1.5rem 0;
+  padding: 1.25rem 1.5rem;
+}
+
+.tool-exam h3 {
+  margin-top: 0;
+}
+
+.tool-exam img {
+  border-radius: 6px;
+  margin: 0.75rem 0;
+}
+
+/* Most Wanted priority badges. */
+.priority {
+  border-radius: 999px;
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  margin-left: 0.4em;
+  padding: 0.15em 0.6em;
+  text-transform: uppercase;
+  vertical-align: middle;
+}
+
+.priority.high {
+  background: #fde8e8;
+  border: 1px solid #f0b0b0;
+  color: #a02020;
+}
+
+.priority.elevated {
+  background: #fff4e0;
+  border: 1px solid #f0d090;
+  color: #8a5a00;
+}
+
+.priority.standard {
+  background: #e8f0fe;
+  border: 1px solid #b0c8f0;
+  color: #1a56a0;
+}
+
+.wanted li {
+  margin-bottom: 1.1rem;
+}
+
+/* Watchmen quote — thematic anchor. */
+.watchmen-quote {
+  background: #f8f9fa;
+  border-left: 4px solid #0a2a5c;
+  margin: 2rem auto;
+  max-width: 720px;
+  padding: 1.5rem 2rem;
+}
+
+.watchmen-quote p {
+  color: #0a2a5c;
+  font-size: 1.6rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  margin: 0 0 0.75rem;
+}
+
+.watchmen-quote footer {
+  color: #555;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+/* The Amassed Bench (watchmen.html). */
+.small {
+  color: var(--secondary);
+  font-size: .9rem;
+}
+
+.w3r2 table {
+  border-collapse: collapse;
+  font-size: .95rem;
+  margin: 1rem 0;
+  width: 100%;
+}
+
+.w3r2 th, .w3r2 td {
+  border: 1px solid var(--line);
+  padding: .45rem .6rem;
+  text-align: left;
+  vertical-align: top;
+}
+
+.w3r2 th {
+  background: #f5f5f7;
+}
+
+.w3r2 blockquote {
+  border-left: 4px solid var(--line);
+  color: var(--secondary);
+  margin: 1rem 0;
+  padding: .5rem 1rem;
+}
+
+.notice {
+  background: #f4f8ff;
+  border-left: 4px solid var(--accent);
+  margin: 1rem 0;
+  padding: .8rem 1rem;
+}
+
+.w3r2 img {
+  border-radius: 6px;
+  height: auto;
+  max-width: 100%;
+}
+
+/* Pull quote. */
+.bb-quote {
+  border-left: 3px solid #ddd;
+  color: #555;
+  font-style: italic;
+  margin: 2.2em 0 1.2em;
+  padding: .2em 0 .2em 1em;
+}
+
+.bb-quote p {
+  margin: .25em 0;
+}
+
+.bb-quote .bb-quote-by {
+  color: #888;
+  font-size: .85em;
+  font-style: normal;
+}
+
+/* Safety net: a bare content image can never be wider than the column it sits in, on any screen size. */
+main img {
+  height: auto;
+  max-width: 100%;
+}
+
+/* Moved inline styles (CSP fix). The classes below replace style="..." attributes, which each page's CSP (style-src 'self') silently blocks. Declaration values are copied verbatim from the attributes they replace. Compound selectors are used where an existing rule (e.g. p.lede, pre.term, p.kicker) would otherwise outrank a lone class and change the rendering the inline style produced. */
+.bb-notice-amber {
+  background: #fff8e1;
+  border: 1px solid #e6d690;
+  border-radius: 8px;
+  color: #5a4e1a;
+  font-size: 0.88rem;
+  margin: 0 0 1.5em;
+  padding: 1em 1.2em;
+}
+
+.bb-notice-green {
+  background: #eef6ee;
+  border: 1px solid #b9d8b9;
+  border-radius: 8px;
+  color: #1e4620;
+  font-size: 0.92rem;
+  margin: 0 0 1.5em;
+  padding: 1em 1.2em;
+}
+
+.bb-mb-2em {
+  margin-bottom: 2em;
+}
+
+.bb-mt-2p5em {
+  margin-top: 2.5em;
+}
+
+.bb-figure {
+  margin: 1.5em 0;
+}
+
+.bb-img-fluid-r8 {
+  border-radius: 8px;
+  height: auto;
+  max-width: 100%;
+}
+
+.bb-img-fluid {
+  height: auto;
+  max-width: 100%;
+}
+
+.bb-figcaption {
+  color: #666;
+  font-size: 0.85rem;
+  margin-top: 0.5em;
+}
+
+.term.bb-term-dark {
+  background: #1d1d1f;
+  border-radius: 8px;
+  color: #e8e8e8;
+  overflow-x: auto;
+  padding: 1em;
+}
+
+.bb-fs-1p1 {
+  font-size: 1.1rem;
+}
+
+.bb-fs-1p2 {
+  font-size: 1.2rem;
+}
+
+.bb-fs-1p3 {
+  font-size: 1.3rem;
+}
+
+.bb-mt-0 {
+  margin-top: 0;
+}
+
+.bb-mt-0p4rem {
+  margin-top: 0.4rem;
+}
+
+.bb-mt-1rem {
+  margin-top: 1rem;
+}
+
+.bb-mt-1p5em {
+  margin-top: 1.5em;
+}
+
+.bb-mt-2rem {
+  margin-top: 2rem;
+}
+
+.bb-mt-2p5rem {
+  margin-top: 2.5rem;
+}
+
+.bb-mb-0p6rem {
+  margin-bottom: 0.6rem;
+}
+
+.bb-pad-1rem {
+  padding: 1rem;
+}
+
+.lede.bb-lede-meta {
+  color: #555;
+  font-size: 0.92rem;
+  margin-top: 2em;
+}
+
+.lede.bb-lede-1p15 {
+  font-size: 1.15rem;
+}
+
+.lede.bb-lede-0p92 {
+  color: #555;
+  font-size: 0.92rem;
+}
+
+.tagline.bb-tagline-display {
+  font-size: 1.1rem;
+  font-weight: bold;
+  margin: 0.5em 0 1.5em;
+}
+
+.bb-summary-toggle {
+  color: var(--text);
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.bb-epigraph {
+  border-left: 3px solid #c00;
+  color: #555;
+  font-style: italic;
+  margin: 1.5em 0;
+  padding: 0 0 0 1em;
+}
+
+.bb-cite {
+  font-size: 0.85em;
+  font-style: normal;
+}
+
+.bb-mission-box {
+  background: #f6f6f7;
+  border: 1px solid #e6e6e6;
+  border-radius: 12px;
+  margin: 1.5em 0 2.5em;
+  padding: 1.8em 2em;
+}
+
+.kicker.bb-kicker-hero {
+  font-size: 2.5rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  margin-bottom: 0;
+}
+
+.ev {
+  font-weight: bold;
+}
+
+.ev-confirmed {
+  color: #0a0;
+}
+
+.ev-likely {
+  color: #a80;
+}
+
+.ev-unconfirmed {
+  color: #888;
+}
+
+/* ============================================================
+ * Phase 4 additions (print, save-for-offline, skip link)
+ * ============================================================ */
+
+/* --- A. Print (Phase 4, channel fix) -------------------------
+ * A printed exploded view is a real use case: a tech with greasy
+ * hands prints the page. Print gets black on white, no chrome,
+ * no nav/search/footer/quotes/tarpit bait, figures and callout
+ * tables unbroken where possible, and document links spelled
+ * out so a paper reader can find the file again. */
+/* Surpass Wave S7: bench-sheet page box. @page sits outside the
+ * print block by spec; it can only ever affect printed output. */
+@page { margin: 14mm 12mm; }
+@media print {
+  .site-nav, .search-panel, .epigraph, .bb-quote, footer,
+  .hp-link, .bb-offline-save, #hub-cat-filter, .pills {
+    display: none !important;
+  }
+  /* S7: the rest of the interactive/JS furniture. .bb-lang is the
+   * language switcher i18n.js builds (its panel, list, and veil —
+   * .bb-lang-veil is appended to <body>, outside the .bb-lang wrap);
+   * the switcher's footer home is inside <footer>, already hidden
+   * above. .bb-offline-save (the save-for-offline row) is already
+   * in the hide list above; confirmed, not duplicated here.
+   * .bb-deep is forward-looking: a depth-layering class a later
+   * wave adds to exemplar pages. Deep-record blocks are deliberately
+   * excluded from bench sheets, so the rule lands now, before the
+   * class exists in any page. */
+  .search-toggle, .skip-link, .bb-lang, .bb-lang-veil, .bb-deep {
+    display: none !important;
+  }
+  html { font-size: 12pt; }
+  body { background: #fff; color: #000; }
+  a { color: #000; text-decoration: underline; }
+  main a[href^="/library/"]::after,
+  main a[href$=".pdf"]::after {
+    content: " (bareboard.org" attr(href) ")";
+    font-size: 9pt;
+  }
+  /* S7: source links a paper reader can use, in the Further
+   * Reading / sources sections. Markup as verified in the tree:
+   * device pages carry <h2 id="reading"> followed by a sibling
+   * <ul>, and <h2 id="documents"> followed by sibling <p>/<ul>;
+   * other pages carry <section id="sources">, and one autopsy page
+   * carries <h2 id="sources"> followed by a sibling sources
+   * <table>. (ID specificity makes these win over the .pdf rule
+   * above where both match, spelling the full URL.) */
+  #sources a[href^="http"]::after,
+  #sources ~ table a[href^="http"]::after,
+  #reading ~ ul a[href^="http"]::after,
+  #documents ~ p a[href^="http"]::after,
+  #documents ~ ul a[href^="http"]::after {
+    content: " (" attr(href) ")";
+    font-size: 9pt;
+  }
+  /* S7: bash boxes print as text — wrapped, boxed, small, and
+   * kept whole where the engine supports break-inside. */
+  pre {
+    white-space: pre-wrap;
+    word-wrap: break-word;
+    border: 1px solid #000;
+    font-size: 9.5pt;
+    break-inside: avoid;
+  }
+  figure, table { break-inside: avoid; }
+  /* S7: fault tables read at 10pt across the full page width, and
+   * a long table repeats its header row on each printed page. */
+  table { font-size: 10pt; width: 100%; }
+  thead { display: table-header-group; }
+  h1, h2, h3 { break-after: avoid; }
+  img { max-width: 100%; height: auto; }
+  /* .bb-last-verified is content, not chrome: no rule here hides
+   * it, deliberately — the verification line prints. */
+}
+
+/* --- B. Save-for-offline button (Phase 4 addendum) ---------- */
+.bb-offline-save {
+  align-items: center;
+  display: flex;
+  gap: 12px;
+  margin: 24px 0 8px;
+}
+.bb-offline-btn {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 980px;
+  color: var(--accent-ink);
+  cursor: pointer;
+  font: inherit;
+  font-size: 15px;
+  padding: 8px 18px;
+}
+.bb-offline-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.bb-offline-btn[disabled] {
+  color: var(--secondary);
+  cursor: default;
+}
+.bb-offline-state {
+  color: var(--secondary);
+  font-size: 15px;
+}
+
+/* Skip link (Phase 4, disability fix) — pairs with the chrome
+ * insertion: <a class="skip-link" href="#main">Skip to content</a>
+ * as the first element inside <body>, and id="main" on <main>,
+ * both applied in the same fleet sweep as the manifest link. */
+.skip-link {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--accent-ink);
+  left: 12px;
+  padding: 8px 14px;
+  position: absolute;
+  top: -60px;
+  z-index: 100;
+}
+.skip-link:focus-visible {
+  top: 12px;
+}
+/* Design polish — apple.com-standard refinements, 2026-12-05.
+   Progressive enhancement only: no rule here moves layout, and
+   every one degrades silently on engines that do not know it. */
+html {
+  -webkit-tap-highlight-color: transparent;
+  scroll-padding-top: 72px;
+}
+
+h1, h2 {
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+table {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Wave 6 (Pass D) — display heroes, sticky in-page sub-nav, and the
+   image-led card grid. Purpose is routing, not showcase: a tech
+   mid-job, phone in one hand, should reach their device in seconds.
+   Apple chrome values above (blur nav, 980px pills, palette) are
+   untouched; these classes only add the missing presentation layer. */
+.bb-hero {
+  padding: 1rem 0 0.5rem;
+}
+
+.bb-hero img {
+  border-radius: 18px;
+  display: block;
+  height: auto;
+  width: 100%;
+}
+
+.bb-hero figcaption {
+  color: var(--secondary);
+  font-size: 0.92rem;
+  margin-top: 0.6rem;
+}
+
+.bb-subnav {
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  backdrop-filter: blur(20px) saturate(180%);
+  background: rgba(251, 251, 253, 0.72);
+  border-bottom: 1px solid var(--hairline);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.1rem;
+  margin: 0 -0.25rem 1.5rem;
+  padding: 0.55rem 0.25rem;
+  position: sticky;
+  top: 52px;
+  z-index: 40;
+}
+
+.bb-subnav a {
+  color: var(--secondary);
+  font-size: 0.88rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.bb-subnav a:hover {
+  color: var(--text);
+  text-decoration: none;
+}
+
+.bb-card-grid {
+  display: grid;
+  gap: 1.25rem;
+  grid-template-columns: repeat(auto-fill, minmax(13.5rem, 1fr));
+  margin: 1.5rem 0;
+}
+
+.bb-route-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  overflow: hidden;
+  padding-bottom: 1rem;
+}
+
+.bb-route-card img {
+  aspect-ratio: 4 / 3;
+  display: block;
+  height: auto;
+  object-fit: cover;
+  width: 100%;
+}
+
+.bb-route-card h3 {
+  font-size: 1.05rem;
+  margin: 0.8rem 1rem 0.3rem;
+}
+
+.bb-route-card p {
+  color: var(--secondary);
+  font-size: 0.9rem;
+  margin: 0 1rem;
+}
+
+.bb-route-card--text {
+  background: #f5f5f7;
+  padding-top: 1rem;
+}
+
+.bb-route-tile {
+  align-items: center;
+  background: #f5f5f7;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  color: var(--text);
+  display: flex;
+  font-size: 1.6rem;
+  font-weight: 700;
+  justify-content: center;
+  letter-spacing: -0.02em;
+  min-height: 7.5rem;
+  padding: 1rem;
+  text-align: center;
+}
+
+.bb-index-details {
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  margin: 1.5rem 0;
+  padding: 0.5rem 1rem 1rem;
+}
+
+.bb-index-details > summary {
+  cursor: pointer;
+  font-size: 1.05rem;
+  font-weight: 700;
+  padding: 0.6rem 0;
+}
+
+/* ============================================================
+ * Wave 7 device template (2026-12-18): Approach quick block,
+ * on-page jump nav, and the exploded view. Shared classes live
+ * here because every page CSP is style-src 'self' — per-page
+ * <style> blocks and style="" attributes are silently blocked.
+ * Exploded view: parts sit assembled by default (the static,
+ * no-hover/no-JS view is the correct assembled view); they
+ * separate only while the figure is hovered or focus is inside
+ * it. Reduced-motion users get the assembled view, labeled.
+ * ============================================================ */
+.bb-jump {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  font-size: 0.92rem;
+  margin: 14px 0 4px;
+}
+.bb-quick {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  padding: 14px 18px;
+  margin: 16px 0 8px;
+}
+.bb-quick p { margin: 4px 0; }
+.bb-quick ul { margin: 6px 0 2px; padding-left: 20px; }
+.bb-xv { margin: 18px 0; }
+.bb-xv svg { max-width: 100%; height: auto; display: block; }
+.bb-xv-part { transition: transform 0.55s ease; }
+.bb-xv:hover .bb-xv-l1, .bb-xv:focus-within .bb-xv-l1 { transform: translateX(-26px); }
+.bb-xv:hover .bb-xv-l2, .bb-xv:focus-within .bb-xv-l2 { transform: translateX(-56px); }
+.bb-xv:hover .bb-xv-r1, .bb-xv:focus-within .bb-xv-r1 { transform: translateX(26px); }
+.bb-xv:hover .bb-xv-r2, .bb-xv:focus-within .bb-xv-r2 { transform: translateX(56px); }
+.bb-xv:hover .bb-xv-u1, .bb-xv:focus-within .bb-xv-u1 { transform: translateY(-24px); }
+.bb-xv:hover .bb-xv-d1, .bb-xv:focus-within .bb-xv-d1 { transform: translateY(24px); }
+@media (prefers-reduced-motion: reduce) {
+  .bb-xv-part { transition: none; }
+}
+</style>
+<style media="(max-width: 820px)">/* Mobile layer — loaded after style.css with
+   media="(max-width: 820px)" on every page. Desktop rendering is
+   untouched: nothing in this file applies above 820px.
+   The 8-item top menu is not redesigned — same words, same order,
+   same panels; it is only made to fit and to tap cleanly. */
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  overflow-x: clip;
+}
+
+img,
+svg,
+video {
+  max-width: 100%;
+}
+
+/* Top bar: fit the row, keep it tappable. */
+.nav-inner {
+  width: 100%;
+  max-width: 100%;
+  padding: 0.45rem 0.75rem;
+  justify-content: flex-start;
+  gap: 0.5rem;
+}
+
+/* The fix for the 841px page on a 390px phone: the nav flex item must
+   be allowed to shrink below its content width. */
+.site-nav nav {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.site-nav nav > ul {
+  flex-wrap: nowrap;
+  justify-content: flex-start;
+  gap: 0.15rem;
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+
+.site-nav nav > ul::-webkit-scrollbar {
+  display: none;
+}
+
+.site-nav nav > ul > li {
+  flex: 0 0 auto;
+}
+
+.site-nav nav > ul > li > a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.35rem 0.6rem;
+  font-size: 0.88rem;
+  white-space: nowrap;
+}
+
+.search-toggle,
+.search-close {
+  width: 44px;
+  height: 44px;
+}
+
+/* Dropdown panels: the glass card spans the phone. Inside it the
+   navigator shows ONE column at a time and slides between levels, with
+   a back chevron at the top of each child column. */
+.site-nav .col-panel {
+  position: fixed;
+  left: 0;
+  right: 0;
+}
+
+.site-nav .dropdown-inner {
+  width: auto;
+  max-width: none;
+  margin: 8px 0.5rem 0;
+}
+
+.site-nav .col-panel .colnav {
+  max-height: 72dvh;
+  overflow: hidden;
+}
+
+.colnav-track {
+  width: 100%;
+  transition: transform 0.38s var(--ease);
+}
+
+.colnav-col {
+  flex: 0 0 100%;
+  min-width: 100%;
+  max-width: 100%;
+  max-height: 72dvh;
+  animation: none;
+}
+
+.colnav-col + .colnav-col {
+  border-left: none;
+}
+
+.colnav-col > li > a {
+  min-height: 44px;
+  padding-top: 0.55rem;
+  padding-bottom: 0.55rem;
+  font-size: 0.95rem;
+}
+
+.colnav-back-row {
+  display: block;
+}
+
+/* Search panel. */
+.search-inner {
+  padding: 1rem 1rem 0.4rem;
+}
+
+#site-search {
+  font-size: 1.1rem;
+}
+
+.search-results {
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+.search-results {
+  max-height: 62dvh;
+}
+
+.search-results a {
+  padding: 0.85rem 0.2rem;
+}
+
+/* Layout and type. */
+main {
+  padding: 2.25rem 1.1rem 4rem;
+}
+
+section + section {
+  margin-top: 2.5rem;
+}
+
+.hero {
+  padding: 1.25rem 0 0.75rem;
+}
+
+h1 {
+  font-size: 1.9rem;
+}
+
+h2 {
+  font-size: 1.3rem;
+}
+
+.tagline {
+  font-size: 1.12rem;
+}
+
+.mission {
+  padding-left: 1rem;
+}
+
+.card,
+.method {
+  padding: 1.15rem 1.1rem;
+  border-radius: 14px;
+}
+
+.frank-meme figcaption {
+  font-size: 0.9rem;
+}
+
+/* Long words, URLs, and hex strings wrap instead of stretching the page. */
+p,
+li,
+figcaption,
+td {
+  overflow-wrap: break-word;
+}
+
+td .mono,
+td code,
+.src {
+  overflow-wrap: anywhere;
+}
+
+/* Code blocks. */
+pre.term {
+  padding: 1rem;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  font-size: 0.82rem;
+}
+
+pre {
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Tables scroll sideways; they never stretch the page. */
+.table-wrap {
+  margin-left: -1.1rem;
+  margin-right: -1.1rem;
+  padding: 0 1.1rem;
+  -webkit-overflow-scrolling: touch;
+}
+
+main table:not(.hot100):not(.chips) {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+table.hot100 th,
+table.hot100 td {
+  padding: 0.55rem 0.6rem;
+}
+
+.formula-table td:first-child {
+  white-space: normal;
+}
+
+/* Forms and filters. */
+.filters {
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.filters label {
+  width: 100%;
+}
+
+.filters input[type="search"],
+.filters select {
+  width: 100%;
+  max-width: none;
+  min-height: 44px;
+}
+
+.ds-filters input[type="search"] {
+  min-height: 44px;
+  max-width: none;
+}
+
+.ds-cat-filter button {
+  min-height: 40px;
+  padding: 0.5rem 0.9rem;
+}
+
+input,
+select,
+textarea {
+  font-size: 16px;
+}
+
+/* Photos and figures. */
+figure {
+  margin: 1.4rem 0;
+}
+
+.ds-photo-strip figure {
+  flex: 1 1 100%;
+  max-width: none;
+}
+
+.tool-exam img {
+  max-width: 100%;
+  height: auto;
+}
+
+.marker {
+  width: 26px;
+  height: 26px;
+  margin: -13px 0 0 -13px;
+  font-size: 12px;
+}
+
+/* Device column browser. */
+.col-browser {
+  border-radius: 10px;
+}
+
+.col-strip {
+  min-height: 18rem;
+  scroll-snap-type: x proximity;
+}
+
+.browser-col {
+  min-width: 9.5rem;
+  scroll-snap-align: start;
+}
+
+.col-row {
+  min-height: 44px;
+  padding: 0.55rem 0.6rem;
+}
+
+/* Glossary, footer. */
+.alpha-jump a {
+  display: inline-block;
+  padding: 0.5rem 0.55rem;
+}
+
+.manual-entry {
+  overflow-wrap: anywhere;
+}
+
+.legal-framework {
+  padding: 1rem 1.1rem;
+}
+
+footer nav {
+  gap: 0.6rem 1.2rem;
+}
+
+footer nav a {
+  display: inline-block;
+  padding: 0.3rem 0;
+}
+
+/* XB3 autopsy page (own stylesheet). */
+nav[aria-label="On this page"] ol {
+  columns: 1;
+}
+</style>
+<link rel="alternate" type="application/rss+xml" title="BareBoard &mdash; What&apos;s New" href="https://bareboard.org/feed.xml">
+
+<style>/* Language picker — frosted-glass panel with live search, styled to
+   match the site's glass nav. */
+
+/* The control itself: a pill button with a globe, a name, and a chevron
+   that turns over when the panel opens. */
+.bb-lang {
+  align-items: center;
+  display: flex;
+  margin-left: auto;
+  padding: 0.25rem 0;
+  position: relative;
+}
+
+html[dir="rtl"] .bb-lang {
+  margin-left: 0;
+  margin-right: auto;
+}
+
+.bb-lang-btn {
+  align-items: center;
+  background: rgba(255, 255, 255, 0.45);
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  border-radius: 999px;
+  color: var(--text, #1d1d1f);
+  cursor: pointer;
+  display: inline-flex;
+  font: inherit;
+  font-size: 0.88rem;
+  gap: 0.45rem;
+  letter-spacing: -0.01em;
+  padding: 0.34rem 0.7rem;
+  transition: background 0.25s ease, transform 0.15s ease, box-shadow 0.25s ease;
+}
+
+.bb-lang-btn:hover {
+  background: rgba(255, 255, 255, 0.85);
+}
+
+.bb-lang-btn:active {
+  transform: scale(0.97);
+}
+
+.bb-lang-btn:focus-visible {
+  box-shadow: 0 0 0 3px rgba(0, 102, 204, 0.35);
+  outline: none;
+}
+
+.bb-lang-btn svg {
+  flex: none;
+  opacity: 0.75;
+}
+
+.bb-lang-chev {
+  transition: transform 0.35s cubic-bezier(0.28, 0.11, 0.32, 1);
+}
+
+.bb-lang.open .bb-lang-chev {
+  transform: rotate(180deg);
+}
+
+/* The dimming veil behind an open panel. */
+.bb-lang-veil {
+  -webkit-backdrop-filter: blur(3px) saturate(140%);
+  backdrop-filter: blur(3px) saturate(140%);
+  background: rgba(251, 251, 252, 0.3);
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  position: fixed;
+  transition: opacity 0.35s ease;
+  z-index: 49;
+}
+
+.bb-lang-veil.show {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* The frosted panel: glass, blur, and a soft lift. Hidden until the
+   control opens; the visibility delay lets the close fade finish. */
+.bb-lang-panel {
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  backdrop-filter: blur(24px) saturate(180%);
+  background:
+  linear-gradient(180deg, rgba(255, 255, 255, 0.55) 0%, rgba(255, 255, 255, 0.22) 100%),
+  rgba(252, 252, 253, 0.68);
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  border-radius: 20px;
+  box-shadow:
+  0 24px 70px rgba(0, 0, 0, 0.2),
+  0 4px 18px rgba(0, 0, 0, 0.1),
+  inset 0 1px 0 rgba(255, 255, 255, 0.7);
+  inset-inline-end: 0;
+  opacity: 0;
+  padding: 10px;
+  position: absolute;
+  top: calc(100% + 10px);
+  transform: translateY(-8px) scale(0.97);
+  transform-origin: top right;
+  transition:
+  opacity 0.32s cubic-bezier(0.28, 0.11, 0.32, 1),
+  transform 0.38s cubic-bezier(0.28, 0.11, 0.32, 1),
+  visibility 0s linear 0.38s;
+  visibility: hidden;
+  width: min(340px, calc(100vw - 24px));
+  z-index: 60;
+}
+
+html[dir="rtl"] .bb-lang-panel {
+  transform-origin: top left;
+}
+
+.bb-lang.open .bb-lang-panel {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  transition:
+  opacity 0.32s cubic-bezier(0.28, 0.11, 0.32, 1),
+  transform 0.38s cubic-bezier(0.28, 0.11, 0.32, 1),
+  visibility 0s;
+  visibility: visible;
+}
+
+/* Search row at the top of the panel. */
+.bb-lang-search {
+  align-items: center;
+  background: rgba(120, 120, 128, 0.12);
+  border-radius: 12px;
+  color: var(--secondary, #6e6e73);
+  display: flex;
+  gap: 0.5rem;
+  padding: 0.5rem 0.7rem;
+  transition: background 0.25s ease, box-shadow 0.25s ease;
+}
+
+.bb-lang-search:focus-within {
+  background: rgba(120, 120, 128, 0.17);
+  box-shadow: 0 0 0 3px rgba(0, 102, 204, 0.3);
+}
+
+.bb-lang-search svg {
+  flex: none;
+}
+
+.bb-lang-input {
+  background: transparent;
+  border: 0;
+  color: var(--text, #1d1d1f);
+  flex: 1;
+  font: inherit;
+  font-size: 16px;
+  letter-spacing: -0.01em;
+  min-width: 0;
+  outline: none;
+  padding: 0;
+}
+
+.bb-lang-input::placeholder {
+  color: var(--secondary, #6e6e73);
+}
+
+/* The scrolling language list. */
+.bb-lang-list {
+  list-style: none;
+  margin: 8px 0 2px;
+  max-height: min(46vh, 330px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 0;
+  scrollbar-color: rgba(120, 120, 128, 0.4) transparent;
+  scrollbar-width: thin;
+}
+
+.bb-lang-list::-webkit-scrollbar {
+  width: 6px;
+}
+
+.bb-lang-list::-webkit-scrollbar-thumb {
+  background: rgba(120, 120, 128, 0.35);
+  border-radius: 3px;
+}
+
+.bb-lang-item {
+  align-items: center;
+  border-radius: 10px;
+  color: var(--text, #1d1d1f);
+  cursor: pointer;
+  display: flex;
+  gap: 0.6rem;
+  padding: 0.5rem 0.6rem;
+  transition: background 0.15s ease;
+}
+
+.bb-lang-item[hidden] {
+  display: none;
+}
+
+.bb-lang-item.active {
+  background: rgba(120, 120, 128, 0.16);
+}
+
+.bb-lang-name {
+  font-size: 0.94rem;
+  letter-spacing: -0.01em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.bb-lang-item.current .bb-lang-name {
+  font-weight: 600;
+}
+
+.bb-lang-en {
+  color: var(--secondary, #6e6e73);
+  font-size: 0.78rem;
+  margin-inline-start: auto;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.bb-lang-check {
+  color: var(--accent, #0066cc);
+  flex: none;
+  opacity: 0;
+  transform: scale(0.6);
+  transition: opacity 0.2s ease, transform 0.25s cubic-bezier(0.28, 0.11, 0.32, 1);
+}
+
+.bb-lang-item.current .bb-lang-check {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.bb-lang-empty {
+  color: var(--secondary, #6e6e73);
+  font-size: 0.9rem;
+  padding: 1.1rem 0.5rem;
+  text-align: center;
+}
+
+/* Opening cascade: rows rise in one by one, staggered by --i. */
+@keyframes bb-item-in {
+  from {
+    opacity: 0;
+    transform: translateY(7px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.bb-lang.bb-anim .bb-lang-item {
+  animation: bb-item-in 0.42s cubic-bezier(0.28, 0.11, 0.32, 1) both;
+  animation-delay: calc(var(--i, 0) * 18ms);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bb-lang-panel,
+  .bb-lang-btn,
+  .bb-lang-chev,
+  .bb-lang-veil,
+  .bb-lang-check {
+    transition: none;
+  }
+
+  .bb-lang.bb-anim .bb-lang-item {
+    animation: none;
+  }
+}
+
+/* Footer placement: the language control sits in a quiet end bar at
+   the very bottom of the footer, as plain text. */
+.bb-footer-bar {
+  align-items: center;
+  border-top: 1px solid var(--line, #e8e8ea);
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 1.4rem;
+  padding-top: 0.7rem;
+}
+
+.bb-lang.bb-foot {
+  margin: 0;
+  padding: 0;
+}
+
+.bb-lang.bb-foot .bb-lang-btn {
+  background: transparent;
+  border: 0;
+  border-radius: 6px;
+  color: var(--secondary, #6e6e73);
+  font-size: 0.82rem;
+  padding: 0.25rem 0.3rem;
+}
+
+.bb-lang.bb-foot .bb-lang-btn:hover {
+  background: transparent;
+  color: var(--text, #1d1d1f);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.bb-lang.bb-foot .bb-lang-btn:active {
+  transform: none;
+}
+
+/* In the footer the panel opens upward. */
+.bb-lang.bb-foot .bb-lang-panel {
+  bottom: calc(100% + 10px);
+  top: auto;
+  transform: translateY(8px) scale(0.97);
+  transform-origin: bottom right;
+}
+
+html[dir="rtl"] .bb-lang.bb-foot .bb-lang-panel {
+  transform-origin: bottom left;
+}
+
+.bb-lang.bb-foot.open .bb-lang-panel {
+  transform: translateY(0) scale(1);
+}
+</style>
+<style>/* BareBoard epigraph — one quiet quotation in the footer of every page.
+   Written for bareboard.org. The slot is a fixed height, so the page
+   never shifts when a quote changes; the words sit at half strength,
+   italic serif against the footer's sans, and fade rather than swap.
+   No JavaScript means an empty slot and a page that reads exactly
+   as it did before. */
+
+.epigraph {
+  pointer-events: none;
+  text-align: center;
+  padding: 0.2rem 1rem 1.15rem;
+}
+
+.epigraph-inner {
+  height: 6.4rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  opacity: 0;
+  transition: opacity 1.4s ease;
+}
+
+.epigraph-inner.is-visible {
+  opacity: 1;
+}
+
+.epigraph-text {
+  margin: 0;
+  max-width: 44em;
+  font-family: Georgia, "Iowan Old Style", "Times New Roman", serif;
+  font-style: italic;
+  font-size: 1.04rem;
+  line-height: 1.45;
+  color: rgba(29, 29, 31, 0.56);
+}
+
+.epigraph-text::before {
+  content: "\201C";
+}
+
+.epigraph-text::after {
+  content: "\201D";
+}
+
+.epigraph-by {
+  margin: 0.5rem 0 0;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-variant: small-caps;
+  color: rgba(29, 29, 31, 0.44);
+}
+
+.epigraph-by::before {
+  content: "\2014\00A0";
+}
+
+@media (max-width: 640px) {
+  .epigraph-inner {
+    height: 8.8rem;
+  }
+
+  .epigraph-text {
+    font-size: 1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .epigraph-inner {
+    transition: none;
+  }
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-nav">
+  <div class="nav-inner">
+    <nav aria-label="Primary">
+      <ul>
+        <li><a href="https://bareboard.org/" class="brand-word">BareBoard</a></li>
+        <li class="has-children"><a href="https://bareboard.org/hot-100.html" aria-haspopup="true" aria-expanded="false">Top 100</a>
+          <div class="col-panel">
+            <div class="dropdown-inner">
+              <div class="colnav">
+                <ul class="colnav-col">
+                <li class="colnav-col-head">Top 100</li>
+                <li><a href="https://bareboard.org/hot-100.html">The Top 100</a></li>
+                <li><a href="https://bareboard.org/devices/">Device Hubs</a></li>
+                <li><a href="https://bareboard.org/device-explorer.html">Device Explorer</a></li>
+                <li><a href="https://bareboard.org/autopsy/">Autopsies</a></li>
+                <li><a href="https://bareboard.org/eras.html">Eras</a></li>
+                </ul>
+              </div>
+            </div>
+          </div></li>
+        <li class="has-children"><a href="https://bareboard.org/most-wanted.html" aria-haspopup="true" aria-expanded="false">Most Wanted</a>
+          <div class="col-panel">
+            <div class="dropdown-inner">
+              <div class="colnav">
+                <ul class="colnav-col">
+                <li class="colnav-col-head">Most Wanted</li>
+                <li><a href="https://bareboard.org/most-wanted.html#board">The Board</a></li>
+                <li><a href="https://bareboard.org/registry.html">Registry</a></li>
+                <li><a href="https://bareboard.org/contribute.html">Contribute</a></li>
+                </ul>
+              </div>
+            </div>
+          </div></li>
+        <li class="has-children"><a href="https://bareboard.org/watchmen.html" aria-haspopup="true" aria-expanded="false">W&sup3;</a>
+          <div class="col-panel">
+            <div class="dropdown-inner">
+              <div class="colnav">
+                <ul class="colnav-col">
+                <li class="colnav-col-head">W³</li>
+                <li><a href="https://bareboard.org/watchmen.html">The Watchmen</a></li>
+                <li><a href="https://bareboard.org/watchmen.html#amassed-bench">The Amassed Bench</a></li>
+                <li><a href="https://bareboard.org/glossary.html">Glossary</a></li>
+                <li><a href="https://bareboard.org/protocols.html">Protocols</a></li>
+                </ul>
+              </div>
+            </div>
+          </div></li>
+        <li class="has-children"><a href="https://bareboard.org/foundry.html" aria-haspopup="true" aria-expanded="false">Foundry</a>
+          <div class="col-panel">
+            <div class="dropdown-inner">
+              <div class="colnav">
+                <ul class="colnav-col">
+                <li class="colnav-col-head">Foundry</li>
+                <li><a href="https://bareboard.org/foundry.html">The Foundry</a></li>
+                <li><a href="https://bareboard.org/datasheets.html">Datasheet Index</a></li>
+                <li><a href="https://bareboard.org/chips.html">Chip Database</a></li>
+                <li><a href="https://bareboard.org/obsolescence.html">Planned Obsolescence</a></li>
+                <li><a href="https://bareboard.org/harmful.html">Considered Harmful</a></li>
+                <li><a href="https://bareboard.org/repair.html">Repair Guides</a></li>
+                </ul>
+              </div>
+            </div>
+          </div></li>
+        <li class="has-children"><a href="https://bareboard.org/datasheets.html#gpus-ai-accelerators-what-s-actually-public" aria-haspopup="true" aria-expanded="false">GPU</a>
+          <div class="col-panel">
+            <div class="dropdown-inner">
+              <div class="colnav">
+                <ul class="colnav-col">
+                <li class="colnav-col-head">GPU</li>
+                <li><a href="https://bareboard.org/gpu-repair.html">GPU Repair</a></li>
+                <li><a href="https://bareboard.org/datasheets.html#gpus-ai-accelerators-what-s-actually-public">GPUs &amp; AI Accelerators</a></li>
+                <li><a href="https://bareboard.org/devices/nintendo-switch/">Nintendo Switch — Tegra X1</a></li>
+                <li><a href="https://bareboard.org/devices/playstation/">PlayStation — AMD Graphics</a></li>
+                <li><a href="https://bareboard.org/level-0-silicon/lithography-nodes.html">Fabs &amp; Lithography Nodes</a></li>
+                </ul>
+              </div>
+            </div>
+          </div></li>
+        <li class="has-children"><a href="https://bareboard.org/rare-manuals.html" aria-haspopup="true" aria-expanded="false">Rare Manuals</a>
+          <div class="col-panel">
+            <div class="dropdown-inner">
+              <div class="colnav">
+                <ul class="colnav-col">
+                <li class="colnav-col-head">Rare Manuals</li>
+                <li><a href="https://bareboard.org/rare-manuals.html">Rare Manuals</a></li>
+                <li><a href="https://bareboard.org/library.html">The Library</a></li>
+                </ul>
+              </div>
+            </div>
+          </div></li>
+        <li class="has-children"><a href="https://bareboard.org/support.html" aria-haspopup="true" aria-expanded="false">Support</a>
+          <div class="col-panel">
+            <div class="dropdown-inner">
+              <div class="colnav">
+                <ul class="colnav-col">
+                <li class="colnav-col-head">Support</li>
+                <li><a href="https://bareboard.org/support.html#mission">Mission</a></li>
+                <li><a href="https://bareboard.org/support.html#chip-in">Donate</a></li>
+                <li><a href="https://bareboard.org/support.html#allies">Allies</a></li>
+                <li><a href="https://bareboard.org/start-here.html">Start Here</a></li>
+                <li><a href="https://bareboard.org/about.html">About</a></li>
+                </ul>
+              </div>
+            </div>
+          </div></li>
+        <li class="has-children"><a href="https://bareboard.org/terms.html" aria-haspopup="true" aria-expanded="false">Legal</a>
+          <div class="col-panel">
+            <div class="dropdown-inner">
+              <div class="colnav">
+                <ul class="colnav-col">
+                <li class="colnav-col-head">Legal</li>
+                <li><a href="https://bareboard.org/terms.html">Terms</a></li>
+                <li><a href="https://bareboard.org/privacy.html">Privacy</a></li>
+                <li><a href="https://bareboard.org/dmca.html">DMCA</a></li>
+                <li><a href="https://bareboard.org/copyright.html">Copyright</a></li>
+                </ul>
+              </div>
+            </div>
+          </div></li>
+        <li class="has-children"><a href="https://bareboard.org/pmd.html" aria-haspopup="true" aria-expanded="false">PMD</a>
+          <div class="col-panel">
+            <div class="dropdown-inner">
+              <div class="colnav">
+                <ul class="colnav-col">
+                <li class="colnav-col-head">PMD</li>
+                <li><a href="https://bareboard.org/pmd.html">Power Mobility Devices</a></li>
+                <li><a href="https://bareboard.org/pmd-start.html">Start Here: Your Chair Stopped</a></li>
+                <li><a href="https://bareboard.org/pmd-fault-codes.html">Fault Codes, Translated</a></li>
+                <li><a href="https://bareboard.org/pmd-settings.html">The Settings</a></li>
+                <li><a href="https://bareboard.org/pmd-fixes.html">The Cheap Fixes</a></li>
+                <li><a href="https://bareboard.org/pmd-parts.html">Parts, Not Assemblies</a></li>
+                <li><a href="https://bareboard.org/pmd-reading.html">Reading the Chair</a></li>
+                <li><a href="https://bareboard.org/pmd.html#honest-limits">Honest Limits</a></li>
+                <li><a href="https://bareboard.org/pmd.html#the-law">The Law</a></li>
+                </ul>
+              </div>
+            </div>
+          </div></li>
+        <li class="nav-search-item">
+          <button type="button" class="search-toggle" aria-label="Search BareBoard" aria-expanded="false" aria-controls="search-panel"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="7" cy="7" r="5.2" stroke="currentColor" stroke-width="1.7"/><line x1="11.2" y1="11.2" x2="14.6" y2="14.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
+        </li>
+</ul>
+    </nav>
+  </div>
+  <div class="search-panel" id="search-panel" hidden>
+    <div class="search-inner">
+      <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true" class="search-icon"><circle cx="7" cy="7" r="5.2" stroke="currentColor" stroke-width="1.7"/><line x1="11.2" y1="11.2" x2="14.6" y2="14.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+      <input type="search" id="site-search" placeholder="Search BareBoard" aria-label="Search BareBoard" autocomplete="off" spellcheck="false">
+      <button type="button" class="search-close" aria-label="Close search">&times;</button>
+    </div>
+    <ul class="search-results" id="search-results" aria-live="polite"></ul>
+  </div>
+</header>
+
+<main id="main">
+    <p class="bb-bunker-note"><strong>Single-file copy</strong> of <a href="https://bareboard.org/devices/xfinity-xb3/">https://bareboard.org/devices/xfinity-xb3/</a>, saved from BareBoard on 2026-12-18. Everything on this page works with no connection; the links lead back to bareboard.org when you have one. This file ships in the site tree and is covered by the same BareSeal seal as every other page &mdash; see <a href="https://bareboard.org/verify/">bareboard.org/verify</a>.</p>
+  <aside class="legal-notice bb-notice-amber">
+    <strong>Educational purpose.</strong> Everything on this page is published for education and research. Teardowns document hardware the author legally owns. Datasheets link to public sources. FCC filings are public record. Lawsuits and controversies cite public reporting. Nothing here is stolen, leaked, or confidential. If you use this information, you&rsquo;re responsible for complying with the laws where you live. This isn&rsquo;t legal advice &mdash; it&rsquo;s a workbench.
+  </aside>
+  <h1>Xfinity XB3 (Arris TG1682G)</h1>
+  <p class="lede">Comcast&rsquo;s workhorse DOCSIS 3.0 gateway &mdash; a 24&times;8 cable modem, dual-band Wi-Fi router, and telephone adapter in one rented box. Powered by Intel&rsquo;s controversial Puma 6 chipset. One framing note: &ldquo;XB3&rdquo; was Comcast&rsquo;s tier name for boxes from several makers &mdash; this page documents the Arris TG1682G; Cisco&rsquo;s DPC3941T and a Technicolor model were also sold as XB3s, with different hardware inside.</p>  <nav class="bb-jump" aria-label="On this page">
+    <a href="#probe">What&rsquo;s yours doing?</a> &middot; <a href="#exploded">Exploded view</a> &middot; <a href="#entry">Procedure</a> &middot; <a href="#firmware">Firmware</a> &middot; <a href="#listen">Troubleshooting</a> &middot; <a href="#end">Verify &amp; go</a>
+  </nav>
+  <div class="bb-quick">
+    <p><strong>The promise, stated honestly because this box demands it:</strong> by the end of this page you will have the gateway&rsquo;s own boot log in a file on your computer, its documented configuration surface in your hands (including the default credentials changed to yours), and a straight answer on what cannot be done &mdash; there is no documented way to dump or reflash this gateway&rsquo;s firmware yourself, and this page will not invent one.</p>
+    <ul>
+      <li><strong>Difficulty:</strong> moderate. The case opens with screws; the console header is unpopulated, so header pins or a steady hand with test clips are part of the job.</li>
+      <li><strong>Time:</strong> 30&ndash;60 minutes for the console capture, most of it case screws and pin-hunting.</li>
+      <li><strong>Tools:</strong> a 3.3 V USB-to-UART adapter (or a Glasgow Interface Explorer), a screwdriver, and a computer that can record a text file. That&rsquo;s all the documented procedure needs.</li>
+      <li><strong>Imagery note:</strong> this page carries no board photo of its own &mdash; the verified internal photos live in the FCC filing and in our <a href="https://bareboard.org/autopsy/xfinity-xb3/">autopsy report</a>, and we don&rsquo;t publish pictures we haven&rsquo;t verified. The exploded view below is a labeled schematic.</li>
+    </ul>
+  </div>
+
+  <section>
+    <h2 id="identity">Identity &amp; variants</h2>
+    <ul>
+      <li><strong>Official name:</strong> Arris TG1682G, sold to subscribers as the Xfinity XB3. FCC ID <a href="#fcc">UIDTG1682</a>.</li>
+      <li><strong>What it is:</strong> a DOCSIS 3.0 cable gateway &mdash; 24&times;8 cable modem, dual-band Wi-Fi router, two-line telephone adapter, and MoCA 2.0 bridge in one rented enclosure.</li>
+      <li><strong>The XB3 name is a tier, not a device.</strong> Comcast applied &ldquo;XB3&rdquo; to gateways from several makers. This page documents the Arris TG1682G only; Cisco&rsquo;s DPC3941T and a Technicolor model were also issued as XB3s with different hardware inside, and nothing on this page should be assumed about them. Read the label on <em>your</em> box before using anything here.</li>
+      <li><strong>The parts that matter:</strong> <a href="https://bareboard.org/components/intel-puma-6-dhce2652/">Intel Puma 6 SoC (DHCE2652)</a> &mdash; the chip with the famous flaw; <a href="https://bareboard.org/components/spansion-s34ml01g200/">Spansion S34ML01G200 NAND</a> &mdash; 128 MB of flash holding the firmware; <a href="https://bareboard.org/components/qualcomm-atheros-ar9381/">Atheros AR9381</a> and <a href="https://bareboard.org/components/qualcomm-atheros-qca9880/">QCA9880</a> &mdash; the 2.4 GHz and 5 GHz radios. Full specifications are in the <a href="#specs">spec list</a> below.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2 id="probe">Probe &mdash; what&rsquo;s yours doing?</h2>
+    <ul>
+      <li><strong>Games and calls stutter in a regular rhythm while speed tests look fine</strong> &rarr; that is the Puma 6 latency defect, and it is a property of the silicon, not your wiring. Read <a href="#controversies">the defect&rsquo;s record</a> before you spend an evening swapping cables.</li>
+      <li><strong>The box works but you can&rsquo;t get into its settings</strong> &rarr; the admin interface and its documented default credentials are in <a href="#firmware">Firmware &amp; access</a>.</li>
+      <li><strong>One Wi-Fi band is gone</strong> &rarr; band-specific failure points at the radios &mdash; <a href="https://bareboard.org/components/qualcomm-atheros-ar9381/">AR9381</a> (2.4 GHz) or <a href="https://bareboard.org/components/qualcomm-atheros-qca9880/">QCA9880</a> (5 GHz). On a rented box the remedy is an exchange; the diagnosis is still worth having before the support call.</li>
+      <li><strong>Dead entirely</strong> &rarr; power brick first (it&rsquo;s a separate adapter; try a known-good 12 V supply of the right rating before condemning the gateway), then accept the exchange. Internal power-stage repair on rented ISP hardware is effort spent on someone else&rsquo;s property.</li>
+      <li><strong>You just want to see what it says when it boots</strong> &rarr; <a href="#entry">the console procedure</a>. It&rsquo;s a good want. The box narrates everything.</li>
+    </ul>
+    <h3>Is it worth fixing?</h3>
+    <p>Reframe it: this is rented equipment, so &ldquo;fixing&rdquo; splits in two. <strong>Configuration and evidence are yours to fix</strong> &mdash; your credentials, your settings, your boot log, your documented case when the Puma defect is ruining your calls. <strong>Hardware is Comcast&rsquo;s to fix</strong> &mdash; a dead radio or a sick power stage is an exchange, and walking into that exchange knowing exactly which subsystem failed is the difference between a swap and a script-reading. What is not on either list: the Puma 6 latency flaw. No firmware you can install fixes it, because no firmware is yours to install &mdash; mitigations shipped only through the ISP. That is recorded, not spun, in <a href="#record">The Full Record</a>.</p>
+    <h3>Before you touch anything</h3>
+    <ul>
+      <li><strong>It isn&rsquo;t yours.</strong> The gateway is Comcast&rsquo;s property on loan. Opening it is documented here as an educational procedure performed on a unit for study (see the autopsy); weigh your rental agreement before your own box meets a screwdriver, and expect an opened box to be your problem at return time.</li>
+      <li><strong>Mains is inside.</strong> The internal power supply section carries wall voltage. The console procedure needs no power-stage contact &mdash; keep it that way.</li>
+      <li><strong>Data risk:</strong> a factory reset wipes your Wi-Fi names, passwords, and port rules. Write them down first. The console capture itself is read-only and risks nothing.</li>
+    </ul>
+  </section>
+
+  <!-- bb-tree-v1 -->
+  <section>
+    <h2 id="tree">Diagnose &mdash; follow the tree</h2>
+    <details>
+      <summary>Games and calls stutter in a regular rhythm while speed tests look fine</summary>
+      <details>
+        <summary>Latency spikes on a rhythm, speed otherwise fine</summary>
+        <p>That is the Puma 6 latency defect, a property of the silicon, not your wiring. No user-side fix exists. Your remedies are evidence (the DSLReports Puma 6 test, your logs), an exchange lottery, or your own modem for data with the gateway kept only if you need its voice service. See <a href="#controversies">the defect&rsquo;s record</a> and <a href="#listen">Troubleshooting</a>.</p>
+      </details>
+    </details>
+    <details>
+      <summary>The box works but you can&rsquo;t get into its settings</summary>
+      <details>
+        <summary>Do the documented default credentials work?</summary>
+        <p>The admin interface and its documented default credentials are in <a href="#firmware">Firmware &amp; access</a>. If those still work on your box, changing them is the single highest-value minute you can spend on this page.</p>
+      </details>
+      <details>
+        <summary>Admin page rejects admin/password</summary>
+        <p>Credentials were changed (by you, a tech, or a firmware push). A factory reset restores defaults &mdash; and wipes your configuration with them. Write your settings down first. See <a href="#listen">Troubleshooting</a>.</p>
+      </details>
+    </details>
+    <details>
+      <summary>One Wi-Fi band is gone</summary>
+      <details>
+        <summary>2.4 GHz or 5 GHz band missing entirely</summary>
+        <p>Radio subsystem failure. Note which band, cite the component (AR9381 for 2.4 GHz / QCA9880 for 5 GHz), and exchange the box with the diagnosis in hand. See <a href="#listen">Troubleshooting</a>.</p>
+      </details>
+    </details>
+    <details>
+      <summary>Dead entirely</summary>
+      <details>
+        <summary>Have you tried a known-good power supply?</summary>
+        <p>Power brick first: try a known-good 12 V supply of the right rating before condemning the gateway, then accept the exchange. Internal power-stage repair on rented ISP hardware is effort spent on someone else&rsquo;s property. That exchange is the stop point stated in <a href="#probe">Probe</a>.</p>
+      </details>
+    </details>
+    <details>
+      <summary>You just want to see what it says when it boots</summary>
+      <details>
+        <summary>Start with the console procedure</summary>
+        <p>See <a href="#entry">the console procedure</a>: the capture is receive-only, and the box narrates everything.</p>
+      </details>
+      <details>
+        <summary>Console capture is total silence</summary>
+        <p>Adapter on the wrong pin, or VCC confusion. Confirm you are on the gateway&rsquo;s TX; GND must be shared; VCC stays disconnected. Power-cycle after the capture starts. See <a href="#listen">Troubleshooting</a>.</p>
+      </details>
+      <details>
+        <summary>Capture is gibberish</summary>
+        <p>Baud rate mismatch. Use 115200 8N1. See <a href="#listen">Troubleshooting</a>.</p>
+      </details>
+      <details>
+        <summary>Clean boot log, but no prompt ever appears</summary>
+        <p>That is the documented behaviour: 0-second autoboot, receive-only console. Nothing is wrong. See <a href="#listen">Troubleshooting</a>.</p>
+      </details>
+    </details>
+    <details>
+      <summary>You want to dump or reflash its firmware</summary>
+      <details>
+        <summary>Is a procedure documented for this board?</summary>
+        <p>No. Full firmware dump: no documented procedure exists on this site&rsquo;s record for reading the NAND out yourself, so none is printed. Wipe / reflash with user-chosen firmware: not documented, for the same reason. JTAG: a J4 header was mapped, no session was established, and its pinout is unpublished. The tree stops here. See <a href="#firmware">Firmware &amp; access &mdash; what is documented, and what is not</a>.</p>
+      </details>
+    </details>
+  </section>
+
+
+
+  <section>
+    <h2 id="fcc">FCC ID</h2>
+    <p><strong>FCC ID: <a href="https://fccid.io/UIDTG1682">UIDTG1682</a></strong> (Grantee: UID = Arris Group). This is the single most useful public document set for this device.</p>
+    <ul>
+      <li><strong>FCC approval date:</strong> May 19, 2014</li>
+      <li><strong>Available:</strong> Internal photos, external photos, test reports, user manual</li>
+      <li><strong>Withheld:</strong> Schematics, block diagrams, and theory of operation were filed under confidentiality request</li>
+    </ul>
+  </section>
+
+  <p><strong>BareBoard teardown:</strong> <a href="https://bareboard.org/autopsy/xfinity-xb3/">Full autopsy report</a> &mdash; chip-by-chip identification, board mapping, and UART analysis.</p>
+
+  <section>
+    <h2 id="fcc-revealed">What the FCC filing revealed</h2>
+    <p>The FCC filing for this device includes the documents manufacturers are required to submit: external photos, internal photos, test setup photos, RF test reports, and the user manual. These are public record at <a href="https://fccid.io/">fccid.io</a>.</p>
+    <p>What you can typically find:</p>
+    <ul>
+      <li><strong>Internal photos</strong> &mdash; board layout, chip placement, shielding, antenna design</li>
+      <li><strong>Block diagrams</strong> &mdash; sometimes included, showing the RF chain architecture</li>
+      <li><strong>Test reports</strong> &mdash; conducted and radiated emissions data, which can reveal operating frequencies and power levels</li>
+      <li><strong>Label placement</strong> &mdash; where the FCC ID lives on the device</li>
+    </ul>
+    <p>What the FCC filing does <em>not</em> include: schematics (usually withheld under confidentiality requests), firmware, bill of materials, or debug interface documentation.</p>
+  </section>
+
+  <section>
+    <h2 id="we-reveal">What we reveal</h2>
+    <p>The FCC tells you what a device emits. We tell you what&rsquo;s inside and how it works.</p>
+    <ul>
+      <li><strong>Chip-level identification</strong> &mdash; every major IC named, with datasheet links where public documentation exists</li>
+      <li><strong>Board mapping</strong> &mdash; what connects to what, which test pads matter, where the debug interfaces hide</li>
+      <li><strong>What the manufacturer won&rsquo;t tell you</strong> &mdash; undocumented features, hidden radios, silent telemetry, repair blockers</li>
+    </ul>
+    <p>Check our <a href="https://bareboard.org/autopsy/">teardowns</a> for full board-level analysis.</p>
+  </section>
+
+  <section>
+    <h2 id="specs">Specifications</h2>
+    <ul>
+      <li><strong>SoC:</strong> <a href="https://bareboard.org/datasheets.html#D">Intel DHCE2652 (Puma 6)</a> &mdash; Atom 652 (1 core / 2 threads) 1.2 GHz x86 + ARM1176-class ARMv6 (~450 MHz, DOCSIS side)</li>
+      <li><strong>RAM:</strong> 512 MB (2&times; <a href="https://bareboard.org/datasheets.html#K">Samsung K4B2G1646B</a> DDR3)</li>
+      <li><strong>MoCA:</strong> 2.0</li>
+      <li><strong>Flash:</strong> 128 MB (Spansion S34ML01G200TFI00)</li>
+      <li><strong>DOCSIS:</strong> 3.0, 24 downstream &times; 8 upstream channels</li>
+      <li><strong>Wi-Fi:</strong> 2.4 GHz (<a href="https://bareboard.org/datasheets.html#A">Qualcomm Atheros AR9381</a>) + 5 GHz (<a href="https://bareboard.org/datasheets.html#Q">Qualcomm Atheros QCA9880</a>), 802.11ac</li>
+      <li><strong>Ethernet:</strong> 4&times; Gigabit (<a href="https://bareboard.org/datasheets.html#B">Broadcom BCM53124S</a> switch)</li>
+      <li><strong>Voice:</strong> 2&times; telephone ports (<a href="https://bareboard.org/datasheets.html#D">DSP Group DCX81</a> DECT/VoIP SoC)</li>
+      <li><strong>USB:</strong> 2&times; USB 2.0 ports</li>
+      <li><strong>Power:</strong> <a href="https://bareboard.org/datasheets.html#T">TI TPS54328</a> buck regulator</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2 id="controversies">Controversies &amp; Legal</h2>
+
+    <h3>The Puma 6 latency defect</h3>
+    <p>The Intel Puma 6 chipset at the heart of the XB3 has a documented hardware flaw: under certain traffic patterns (bursts of small TCP/UDP packets), an internal lookup table fills up, causing severe latency spikes and jitter. This ruins online gaming, VoIP calls, and other real-time applications.</p>
+    <p>In 2017, a class action lawsuit (<em>Reyna v. ARRIS International plc</em>, Case No. 3:17-cv-01834, N.D. Cal.) was filed over the Arris SURFboard SB6190 &mdash; a retail modem using the same Puma 6 chip. The suit alleged Arris knew about the defect but sold the modem as &ldquo;the fastest and most reliable&rdquo; anyway. Intel released firmware mitigations, but the underlying hardware limitation remained.</p>
+    <p><strong>Note:</strong> The class action specifically concerned the SB6190 retail modem, not the TG1682G gateway. However, the Puma 6 latency flaw is a property of the chipset itself and affects all devices built on it, including the XB3.</p>
+    <p>Sources: <a href="https://www.theregister.com/on-prem/2017/04/11/intels-buggy-puma-6-chipset-earns-arris-a-gigabit-modem-lawsuit/662674">The Register</a>, <a href="https://www.classaction.org/media/reyna-v-arris-international-plc.pdf">Class action complaint (PDF)</a></p>
+
+    <h3>Comcast rental fees</h3>
+    <p>The XB3 is a rented gateway &mdash; Comcast charges subscribers a monthly fee (historically around $14&ndash;15/month) for the device. Critics have long argued that the cumulative rental cost far exceeds the retail price of an equivalent modem, and that Comcast has made it difficult for customers to use their own equipment for voice service (which requires the telephony features of gateways like the XB3). <em>Specific fee amounts and policies change over time; check Comcast&rsquo;s current terms.</em></p>
+
+    <h3>Default credentials</h3>
+    <p>The TG1682G shipped with well-known default admin credentials (admin/password), documented in the FCC filing and widely published. While standard for ISP equipment of this era, default credentials on millions of deployed gateways represent a significant attack surface.</p>
+  </section>
+
+  <section>
+    <h2 id="exploded">Hardware &mdash; exploded view &amp; components</h2>
+    <p>The TG1682G&rsquo;s main board as a labeled schematic arrangement, built from the documented record (the FCC internal photos and our <a href="https://bareboard.org/autopsy/xfinity-xb3/">autopsy</a>&rsquo;s board mapping) &mdash; a schematic, not a tracing. Hover or tap to separate the parts; every part links to its component page.</p>
+    <figure class="bb-xv">
+      <svg viewBox="0 0 660 320" role="img" aria-label="Schematic exploded view of the Arris TG1682G board: Puma 6 SoC, NAND flash, and the two Wi-Fi radios">
+        <rect x="60" y="95" width="540" height="130" fill="none" stroke="#1d1d1f" stroke-width="1.5"/>
+        <text x="70" y="85" font-size="13" fill="#1d1d1f">TG1682G main board (schematic arrangement)</text>
+        <a href="https://bareboard.org/components/intel-puma-6-dhce2652/"><g class="bb-xv-part bb-xv-u1">
+          <rect x="255" y="125" width="130" height="60" fill="none" stroke="#1d1d1f" stroke-width="1.5"/>
+          <text x="320" y="150" font-size="13" text-anchor="middle" fill="#1d1d1f">Puma 6 SoC</text>
+          <text x="320" y="166" font-size="11" text-anchor="middle" fill="#1d1d1f">Intel DHCE2652</text>
+        </g></a>
+        <a href="https://bareboard.org/components/spansion-s34ml01g200/"><g class="bb-xv-part bb-xv-d1">
+          <rect x="420" y="130" width="110" height="50" fill="none" stroke="#1d1d1f" stroke-width="1.5"/>
+          <text x="475" y="152" font-size="12" text-anchor="middle" fill="#1d1d1f">NAND flash</text>
+          <text x="475" y="166" font-size="11" text-anchor="middle" fill="#1d1d1f">128 MB</text>
+        </g></a>
+        <a href="https://bareboard.org/components/qualcomm-atheros-ar9381/"><g class="bb-xv-part bb-xv-l2">
+          <rect x="95" y="120" width="100" height="50" fill="none" stroke="#1d1d1f" stroke-width="1.5"/>
+          <text x="145" y="142" font-size="12" text-anchor="middle" fill="#1d1d1f">AR9381</text>
+          <text x="145" y="156" font-size="11" text-anchor="middle" fill="#1d1d1f">Wi-Fi 2.4 GHz</text>
+        </g></a>
+        <a href="https://bareboard.org/components/qualcomm-atheros-qca9880/"><g class="bb-xv-part bb-xv-r2">
+          <rect x="470" y="185" width="100" height="50" fill="none" stroke="#1d1d1f" stroke-width="1.5"/>
+          <text x="520" y="207" font-size="12" text-anchor="middle" fill="#1d1d1f">QCA9880</text>
+          <text x="520" y="221" font-size="11" text-anchor="middle" fill="#1d1d1f">Wi-Fi 5 GHz</text>
+        </g></a>
+        <text x="330" y="285" font-size="12" text-anchor="middle" fill="#1d1d1f">UART header and J4 (JTAG) sit near the SoC &middot; the console narrates boot and never offers a shell</text>
+      </svg>
+      <figcaption class="bb-figcaption">Arris TG1682G, schematic exploded view. Not shown: the Broadcom Ethernet switch, the DSP Group voice SoC, and the DDR3 &mdash; all in the <a href="#specs">spec list</a>; component pages for them are being collected.</figcaption>
+    </figure>
+    <h3>Component index</h3>
+    <ul>
+      <li><a href="https://bareboard.org/components/intel-puma-6-dhce2652/">Intel Puma 6 (DHCE2652)</a> &mdash; modem + host SoC, and the latency defect&rsquo;s home address.</li>
+      <li><a href="https://bareboard.org/components/spansion-s34ml01g200/">Spansion S34ML01G200</a> &mdash; the 128 MB NAND the firmware lives on.</li>
+      <li><a href="https://bareboard.org/components/qualcomm-atheros-ar9381/">Qualcomm Atheros AR9381</a> &mdash; 2.4 GHz Wi-Fi.</li>
+      <li><a href="https://bareboard.org/components/qualcomm-atheros-qca9880/">Qualcomm Atheros QCA9880</a> &mdash; 5 GHz 802.11ac Wi-Fi.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2 id="entry">Present &mdash; capture the boot console</h2>
+    <p><strong>You need:</strong> a 3.3 V UART adapter, a screwdriver, and a text editor&rsquo;s worth of patience. This is the procedure our <a href="https://bareboard.org/autopsy/xfinity-xb3/">autopsy</a> performed and documented; it is <strong>receive-only</strong> &mdash; the gateway talks, you listen, nothing is written to the device.</p>
+    <ol>
+      <li><strong>Open the case</strong> (screws, documented in the autopsy) and find the 4-pin unpopulated UART header near the SoC. <em>Expected result:</em> four empty plated holes/pads where a header was designed to be. Fit pins or use test clips.</li>
+      <li><strong>Wire three lines only:</strong> gateway GND to adapter GND, gateway TX to adapter RX. Do <em>not</em> connect the adapter&rsquo;s VCC &mdash; the gateway powers itself. The autopsy&rsquo;s board mapping identifies the pins; if your capture is blank, TX and RX are the first suspects. <em>Expected result:</em> a wired, silent console, waiting for power.</li>
+      <li><strong>Start the capture first</strong> (box below), <em>then</em> power the gateway on. The boot log starts the instant power lands; a capture started late is a story missing its first chapter.</li>
+      <li><strong>Let it finish.</strong> <em>Expected result:</em> U-Boot&rsquo;s banner, a kernel boot log, and the dual-processor startup scroll past and settle. There is no login prompt and no shell &mdash; the autoboot window is 0 seconds and the console never accepts input. That is the documented behaviour of this box, not a failure of your wiring.</li>
+      <li><strong>Save the file.</strong> Timestamp it. A boot log from a healthy day is the comparison that makes a sick day diagnosable.</li>
+    </ol>
+<pre class="term bb-term-dark"><code>$ ls /dev/ttyUSB*
+/dev/ttyUSB0
+$ python -m serial.tools.miniterm /dev/ttyUSB0 115200 | tee xb3-boot-$(date +%F).log
+--- Miniterm on /dev/ttyUSB0  115200,8,N,1 ---
+U-Boot ... (banner)
+... kernel boot messages ...
+# (log settles — no prompt appears; Ctrl+] ends the capture)</code></pre>
+    <p><strong>Settings that matter:</strong> 115200 baud, 8 data bits, no parity, 1 stop bit (115200 8N1), 3.3 V logic levels. Any terminal program works &mdash; <code>screen /dev/ttyUSB0 115200</code> is the other common spelling; the autopsy used a Glasgow Interface Explorer running its UART applet to the same settings. <strong>Success check:</strong> a readable U-Boot banner at power-on. Gibberish means the baud rate is wrong; silence means the TX pin is.</p>
+  </section>
+
+  <section>
+    <h2 id="firmware">Firmware &amp; access &mdash; what is documented, and what is not</h2>
+    <h3>Documented access methods</h3>
+    <ul>
+      <li><strong>UART console (read-only).</strong> The procedure above: 115200 8N1, receive-only, boot logs and nothing else &mdash; no shell was obtained, because the firmware offers none on this interface. Source: our <a href="https://bareboard.org/autopsy/xfinity-xb3/">autopsy report</a>.</li>
+      <li><strong>Web admin interface (configuration).</strong> The gateway&rsquo;s local admin pages are the documented configuration surface &mdash; Wi-Fi names and passwords, port forwarding, bridge mode. The TG1682G shipped with the well-known default login <code>admin</code> / <code>password</code>, documented in the filed manual and in <a href="#controversies">Controversies</a> above. If those still work on your box, changing them is the single highest-value minute you can spend on this page.</li>
+      <li><strong>Firmware updates: the ISP&rsquo;s door, not yours.</strong> Gateway firmware is delivered by Comcast over the cable plant, on Comcast&rsquo;s schedule &mdash; including the Puma mitigations Intel described. There is no user-facing update mechanism to document, because there isn&rsquo;t one.</li>
+    </ul>
+    <h3>Not yet documented &mdash; stated, not papered over</h3>
+    <ul>
+      <li><strong>Full firmware dump:</strong> no documented procedure exists on this site&rsquo;s record for reading the NAND out yourself. The chip is a standard Spansion NAND and bench programmers exist as a class, but a verified, repeatable procedure <em>for this board</em> has not been documented here, so none is printed. When one is verified, it will appear in this section with its source.</li>
+      <li><strong>Wipe / reflash with user-chosen firmware:</strong> not documented, for the same reason, compounded: the gateway&rsquo;s boot chain and ISP provisioning expect Comcast&rsquo;s signed world. Anyone who tells you they flashed custom firmware to a TG1682G owes you a boot log, a procedure, and a second unit doing the same thing.</li>
+      <li><strong>JTAG:</strong> the autopsy mapped a J4 JTAG header near the SoC; no session was established and its pinout is unpublished. Mapped is not the same as working, and this page prints the difference.</li>
+    </ul>
+    <p><strong>Sources:</strong> console behaviour, header locations, and the JTAG status are from the BareBoard <a href="https://bareboard.org/autopsy/xfinity-xb3/">XB3 autopsy</a>; default credentials and the admin surface from the TG1682G&rsquo;s FCC-filed manual (FCC ID <a href="#fcc">UIDTG1682</a>) as recorded above; update delivery and the Puma mitigation path from Intel advisory INTEL-SA-00097 in <a href="#record">The Full Record</a>.</p>
+  </section>
+
+  <section>
+    <h2 id="listen">Listen &mdash; troubleshooting, risks, objections</h2>
+    <table>
+      <tr><th>Symptom</th><th>Likely cause</th><th>Fix</th></tr>
+      <tr><td>Console capture is total silence</td><td>Adapter on the wrong pin, or VCC confusion</td><td>Confirm you&rsquo;re on the gateway&rsquo;s TX; GND must be shared; VCC stays disconnected. Power-cycle after the capture starts</td></tr>
+      <tr><td>Capture is gibberish</td><td>Baud rate mismatch</td><td>115200 8N1. This console has spoken one speed its whole life</td></tr>
+      <tr><td>Clean boot log, but no prompt ever appears</td><td>That is the documented behaviour</td><td>0-second autoboot, receive-only console. Nothing is wrong; see the <a href="https://bareboard.org/autopsy/xfinity-xb3/">autopsy</a></td></tr>
+      <tr><td>Latency spikes on a rhythm, speed otherwise fine</td><td>Puma 6 defect (silicon)</td><td>No user-side fix exists. Your remedies are evidence (the DSLReports Puma 6 test, your logs), an exchange lottery, or your own modem for data with the gateway kept only if you need its voice service</td></tr>
+      <tr><td>Admin page rejects admin/password</td><td>Credentials were changed (by you, a tech, or a firmware push)</td><td>A factory reset restores defaults &mdash; and wipes your configuration with them. Write your settings down first</td></tr>
+      <tr><td>2.4 GHz or 5 GHz band missing entirely</td><td>Radio subsystem failure</td><td>Note which band, cite the component (<a href="https://bareboard.org/components/qualcomm-atheros-ar9381/">AR9381</a> / <a href="https://bareboard.org/components/qualcomm-atheros-qca9880/">QCA9880</a>), and exchange the box with the diagnosis in hand</td></tr>
+    </table>
+    <h3>The scary step, named</h3>
+    <p>Opening a box that isn&rsquo;t yours, with a power supply inside, feels like two mistakes at once. People have felt exactly that. What they found: the console procedure itself is the gentlest on this page&rsquo;s menu &mdash; receive-only, three wires, no writes, nothing to brick, because listening cannot break the speaker. The real risks are the rental agreement and the mains section, and both are handled the same way: eyes open, hands only where the procedure puts them.</p>
+    <h3>Risks, straight</h3>
+    <ul>
+      <li><strong>Property:</strong> rented equipment. An opened gateway can become a fee at return. The autopsy unit was a study unit; make your own call about yours, informed.</li>
+      <li><strong>Mains:</strong> internal power supply. The console header is on the low-voltage side; keep your hands and clips there.</li>
+      <li><strong>Service:</strong> a factory reset during troubleshooting will drop your internet and phone until reconfigured. Schedule your experiments like you mean it.</li>
+    </ul>
+    <h3>Objections</h3>
+    <ul>
+      <li><strong>&ldquo;Is reading the console legal?&rdquo;</strong> The autopsy works this through properly &mdash; the short version: passively receiving output a device broadcasts on its own console port, on hardware in your home, is observation, and the full analysis (including the Texas statute) is in the <a href="https://bareboard.org/autopsy/xfinity-xb3/">autopsy report</a>. Read it there rather than taking a summary&rsquo;s word.</li>
+      <li><strong>&ldquo;Why is there no reflash procedure? Other sites would print one.&rdquo;</strong> Other sites print a lot of things. Nothing unverified carries this site&rsquo;s name: when a TG1682G dump-and-reflash procedure is verified end to end, it will be printed here with its evidence. Until then the honest section is the one above.</li>
+      <li><strong>&ldquo;Can&rsquo;t I just stop renting?&rdquo;</strong> For internet, generally yes &mdash; a retail modem of your own ends the fee. Voice service has historically been the hook that keeps the gateway in the house; that&rsquo;s recorded in <a href="#controversies">Controversies</a>, and it&rsquo;s a purchasing decision, not a repair.</li>
+    </ul>
+    <p><strong>Stuck?</strong> <a href="mailto:contact@bareboard.org">contact@bareboard.org</a> &mdash; attach the boot log. On this device the log <em>is</em> the diagnosis.</p>
+  </section>
+
+  <section>
+    <h2 id="record">The Full Record</h2>
+    <p>Everything in this timeline is documented &mdash; a court outcome, a regulator&rsquo;s action, a published security analysis, or Comcast&rsquo;s and Arris&rsquo;s own statements &mdash; and each entry links its source. Where a popular claim about the XB3 is <em>not</em> proven, it is labeled Unverified at the end, with the evidence on both sides.</p>
+    <table>
+      <tr><th>Year</th><th>What happened</th><th>Source</th></tr>
+      <tr><td>2014</td><td><strong>Default admin credentials.</strong> The TG1682G shipped with the well-known default admin login admin/password, documented in the filed manual and widely published. (Details in Controversies &amp; Legal above.)</td><td><a href="https://fccid.io/UIDTG1682">FCC filing UIDTG1682</a></td></tr>
+      <tr><td>2014&ndash;2015</td><td><strong>The home-hotspot lawsuit: Grear v. Comcast.</strong> In December 2014, San Francisco customers Toyer Grear and Jocelyn Harris sued Comcast (Case No. 4:14-cv-05333-JSW, N.D. Cal.), alleging Comcast turned the second radio in rented home gateways into the public &ldquo;xfinitywifi&rdquo; hotspot network without their authorization &mdash; shifting electricity and network costs onto subscribers and adding security risk. Comcast said it disagreed and that the program benefits customers. The case never reached the merits: on March 3, 2015, Judge Jeffrey White stayed the lawsuit and compelled arbitration, holding that the arbitration clause in the plaintiffs&rsquo; service agreement covered the claims.</td><td><a href="https://topclassactions.com/lawsuit-settlements/lawsuit-news/judge-stays-comcast-xfinity-public-wi-fi-class-action-compels-arbitration/">Top Class Actions &mdash; judge stays hotspot case, compels arbitration</a>; <a href="https://www.fastcompany.com/3039682/comcast-was-sued-for-quietly-making-your-homes-internet-part-of-the-sharing-economy?utm_source=postup&amp;utm_medium=email&amp;utm_campaign=wifi&amp;position=6&amp;partner=newsletter&amp;campaign_date=07022024">Fast Company &mdash; the original suit, December 2014</a></td></tr>
+      <tr><td>2016</td><td><strong>The Puma 6 latency defect is documented in public.</strong> Users on the DSLReports forums measured the spikes first; in December 2016 The Register reported the mechanism &mdash; the Puma 6&rsquo;s x86 processor stalls on a high-priority maintenance task every couple of seconds, adding at least 200 ms of latency and dropping about six per cent of packets over time &mdash; and Intel acknowledged a software issue affecting latency and said a fix was being prepared. Community testers later built a dedicated DSLReports Puma 6 test and maintained do-not-buy lists of Puma 6 models, this gateway&rsquo;s TG1682 family among them (community testing, not a regulator finding). (Details in Controversies &amp; Legal above.)</td><td><a href="https://www.theregister.com/on-prem/2016/12/03/why-your-gigabit-broadband-lags-like-hell-blame-intels-chipset/357829">The Register &mdash; Puma 6 latency, December 2016</a></td></tr>
+      <tr><td>2017</td><td><strong>Reyna v. ARRIS filed over the SB6190.</strong> On March 31, 2017, Carlos Reyna&rsquo;s class action was filed in the Northern District of California over the retail Arris SURFboard SB6190 &mdash; a different box from the XB3, built on the same Intel Puma 6 chip &mdash; alleging Arris sold the modem as fast and reliable without disclosing the latency defect. (Details in Controversies &amp; Legal above.)</td><td><a href="https://www.theregister.com/on-prem/2017/04/11/intels-buggy-puma-6-chipset-earns-arris-a-gigabit-modem-lawsuit/662674">The Register &mdash; the lawsuit, April 2017</a></td></tr>
+      <tr><td>2018</td><td><strong>Intel gives the flaw a CVE: CVE-2017-5693.</strong> In advisory INTEL-SA-00097, published with the CVE on July 31, 2018 &mdash; more than eighteen months after the latency reporting &mdash; Intel stated that firmware in the Puma 5, 6, and 7 series &ldquo;might experience resource depletion or timeout, which allows a network attacker to create a denial of service via crafted network traffic.&rdquo; In plain language: the same weakness that made these gateways lag under ordinary small-packet bursts could be triggered deliberately, with a relatively small packet payload, to knock a targeted modem offline or degrade it. Intel said it was working with ISPs and manufacturers to deliver mitigating firmware, which could only reach rented gateways like the XB3 through the ISP.</td><td><a href="https://www.intel.com/content/www/us/en/security-center/advisory/intel-sa-000097.html">Intel advisory INTEL-SA-00097</a></td></tr>
+      <tr><td>2018&ndash;2021</td><td><strong>How Reyna actually ended: Arris won.</strong> The case was not settled for a payout. On August 10, 2018, the district court certified a class of California SB6190 purchasers (buyers on or after October 1, 2015). On August 20, 2019, Judge Lucy Koh granted Arris summary judgment on the California class claims. The plaintiffs (by then led by Greg Knowles and Brian Alexander) appealed, and on May 14, 2021 the Ninth Circuit affirmed (Knowles v. ARRIS International plc, No. 19-17468): the panel held, among other things, that the plaintiffs had failed to raise a material issue of fact that the SB6190 failed to meet a minimum level of quality for the implied-warranty claim, and that summary judgment on the false-advertising and failure-to-disclose claims was also proper. The defect&rsquo;s existence and the lawsuit&rsquo;s failure are both part of the record.</td><td><a href="https://docs.justia.com/cases/federal/district-courts/california/candce/5:2017cv01834/309618/224">Order granting summary judgment, August 20, 2019 (Justia)</a>; <a href="https://caselaw.findlaw.com/court/us-9th-circuit/2127349.html">Knowles v. ARRIS, Ninth Circuit, May 14, 2021</a></td></tr>
+      <tr><td>2020</td><td><strong>Intel sold the Puma business.</strong> On July 31, 2020, MaxLinear completed its acquisition of Intel&rsquo;s Home Gateway Platform Division &mdash; the DOCSIS silicon line that includes Puma &mdash; for $150 million in cash, under an agreement dated April 5, 2020. The chip in this gateway has not been an Intel product since; its later descendants (Puma 8, and the ARM-based Puma 9 announced in 2026) are MaxLinear designs.</td><td><a href="https://investors.maxlinear.com/all-sec-filings/content/0001288469-20-000197/0001288469-20-000197.pdf">MaxLinear Form 8-K/A &mdash; SEC filing (PDF)</a></td></tr>
+      <tr><td>2023</td><td><strong>The CitrixBleed breach (company-level, not this gateway).</strong> Comcast disclosed in December 2023 that attackers exploited CVE-2023-4966 &mdash; the &ldquo;CitrixBleed&rdquo; flaw in Citrix NetScaler software Xfinity used internally &mdash; to access its internal systems between October 16 and 19, 2023, before Comcast&rsquo;s mitigation was in place. Comcast&rsquo;s filing with Maine&rsquo;s Attorney General put the number affected at 35,879,455 people; the data concluded to be involved included usernames and hashed passwords and, for some customers, names, contact information, last four digits of Social Security numbers, dates of birth, and secret questions and answers. The XB3 hardware was not the entry point &mdash; this is the record of the company that operates it, and it is labeled that way.</td><td><a href="https://www.theregister.com/security/2023/12/19/millions-of-xfinity-customers-hashed-passwords-info-stolen/1189853?td=readmore">The Register &mdash; Xfinity breach disclosure, December 2023</a></td></tr>
+      <tr><td>Ongoing</td><td><strong>Rental fees.</strong> The XB3 is rented, not sold: the monthly gateway fee has crept upward over the years (tracked at $14, then $15, per month in recent bills), so a long-held gateway costs its subscriber many times the hardware&rsquo;s value, and using your own modem for voice service has historically been difficult because voice requires a telephony gateway. (Details in Controversies &amp; Legal above.)</td><td><a href="https://20somethingfinance.com/comcast-xfinity-raises-modem-rental-fee-price/">20SomethingFinance &mdash; Xfinity rental fee history</a></td></tr>
+    </table>
+    <aside class="bb-notice-amber">
+      <p><strong>Unverified: &ldquo;The home hotspot costs you $20&ndash;30 a year and slows your own Wi-Fi.&rdquo;</strong> Those figures come from the Grear complaint (above), which cited a Speedify test alleging the second signal would cost a subscriber $20&ndash;30 a year in electricity if nobody used it, and 30&ndash;40% more power under heavy hotspot use. Evidence for the allegation: the complaint and the test it cited, and the undisputed fact that the hotspot ran on the subscriber&rsquo;s gateway and electricity by default. Evidence against treating the numbers as proven: Comcast publicly disputed the suit&rsquo;s allegations, the hotspot was provisioned as a separate network from the subscriber&rsquo;s private one, and &mdash; decisively &mdash; no court ever tested the figures, because the case was sent to private arbitration in 2015. The cost claim remains an allegation, recorded here as unverified.</p>
+    </aside>
+  </section>
+
+  <section>
+    <h2 id="did-you-know">Did you know</h2>
+    <ul>
+      <li><strong>Puma was Texas Instruments&rsquo; chip before it was Intel&rsquo;s.</strong> Intel bought the Puma family with Texas Instruments&rsquo; cable modem product line in 2010. The latency flaw&rsquo;s lineage runs through all three owners &mdash; TI, Intel, and (since 2020) MaxLinear. Source: <a href="https://www.theregister.com/on-prem/2016/12/03/why-your-gigabit-broadband-lags-like-hell-blame-intels-chipset/357829">The Register &mdash; Puma 6 latency, December 2016</a>.</li>
+      <li><strong>The lag had a rhythm: a stall every couple of seconds.</strong> The Register&rsquo;s reporting, from affected users&rsquo; measurements, put the mechanism plainly: every couple of seconds a high-priority maintenance task hogged the Puma 6&rsquo;s processor, pushing latency up by at least 200 ms and, over time, dropping about six per cent of packets &mdash; regular enough to graph, which is how gamers noticed it before any vendor admitted it. Source: <a href="https://www.theregister.com/on-prem/2016/12/03/why-your-gigabit-broadband-lags-like-hell-blame-intels-chipset/357829">The Register &mdash; Puma 6 latency, December 2016</a>.</li>
+      <li><strong>Arris&rsquo;s next gigabit modem quietly switched sides.</strong> For its DOCSIS 3.1 SB8200, Arris chose a Broadcom chip (the BCM3390) instead of Intel&rsquo;s successor Puma 7 &mdash; the modem maker at the center of the Puma 6 lawsuit sourced its flagship replacement from Intel&rsquo;s rival. Source: <a href="https://www.theregister.com/on-prem/2017/04/11/intels-buggy-puma-6-chipset-earns-arris-a-gigabit-modem-lawsuit/662674">The Register &mdash; the lawsuit, April 2017</a>.</li>
+      <li><strong>Your &ldquo;modem&rdquo; is also a two-line telephone system.</strong> Inside the TG1682G, alongside the cable modem and Wi-Fi radios, sits a dedicated voice processor (a DSP Group DCX81) driving two telephone jacks, plus MoCA 2.0 networking over the home&rsquo;s coax wiring &mdash; the box was Comcast&rsquo;s internet, TV-networking, and landline plant in a single rental unit. Source: <a href="https://techinfodepot.shoutwiki.com/wiki/Arris_TG1682G">TechInfoDepot &mdash; Arris TG1682G</a>.</li>
+      <li><strong>Puma&rsquo;s newest descendant abandoned Intel&rsquo;s architecture entirely.</strong> MaxLinear&rsquo;s Puma 9, announced in 2026, is built on ARM rather than the Intel x86 platform that ran every earlier Puma generation &mdash; the design line that began at Texas Instruments ends, architecturally, somewhere completely different. Source: <a href="https://www.lightreading.com/cable-technology/maxlinear-claims-new-puma-9-docsis-chip-is-a-big-cost-cutter">Light Reading &mdash; MaxLinear Puma 9, September 2026</a>.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2 id="reading">Further Reading</h2>
+    <ul>
+      <li><a href="https://bareboard.org/autopsy/xfinity-xb3/">BareBoard XB3 autopsy report</a> &mdash; full teardown</li>
+      <li><a href="https://techinfodepot.shoutwiki.com/wiki/Arris_TG1682G">TechInfoDepot &mdash; Arris TG1682G</a> &mdash; hardware specs</li>
+      <li><a href="https://fccid.io/UIDTG1682">FCC filing UIDTG1682</a> &mdash; internal photos, test reports</li>
+      <li><a href="https://bareboard.org/datasheets.html">BareBoard datasheet index</a> &mdash; Puma 6, AR9381, QCA9880, BCM53124S</li>
+    </ul>
+  </section>
+  <section>
+    <h2 id="end">End &mdash; verify, preserve, go live your life</h2>
+    <h3>Verify it worked</h3>
+    <ul>
+      <li>Your log file opens with a U-Boot banner and ends with a settled system &mdash; a complete boot, captured whole.</li>
+      <li>The gateway is back in service: internet up, both Wi-Fi bands broadcasting, phone line with dial tone if you use it.</li>
+      <li>The admin password is no longer the factory default. Check it now, while the tab is open.</li>
+    </ul>
+    <h3>Preservation</h3>
+    <p>Keep the boot log with the date in its name &mdash; gateway firmware changes silently when the ISP pushes it, and last month&rsquo;s log is how you&rsquo;d ever know. Our full board-level record for this device is preserved in the <a href="https://bareboard.org/autopsy/xfinity-xb3/">autopsy report</a>, and the device&rsquo;s public documents are in its <a href="#fcc">FCC filing</a>.</p>
+    <h3>Next, if you want it</h3>
+    <ul>
+      <li><a href="https://bareboard.org/autopsy/xfinity-xb3/">The XB3 autopsy</a> &mdash; the full chip-by-chip teardown this page summarises.</li>
+      <li><a href="https://bareboard.org/devices/mesh-wifi/">Mesh Wi-Fi systems</a> &mdash; the boxes people buy to route around a gateway like this one.</li>
+      <li><a href="https://bareboard.org/library.html">The Library</a> &mdash; collected manuals and public documents.</li>
+    </ul>
+    <p>Log captured, password changed, box back on the shelf doing its one job. The rest of the evening is yours. &mdash; BareBoard</p>
+    <div class="bb-vrecord">
+    <!-- bb-vrecord-v1 -->
+    <h3>Page record</h3>
+    <ul>
+    <li><strong>Firmware commands:</strong> present — copy-paste commands in the sections above, each with its source stated in place.</li>
+    <li><strong>Exploded view:</strong> on this page, with its components linked.</li>
+    <li><strong>Component pages linked:</strong> 16</li>
+    <li><strong>Outbound source links:</strong> 22</li>
+    </ul>
+    <p>Claims on this page are graded under the site&rsquo;s one evidence scheme &mdash; <a href="https://bareboard.org/evidence.html">how BareBoard grades evidence</a>. Anything not yet settled is marked in place, on this page, where it stands.</p>
+    </div>
+    <!-- bb-bunker-v1 -->
+    <p class="bb-bunker-link">Bench copy: <a href="https://bareboard.org/downloads/xfinity-xb3.html">this page as one file</a> &mdash; a single HTML download that works with no connection.</p>
+    <p class="bb-last-verified">Last verified: 2026-12-18.</p>
+  </section>
+  <blockquote class="bb-quote"><p>&ldquo;Deleted code is debugged code.&rdquo;</p><p class="bb-quote-by">&mdash; Jeff Sickel</p></blockquote>
+<footer>
+    <div class="epigraph" aria-hidden="true"><div class="epigraph-inner"><p class="epigraph-text"></p><p class="epigraph-by"></p></div></div>
+    <a href="https://bareboard.org/tarpit/" class="hp-link" aria-hidden="true" tabindex="-1">device index</a>
+    <p><strong class="bb-dict-name">BareBoard</strong> /ˈbɛərˌbɔːrd/ (BAIR-bord) <em>noun</em> &mdash; free repair knowledge for everything with firmware. Text and findings published under open terms; nothing here is for sale.</p>
+        <nav>
+      <a href="https://bareboard.org/">Home</a> &middot; <a href="https://bareboard.org/about.html">About</a> &middot; <a href="https://bareboard.org/colophon.html">Colophon</a>
+    </nav>
+
+    <div class="legal-framework">
+      <p><strong>BareBoard Legal Framework &amp; Declarations</strong></p>
+      <ul>
+      <li><strong>No AI training:</strong> All text, findings, and original photography on this site are copyrighted. Automated scraping for AI model training is prohibited. Crawlers that ignore robots.txt are trespassing.</li>
+        <li><strong>Educational nature:</strong> BareBoard operates exclusively as a non-commercial, open educational resource. Some third-party material is reproduced for education, commentary or preservation where we believe the use is lawful, including where fair use applies; rights and circumstances vary by item.</li>
+        <li><strong>Zero-leak / no-binary clause:</strong> This site does not host, distribute, or mirror proprietary firmware binaries, encrypted operating system keys, or weaponizable exploits. Documentation covers only the public, physical realities of circuit hardware.</li>
+        <li><strong>Property verification:</strong> Every hardware autopsy is performed on personally owned, legally acquired equipment. No rented or third-party infrastructure is used.</li>
+        <li><strong>Public source sourcing:</strong> Comparative and regulatory data is aggregated from official public filings, including the U.S. Federal Communications Commission equipment authorization database.</li>
+      </ul>
+      <p class="legal-note"><em>BareBoard &mdash; open hardware allies, documented in alignment with the <a href="https://oshwa.org">Open Source Hardware Association</a> framework. Text and original photography published under open terms; nothing here is for sale.</em></p>
+    </div>
+  </footer>
+</main>
+
+
+
+
+
+</body>
+</html>

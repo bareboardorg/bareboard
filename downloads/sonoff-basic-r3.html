@@ -1,0 +1,3384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://translate.googleapis.com; img-src 'self' data:; style-src 'self'; script-src 'self'; object-src 'none'; frame-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noai, noimageai">
+  <meta name="tdm-reservation" content="1">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sonoff Basic R3 &mdash; BareBoard &mdash; Free Hardware Education</title>
+<meta name="description" content="Sonoff Basic R3: ESP8285, DIY mode, flash-mode button procedure, and teardown notes.">
+<meta name="theme-color" content="#fbfbfc">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BareBoard">
+<meta property="og:title" content="Sonoff Basic R3">
+<meta property="og:description" content="Sonoff Basic R3: ESP8285, DIY mode, flash-mode button procedure, and teardown notes.">
+<meta property="og:url" content="https://bareboard.org/devices/sonoff-basic-r3/">
+<meta property="og:image" content="https://bareboard.org/img/frank-clean.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://bareboard.org/devices/sonoff-basic-r3/">
+<link rel="manifest" href="https://bareboard.org/manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='14'%20fill='%231d1d1f'/%3E%3Ctext%20x='32'%20y='45'%20font-family='system-ui,-apple-system,sans-serif'%20font-size='36'%20fill='white'%20text-anchor='middle'%3EB%3C/text%3E%3C/svg%3E">
+<style>/* BareBoard — the site stylesheet, rewritten. Quiet, confident,
+   no frameworks, no build step. Rules stay in cascade order: the
+   order is part of the design. Inside each rule the declarations
+   are alphabetical; same-property fallbacks keep their order. */
+
+/* Design tokens — palette, type stacks, motion, glass. */
+:root {
+  --accent: #0066cc;
+  --accent-ink: #004a99;
+  --bg: #fbfbfc;
+  --ease: cubic-bezier(0.28, 0.11, 0.32, 1);
+  --glass: rgba(252, 252, 253, 0.62);
+  --glass-edge: rgba(255, 255, 255, 0.55);
+  --hairline: rgba(0, 0, 0, 0.08);
+  --line: #e8e8ea;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --secondary: #6e6e73;
+  --surface: #ffffff;
+  --tertiary: #aeaeb2;
+  --text: #1d1d1f;
+  color-scheme: light;
+}
+
+/* Reset and base type. The whole site is quiet, confident, and framework-free. */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  font-size: 17px;
+}
+
+body {
+  -webkit-font-smoothing: antialiased;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Inter, Helvetica, Arial, sans-serif;
+  line-height: 1.65;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: rgba(0, 102, 204, 0.14);
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+a:focus-visible {
+  border-radius: 4px;
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* Navigation bar — sticky frosted glass, top of every page. */
+.site-nav {
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  backdrop-filter: blur(20px) saturate(180%);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.28) 0%, rgba(255, 255, 255, 0.06) 100%), rgba(251, 251, 253, 0.72);
+  border-bottom: 1px solid var(--hairline);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+
+.nav-inner {
+  align-items: center;
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  margin: 0 auto;
+  max-width: 46rem;
+  padding: 0.6rem 1.5rem;
+}
+
+.site-nav .brand-word {
+  color: var(--text);
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: -0.005em;
+}
+
+.site-nav .brand-word:hover {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.site-nav nav > ul {
+  align-items: center;
+  display: flex;
+  gap: 0.25rem;
+  justify-content: center;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.site-nav nav > ul > li {
+  position: static;
+}
+
+.site-nav nav > ul > li > a {
+  border-radius: 7px;
+  color: var(--secondary);
+  display: inline-block;
+  font-size: 0.9rem;
+  letter-spacing: -0.005em;
+  padding: 0.35rem 0.7rem;
+  transition: color 0.18s ease, background-color 0.18s ease;
+}
+
+.site-nav nav > ul > li > a:hover {
+  color: var(--text);
+  text-decoration: none;
+}
+
+.site-nav nav > ul > li.selected > a {
+  background: rgba(0, 102, 204, 0.1);
+  color: var(--text);
+}
+
+/* The page you are on, marked in the bar and in dropdown columns. */
+.site-nav a[aria-current="page"] {
+  background: rgba(0, 102, 204, 0.1);
+  color: var(--text);
+}
+
+/* Search toggle in the bar. */
+.nav-search-item {
+  margin-left: 0.5rem;
+}
+
+.search-toggle {
+  align-items: center;
+  background: transparent;
+  border: none;
+  border-radius: 50%;
+  color: var(--secondary);
+  cursor: pointer;
+  display: inline-flex;
+  height: 2rem;
+  justify-content: center;
+  padding: 0;
+  transition: color 0.18s ease, background-color 0.18s ease;
+  width: 2rem;
+}
+
+.search-toggle:hover {
+  background: rgba(0, 0, 0, 0.05);
+  color: var(--text);
+}
+
+.search-toggle[aria-expanded="true"] {
+  background: rgba(0, 102, 204, 0.1);
+  color: var(--text);
+}
+
+/* Dropdown positioning layer: full-width and transparent. The glass lives on the card inside (.dropdown-inner), which floats under its trigger word, sized to its navigator columns. */
+.site-nav .col-panel {
+  left: 0;
+  pointer-events: none;
+  position: absolute;
+  right: 0;
+  top: 100%;
+  transition: visibility 0s linear 0.3s;
+  visibility: hidden;
+  z-index: 100;
+}
+
+.site-nav .has-children.open > .col-panel {
+  transition-delay: 0s;
+  visibility: visible;
+}
+
+/* The glass card: translucent, backdrop-blurred, 20px radius. One rule
+   serves both panels that wear it — the nav dropdown and the search
+   panel — so the finish is defined in exactly one place. */
+.site-nav .dropdown-inner,
+.site-nav .search-panel {
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  backdrop-filter: blur(24px) saturate(180%);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.42) 0%, rgba(255, 255, 255, 0.10) 46%, rgba(255, 255, 255, 0.03) 100%), var(--glass);
+  border: 1px solid var(--glass-edge);
+  border-radius: 20px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7), inset 0 -1px 0 rgba(0, 0, 0, 0.04), 0 24px 60px rgba(0, 0, 0, 0.18), 0 4px 16px rgba(0, 0, 0, 0.08);
+}
+
+.site-nav .dropdown-inner {
+  margin-top: 10px;
+  max-width: calc(100vw - 24px);
+  opacity: 0;
+  overflow: hidden;
+  padding: 0.35rem;
+  pointer-events: none;
+  transform: translateY(-8px) scale(0.995);
+  transform-origin: top left;
+  transition: opacity 0.26s var(--ease), transform 0.26s var(--ease);
+  width: fit-content;
+}
+
+.site-nav .has-children.open .dropdown-inner {
+  opacity: 1;
+  pointer-events: auto;
+  transform: none;
+}
+
+/* No-JavaScript fallback: hover or focus reveals the card, with the static column inside. */
+html:not(.js) .site-nav .has-children:hover > .col-panel,
+html:not(.js) .site-nav .has-children:focus-within > .col-panel {
+  transition-delay: 0s;
+  visibility: visible;
+}
+
+html:not(.js) .site-nav .has-children:hover .dropdown-inner,
+html:not(.js) .site-nav .has-children:focus-within .dropdown-inner {
+  opacity: 1;
+  pointer-events: auto;
+  transform: none;
+}
+
+/* No-JavaScript fallback for the bare-list panel variant. */
+.site-nav .dropdown-col {
+  list-style: none;
+  margin: 0;
+  min-width: 12rem;
+  padding: 0.45rem 0.3rem;
+}
+
+.site-nav .dropdown-col > li > a {
+  border-radius: 8px;
+  color: var(--text);
+  display: block;
+  font-size: 0.9rem;
+  padding: 0.4rem 0.75rem;
+  white-space: nowrap;
+}
+
+.site-nav .dropdown-col > li > a:hover {
+  background: rgba(0, 0, 0, 0.05);
+  text-decoration: none;
+}
+
+.site-nav .dropdown-col > li.dropdown-sub > a {
+  color: var(--secondary);
+  font-size: 0.86rem;
+  padding-left: 1.6rem;
+}
+
+/* Search panel: centered under the bar. The glass finish comes from
+   the shared rule above, next to the dropdown. */
+.site-nav .search-panel {
+  left: 50%;
+  opacity: 0;
+  overflow: hidden;
+  pointer-events: none;
+  position: absolute;
+  top: calc(100% + 10px);
+  transform: translate(-50%, -8px);
+  transition: opacity 0.26s var(--ease), transform 0.26s var(--ease), visibility 0s linear 0.26s;
+  visibility: hidden;
+  width: min(46rem, calc(100vw - 24px));
+  z-index: 100;
+}
+
+.site-nav .search-panel.open {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translate(-50%, 0);
+  transition: opacity 0.26s var(--ease), transform 0.26s var(--ease), visibility 0s;
+  visibility: visible;
+}
+
+/* Dimming curtain: while a dropdown is open, the page behind it blurs and dims. The panel itself is the glass — frosted, translucent, page showing through blurred. */
+.nav-curtain {
+  background: rgba(255, 255, 255, 0.14);
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  position: fixed;
+  transition: opacity 0.26s var(--ease), visibility 0s linear 0.26s;
+  visibility: hidden;
+  z-index: 40;
+}
+
+.nav-curtain.on {
+  -webkit-backdrop-filter: blur(3px) saturate(130%);
+  backdrop-filter: blur(3px) saturate(130%);
+  opacity: 1;
+  pointer-events: auto;
+  transition: opacity 0.26s var(--ease), visibility 0s;
+  visibility: visible;
+}
+
+/* Column navigator strip: the track holds one column per depth; each column scrolls on its own; picking an item cascades a new column in from the right. */
+.colnav {
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-behavior: smooth;
+  scrollbar-width: thin;
+}
+
+.colnav-track {
+  align-items: stretch;
+  display: flex;
+  min-width: 100%;
+  width: max-content;
+}
+
+.colnav-col {
+  animation: col-in 0.3s var(--ease) both;
+  flex: 0 0 auto;
+  list-style: none;
+  margin: 0;
+  max-height: 22rem;
+  max-width: 15.5rem;
+  min-width: 12.75rem;
+  overflow-y: auto;
+  padding: 0.45rem 0.3rem;
+}
+
+@keyframes col-in {
+  from {
+    opacity: 0;
+    transform: translateX(16px);
+  }
+}
+
+.colnav-col + .colnav-col {
+  border-left: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+.colnav-col-head {
+  color: var(--secondary);
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  overflow: hidden;
+  padding: 0.45rem 0.75rem 0.3rem;
+  text-overflow: ellipsis;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.colnav-col-head > a {
+  color: var(--secondary);
+}
+
+.colnav-col > li.colnav-col-head > a {
+  border-radius: 0;
+  display: inline;
+  font-size: inherit;
+  letter-spacing: inherit;
+  margin: 0;
+  padding: 0;
+}
+
+.colnav-col > li.colnav-col-head > a:hover {
+  background: none;
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.colnav-col > li > a {
+  align-items: center;
+  border-radius: 8px;
+  color: var(--text);
+  display: flex;
+  font-size: 0.9rem;
+  gap: 0.75rem;
+  justify-content: space-between;
+  letter-spacing: -0.005em;
+  margin: 0 0.15rem;
+  padding: 0.4rem 0.75rem;
+  transition: background-color 0.12s ease, color 0.12s ease;
+  white-space: nowrap;
+}
+
+.colnav-col > li > a:hover {
+  background: rgba(0, 0, 0, 0.05);
+  text-decoration: none;
+}
+
+.colnav-col > li > a:focus-visible {
+  outline-offset: -2px;
+}
+
+.colnav-col > li.selected > a {
+  background: var(--accent);
+  color: #fff;
+}
+
+.colnav-col > li.has-kids > a::after {
+  color: var(--secondary);
+  content: "\203a";
+  font-size: 1.05rem;
+  line-height: 1;
+}
+
+.colnav-col > li.selected.has-kids > a::after {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.colnav-back-row {
+  display: none;
+}
+
+.colnav-back {
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+  color: var(--accent);
+  cursor: pointer;
+  display: block;
+  font: inherit;
+  font-size: 0.95rem;
+  padding: 0.55rem 0.75rem;
+  text-align: left;
+  width: 100%;
+}
+
+html:not(.js) .colnav ul ul {
+  border-left: 1px solid var(--line);
+  list-style: none;
+  margin: 0.15rem 0 0.5rem 1.1rem;
+  padding-left: 0.7rem;
+}
+
+html:not(.js) .colnav ul ul a {
+  color: var(--secondary);
+  font-size: 0.86rem;
+}
+
+/* Search panel contents. */
+.search-inner {
+  align-items: center;
+  display: flex;
+  gap: 0.8rem;
+  margin: 0 auto;
+  max-width: 46rem;
+  padding: 1.1rem 1.5rem 0.4rem;
+}
+
+.search-inner .search-icon {
+  color: var(--secondary);
+  flex: 0 0 auto;
+}
+
+#site-search {
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid var(--line);
+  border-radius: 0;
+  color: var(--text);
+  flex: 1 1 auto;
+  font: inherit;
+  font-size: 1.35rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  min-width: 0;
+  outline: none;
+  padding: 0.5rem 0.1rem;
+  transition: border-color 0.18s ease;
+}
+
+#site-search::placeholder {
+  color: var(--secondary);
+  font-weight: 500;
+}
+
+#site-search:focus {
+  border-bottom-color: var(--accent);
+}
+
+.search-close {
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  color: var(--secondary);
+  cursor: pointer;
+  flex: 0 0 auto;
+  font-size: 1rem;
+  height: 2rem;
+  line-height: 1;
+  transition: color 0.15s ease, border-color 0.15s ease;
+  width: 2rem;
+}
+
+.search-close:hover {
+  border-color: var(--secondary);
+  color: var(--text);
+}
+
+.search-results {
+  list-style: none;
+  margin: 0 auto;
+  max-height: 46vh;
+  max-width: 46rem;
+  overflow-y: auto;
+  padding: 0.4rem 1.5rem 1.5rem;
+}
+
+.search-results li + li {
+  border-top: 1px solid var(--line);
+}
+
+.search-results a {
+  border-radius: 6px;
+  display: block;
+  padding: 0.75rem 0.2rem;
+  transition: background-color 0.12s ease;
+}
+
+.search-results a:hover {
+  background: rgba(0, 0, 0, 0.03);
+  text-decoration: none;
+}
+
+.search-results .res-title {
+  color: var(--text);
+  display: block;
+  font-size: 0.98rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.search-results .res-url {
+  color: var(--secondary);
+  display: block;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  margin-top: 0.15rem;
+}
+
+.search-results .res-snippet {
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  color: var(--secondary);
+  display: block;
+  display: -webkit-box;
+  font-size: 0.86rem;
+  margin-top: 0.25rem;
+  overflow: hidden;
+}
+
+.search-empty {
+  color: var(--secondary);
+  font-size: 0.92rem;
+  padding: 1rem 0.2rem;
+}
+
+/* Page layout. */
+main {
+  margin: 0 auto;
+  max-width: 46rem;
+  padding: 4rem 1.5rem 6rem;
+}
+
+section + section {
+  margin-top: 3.5rem;
+}
+
+/* Hero. */
+.hero {
+  padding: 2rem 0 1rem;
+}
+
+.wordmark {
+  font-size: clamp(2.9rem, 8vw, 4.4rem);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1.05;
+}
+
+.tagline {
+  color: var(--secondary);
+  font-size: 1.25rem;
+  letter-spacing: -0.015em;
+  margin-top: 0.9rem;
+}
+
+/* Dictionary-entry boilerplate: the one canonical definition of BareBoard. */
+.bb-dict {
+  font-size: 1.06rem;
+  margin: 1.2rem 0;
+}
+
+.bb-dict-name {
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+footer .bb-dict-name {
+  font-weight: 700;
+}
+
+.mission {
+  border-left: 2px solid var(--line);
+  color: var(--text);
+  font-size: 1.06rem;
+  margin-top: 2.2rem;
+  max-width: 38rem;
+  padding-left: 1.25rem;
+}
+
+.pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 1.6rem;
+}
+
+.pill {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--secondary);
+  font-size: 0.82rem;
+  letter-spacing: 0.01em;
+  padding: 0.3rem 0.85rem;
+}
+
+/* Headings and prose. */
+h1 {
+  font-size: 3rem;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1.12;
+  margin-bottom: 1rem;
+}
+
+h2 {
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  margin: 0 0 0.9rem;
+}
+
+h3 {
+  font-size: 1.1rem;
+  letter-spacing: -0.01em;
+  margin-bottom: 0.5rem;
+}
+
+p {
+  color: var(--text);
+  margin-bottom: 1.1rem;
+}
+
+p.lede {
+  color: var(--secondary);
+  font-size: 1.12rem;
+  letter-spacing: -0.008em;
+  max-width: 40rem;
+}
+
+ul {
+  margin: 0 0 1.2rem 1.25rem;
+}
+
+li {
+  margin-bottom: 0.65rem;
+}
+
+li::marker {
+  color: var(--tertiary);
+}
+
+strong {
+  font-weight: 600;
+}
+
+.mono, code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.92em;
+}
+
+/* Components — cards, methods, badges, calls to action. */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+  margin-bottom: 1.4rem;
+  padding: 1.6rem 1.7rem;
+}
+
+.card .kicker {
+  color: var(--accent-ink);
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  margin-bottom: 0.7rem;
+  text-transform: uppercase;
+}
+
+.card .status {
+  color: var(--secondary);
+  font-size: 0.95rem;
+}
+
+.method {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  color: var(--secondary);
+  font-size: 0.96rem;
+  margin: 1.8rem 0;
+  padding: 1.4rem 1.6rem;
+}
+
+.method strong {
+  color: var(--text);
+}
+
+.method p:last-child {
+  margin-bottom: 0;
+}
+
+.badge-prelim {
+  background: rgba(0, 102, 204, 0.08);
+  border: 1px solid rgba(0, 102, 204, 0.22);
+  border-radius: 999px;
+  color: var(--accent-ink);
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  margin-bottom: 1.1rem;
+  padding: 0.28rem 0.8rem;
+  text-transform: uppercase;
+}
+
+.cta {
+  font-weight: 600;
+  margin-top: 1.2rem;
+}
+
+.cta a {
+  letter-spacing: -0.005em;
+}
+
+/* Hot 100 table. */
+.table-wrap {
+  margin: 2rem -1.5rem 2.5rem;
+  overflow-x: auto;
+  padding: 0 1.5rem;
+}
+
+table.hot100 {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-collapse: collapse;
+  border-radius: 14px;
+  font-size: 0.9rem;
+  overflow: hidden;
+  width: 100%;
+}
+
+table.hot100 th, table.hot100 td {
+  border-bottom: 1px solid var(--line);
+  padding: 0.65rem 0.9rem;
+  text-align: left;
+  vertical-align: top;
+}
+
+table.hot100 thead th {
+  background: var(--surface);
+  color: var(--secondary);
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  position: sticky;
+  text-transform: uppercase;
+  top: 57px;
+  white-space: nowrap;
+}
+
+table.hot100 tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+table.hot100 tbody tr:hover td {
+  background: rgba(0, 0, 0, 0.018);
+}
+
+.rank {
+  color: var(--tertiary);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.85em;
+  white-space: nowrap;
+}
+
+.units {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.88em;
+  white-space: nowrap;
+}
+
+.src {
+  color: var(--tertiary);
+  display: block;
+  font-size: 0.82em;
+  margin-top: 0.2rem;
+}
+
+.cat {
+  color: var(--secondary);
+  font-size: 0.88em;
+  white-space: nowrap;
+}
+
+/* Wanted list. */
+ol.wanted {
+  margin: 0 0 1.5rem 1.4rem;
+  max-width: 40rem;
+}
+
+ol.wanted li {
+  margin-bottom: 1rem;
+}
+
+.formula-table {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+.formula-table td {
+  padding: 0.45rem 0.7rem 0.45rem 0;
+  vertical-align: top;
+}
+
+.formula-table td:first-child {
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* Footer. */
+footer {
+  border-top: 1px solid var(--line);
+  color: var(--secondary);
+  font-size: 0.88rem;
+  margin-top: 4rem;
+  padding-top: 1.8rem;
+}
+
+footer p {
+  color: var(--secondary);
+  margin-bottom: 0.4rem;
+}
+
+footer nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.2rem;
+  margin-top: 0.8rem;
+}
+
+footer nav a {
+  color: var(--secondary);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+footer nav a:hover {
+  color: var(--text);
+  text-decoration: none;
+}
+
+/* Page transitions. */
+@view-transition {
+  navigation: auto;
+}
+
+::view-transition-old(root) {
+  animation: vt-out 0.22s ease both;
+}
+
+::view-transition-new(root) {
+  animation: vt-in 0.34s ease both;
+}
+
+@keyframes vt-out {
+  to {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes vt-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+@keyframes page-in {
+  from {
+    opacity: 0;
+  }
+}
+
+body {
+  animation: page-in 0.35s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none;
+  }
+  body {
+    animation: none;
+  }
+  * {
+    transition: none !important;
+  }
+  .colnav-col {
+    animation: none;
+  }
+  .colnav {
+    scroll-behavior: auto;
+  }
+}
+
+
+/* Autopsy entries — figures and notes. */
+figure {
+  margin: 1.75rem 0;
+}
+
+figure img {
+  border-radius: 10px;
+  display: block;
+  height: auto;
+  max-width: 100%;
+}
+
+figcaption {
+  color: var(--secondary);
+  font-size: 0.92rem;
+  margin-top: 0.6rem;
+}
+
+p.kicker {
+  color: var(--secondary);
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  margin-bottom: 0.5rem;
+  text-transform: uppercase;
+}
+
+p.note {
+  border-left: 3px solid var(--accent, #888);
+  color: var(--secondary);
+  font-size: 0.95rem;
+  padding-left: 0.9rem;
+}
+
+/* Annotated board diagram. */
+.diagram {
+  background: #141416;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  line-height: 0;
+  margin: 1.5rem 0 1.25rem;
+  overflow: hidden;
+  position: relative;
+}
+
+.diagram img {
+  display: block;
+  height: auto;
+  margin: 0;
+  width: 100%;
+}
+
+.marker {
+  align-items: center;
+  background: rgba(0, 102, 204, 0.94);
+  border: 2px solid #fff;
+  border-radius: 50%;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+  color: #fff;
+  display: flex;
+  font-size: 14px;
+  font-weight: 700;
+  height: 30px;
+  justify-content: center;
+  line-height: 1;
+  margin: -15px 0 0 -15px;
+  position: absolute;
+  width: 30px;
+}
+
+.anatomy {
+  display: grid;
+  gap: 0.6rem;
+  list-style: none;
+  margin: 0 0 1.5rem;
+  padding: 0;
+}
+
+.anatomy li {
+  align-items: flex-start;
+  display: flex;
+  gap: 0.75rem;
+}
+
+.anatomy .n {
+  align-items: center;
+  background: var(--accent);
+  border-radius: 50%;
+  color: #fff;
+  display: inline-flex;
+  flex: 0 0 1.55rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  height: 1.55rem;
+  justify-content: center;
+  margin-top: 0.15rem;
+}
+
+/* Chip table. */
+.chips {
+  border-collapse: collapse;
+  font-size: 0.92rem;
+  min-width: 620px;
+  width: 100%;
+}
+
+.chips th, .chips td {
+  border-bottom: 1px solid var(--line);
+  padding: 0.7rem 0.75rem;
+  text-align: left;
+  vertical-align: top;
+}
+
+.chips th {
+  color: var(--secondary);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.chips tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.badge {
+  border-radius: 999px;
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 0.14rem 0.55rem;
+  white-space: nowrap;
+}
+
+.b-confirmed {
+  background: #e2f3e6;
+  color: #1c6b31;
+}
+
+.b-likely {
+  background: #fff3d1;
+  color: #8a6100;
+}
+
+/* History timeline. */
+.timeline {
+  border-left: 2px solid var(--line);
+  display: grid;
+  gap: 1.15rem;
+  list-style: none;
+  margin: 1.5rem 0;
+  padding: 0 0 0 1.15rem;
+}
+
+.timeline li {
+  padding-left: 0.9rem;
+  position: relative;
+}
+
+.timeline li::before {
+  background: var(--accent);
+  border-radius: 50%;
+  box-shadow: 0 0 0 3px var(--bg);
+  content: "";
+  height: 0.62rem;
+  left: -1.48rem;
+  position: absolute;
+  top: 0.42em;
+  width: 0.62rem;
+}
+
+.timeline .when {
+  color: var(--accent-ink);
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  margin-bottom: 0.15rem;
+  text-transform: uppercase;
+}
+
+.timeline .src {
+  color: var(--secondary);
+  font-size: 0.85rem;
+}
+
+/* Glossary. */
+.glossary {
+  display: grid;
+  gap: 0.55rem;
+  margin: 1.25rem 0;
+}
+
+.glossary div {
+  display: grid;
+  gap: 0.1rem;
+}
+
+.glossary dt {
+  font-weight: 700;
+}
+
+.glossary dd {
+  color: var(--text);
+  margin: 0;
+}
+
+/* Legal framework footer. */
+.legal-framework {
+  border-top: 1px solid var(--border, #ddd);
+  color: var(--secondary);
+  font-size: 0.85rem;
+  line-height: 1.6;
+  margin-top: 1.5rem;
+  padding-top: 1.2rem;
+}
+
+.legal-framework ul {
+  margin: 0.6rem 0;
+  padding-left: 1.4rem;
+}
+
+.legal-framework li {
+  margin-bottom: 0.4rem;
+}
+
+.legal-note {
+  margin-top: 0.8rem;
+}
+
+/* Honeypot links: invisible to humans, visible to scrapers. These links point at /tarpit/. They are 1px, clipped, offscreen, removed from keyboard tab order (tabindex="-1") and hidden from assistive tech (aria-hidden="true"). No human will ever see or activate them. Scrapers that follow every href walk straight into the tarpit. */
+.hp-link {
+  border: 0 !important;
+  clip: rect(0, 0, 0, 0) !important;
+  clip-path: inset(50%) !important;
+  height: 1px !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  padding: 0 !important;
+  pointer-events: none !important;
+  position: absolute !important;
+  white-space: nowrap !important;
+  width: 1px !important;
+}
+
+/* Frank meme. */
+.frank-meme {
+  margin: 2rem auto;
+  max-width: 720px;
+  text-align: center;
+}
+
+.frank-meme img {
+  border-radius: 4px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.15);
+  height: auto;
+  width: 100%;
+}
+
+.frank-meme figcaption {
+  color: #333;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  margin-top: 0.75rem;
+  padding: 0 0.5rem;
+  text-align: left;
+}
+
+/* Data pages — score badges and filters. */
+.score-bad {
+  background: #fbe4e4;
+  color: #a02020;
+}
+
+.score-mid {
+  background: #fff3d1;
+  color: #8a6100;
+}
+
+.score-ok {
+  background: #e2f3e6;
+  color: #1c6b31;
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 1.5rem;
+  margin: 1.2rem 0;
+}
+
+.filters label {
+  display: flex;
+  flex-direction: column;
+  font-size: 0.9rem;
+  font-weight: 600;
+  gap: 0.3rem;
+}
+
+.filters input[type="search"], .filters select {
+  border: 1px solid var(--line, #d9d9de);
+  border-radius: 8px;
+  font: inherit;
+  max-width: 16rem;
+  padding: 0.45rem 0.6rem;
+}
+
+#obs-cards .card h2, #repair-cards .card h2, #proto-cards .card h2 {
+  font-size: 1.25rem;
+  margin: 0.4rem 0 0.6rem;
+}
+
+#obs-cards .card h3, #repair-cards .card h3, #proto-cards .card h3 {
+  font-size: 1rem;
+  margin: 1rem 0 0.4rem;
+}
+
+/* Terminal blocks. */
+pre.term {
+  background: #1d1d1f;
+  border-radius: 10px;
+  color: #e9e9ec;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.88rem;
+  line-height: 1.6;
+  margin: 1.25rem 0;
+  overflow-x: auto;
+  padding: 1rem 1.25rem;
+}
+
+pre.term code {
+  background: none;
+  font-size: 1em;
+  padding: 0;
+}
+
+pre.term .p {
+  color: #7fb069;
+  font-weight: 700;
+}
+
+pre.term a {
+  color: #8ab4f8;
+}
+
+/* Datasheet index — search, category filters, hero. */
+.ds-lede {
+  max-width: 62ch;
+}
+
+.ds-hero {
+  margin: 1.5rem 0;
+  max-width: 62ch;
+}
+
+.ds-hero img {
+  border: 1px solid var(--line, #d9d9de);
+  border-radius: 10px;
+  height: auto;
+  width: 100%;
+}
+
+.ds-hero figcaption, .ds-photo-strip figcaption {
+  color: #555;
+  font-size: 0.8rem;
+  margin-top: 0.4rem;
+}
+
+.ds-photo-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin: 1rem 0 1.5rem;
+}
+
+.ds-photo-strip figure {
+  flex: 1 1 220px;
+  margin: 0;
+  max-width: 340px;
+}
+
+.ds-photo-strip img {
+  border: 1px solid var(--line, #d9d9de);
+  border-radius: 8px;
+  height: auto;
+  width: 100%;
+}
+
+.ds-filters {
+  margin: 1.2rem 0 0.5rem;
+}
+
+.ds-filters input[type="search"] {
+  border: 1px solid var(--line, #d9d9de);
+  border-radius: 8px;
+  box-sizing: border-box;
+  font: inherit;
+  max-width: 32rem;
+  padding: 0.5rem 0.7rem;
+  width: 100%;
+}
+
+.ds-cat-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.8rem;
+}
+
+.ds-cat-filter button {
+  background: #fff;
+  border: 1px solid var(--line, #d9d9de);
+  border-radius: 999px;
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.85rem;
+  padding: 0.35rem 0.75rem;
+}
+
+.ds-cat-filter button.active {
+  background: #1d1d1f;
+  border-color: #1d1d1f;
+  color: #fff;
+}
+
+.ds-count {
+  color: #555;
+  font-size: 0.9rem;
+  margin: 0.6rem 0 0;
+}
+
+.ds-no-results {
+  background: #f6f6f8;
+  border: 1px solid var(--line, #d9d9de);
+  border-radius: 8px;
+  font-size: 0.95rem;
+  max-width: 40rem;
+  padding: 0.8rem 1rem;
+}
+
+/* Hot 100 card grid (v2.0). */
+#hot100-grid {
+  display: block;
+  margin: 1.2rem auto 2rem;
+  max-width: 720px;
+}
+
+#hot100-grid .hot-card {
+  margin-bottom: 1.2rem;
+}
+
+.hot-card {
+  display: flex;
+  flex-direction: column;
+  padding: 1rem;
+  position: relative;
+}
+
+.hot-rank {
+  background: #1d1d1f;
+  border-radius: 8px;
+  color: #fff;
+  font-size: 0.9rem;
+  font-weight: 700;
+  left: 1.4rem;
+  padding: 0.2rem 0.6rem;
+  position: absolute;
+  top: 1.4rem;
+}
+
+.hot-thumb {
+  background: #ececf0;
+  border-radius: 8px;
+  display: block;
+  height: 160px;
+  object-fit: cover;
+  width: 100%;
+}
+
+.hot-thumb--none {
+  align-items: center;
+  color: #a9a9b3;
+  display: flex;
+  font-size: 2rem;
+  font-weight: 700;
+  justify-content: center;
+}
+
+.hot-card h2 {
+  font-size: 1.15rem;
+  margin: 0.8rem 0 0.25rem;
+}
+
+.hot-meta {
+  color: var(--secondary, #555);
+  font-size: 0.85rem;
+  margin: 0 0 0.5rem;
+}
+
+.hot-sources {
+  font-size: 0.8rem;
+  margin: 0;
+}
+
+.hot-guide {
+  margin: 0 0 0.5rem;
+}
+
+.hot-uds {
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin: 0 0 0.5rem;
+}
+
+.hot-move {
+  color: #6e6e73;
+  font-size: 0.85rem;
+  margin: 0.15rem 0;
+}
+
+.guide-btn {
+  border: 1px solid var(--accent, #0066cc);
+  border-radius: 999px;
+  color: var(--accent, #0066cc);
+  display: inline-block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 0.32rem 0.8rem;
+}
+
+.guide-btn:hover {
+  background: rgba(0, 102, 204, 0.08);
+  text-decoration: none;
+}
+
+.hot-guide--none {
+  color: var(--secondary, #555);
+  font-size: 0.85rem;
+  font-style: italic;
+}
+
+.pill--active {
+  background: #1d1d1f;
+  border-color: #1d1d1f;
+  color: #fff;
+}
+
+#hot100-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0.8rem 0;
+}
+
+#hot100-count {
+  color: var(--secondary, #555);
+  font-size: 0.9rem;
+}
+
+/* Tool examinations. */
+.tool-exam {
+  background: #fff;
+  border: 1px solid #e2e2e6;
+  border-radius: 8px;
+  margin: 1.5rem 0;
+  padding: 1.25rem 1.5rem;
+}
+
+.tool-exam h3 {
+  margin-top: 0;
+}
+
+.tool-exam img {
+  border-radius: 6px;
+  margin: 0.75rem 0;
+}
+
+/* Most Wanted priority badges. */
+.priority {
+  border-radius: 999px;
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  margin-left: 0.4em;
+  padding: 0.15em 0.6em;
+  text-transform: uppercase;
+  vertical-align: middle;
+}
+
+.priority.high {
+  background: #fde8e8;
+  border: 1px solid #f0b0b0;
+  color: #a02020;
+}
+
+.priority.elevated {
+  background: #fff4e0;
+  border: 1px solid #f0d090;
+  color: #8a5a00;
+}
+
+.priority.standard {
+  background: #e8f0fe;
+  border: 1px solid #b0c8f0;
+  color: #1a56a0;
+}
+
+.wanted li {
+  margin-bottom: 1.1rem;
+}
+
+/* Watchmen quote — thematic anchor. */
+.watchmen-quote {
+  background: #f8f9fa;
+  border-left: 4px solid #0a2a5c;
+  margin: 2rem auto;
+  max-width: 720px;
+  padding: 1.5rem 2rem;
+}
+
+.watchmen-quote p {
+  color: #0a2a5c;
+  font-size: 1.6rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  margin: 0 0 0.75rem;
+}
+
+.watchmen-quote footer {
+  color: #555;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+/* The Amassed Bench (watchmen.html). */
+.small {
+  color: var(--secondary);
+  font-size: .9rem;
+}
+
+.w3r2 table {
+  border-collapse: collapse;
+  font-size: .95rem;
+  margin: 1rem 0;
+  width: 100%;
+}
+
+.w3r2 th, .w3r2 td {
+  border: 1px solid var(--line);
+  padding: .45rem .6rem;
+  text-align: left;
+  vertical-align: top;
+}
+
+.w3r2 th {
+  background: #f5f5f7;
+}
+
+.w3r2 blockquote {
+  border-left: 4px solid var(--line);
+  color: var(--secondary);
+  margin: 1rem 0;
+  padding: .5rem 1rem;
+}
+
+.notice {
+  background: #f4f8ff;
+  border-left: 4px solid var(--accent);
+  margin: 1rem 0;
+  padding: .8rem 1rem;
+}
+
+.w3r2 img {
+  border-radius: 6px;
+  height: auto;
+  max-width: 100%;
+}
+
+/* Pull quote. */
+.bb-quote {
+  border-left: 3px solid #ddd;
+  color: #555;
+  font-style: italic;
+  margin: 2.2em 0 1.2em;
+  padding: .2em 0 .2em 1em;
+}
+
+.bb-quote p {
+  margin: .25em 0;
+}
+
+.bb-quote .bb-quote-by {
+  color: #888;
+  font-size: .85em;
+  font-style: normal;
+}
+
+/* Safety net: a bare content image can never be wider than the column it sits in, on any screen size. */
+main img {
+  height: auto;
+  max-width: 100%;
+}
+
+/* Moved inline styles (CSP fix). The classes below replace style="..." attributes, which each page's CSP (style-src 'self') silently blocks. Declaration values are copied verbatim from the attributes they replace. Compound selectors are used where an existing rule (e.g. p.lede, pre.term, p.kicker) would otherwise outrank a lone class and change the rendering the inline style produced. */
+.bb-notice-amber {
+  background: #fff8e1;
+  border: 1px solid #e6d690;
+  border-radius: 8px;
+  color: #5a4e1a;
+  font-size: 0.88rem;
+  margin: 0 0 1.5em;
+  padding: 1em 1.2em;
+}
+
+.bb-notice-green {
+  background: #eef6ee;
+  border: 1px solid #b9d8b9;
+  border-radius: 8px;
+  color: #1e4620;
+  font-size: 0.92rem;
+  margin: 0 0 1.5em;
+  padding: 1em 1.2em;
+}
+
+.bb-mb-2em {
+  margin-bottom: 2em;
+}
+
+.bb-mt-2p5em {
+  margin-top: 2.5em;
+}
+
+.bb-figure {
+  margin: 1.5em 0;
+}
+
+.bb-img-fluid-r8 {
+  border-radius: 8px;
+  height: auto;
+  max-width: 100%;
+}
+
+.bb-img-fluid {
+  height: auto;
+  max-width: 100%;
+}
+
+.bb-figcaption {
+  color: #666;
+  font-size: 0.85rem;
+  margin-top: 0.5em;
+}
+
+.term.bb-term-dark {
+  background: #1d1d1f;
+  border-radius: 8px;
+  color: #e8e8e8;
+  overflow-x: auto;
+  padding: 1em;
+}
+
+.bb-fs-1p1 {
+  font-size: 1.1rem;
+}
+
+.bb-fs-1p2 {
+  font-size: 1.2rem;
+}
+
+.bb-fs-1p3 {
+  font-size: 1.3rem;
+}
+
+.bb-mt-0 {
+  margin-top: 0;
+}
+
+.bb-mt-0p4rem {
+  margin-top: 0.4rem;
+}
+
+.bb-mt-1rem {
+  margin-top: 1rem;
+}
+
+.bb-mt-1p5em {
+  margin-top: 1.5em;
+}
+
+.bb-mt-2rem {
+  margin-top: 2rem;
+}
+
+.bb-mt-2p5rem {
+  margin-top: 2.5rem;
+}
+
+.bb-mb-0p6rem {
+  margin-bottom: 0.6rem;
+}
+
+.bb-pad-1rem {
+  padding: 1rem;
+}
+
+.lede.bb-lede-meta {
+  color: #555;
+  font-size: 0.92rem;
+  margin-top: 2em;
+}
+
+.lede.bb-lede-1p15 {
+  font-size: 1.15rem;
+}
+
+.lede.bb-lede-0p92 {
+  color: #555;
+  font-size: 0.92rem;
+}
+
+.tagline.bb-tagline-display {
+  font-size: 1.1rem;
+  font-weight: bold;
+  margin: 0.5em 0 1.5em;
+}
+
+.bb-summary-toggle {
+  color: var(--text);
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.bb-epigraph {
+  border-left: 3px solid #c00;
+  color: #555;
+  font-style: italic;
+  margin: 1.5em 0;
+  padding: 0 0 0 1em;
+}
+
+.bb-cite {
+  font-size: 0.85em;
+  font-style: normal;
+}
+
+.bb-mission-box {
+  background: #f6f6f7;
+  border: 1px solid #e6e6e6;
+  border-radius: 12px;
+  margin: 1.5em 0 2.5em;
+  padding: 1.8em 2em;
+}
+
+.kicker.bb-kicker-hero {
+  font-size: 2.5rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  margin-bottom: 0;
+}
+
+.ev {
+  font-weight: bold;
+}
+
+.ev-confirmed {
+  color: #0a0;
+}
+
+.ev-likely {
+  color: #a80;
+}
+
+.ev-unconfirmed {
+  color: #888;
+}
+
+/* ============================================================
+ * Phase 4 additions (print, save-for-offline, skip link)
+ * ============================================================ */
+
+/* --- A. Print (Phase 4, channel fix) -------------------------
+ * A printed exploded view is a real use case: a tech with greasy
+ * hands prints the page. Print gets black on white, no chrome,
+ * no nav/search/footer/quotes/tarpit bait, figures and callout
+ * tables unbroken where possible, and document links spelled
+ * out so a paper reader can find the file again. */
+/* Surpass Wave S7: bench-sheet page box. @page sits outside the
+ * print block by spec; it can only ever affect printed output. */
+@page { margin: 14mm 12mm; }
+@media print {
+  .site-nav, .search-panel, .epigraph, .bb-quote, footer,
+  .hp-link, .bb-offline-save, #hub-cat-filter, .pills {
+    display: none !important;
+  }
+  /* S7: the rest of the interactive/JS furniture. .bb-lang is the
+   * language switcher i18n.js builds (its panel, list, and veil —
+   * .bb-lang-veil is appended to <body>, outside the .bb-lang wrap);
+   * the switcher's footer home is inside <footer>, already hidden
+   * above. .bb-offline-save (the save-for-offline row) is already
+   * in the hide list above; confirmed, not duplicated here.
+   * .bb-deep is forward-looking: a depth-layering class a later
+   * wave adds to exemplar pages. Deep-record blocks are deliberately
+   * excluded from bench sheets, so the rule lands now, before the
+   * class exists in any page. */
+  .search-toggle, .skip-link, .bb-lang, .bb-lang-veil, .bb-deep {
+    display: none !important;
+  }
+  html { font-size: 12pt; }
+  body { background: #fff; color: #000; }
+  a { color: #000; text-decoration: underline; }
+  main a[href^="/library/"]::after,
+  main a[href$=".pdf"]::after {
+    content: " (bareboard.org" attr(href) ")";
+    font-size: 9pt;
+  }
+  /* S7: source links a paper reader can use, in the Further
+   * Reading / sources sections. Markup as verified in the tree:
+   * device pages carry <h2 id="reading"> followed by a sibling
+   * <ul>, and <h2 id="documents"> followed by sibling <p>/<ul>;
+   * other pages carry <section id="sources">, and one autopsy page
+   * carries <h2 id="sources"> followed by a sibling sources
+   * <table>. (ID specificity makes these win over the .pdf rule
+   * above where both match, spelling the full URL.) */
+  #sources a[href^="http"]::after,
+  #sources ~ table a[href^="http"]::after,
+  #reading ~ ul a[href^="http"]::after,
+  #documents ~ p a[href^="http"]::after,
+  #documents ~ ul a[href^="http"]::after {
+    content: " (" attr(href) ")";
+    font-size: 9pt;
+  }
+  /* S7: bash boxes print as text — wrapped, boxed, small, and
+   * kept whole where the engine supports break-inside. */
+  pre {
+    white-space: pre-wrap;
+    word-wrap: break-word;
+    border: 1px solid #000;
+    font-size: 9.5pt;
+    break-inside: avoid;
+  }
+  figure, table { break-inside: avoid; }
+  /* S7: fault tables read at 10pt across the full page width, and
+   * a long table repeats its header row on each printed page. */
+  table { font-size: 10pt; width: 100%; }
+  thead { display: table-header-group; }
+  h1, h2, h3 { break-after: avoid; }
+  img { max-width: 100%; height: auto; }
+  /* .bb-last-verified is content, not chrome: no rule here hides
+   * it, deliberately — the verification line prints. */
+}
+
+/* --- B. Save-for-offline button (Phase 4 addendum) ---------- */
+.bb-offline-save {
+  align-items: center;
+  display: flex;
+  gap: 12px;
+  margin: 24px 0 8px;
+}
+.bb-offline-btn {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 980px;
+  color: var(--accent-ink);
+  cursor: pointer;
+  font: inherit;
+  font-size: 15px;
+  padding: 8px 18px;
+}
+.bb-offline-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.bb-offline-btn[disabled] {
+  color: var(--secondary);
+  cursor: default;
+}
+.bb-offline-state {
+  color: var(--secondary);
+  font-size: 15px;
+}
+
+/* Skip link (Phase 4, disability fix) — pairs with the chrome
+ * insertion: <a class="skip-link" href="#main">Skip to content</a>
+ * as the first element inside <body>, and id="main" on <main>,
+ * both applied in the same fleet sweep as the manifest link. */
+.skip-link {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--accent-ink);
+  left: 12px;
+  padding: 8px 14px;
+  position: absolute;
+  top: -60px;
+  z-index: 100;
+}
+.skip-link:focus-visible {
+  top: 12px;
+}
+/* Design polish — apple.com-standard refinements, 2026-12-05.
+   Progressive enhancement only: no rule here moves layout, and
+   every one degrades silently on engines that do not know it. */
+html {
+  -webkit-tap-highlight-color: transparent;
+  scroll-padding-top: 72px;
+}
+
+h1, h2 {
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+table {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Wave 6 (Pass D) — display heroes, sticky in-page sub-nav, and the
+   image-led card grid. Purpose is routing, not showcase: a tech
+   mid-job, phone in one hand, should reach their device in seconds.
+   Apple chrome values above (blur nav, 980px pills, palette) are
+   untouched; these classes only add the missing presentation layer. */
+.bb-hero {
+  padding: 1rem 0 0.5rem;
+}
+
+.bb-hero img {
+  border-radius: 18px;
+  display: block;
+  height: auto;
+  width: 100%;
+}
+
+.bb-hero figcaption {
+  color: var(--secondary);
+  font-size: 0.92rem;
+  margin-top: 0.6rem;
+}
+
+.bb-subnav {
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  backdrop-filter: blur(20px) saturate(180%);
+  background: rgba(251, 251, 253, 0.72);
+  border-bottom: 1px solid var(--hairline);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.1rem;
+  margin: 0 -0.25rem 1.5rem;
+  padding: 0.55rem 0.25rem;
+  position: sticky;
+  top: 52px;
+  z-index: 40;
+}
+
+.bb-subnav a {
+  color: var(--secondary);
+  font-size: 0.88rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.bb-subnav a:hover {
+  color: var(--text);
+  text-decoration: none;
+}
+
+.bb-card-grid {
+  display: grid;
+  gap: 1.25rem;
+  grid-template-columns: repeat(auto-fill, minmax(13.5rem, 1fr));
+  margin: 1.5rem 0;
+}
+
+.bb-route-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  overflow: hidden;
+  padding-bottom: 1rem;
+}
+
+.bb-route-card img {
+  aspect-ratio: 4 / 3;
+  display: block;
+  height: auto;
+  object-fit: cover;
+  width: 100%;
+}
+
+.bb-route-card h3 {
+  font-size: 1.05rem;
+  margin: 0.8rem 1rem 0.3rem;
+}
+
+.bb-route-card p {
+  color: var(--secondary);
+  font-size: 0.9rem;
+  margin: 0 1rem;
+}
+
+.bb-route-card--text {
+  background: #f5f5f7;
+  padding-top: 1rem;
+}
+
+.bb-route-tile {
+  align-items: center;
+  background: #f5f5f7;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  color: var(--text);
+  display: flex;
+  font-size: 1.6rem;
+  font-weight: 700;
+  justify-content: center;
+  letter-spacing: -0.02em;
+  min-height: 7.5rem;
+  padding: 1rem;
+  text-align: center;
+}
+
+.bb-index-details {
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  margin: 1.5rem 0;
+  padding: 0.5rem 1rem 1rem;
+}
+
+.bb-index-details > summary {
+  cursor: pointer;
+  font-size: 1.05rem;
+  font-weight: 700;
+  padding: 0.6rem 0;
+}
+
+/* ============================================================
+ * Wave 7 device template (2026-12-18): Approach quick block,
+ * on-page jump nav, and the exploded view. Shared classes live
+ * here because every page CSP is style-src 'self' — per-page
+ * <style> blocks and style="" attributes are silently blocked.
+ * Exploded view: parts sit assembled by default (the static,
+ * no-hover/no-JS view is the correct assembled view); they
+ * separate only while the figure is hovered or focus is inside
+ * it. Reduced-motion users get the assembled view, labeled.
+ * ============================================================ */
+.bb-jump {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  font-size: 0.92rem;
+  margin: 14px 0 4px;
+}
+.bb-quick {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  padding: 14px 18px;
+  margin: 16px 0 8px;
+}
+.bb-quick p { margin: 4px 0; }
+.bb-quick ul { margin: 6px 0 2px; padding-left: 20px; }
+.bb-xv { margin: 18px 0; }
+.bb-xv svg { max-width: 100%; height: auto; display: block; }
+.bb-xv-part { transition: transform 0.55s ease; }
+.bb-xv:hover .bb-xv-l1, .bb-xv:focus-within .bb-xv-l1 { transform: translateX(-26px); }
+.bb-xv:hover .bb-xv-l2, .bb-xv:focus-within .bb-xv-l2 { transform: translateX(-56px); }
+.bb-xv:hover .bb-xv-r1, .bb-xv:focus-within .bb-xv-r1 { transform: translateX(26px); }
+.bb-xv:hover .bb-xv-r2, .bb-xv:focus-within .bb-xv-r2 { transform: translateX(56px); }
+.bb-xv:hover .bb-xv-u1, .bb-xv:focus-within .bb-xv-u1 { transform: translateY(-24px); }
+.bb-xv:hover .bb-xv-d1, .bb-xv:focus-within .bb-xv-d1 { transform: translateY(24px); }
+@media (prefers-reduced-motion: reduce) {
+  .bb-xv-part { transition: none; }
+}
+</style>
+<style media="(max-width: 820px)">/* Mobile layer — loaded after style.css with
+   media="(max-width: 820px)" on every page. Desktop rendering is
+   untouched: nothing in this file applies above 820px.
+   The 8-item top menu is not redesigned — same words, same order,
+   same panels; it is only made to fit and to tap cleanly. */
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  overflow-x: clip;
+}
+
+img,
+svg,
+video {
+  max-width: 100%;
+}
+
+/* Top bar: fit the row, keep it tappable. */
+.nav-inner {
+  width: 100%;
+  max-width: 100%;
+  padding: 0.45rem 0.75rem;
+  justify-content: flex-start;
+  gap: 0.5rem;
+}
+
+/* The fix for the 841px page on a 390px phone: the nav flex item must
+   be allowed to shrink below its content width. */
+.site-nav nav {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.site-nav nav > ul {
+  flex-wrap: nowrap;
+  justify-content: flex-start;
+  gap: 0.15rem;
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+
+.site-nav nav > ul::-webkit-scrollbar {
+  display: none;
+}
+
+.site-nav nav > ul > li {
+  flex: 0 0 auto;
+}
+
+.site-nav nav > ul > li > a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.35rem 0.6rem;
+  font-size: 0.88rem;
+  white-space: nowrap;
+}
+
+.search-toggle,
+.search-close {
+  width: 44px;
+  height: 44px;
+}
+
+/* Dropdown panels: the glass card spans the phone. Inside it the
+   navigator shows ONE column at a time and slides between levels, with
+   a back chevron at the top of each child column. */
+.site-nav .col-panel {
+  position: fixed;
+  left: 0;
+  right: 0;
+}
+
+.site-nav .dropdown-inner {
+  width: auto;
+  max-width: none;
+  margin: 8px 0.5rem 0;
+}
+
+.site-nav .col-panel .colnav {
+  max-height: 72dvh;
+  overflow: hidden;
+}
+
+.colnav-track {
+  width: 100%;
+  transition: transform 0.38s var(--ease);
+}
+
+.colnav-col {
+  flex: 0 0 100%;
+  min-width: 100%;
+  max-width: 100%;
+  max-height: 72dvh;
+  animation: none;
+}
+
+.colnav-col + .colnav-col {
+  border-left: none;
+}
+
+.colnav-col > li > a {
+  min-height: 44px;
+  padding-top: 0.55rem;
+  padding-bottom: 0.55rem;
+  font-size: 0.95rem;
+}
+
+.colnav-back-row {
+  display: block;
+}
+
+/* Search panel. */
+.search-inner {
+  padding: 1rem 1rem 0.4rem;
+}
+
+#site-search {
+  font-size: 1.1rem;
+}
+
+.search-results {
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+.search-results {
+  max-height: 62dvh;
+}
+
+.search-results a {
+  padding: 0.85rem 0.2rem;
+}
+
+/* Layout and type. */
+main {
+  padding: 2.25rem 1.1rem 4rem;
+}
+
+section + section {
+  margin-top: 2.5rem;
+}
+
+.hero {
+  padding: 1.25rem 0 0.75rem;
+}
+
+h1 {
+  font-size: 1.9rem;
+}
+
+h2 {
+  font-size: 1.3rem;
+}
+
+.tagline {
+  font-size: 1.12rem;
+}
+
+.mission {
+  padding-left: 1rem;
+}
+
+.card,
+.method {
+  padding: 1.15rem 1.1rem;
+  border-radius: 14px;
+}
+
+.frank-meme figcaption {
+  font-size: 0.9rem;
+}
+
+/* Long words, URLs, and hex strings wrap instead of stretching the page. */
+p,
+li,
+figcaption,
+td {
+  overflow-wrap: break-word;
+}
+
+td .mono,
+td code,
+.src {
+  overflow-wrap: anywhere;
+}
+
+/* Code blocks. */
+pre.term {
+  padding: 1rem;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  font-size: 0.82rem;
+}
+
+pre {
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Tables scroll sideways; they never stretch the page. */
+.table-wrap {
+  margin-left: -1.1rem;
+  margin-right: -1.1rem;
+  padding: 0 1.1rem;
+  -webkit-overflow-scrolling: touch;
+}
+
+main table:not(.hot100):not(.chips) {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+table.hot100 th,
+table.hot100 td {
+  padding: 0.55rem 0.6rem;
+}
+
+.formula-table td:first-child {
+  white-space: normal;
+}
+
+/* Forms and filters. */
+.filters {
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.filters label {
+  width: 100%;
+}
+
+.filters input[type="search"],
+.filters select {
+  width: 100%;
+  max-width: none;
+  min-height: 44px;
+}
+
+.ds-filters input[type="search"] {
+  min-height: 44px;
+  max-width: none;
+}
+
+.ds-cat-filter button {
+  min-height: 40px;
+  padding: 0.5rem 0.9rem;
+}
+
+input,
+select,
+textarea {
+  font-size: 16px;
+}
+
+/* Photos and figures. */
+figure {
+  margin: 1.4rem 0;
+}
+
+.ds-photo-strip figure {
+  flex: 1 1 100%;
+  max-width: none;
+}
+
+.tool-exam img {
+  max-width: 100%;
+  height: auto;
+}
+
+.marker {
+  width: 26px;
+  height: 26px;
+  margin: -13px 0 0 -13px;
+  font-size: 12px;
+}
+
+/* Device column browser. */
+.col-browser {
+  border-radius: 10px;
+}
+
+.col-strip {
+  min-height: 18rem;
+  scroll-snap-type: x proximity;
+}
+
+.browser-col {
+  min-width: 9.5rem;
+  scroll-snap-align: start;
+}
+
+.col-row {
+  min-height: 44px;
+  padding: 0.55rem 0.6rem;
+}
+
+/* Glossary, footer. */
+.alpha-jump a {
+  display: inline-block;
+  padding: 0.5rem 0.55rem;
+}
+
+.manual-entry {
+  overflow-wrap: anywhere;
+}
+
+.legal-framework {
+  padding: 1rem 1.1rem;
+}
+
+footer nav {
+  gap: 0.6rem 1.2rem;
+}
+
+footer nav a {
+  display: inline-block;
+  padding: 0.3rem 0;
+}
+
+/* XB3 autopsy page (own stylesheet). */
+nav[aria-label="On this page"] ol {
+  columns: 1;
+}
+</style>
+<link rel="alternate" type="application/rss+xml" title="BareBoard &mdash; What&apos;s New" href="https://bareboard.org/feed.xml">
+
+<style>/* Language picker — frosted-glass panel with live search, styled to
+   match the site's glass nav. */
+
+/* The control itself: a pill button with a globe, a name, and a chevron
+   that turns over when the panel opens. */
+.bb-lang {
+  align-items: center;
+  display: flex;
+  margin-left: auto;
+  padding: 0.25rem 0;
+  position: relative;
+}
+
+html[dir="rtl"] .bb-lang {
+  margin-left: 0;
+  margin-right: auto;
+}
+
+.bb-lang-btn {
+  align-items: center;
+  background: rgba(255, 255, 255, 0.45);
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  border-radius: 999px;
+  color: var(--text, #1d1d1f);
+  cursor: pointer;
+  display: inline-flex;
+  font: inherit;
+  font-size: 0.88rem;
+  gap: 0.45rem;
+  letter-spacing: -0.01em;
+  padding: 0.34rem 0.7rem;
+  transition: background 0.25s ease, transform 0.15s ease, box-shadow 0.25s ease;
+}
+
+.bb-lang-btn:hover {
+  background: rgba(255, 255, 255, 0.85);
+}
+
+.bb-lang-btn:active {
+  transform: scale(0.97);
+}
+
+.bb-lang-btn:focus-visible {
+  box-shadow: 0 0 0 3px rgba(0, 102, 204, 0.35);
+  outline: none;
+}
+
+.bb-lang-btn svg {
+  flex: none;
+  opacity: 0.75;
+}
+
+.bb-lang-chev {
+  transition: transform 0.35s cubic-bezier(0.28, 0.11, 0.32, 1);
+}
+
+.bb-lang.open .bb-lang-chev {
+  transform: rotate(180deg);
+}
+
+/* The dimming veil behind an open panel. */
+.bb-lang-veil {
+  -webkit-backdrop-filter: blur(3px) saturate(140%);
+  backdrop-filter: blur(3px) saturate(140%);
+  background: rgba(251, 251, 252, 0.3);
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  position: fixed;
+  transition: opacity 0.35s ease;
+  z-index: 49;
+}
+
+.bb-lang-veil.show {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* The frosted panel: glass, blur, and a soft lift. Hidden until the
+   control opens; the visibility delay lets the close fade finish. */
+.bb-lang-panel {
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  backdrop-filter: blur(24px) saturate(180%);
+  background:
+  linear-gradient(180deg, rgba(255, 255, 255, 0.55) 0%, rgba(255, 255, 255, 0.22) 100%),
+  rgba(252, 252, 253, 0.68);
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  border-radius: 20px;
+  box-shadow:
+  0 24px 70px rgba(0, 0, 0, 0.2),
+  0 4px 18px rgba(0, 0, 0, 0.1),
+  inset 0 1px 0 rgba(255, 255, 255, 0.7);
+  inset-inline-end: 0;
+  opacity: 0;
+  padding: 10px;
+  position: absolute;
+  top: calc(100% + 10px);
+  transform: translateY(-8px) scale(0.97);
+  transform-origin: top right;
+  transition:
+  opacity 0.32s cubic-bezier(0.28, 0.11, 0.32, 1),
+  transform 0.38s cubic-bezier(0.28, 0.11, 0.32, 1),
+  visibility 0s linear 0.38s;
+  visibility: hidden;
+  width: min(340px, calc(100vw - 24px));
+  z-index: 60;
+}
+
+html[dir="rtl"] .bb-lang-panel {
+  transform-origin: top left;
+}
+
+.bb-lang.open .bb-lang-panel {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  transition:
+  opacity 0.32s cubic-bezier(0.28, 0.11, 0.32, 1),
+  transform 0.38s cubic-bezier(0.28, 0.11, 0.32, 1),
+  visibility 0s;
+  visibility: visible;
+}
+
+/* Search row at the top of the panel. */
+.bb-lang-search {
+  align-items: center;
+  background: rgba(120, 120, 128, 0.12);
+  border-radius: 12px;
+  color: var(--secondary, #6e6e73);
+  display: flex;
+  gap: 0.5rem;
+  padding: 0.5rem 0.7rem;
+  transition: background 0.25s ease, box-shadow 0.25s ease;
+}
+
+.bb-lang-search:focus-within {
+  background: rgba(120, 120, 128, 0.17);
+  box-shadow: 0 0 0 3px rgba(0, 102, 204, 0.3);
+}
+
+.bb-lang-search svg {
+  flex: none;
+}
+
+.bb-lang-input {
+  background: transparent;
+  border: 0;
+  color: var(--text, #1d1d1f);
+  flex: 1;
+  font: inherit;
+  font-size: 16px;
+  letter-spacing: -0.01em;
+  min-width: 0;
+  outline: none;
+  padding: 0;
+}
+
+.bb-lang-input::placeholder {
+  color: var(--secondary, #6e6e73);
+}
+
+/* The scrolling language list. */
+.bb-lang-list {
+  list-style: none;
+  margin: 8px 0 2px;
+  max-height: min(46vh, 330px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 0;
+  scrollbar-color: rgba(120, 120, 128, 0.4) transparent;
+  scrollbar-width: thin;
+}
+
+.bb-lang-list::-webkit-scrollbar {
+  width: 6px;
+}
+
+.bb-lang-list::-webkit-scrollbar-thumb {
+  background: rgba(120, 120, 128, 0.35);
+  border-radius: 3px;
+}
+
+.bb-lang-item {
+  align-items: center;
+  border-radius: 10px;
+  color: var(--text, #1d1d1f);
+  cursor: pointer;
+  display: flex;
+  gap: 0.6rem;
+  padding: 0.5rem 0.6rem;
+  transition: background 0.15s ease;
+}
+
+.bb-lang-item[hidden] {
+  display: none;
+}
+
+.bb-lang-item.active {
+  background: rgba(120, 120, 128, 0.16);
+}
+
+.bb-lang-name {
+  font-size: 0.94rem;
+  letter-spacing: -0.01em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.bb-lang-item.current .bb-lang-name {
+  font-weight: 600;
+}
+
+.bb-lang-en {
+  color: var(--secondary, #6e6e73);
+  font-size: 0.78rem;
+  margin-inline-start: auto;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.bb-lang-check {
+  color: var(--accent, #0066cc);
+  flex: none;
+  opacity: 0;
+  transform: scale(0.6);
+  transition: opacity 0.2s ease, transform 0.25s cubic-bezier(0.28, 0.11, 0.32, 1);
+}
+
+.bb-lang-item.current .bb-lang-check {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.bb-lang-empty {
+  color: var(--secondary, #6e6e73);
+  font-size: 0.9rem;
+  padding: 1.1rem 0.5rem;
+  text-align: center;
+}
+
+/* Opening cascade: rows rise in one by one, staggered by --i. */
+@keyframes bb-item-in {
+  from {
+    opacity: 0;
+    transform: translateY(7px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.bb-lang.bb-anim .bb-lang-item {
+  animation: bb-item-in 0.42s cubic-bezier(0.28, 0.11, 0.32, 1) both;
+  animation-delay: calc(var(--i, 0) * 18ms);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bb-lang-panel,
+  .bb-lang-btn,
+  .bb-lang-chev,
+  .bb-lang-veil,
+  .bb-lang-check {
+    transition: none;
+  }
+
+  .bb-lang.bb-anim .bb-lang-item {
+    animation: none;
+  }
+}
+
+/* Footer placement: the language control sits in a quiet end bar at
+   the very bottom of the footer, as plain text. */
+.bb-footer-bar {
+  align-items: center;
+  border-top: 1px solid var(--line, #e8e8ea);
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 1.4rem;
+  padding-top: 0.7rem;
+}
+
+.bb-lang.bb-foot {
+  margin: 0;
+  padding: 0;
+}
+
+.bb-lang.bb-foot .bb-lang-btn {
+  background: transparent;
+  border: 0;
+  border-radius: 6px;
+  color: var(--secondary, #6e6e73);
+  font-size: 0.82rem;
+  padding: 0.25rem 0.3rem;
+}
+
+.bb-lang.bb-foot .bb-lang-btn:hover {
+  background: transparent;
+  color: var(--text, #1d1d1f);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.bb-lang.bb-foot .bb-lang-btn:active {
+  transform: none;
+}
+
+/* In the footer the panel opens upward. */
+.bb-lang.bb-foot .bb-lang-panel {
+  bottom: calc(100% + 10px);
+  top: auto;
+  transform: translateY(8px) scale(0.97);
+  transform-origin: bottom right;
+}
+
+html[dir="rtl"] .bb-lang.bb-foot .bb-lang-panel {
+  transform-origin: bottom left;
+}
+
+.bb-lang.bb-foot.open .bb-lang-panel {
+  transform: translateY(0) scale(1);
+}
+</style>
+<style>/* BareBoard epigraph — one quiet quotation in the footer of every page.
+   Written for bareboard.org. The slot is a fixed height, so the page
+   never shifts when a quote changes; the words sit at half strength,
+   italic serif against the footer's sans, and fade rather than swap.
+   No JavaScript means an empty slot and a page that reads exactly
+   as it did before. */
+
+.epigraph {
+  pointer-events: none;
+  text-align: center;
+  padding: 0.2rem 1rem 1.15rem;
+}
+
+.epigraph-inner {
+  height: 6.4rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  opacity: 0;
+  transition: opacity 1.4s ease;
+}
+
+.epigraph-inner.is-visible {
+  opacity: 1;
+}
+
+.epigraph-text {
+  margin: 0;
+  max-width: 44em;
+  font-family: Georgia, "Iowan Old Style", "Times New Roman", serif;
+  font-style: italic;
+  font-size: 1.04rem;
+  line-height: 1.45;
+  color: rgba(29, 29, 31, 0.56);
+}
+
+.epigraph-text::before {
+  content: "\201C";
+}
+
+.epigraph-text::after {
+  content: "\201D";
+}
+
+.epigraph-by {
+  margin: 0.5rem 0 0;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-variant: small-caps;
+  color: rgba(29, 29, 31, 0.44);
+}
+
+.epigraph-by::before {
+  content: "\2014\00A0";
+}
+
+@media (max-width: 640px) {
+  .epigraph-inner {
+    height: 8.8rem;
+  }
+
+  .epigraph-text {
+    font-size: 1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .epigraph-inner {
+    transition: none;
+  }
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-nav">
+  <div class="nav-inner">
+    <nav aria-label="Primary">
+      <ul>
+        <li><a href="https://bareboard.org/" class="brand-word">BareBoard</a></li>
+        <li class="has-children"><a href="https://bareboard.org/hot-100.html" aria-haspopup="true" aria-expanded="false">Top 100</a>
+          <div class="col-panel">
+            <div class="dropdown-inner">
+              <div class="colnav">
+                <ul class="colnav-col">
+                <li class="colnav-col-head">Top 100</li>
+                <li><a href="https://bareboard.org/hot-100.html">The Top 100</a></li>
+                <li><a href="https://bareboard.org/devices/">Device Hubs</a></li>
+                <li><a href="https://bareboard.org/device-explorer.html">Device Explorer</a></li>
+                <li><a href="https://bareboard.org/autopsy/">Autopsies</a></li>
+                <li><a href="https://bareboard.org/eras.html">Eras</a></li>
+                </ul>
+              </div>
+            </div>
+          </div></li>
+        <li class="has-children"><a href="https://bareboard.org/most-wanted.html" aria-haspopup="true" aria-expanded="false">Most Wanted</a>
+          <div class="col-panel">
+            <div class="dropdown-inner">
+              <div class="colnav">
+                <ul class="colnav-col">
+                <li class="colnav-col-head">Most Wanted</li>
+                <li><a href="https://bareboard.org/most-wanted.html#board">The Board</a></li>
+                <li><a href="https://bareboard.org/registry.html">Registry</a></li>
+                <li><a href="https://bareboard.org/contribute.html">Contribute</a></li>
+                </ul>
+              </div>
+            </div>
+          </div></li>
+        <li class="has-children"><a href="https://bareboard.org/watchmen.html" aria-haspopup="true" aria-expanded="false">W&sup3;</a>
+          <div class="col-panel">
+            <div class="dropdown-inner">
+              <div class="colnav">
+                <ul class="colnav-col">
+                <li class="colnav-col-head">W³</li>
+                <li><a href="https://bareboard.org/watchmen.html">The Watchmen</a></li>
+                <li><a href="https://bareboard.org/watchmen.html#amassed-bench">The Amassed Bench</a></li>
+                <li><a href="https://bareboard.org/glossary.html">Glossary</a></li>
+                <li><a href="https://bareboard.org/protocols.html">Protocols</a></li>
+                </ul>
+              </div>
+            </div>
+          </div></li>
+        <li class="has-children"><a href="https://bareboard.org/foundry.html" aria-haspopup="true" aria-expanded="false">Foundry</a>
+          <div class="col-panel">
+            <div class="dropdown-inner">
+              <div class="colnav">
+                <ul class="colnav-col">
+                <li class="colnav-col-head">Foundry</li>
+                <li><a href="https://bareboard.org/foundry.html">The Foundry</a></li>
+                <li><a href="https://bareboard.org/datasheets.html">Datasheet Index</a></li>
+                <li><a href="https://bareboard.org/chips.html">Chip Database</a></li>
+                <li><a href="https://bareboard.org/obsolescence.html">Planned Obsolescence</a></li>
+                <li><a href="https://bareboard.org/harmful.html">Considered Harmful</a></li>
+                <li><a href="https://bareboard.org/repair.html">Repair Guides</a></li>
+                </ul>
+              </div>
+            </div>
+          </div></li>
+        <li class="has-children"><a href="https://bareboard.org/datasheets.html#gpus-ai-accelerators-what-s-actually-public" aria-haspopup="true" aria-expanded="false">GPU</a>
+          <div class="col-panel">
+            <div class="dropdown-inner">
+              <div class="colnav">
+                <ul class="colnav-col">
+                <li class="colnav-col-head">GPU</li>
+                <li><a href="https://bareboard.org/gpu-repair.html">GPU Repair</a></li>
+                <li><a href="https://bareboard.org/datasheets.html#gpus-ai-accelerators-what-s-actually-public">GPUs &amp; AI Accelerators</a></li>
+                <li><a href="https://bareboard.org/devices/nintendo-switch/">Nintendo Switch — Tegra X1</a></li>
+                <li><a href="https://bareboard.org/devices/playstation/">PlayStation — AMD Graphics</a></li>
+                <li><a href="https://bareboard.org/level-0-silicon/lithography-nodes.html">Fabs &amp; Lithography Nodes</a></li>
+                </ul>
+              </div>
+            </div>
+          </div></li>
+        <li class="has-children"><a href="https://bareboard.org/rare-manuals.html" aria-haspopup="true" aria-expanded="false">Rare Manuals</a>
+          <div class="col-panel">
+            <div class="dropdown-inner">
+              <div class="colnav">
+                <ul class="colnav-col">
+                <li class="colnav-col-head">Rare Manuals</li>
+                <li><a href="https://bareboard.org/rare-manuals.html">Rare Manuals</a></li>
+                <li><a href="https://bareboard.org/library.html">The Library</a></li>
+                </ul>
+              </div>
+            </div>
+          </div></li>
+        <li class="has-children"><a href="https://bareboard.org/support.html" aria-haspopup="true" aria-expanded="false">Support</a>
+          <div class="col-panel">
+            <div class="dropdown-inner">
+              <div class="colnav">
+                <ul class="colnav-col">
+                <li class="colnav-col-head">Support</li>
+                <li><a href="https://bareboard.org/support.html#mission">Mission</a></li>
+                <li><a href="https://bareboard.org/support.html#chip-in">Donate</a></li>
+                <li><a href="https://bareboard.org/support.html#allies">Allies</a></li>
+                <li><a href="https://bareboard.org/start-here.html">Start Here</a></li>
+                <li><a href="https://bareboard.org/about.html">About</a></li>
+                </ul>
+              </div>
+            </div>
+          </div></li>
+        <li class="has-children"><a href="https://bareboard.org/terms.html" aria-haspopup="true" aria-expanded="false">Legal</a>
+          <div class="col-panel">
+            <div class="dropdown-inner">
+              <div class="colnav">
+                <ul class="colnav-col">
+                <li class="colnav-col-head">Legal</li>
+                <li><a href="https://bareboard.org/terms.html">Terms</a></li>
+                <li><a href="https://bareboard.org/privacy.html">Privacy</a></li>
+                <li><a href="https://bareboard.org/dmca.html">DMCA</a></li>
+                <li><a href="https://bareboard.org/copyright.html">Copyright</a></li>
+                </ul>
+              </div>
+            </div>
+          </div></li>
+        <li class="has-children"><a href="https://bareboard.org/pmd.html" aria-haspopup="true" aria-expanded="false">PMD</a>
+          <div class="col-panel">
+            <div class="dropdown-inner">
+              <div class="colnav">
+                <ul class="colnav-col">
+                <li class="colnav-col-head">PMD</li>
+                <li><a href="https://bareboard.org/pmd.html">Power Mobility Devices</a></li>
+                <li><a href="https://bareboard.org/pmd-start.html">Start Here: Your Chair Stopped</a></li>
+                <li><a href="https://bareboard.org/pmd-fault-codes.html">Fault Codes, Translated</a></li>
+                <li><a href="https://bareboard.org/pmd-settings.html">The Settings</a></li>
+                <li><a href="https://bareboard.org/pmd-fixes.html">The Cheap Fixes</a></li>
+                <li><a href="https://bareboard.org/pmd-parts.html">Parts, Not Assemblies</a></li>
+                <li><a href="https://bareboard.org/pmd-reading.html">Reading the Chair</a></li>
+                <li><a href="https://bareboard.org/pmd.html#honest-limits">Honest Limits</a></li>
+                <li><a href="https://bareboard.org/pmd.html#the-law">The Law</a></li>
+                </ul>
+              </div>
+            </div>
+          </div></li>
+        <li class="nav-search-item">
+          <button type="button" class="search-toggle" aria-label="Search BareBoard" aria-expanded="false" aria-controls="search-panel"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="7" cy="7" r="5.2" stroke="currentColor" stroke-width="1.7"/><line x1="11.2" y1="11.2" x2="14.6" y2="14.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
+        </li>
+</ul>
+    </nav>
+  </div>
+  <div class="search-panel" id="search-panel" hidden>
+    <div class="search-inner">
+      <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true" class="search-icon"><circle cx="7" cy="7" r="5.2" stroke="currentColor" stroke-width="1.7"/><line x1="11.2" y1="11.2" x2="14.6" y2="14.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+      <input type="search" id="site-search" placeholder="Search BareBoard" aria-label="Search BareBoard" autocomplete="off" spellcheck="false">
+      <button type="button" class="search-close" aria-label="Close search">&times;</button>
+    </div>
+    <ul class="search-results" id="search-results" aria-live="polite"></ul>
+  </div>
+</header>
+<main id="main">
+    <p class="bb-bunker-note"><strong>Single-file copy</strong> of <a href="https://bareboard.org/devices/sonoff-basic-r3/">https://bareboard.org/devices/sonoff-basic-r3/</a>, saved from BareBoard on 2026-12-18. Everything on this page works with no connection; the links lead back to bareboard.org when you have one. This file ships in the site tree and is covered by the same BareSeal seal as every other page &mdash; see <a href="https://bareboard.org/verify/">bareboard.org/verify</a>.</p>
+  <aside class="legal-notice bb-notice-amber">
+    <strong>Educational purpose.</strong> Everything on this page is published for education and research. Teardowns document hardware the author legally owns. Datasheets link to public sources. FCC filings are public record. Lawsuits and controversies cite public reporting. Nothing here is stolen, leaked, or confidential. If you use this information, you&rsquo;re responsible for complying with the laws where you live. This isn&rsquo;t legal advice &mdash; it&rsquo;s a workbench.
+  </aside>
+  <h1>Sonoff Basic R3</h1>
+  <p class="lede">ITEAD&rsquo;s in-line Wi-Fi switch &mdash; the device that taught a generation about <a href="https://www.espressif.com/sites/default/files/documentation/0a-esp8266ex_datasheet_en.pdf">ESP8266-family</a> hardware. The R3 revision uses the ESP8285 (flash built into the chip), keeps the famous flash-mode button, and even ships a documented DIY mode.</p>
+
+  <figure class="bb-figure">
+    <img src="data:image/webp;base64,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" srcset="data:image/webp;base64,UklGRjwLAABXRUJQVlA4IDALAABQewCdASrgAeABPmEulEgkIiGloVCJCLAMCWlu7o+0rh8y8C0Wft15+AZxsUaRFrhSFzoaZ8Mxa7oaZ8Mxa7oaZ8Mxa7oaZ8Mxa7oaZ8Mxa7oaZ8Mxa7oaZ8Mxa7oaZ8Mxa7oaZ8Mxa7oaZ8Mxa7oaZ8Mxa7oaZ8Mxa7oaZ8Mxa7oaZ8Mxa7oaZ0/iSAaHTXVcNM+GYtd0NM9qayZP+HHf/9c7UxdXJB1TQnHNvj139zXG+k7EPm4O7d0NM+GYtd0NA9LAGNfiRqtzApwbmJki5vpBqpz7zjcs9kIlBuCoQDFMWu6GmfDHXAm5ZBaRl5KiT5f+gOmaINHmM6/WWZsw2BKVz1+woF1FGrr3e3cB6mLXDxtbsNbVSKQ1NMhIcKW92PhYxTD3IE8xNSw2oFLUn8ymcfA0J16wg9DlW1hr103z4Zi1xGbeQyrXMzdoIvR5DXWJffn4mQ9ShiPqYLQmnkSIE01wDLL/BiFovHARY25gQUIOPhuS5j4arhny4xHdEpIwXRH0B5Ub2gjGVCLhsr8FfeMNYbUx2lXj3or8O8+UA/otUZTz4Heb8dLuhT5dHMFQf71vvbQeEDjY/wyVha217+LnkBBAP64pFWnX1YJb7ms1O/ecCz2csf8S/8InHZovclaiFV34YaZ+eWcZZedCBYGVsEF1ablZ1cRV9OFvm+DolGNGdmcWE3733L/A4713WeVIjQkRyu18kkBKP62s8eAR6jsaunqQU4PlJnOWtJ4CJdz4PcNyStuXPTHza4Fb0JMB96MwqsZ/9FnbAjRzrtjvXai6KHRScgTTSSigP7eMlDkdpQFYn1e9JtZkVJBwAU2Q0H8wZI25lr5gFynM8K9K3ME/06HlAUxxIYmSoRyDGmfHbz6ADbgtxgkRGXMNOWtZjH7tlLYagh7zIyBQXtDponCeyebUEF7l4xTruOjOhpnx3ypx/r5dMvDN2ZH8f8AUpR/8ZVBH9mSgaQNuwT9oVG52zuG4EzkFdVw0zj1TAy2c1kj/QfChJpmxhqVx8E2XLK1g25/wosOqqOPOhpnwzFrux3/+wV+y6CuIfJx2k+F2NbJY90rB2aBgJWl3Q0z4Zi13OgqfiLC78m36iKUcvI/3bROnZPsnzk/100ux2EQu6GmfDMWu6Gmccqg2aKDfbWIk3zBDt8vk888yfgFK/orUXDTPhmLXdDTPhmKfXvLP/682G/OhpnwzFruhpnwzFruhpnwzFruhpnwzFruhpnwzFruhpnwzFruhpnwzFruhpnwzFruhpnwzFruhpnwzFruhpnwzFruhpnwzFruhpnwzFruhpnwzFrtgAAD+/66AAAAAAABfIyLQ75g/u4Wgp248/ObeGI3sH1KOeyXh/aYaOX5xCaRY3tQ56pijYgggPBnqLIrd87Efm7Sz3kb8jo29ino4RtFDZC08+zxk8Qy5Af26k58jUWuEkPlXCetTpP8sgSgzoGAE5Dv1gHDSUpJf+PFo3YdEtJCrJn/CegHFoBmac+DrTTEheNumB8K5aKJLu4wIJfwy3BzHfN2LxeCemJCMqgBhIQzT6GuceTicqQ6Efg/M09OvFe7/IgXuPdIKJLzcGpFGr6teAeorkTfrMk1s9iWt5Poprohe2qTbtffAADdBwsk/o+vxne+HrccXYJDykl5Umuhh8d6qcSSAHHBwdwP/NmRnoKaaKwL5FQIdVnbdsrR2x784df4ZSBcES422vRLStoUBUcWTPRcZy1RQ46G6Z9T7yGISay0vMhGC8SMkFIvMTs8UxyqHDLeAGz+ma0TRkANyCU4cLdYp50Q90OBvWV44pqitBONVZmxbXhYVju6Hy0HyJVT51PDMVqwYmmkwX10NnPSmciPIJo2lmq2P4K67A7WGJhqa+UTxAEGKC/GjLZprzRzrp+t8nPkxpfmGkv1ucACRAAE4ne/P4DQ/w3q40sOdYFoQcuMeohaI/JDU1CQ4+kNlXdvEzinTHMHdKI67iQAChzlO+UMdu6CzFO04uwGzumqtkh0oV4/w21dHnwVsdSwF3k6PYOpY8Kp/x0Uhs9Ofo6B8ZQ4WuagscKHiZEjED3DAROeTiv/reODYr9wbmDhQeSfrUkcBqZo6CKlmsY8VV5dyeM+x7PoQ0tvel3fD4PSGaKt5AEHiPxHOkQ68FgKOc72Ueq3wOXi1B0ZTCSmVD0TfcnANPnGpMrEO+he/uYDsIq7OOcERfev2WgCCTuYITbwVwsJHGf3aw82APeXHPUlMGiWQgf3apWHNO0h3Etxdr0NTx00Q/Ab/9hb0DfhXwQ97FL4aq16VT2ZG/it3zTpmTgNqMHDBoCZrMXwIfmFQyhSaQNfbtZVuFvBWt4F/fGWTJO/ccQHp9M2pTbTXS3ZSm2xoig9LC0xpAc038j9irszu+5anoqlGkS02MlYBtyJdbdeusrnya5ihTE4vVAyZ1zwAbMdzqp2/zePKEOa6NWjj/I1K8+4ZNZNSvEj/6hKb++Odbk/M6UZOElKeYLZ/e8RKgIC+4n8IYcHzwlCefWKhG9Kl3F6ilpoJXSddpcYgrN2HS1UbQfHlrCigZYbD+WA5u7cUCv9xiwsZ/yp8lIsigTkY4Zsfln3H07jluL1Trfc+J32edeZAtHyLjjRjv9ZStxzm7PtzBzwHJDmOk2IRegKnbtR7Zjzee+RnzJjvTfN+ImJ9Djz2wn1+SsaL4n5CD/jCToZccKo2ZmXuEp0Vkf9K4KyedAa2v7CzoQz3i0vbn1r2r0fzpXp4I3C6vhFSXWIfy0b+2vAZM743vdD4tKn7YigGFOQwfPNEDnVFdzQ2AP61Z3PewuO/0PF8Rof+eAKhlvcVNkGVrSL1UeFrkKr0MsTglRuPe3fY+FMtg3bPMf2YRa975qExElatbX7f9/NX2TFrCYKIol04UT+kS5ZJDt/0gXVgErOistISMpzJp8XAdQTPrfdJZ0CxcaFsXqKFdPMlwC6lwYmUu3ni+zPtL7PxXGJugsY5vKlFwbWcxiH/Oz7JWq/in37bgKGxqFLo5TWI8gJ2+WPhQMYHDYZNiPig9eti+QwVyJloWhsH1ptbByPfkWMgNM4CHSA6+chaWfSYhV63i1XR7mnWf6+0qaaLZpOiDxi1GMZ9kKCmyV9HrSe8ND+j247wRZvHBMp3j+wvD5Lz9FzkxknD25LwB5LtCe9TwQzKOyXiydKip6kyUpNZ2YhbdjAf+FpxCqIjupF4DMHnSqgo1PYkM88GQrhuTzRc1bpdVOHL1PibtBEPg0o4/lArFbl74+eDRRFnxokY/5O09dXj6FyIvxcTRP29DXNf33rP7AvvfMkaJmUQ0hNXOYaoTmHMopE2A1mGqn+8d04yxFDz7ONsth4ivyOXsMSD1m0+W+ayYKMXwd+F0UUdC3uzRacNYZQSbXXZkkdv7N92VRTI5LuvxCSJjYhiv4drf9c4QjocoSsm4SxPvCp/RcYpI3XioDJG3D8c3cy8jpfBsSvAqXhdMORLK19WSsavppg9MWydtFk/5H3wrCyybrJFSizlbLBwAqLuViuYJ1m7m5MSozAkp5SwdDNG5M8OEGbV5NZXEBX/YQbQAxNV5EyhUpdaE7ZISE9OycqRwSXiVGcjJS+XqFFfYpxzXoRKCzqFEdtU0yeccXGLsDS4yLcUSAsDwJUtXXi6+swoedhaWsqUxYsT29CuKByYjfa7uHlBw6A0lk6J7lPUic8htorLTJQAqrWDKqI+IyvSBkLRxEmnWn4ajwfQFC4zdvZtg0g7565ZnXbMaKh4PkMtSzMAHQgKM34d/GutmoNz1p9l1AaQAAAAAAAAAA== 480w, data:image/webp;base64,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 800w" sizes="(max-width: 820px) 92vw, 704px" width="800" height="800" alt="Sonoff Basic R3 Wi-Fi smart switch" loading="lazy" class="bb-img-fluid-r8">
+    <figcaption class="bb-figcaption">Sonoff Basic R3. Product photo via retailer.</figcaption>
+  </figure>  <nav class="bb-jump" aria-label="On this page">
+    <a href="#probe">What&rsquo;s yours doing?</a> &middot; <a href="#exploded">Exploded view</a> &middot; <a href="#entry">Procedure</a> &middot; <a href="#firmware">Firmware</a> &middot; <a href="#listen">Troubleshooting</a> &middot; <a href="#end">Verify &amp; go</a>
+  </nav>
+  <div class="bb-quick">
+    <p><strong>The promise:</strong> by the end of this page your R3&rsquo;s stock firmware is backed up on your disk and the switch is running firmware <em>you</em> chose &mdash; or the board is honestly declared dead, with the evidence. No cloud account required at any point.</p>
+    <ul>
+      <li><strong>Difficulty:</strong> easy&ndash;moderate. Screws, not glue; four wires; one button.</li>
+      <li><strong>Time:</strong> 20&ndash;40 minutes, most of it waiting on a 1 MB flash read.</li>
+      <li><strong>Tools:</strong> a 3.3 V USB-to-serial adapter (about $3), four Dupont wires, a small screwdriver. That is the whole bench.</li>
+    </ul>
+  </div>
+
+  <section>
+    <h2 id="identity">Identity &amp; variants</h2>
+    <ul>
+      <li><strong>Official name:</strong> Sonoff Basic R3 (model BASICR3), by ITEAD. FCC ID <a href="#fcc">2APN5BASICR3</a>.</li>
+      <li><strong>What it is:</strong> an in-line Wi-Fi switch that sits in series with a lamp or appliance cord and switches mains power by relay.</li>
+      <li><strong>The chip that matters:</strong> an Espressif <a href="https://bareboard.org/components/esp8285/">ESP8285</a> &mdash; an ESP8266-family SoC with 1 MB of flash inside the package. No separate flash chip exists on this board; if you are hunting for one, stop, it&rsquo;s in the SoC.</li>
+      <li><strong>Telling the family apart:</strong> the plain BASICR3 has Wi-Fi only. The sibling BASICRFR3 adds a 433.92 MHz RF receiver for handheld remotes &mdash; the combined manual lists the RF spec, then notes the plain R3 does not support it (see <a href="#did-you-know">Did you know</a>). Both share the same 10 A relay board. Against the original (pre-R3) Basic: that board used an ESP8266 with a separate flash chip; the R3 moved the flash into the SoC and added the documented DIY mode.</li>
+      <li><strong>DIY mode versions:</strong> DIY mode 2.0 (firmware 3.5.0 and later) enters configuration with a long button press &mdash; no case opening, no jumper. Earlier DIY mode made you open the case and bridge a jumper.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2 id="probe">Probe &mdash; what&rsquo;s yours doing?</h2>
+    <ul>
+      <li><strong>Stone dead, no LED, no click</strong> &rarr; power first: the board&rsquo;s <a href="https://bareboard.org/components/sonoff-basic-r3-psu/">AC-to-DC supply section</a> is the suspect, after you&rsquo;ve confirmed the outlet and the wiring. See <a href="#listen">Troubleshooting</a>.</li>
+      <li><strong>Clicks, LED works, load stays off (or stays on)</strong> &rarr; the <a href="https://bareboard.org/components/gi-1a-5dh-relay/">relay</a> or its contacts. See <a href="#listen">Troubleshooting</a>.</li>
+      <li><strong>Works in the app, dead from the local network</strong> &rarr; that&rsquo;s the eWeLink cloud being the eWeLink cloud. The fix is not a repair, it&rsquo;s an exit: <a href="#firmware">Firmware</a>.</li>
+      <li><strong>Won&rsquo;t pair, or paired and then vanished</strong> &rarr; pairing on this platform has a documented record, and it isn&rsquo;t flattering. Read <a href="#record">The Full Record</a>, then decide whether stock firmware deserves another evening of your life.</li>
+      <li><strong>Fine, and you just want it off the cloud</strong> &rarr; skip straight to <a href="#entry">the flash procedure</a>. Welcome.</li>
+    </ul>
+    <h3>Is it worth fixing?</h3>
+    <p>Yes, almost always &mdash; not because the switch is precious (it costs less than the serial adapter&rsquo;s shipping), but because the fault is almost never the SoC. Relays wear, cheap PSU sections die, and both are component-level fixes on a board with screws and clear mains/low-voltage separation. The genuinely dead case is a cooked ESP8285, and even then you have learned the whole procedure on the cheapest possible tuition. What this page cannot do: make the eWeLink cloud trustworthy. That part is a firmware decision, not a repair.</p>
+    <h3>Before you touch anything</h3>
+    <ul>
+      <li><strong>Mains voltage is on this board.</strong> The PSU section and relay contacts carry your wall power. Unplug the switch from the wall before opening it, and power it <em>only</em> from the 3.3 V adapter while it is on your bench. No exceptions, no &ldquo;just a quick test.&rdquo;</li>
+      <li><strong>Data risk:</strong> flashing erases the stock configuration. The procedure below starts with a full backup for exactly this reason. Do the backup step even if you hate the stock firmware. Especially then.</li>
+      <li><strong>Skill assumed:</strong> you can strip a wire and read a pin label. That&rsquo;s the whole prerequisite list.</li>
+    </ul>
+  </section>
+
+  <!-- bb-tree-v1 -->
+  <section>
+    <h2 id="tree">Diagnose &mdash; follow the tree</h2>
+    <details>
+      <summary>Stone dead, no LED, no click</summary>
+      <details>
+        <summary>Dead on mains, alive on the bench supply</summary>
+        <p>Power supply section failure. Component-level PSU repair, or replace the unit &mdash; do not &ldquo;test&rdquo; a suspect PSU by plugging it in and poking it. Before that, the Probe section says to confirm the outlet and the wiring, with the board&rsquo;s AC-to-DC supply section as the suspect. See <a href="#listen">Troubleshooting</a>.</p>
+      </details>
+    </details>
+    <details>
+      <summary>Clicks, LED works, load stays off (or stays on)</summary>
+      <details>
+        <summary>Relay clicks, load stays off</summary>
+        <p>Worn or welded relay contacts. Replace the relay (same part) or retire the board from mains duty. See <a href="#listen">Troubleshooting</a>.</p>
+      </details>
+    </details>
+    <details>
+      <summary>Works in the app, dead from the local network</summary>
+      <details>
+        <summary>Works locally, app says offline</summary>
+        <p>eWeLink cloud, being the cloud. Not a hardware fault. The Probe section calls the fix an exit, not a repair. See <a href="#record">The Full Record</a> and <a href="#firmware">Firmware</a>.</p>
+      </details>
+    </details>
+    <details>
+      <summary>Won&rsquo;t pair, or paired and then vanished</summary>
+      <details>
+        <summary>Read the pairing record first</summary>
+        <p>Pairing on this platform has a documented record. Read <a href="#record">The Full Record</a>, then decide whether stock firmware deserves another evening of your life.</p>
+      </details>
+    </details>
+    <details>
+      <summary>Flashing does not work</summary>
+      <details>
+        <summary>esptool never connects (&ldquo;Failed to connect&rdquo;)</summary>
+        <p>The chip did not enter download mode, or TX/RX are not crossed. Hold the button before applying 3.3 V, release after power; swap TX/RX once; check the adapter is really set to 3.3 V. See <a href="#listen">Troubleshooting</a>.</p>
+      </details>
+      <details>
+        <summary>Board never powers from the adapter</summary>
+        <p>The 3.3 V wire is not connected, or it is on the 5 V pin. The adapter&rsquo;s 3.3 V line is what powers the board during flashing: 3.3 V to 3.3 V, GND to GND &mdash; and never the 5 V line, anywhere. See <a href="#listen">Troubleshooting</a>.</p>
+      </details>
+      <details>
+        <summary>Flashed fine, now boot-loops</summary>
+        <p>Wrong flash image for a 1 MB part, or a dirty erase. Run <code>erase_flash</code>, then write a build made for ESP8285/1 MB; restore <code>backup-stock.bin</code> if it still loops. See <a href="#listen">Troubleshooting</a>.</p>
+      </details>
+    </details>
+    <details>
+      <summary>Fine, and you just want it off the cloud</summary>
+      <p>Skip straight to <a href="#entry">the flash procedure</a>.</p>
+    </details>
+  </section>
+
+
+
+  <section>
+    <h2 id="fcc">FCC ID</h2>
+    <p><strong>FCC ID: <a href="https://fccid.io/2APN5BASICR3">2APN5BASICR3</a></strong> (Grantee: 2APN5 = ITEAD / Sonoff). The finished device is certified under its own grant.</p>
+  </section>
+
+  <section>
+    <h2 id="fcc-revealed">What the FCC filing revealed</h2>
+    <p>The filing exists: FCC ID 2APN5BASICR3, granted to ITEAD, holds the usual public record for this device &mdash; external and internal photos, RF test reports, and the filed user manual.</p>
+    <p>Why the device needed its own grant: the Basic R3 does not contain a pre-certified radio module. Its ESP8285 is a bare SoC soldered directly to the board, so there was no module certification for ITEAD to inherit &mdash; the finished product was certified as a whole, under ITEAD&rsquo;s own grantee code. (Contrast devices built around Espressif&rsquo;s WROOM modules, which do carry Espressif&rsquo;s own grants, 2AC7Z.)</p>
+  </section>
+
+  <section>
+    <h2 id="we-reveal">What we reveal</h2>
+    <p>The FCC tells you what a device emits. We tell you what&rsquo;s inside and how it works.</p>
+    <ul>
+      <li><strong>Chip-level identification</strong> &mdash; every major IC named, with datasheet links where public documentation exists</li>
+      <li><strong>Board mapping</strong> &mdash; what connects to what, which test pads matter, where the debug interfaces hide</li>
+      <li><strong>What the manufacturer won&rsquo;t tell you</strong> &mdash; undocumented features, hidden radios, silent telemetry, repair blockers</li>
+    </ul>
+  </section>
+  <section>
+    <h2 id="chips">Key Chips</h2>
+    <ul>
+      <li><strong><a href="https://bareboard.org/components/esp8285/">Espressif ESP8285</a></strong> &mdash; the Wi-Fi SoC with 1 MB of flash integrated into the package &mdash; no external flash chip needed, unlike the original ESP8266.</li>
+      <li><strong><a href="https://bareboard.org/components/gi-1a-5dh-relay/">Relay</a> + <a href="https://bareboard.org/components/sonoff-basic-r3-psu/">power supply</a></strong> &mdash; mains switching and AC-to-DC conversion on the same compact PCB.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2 id="teardown">Teardown Notes</h2>
+    <ul>
+      <li>The R3 opens with screws &mdash; no glue &mdash; revealing a single PCB with clearly separated mains and low-voltage sections.</li>
+      <li>A four-pin serial header footprint is on the board (3.3 V, TX, RX, GND); the case button is wired to GPIO0, which doubles as the flash-mode select.</li>
+      <li>GPIO assignments are community-documented: GPIO0 = button, GPIO12 = relay, GPIO13 = LED.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2 id="exploded">Hardware &mdash; exploded view &amp; components</h2>
+    <p>Every major part on the board, drawn as a schematic arrangement from the documented board record (the FCC internal photos and the teardown notes below) &mdash; not a measured tracing. Hover or tap inside the diagram and the parts separate; every part is a link to its own component page, with its specs, failure modes, and preserved data.</p>
+    <figure class="bb-xv">
+      <svg viewBox="0 0 660 300" role="img" aria-label="Schematic exploded view of the Sonoff Basic R3 board: power supply section, ESP8285, and relay">
+        <rect x="60" y="105" width="540" height="110" fill="none" stroke="#1d1d1f" stroke-width="1.5"/>
+        <text x="70" y="95" font-size="13" fill="#1d1d1f">BASICR3 board (schematic arrangement)</text>
+        <a href="https://bareboard.org/components/sonoff-basic-r3-psu/"><g class="bb-xv-part bb-xv-l2">
+          <rect x="85" y="130" width="130" height="60" fill="none" stroke="#1d1d1f" stroke-width="1.5"/>
+          <text x="150" y="157" font-size="13" text-anchor="middle" fill="#1d1d1f">AC&rarr;DC PSU</text>
+          <text x="150" y="175" font-size="11" text-anchor="middle" fill="#1d1d1f">section</text>
+        </g></a>
+        <a href="https://bareboard.org/components/esp8285/"><g class="bb-xv-part bb-xv-u1">
+          <rect x="270" y="135" width="110" height="50" fill="none" stroke="#1d1d1f" stroke-width="1.5"/>
+          <text x="325" y="157" font-size="13" text-anchor="middle" fill="#1d1d1f">ESP8285</text>
+          <text x="325" y="173" font-size="11" text-anchor="middle" fill="#1d1d1f">SoC + 1 MB flash</text>
+        </g></a>
+        <a href="https://bareboard.org/components/gi-1a-5dh-relay/"><g class="bb-xv-part bb-xv-d1">
+          <rect x="440" y="130" width="130" height="60" fill="none" stroke="#1d1d1f" stroke-width="1.5"/>
+          <text x="505" y="157" font-size="13" text-anchor="middle" fill="#1d1d1f">Relay</text>
+          <text x="505" y="175" font-size="11" text-anchor="middle" fill="#1d1d1f">GI-1A-5DH &middot; 10 A</text>
+        </g></a>
+        <text x="330" y="255" font-size="12" text-anchor="middle" fill="#1d1d1f">Mains in &rarr; PSU &rarr; relay contacts &rarr; load out &middot; ESP8285 drives the relay on GPIO12</text>
+      </svg>
+      <figcaption class="bb-figcaption">Sonoff Basic R3, schematic exploded view. The unpopulated serial header footprint (3.3 V / TX / RX / GND) sits on the board edge by the button; the button is GPIO0, the flash-mode select.</figcaption>
+    </figure>
+    <h3>Component index</h3>
+    <ul>
+      <li><a href="https://bareboard.org/components/esp8285/">Espressif ESP8285</a> &mdash; Wi-Fi SoC with integrated flash; runs everything.</li>
+      <li><a href="https://bareboard.org/components/gi-1a-5dh-relay/">GI-1A-5DH relay</a> &mdash; the 10 A mains switch the SoC drives.</li>
+      <li><a href="https://bareboard.org/components/sonoff-basic-r3-psu/">AC-to-DC power supply section</a> &mdash; wall power in, 3.3 V out; the board&rsquo;s most mortal part.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2 id="entry">Simple Entry Points</h2>
+    <h3>Flash mode with one button and one cable</h3>
+    <p><strong>You need:</strong> A 3.3 V USB-to-serial adapter (about $3) and four Dupont wires. <strong>Mains-voltage warning:</strong> disconnect from wall power; power the board only from the 3.3 V adapter during this procedure.</p>
+    <ol>
+      <li>The serial header footprint is unpopulated &mdash; solder a header into it or hold pogo pins on the pads, then wire the adapter to it: 3.3 V to 3.3 V, GND to GND, TX to RX, RX to TX. The 3.3 V wire is what powers the board during flashing &mdash; without it the chip never comes up. Do not connect the adapter&rsquo;s 5 V line anywhere.</li>
+      <li>Press and hold the case button (GPIO0 low), then apply 3.3 V power. Release the button &mdash; the ESP8285 is now in UART download mode.</li>
+      <li>Back up the original firmware first, then write your replacement firmware with esptool.</li>
+    </ol>
+<pre class="term bb-term-dark"><code>$ esptool.py --port /dev/ttyUSB0 read_flash 0x00000 0x100000 backup.bin
+esptool.py v4.0
+Detected ESP8285 — 1 MB flash
+1048576 bytes read successfully
+$ esptool.py --port /dev/ttyUSB0 write_flash 0x00000 tasmota.bin
+Writing at 0x00000000... 100%
+Leaving... Hard resetting via RTS pin...</code></pre>
+    <p><em>The R3 also offers a manufacturer-documented DIY mode (local REST API over Wi-Fi) for users who prefer not to open the case at all.</em></p>
+  </section>
+
+  <section>
+    <h2 id="firmware">Firmware &mdash; every documented way in</h2>
+    <p>Four doors into this device&rsquo;s firmware are documented. Two need the case open, two don&rsquo;t. All four are the manufacturer&rsquo;s or the toolchain&rsquo;s own documented methods &mdash; sources at the end of the section.</p>
+
+    <h3>1. UART serial (esptool) &mdash; dump, save, edit, wipe, reflash</h3>
+    <p>The full-control door, using the button-and-cable entry in <a href="#entry">Simple Entry Points</a> above. Back up first, always: the backup is the only copy of your stock firmware and pairing data that will ever exist.</p>
+<pre class="term bb-term-dark"><code>$ esptool.py --port /dev/ttyUSB0 flash_id
+Detected ESP8285 — 1 MB flash
+$ esptool.py --port /dev/ttyUSB0 read_flash 0x00000 0x100000 backup-stock.bin
+1048576 bytes read successfully
+$ esptool.py --port /dev/ttyUSB0 erase_flash
+Erasing flash (this may take a while)...
+Chip erase completed successfully
+$ esptool.py --port /dev/ttyUSB0 write_flash 0x00000 your-firmware.bin
+Writing at 0x00000000... 100%
+Leaving... Hard resetting via RTS pin...
+$ esptool.py --port /dev/ttyUSB0 verify_flash 0x00000 your-firmware.bin
+Verifying 0x... bytes @ 0x00000000 in flash against your-firmware.bin...
+Verification successful</code></pre>
+    <p><strong>Success check:</strong> <code>verify_flash</code> ends with &ldquo;Verification successful&rdquo;, and the device boots your firmware on normal power. <strong>Restore path:</strong> run the same <code>write_flash</code> with <code>backup-stock.bin</code> and the switch is byte-for-byte what it was.</p>
+    <p><strong>Edit, honestly defined:</strong> there is no documented live editor for the stock firmware. &ldquo;Edit&rdquo; on this platform means changing the firmware&rsquo;s stored configuration (DIY mode, below), patching a dumped image on your computer and writing it back, or &mdash; the route everyone actually takes &mdash; replacing the image with one whose source you can edit, such as Tasmota. Anyone selling you a hex-edit-your-way-to-happiness workflow for the stock image is selling you a brick with extra steps.</p>
+
+    <h3>2. DIY mode &mdash; local configuration over HTTP (no case opening)</h3>
+    <p>ITEAD&rsquo;s own documented escape from its cloud: with DIY mode 2.0 (firmware 3.5.0+), a long press of the pairing button puts the switch into Compatible Pairing Mode; join its setup network, point it at your Wi-Fi, and it then answers a local REST API on port 8081 and announces itself by mDNS. Ask it what it is, and tell it what to do:</p>
+<pre class="term bb-term-dark"><code>$ curl -X POST http://192.168.1.50:8081/zeroconf/info     -H 'Content-Type: application/json'     -d '{"deviceid":"1000xxxxxx","data":{}}'
+{"seq":2,"error":0,"data":{"switch":"off","fwVersion":"3.5.0"}}
+$ curl -X POST http://192.168.1.50:8081/zeroconf/switch     -H 'Content-Type: application/json'     -d '{"deviceid":"1000xxxxxx","data":{"switch":"on"}}'
+{"seq":3,"error":0,"data":{}}</code></pre>
+    <p><strong>Success check:</strong> <code>"error":0</code> in the reply, and the relay clicks. Use your device&rsquo;s real IP and device ID (the info call and your router&rsquo;s client list will show both). The full endpoint list &mdash; switch, startup behaviour, signal strength, OTA unlock &mdash; is in ITEAD&rsquo;s protocol document, linked below.</p>
+
+    <h3>3. DIY-mode OTA &mdash; reflash over Wi-Fi, one way</h3>
+    <p>DIY mode&rsquo;s documented over-the-air update function accepts a firmware file you supply, and community guides use exactly that door to install Tasmota with no cable at all. The warning in those guides stands: there is no documented path back to stock ITEAD firmware from community firmware &mdash; which is why door 1&rsquo;s backup, taken over a cable, is the grown-up version of this procedure.</p>
+
+    <h3>4. Stock configuration &mdash; eWeLink</h3>
+    <p>The factory route: pair in the eWeLink app and configure through ITEAD&rsquo;s cloud. It works until the cloud doesn&rsquo;t (see <a href="#record">The Full Record</a> for January 2022), and pairing has its own documented record. Listed here because &ldquo;every documented method&rdquo; means every one, not just the ones we&rsquo;d pick.</p>
+
+    <p><strong>Sources:</strong> esptool is Espressif&rsquo;s official flashing tool &mdash; <a href="https://docs.espressif.com/projects/esptool/en/latest/">esptool documentation (Espressif)</a>; the ESP8285&rsquo;s 1 MB integrated flash and UART download mode are from the page&rsquo;s own record above and Espressif&rsquo;s ESP8266-family documentation. DIY mode endpoints and behaviour: <a href="https://github.com/itead/Sonoff_Devices_DIY_Tools/raw/refs/heads/master/SONOFF%20DIY%20MODE%20Protocol%20Doc%20v2.0%20Doc.pdf">SONOFF DIY Mode API Protocol v2.0 (ITEAD, PDF)</a>. OTA-to-Tasmota path and its one-way warning: the community guide cited in <a href="#did-you-know">Did you know</a>.</p>
+  </section>
+
+  <section>
+    <h2 id="listen">Listen &mdash; troubleshooting, risks, objections</h2>
+    <table>
+      <tr><th>Symptom</th><th>Likely cause</th><th>Fix</th></tr>
+      <tr><td>esptool never connects (&ldquo;Failed to connect&rdquo;)</td><td>Chip didn&rsquo;t enter download mode, or TX/RX not crossed</td><td>Hold the button <em>before</em> applying 3.3 V, release after power; swap TX/RX once; check the adapter is really set to 3.3 V</td></tr>
+      <tr><td>Board never powers from the adapter</td><td>The 3.3 V wire isn&rsquo;t connected, or it&rsquo;s on the 5 V pin</td><td>The adapter&rsquo;s 3.3 V line is what powers the board during flashing. 3.3 V to 3.3 V, GND to GND &mdash; and never the 5 V line, anywhere</td></tr>
+      <tr><td>Relay clicks, load stays off</td><td>Worn or welded relay contacts</td><td>Replace the <a href="https://bareboard.org/components/gi-1a-5dh-relay/">relay</a> (same part, component page) or retire the board from mains duty</td></tr>
+      <tr><td>Dead on mains, alive on the bench supply</td><td><a href="https://bareboard.org/components/sonoff-basic-r3-psu/">PSU section</a> failure</td><td>Component-level PSU repair, or replace the unit &mdash; do not &ldquo;test&rdquo; a suspect PSU by plugging it in and poking it</td></tr>
+      <tr><td>Flashed fine, now boot-loops</td><td>Wrong flash image for a 1 MB part, or a dirty erase</td><td><code>erase_flash</code>, then write a build made for ESP8285/1 MB; restore <code>backup-stock.bin</code> if it still loops</td></tr>
+      <tr><td>Works locally, app says offline</td><td>eWeLink cloud, being the cloud</td><td>Not a hardware fault. See <a href="#record">The Full Record</a>, January 2022</td></tr>
+    </table>
+    <h3>The scary step, named</h3>
+    <p>Yes, this is the step where people feel they&rsquo;re about to brick it: a wall-powered switch, open, on a bench. Everyone who has done this felt that. What they found: the brick risk is almost entirely a <em>mains</em> risk, not a firmware risk. Firmware is recoverable &mdash; you hold a byte-for-byte backup and the boot ROM&rsquo;s download mode cannot be flashed away. The mains side is the part that can actually hurt you, and the whole defence is one habit: on the bench, the board eats 3.3 V from the adapter and nothing else.</p>
+    <h3>Risks, straight</h3>
+    <ul>
+      <li><strong>Mains voltage</strong> on the PSU section and relay contacts whenever the unit is plugged in. Bench work happens unplugged, powered from the adapter. Always.</li>
+      <li><strong>Data loss</strong> is total if you skip the backup: pairing, schedules, and the stock image go with the erase. The backup step is the insurance; it costs four minutes.</li>
+      <li><strong>Rating:</strong> the relay is rated 10 A. A flashed switch is still a 10 A switch &mdash; your firmware does not uprate copper.</li>
+    </ul>
+    <h3>Objections</h3>
+    <ul>
+      <li><strong>&ldquo;Won&rsquo;t this void the warranty?&rdquo;</strong> Opening the case and flashing it &mdash; expect ITEAD to call that modified, yes. Weigh a $10 switch&rsquo;s warranty against a switch that answers to you. Your call, made with eyes open.</li>
+      <li><strong>&ldquo;Is this legal?&rdquo;</strong> It&rsquo;s your hardware, the manufacturer documents DIY mode itself, and the flashing tool is the chip maker&rsquo;s own. This page is education, not legal advice &mdash; but nothing here needs a grey market, a leaked file, or a prayer.</li>
+      <li><strong>&ldquo;Can I undo it?&rdquo;</strong> Over the cable: yes, completely, from your backup. Over DIY-mode OTA to community firmware: no documented way back &mdash; which is stated on the tin, above, before you do it.</li>
+    </ul>
+    <p><strong>Stuck?</strong> Write to <a href="mailto:contact@bareboard.org">contact@bareboard.org</a> with the esptool output pasted in. The error text is the diagnosis nine times out of ten; send the text, not a photo of the text.</p>
+  </section>
+
+  <section>
+    <h2 id="record">The Full Record</h2>
+    <p>Everything in this timeline is documented &mdash; a court outcome, a regulator&rsquo;s action, a published security analysis, or ITEAD&rsquo;s own statements &mdash; and each entry links its source. Where a popular claim about the Basic R3 is <em>not</em> proven, it is labeled Unverified at the end, with the evidence on both sides.</p>
+    <table>
+      <tr><th>Year</th><th>What happened</th><th>Source</th></tr>
+      <tr><td>2021</td><td><strong>Pairing sent the home Wi-Fi password in plain text (Sonoff S26 tested; the Basic line shared the app and the guide).</strong> In May 2021, A&amp;O IT Group published its test of the Sonoff S26, a sibling plug on the same eWeLink system: during pairing, the app sent the home Wi-Fi network name and password to the device over unencrypted HTTP, where an attacker in radio range could capture them, along with the device&rsquo;s ID and API key. The researchers also quoted the Sonoff Basic/RF user guide for the pairing access point&rsquo;s default password &mdash; 12345678, printed in the manual and not changeable by the user &mdash; and said ITEAD had not responded to their disclosure by the time they published. The Basic R3 was not the unit on their bench; it pairs through the same eWeLink flow.</td><td><a href="https://www.aoitgroup.com/knowledge-hub/smart-plugs-sold-for-just-over-a-tenner-give-hackers-access-to-your-home-network">A&amp;O IT Group &mdash; smart plug security research, May 2021</a></td></tr>
+      <tr><td>2022</td><td><strong>eWeLink cloud downtime, January 2022.</strong> For about two days in mid-January 2022, Sonoff users reported the eWeLink cloud unreachable &mdash; devices patchy or offline in the app and in cloud-linked integrations &mdash; while local-network control kept working for those who had it set up. There was no public status page to check; users traded reports in the Home Assistant forum and pointed to eWeLink&rsquo;s Twitter account for news. That is this device&rsquo;s cloud dependency in one episode: the switch on the wall still worked, the remote control did not.</td><td><a href="http://community.home-assistant.io/t/control-sonoff-devices-with-ewelink-original-firmware-over-lan-and-or-cloud/167567?page=11">Home Assistant community &mdash; eWeLink cloud downtime reports, January 2022</a></td></tr>
+      <tr><td>2023</td><td><strong>eWeLink retired the v1 cloud interface that community tools relied on (platform-level).</strong> In September 2023, after waves of &ldquo;all disconnected&rdquo; failures in the popular SonoffLAN Home Assistant integration, eWeLink support told a user that the project&rsquo;s traffic had been observed, that it still used the v1 interface, that v1 was no longer under maintenance, and that eWeLink was gradually discontinuing it until it would be entirely inaccessible. Nothing about the Basic R3 hardware had changed &mdash; the cloud contract underneath community integrations had.</td><td><a href="https://community.home-assistant.io/t/sonoff-all-disconnected/610091">Home Assistant community &mdash; Sonoff all disconnected, September 2023</a></td></tr>
+      <tr><td>2024</td><td><strong>CVE-2024-7205: a person you shared a device with could take it over (eWeLink cloud, platform-level &mdash; not Basic R3 firmware).</strong> eWeLink&rsquo;s own security advisory list records the flaw in the eWeLink Cloud Service homepage module before version 2.19.0, published July 30, 2024: when a device was shared, sharing exposed unnecessary device-sensitive information that let a secondary user take over the device as if they were the primary user. A stock Basic R3 lives on eWeLink&rsquo;s cloud, so a cloud account flaw is part of this device&rsquo;s real record even though the bug was not in the switch itself.</td><td><a href="https://ewelink.cc/category/security-advisories-notices/">eWeLink &mdash; security advisories &amp; notices</a></td></tr>
+    </table>
+    <p><strong>The empty part of the record, stated plainly:</strong> No CPSC recall, no lawsuit, and no CVE naming the Sonoff Basic R3 itself was found in the public record as of November 2026. ITEAD&rsquo;s documented record for this device is the pairing and cloud record above &mdash; thin, and stated as thin, rather than padded. No Unverified aside is included on this page, because no widely believed claim about the Basic R3 itself met the bar of a documented allegation with evidence on both sides.</p>
+  </section>
+
+  <section>
+    <h2 id="did-you-know">Did you know</h2>
+    <ul>
+      <li><strong>DIY mode speaks plain HTTP on purpose.</strong> ITEAD&rsquo;s DIY protocol document says the Basic R3 announces itself on your network using mDNS and takes control commands as HTTP POST requests &mdash; and recommends HTTP instead of HTTPS because of the LAN&rsquo;s security and the device&rsquo;s limited computing power. Local control and weak local encryption are the same design choice, seen from two sides. Source: <a href="https://github.com/itead/Sonoff_Devices_DIY_Tools/raw/refs/heads/master/SONOFF%20DIY%20MODE%20Protocol%20Doc%20v2.0%20Doc.pdf">SONOFF DIY Mode API Protocol v2.0 (PDF, ITEAD, March 2020)</a>.</li>
+      <li><strong>The whole R3 family shares one 10 A relay board.</strong> A teardown of the R3 range found the same relay board &mdash; built around a GI-1A-5DH relay rated at 10 A &mdash; under the Wi-Fi, RF, and Zigbee variants, with components simply left off the versions that do not need them. One mains board, several radios. Source: <a href="https://notenoughtech.com/featured/sonoff-basic-r3-teardown/">NotEnoughTech &mdash; Sonoff Basic R3 teardown</a>.</li>
+      <li><strong>DIY mode 2.0 deleted the jumper.</strong> The first DIY mode made you open the case and bridge a jumper to reconfigure the switch. DIY mode 2.0, on firmware 3.5.0 and later, needs only a long press of the pairing button to enter Compatible Pairing Mode &mdash; no disassembly at all. Source: <a href="https://sonoff.tech/blogs/news/no-tasmota-and-ewelink-cloud-to-control-the-sonoff-device-yes/">SONOFF &mdash; DIY mode 2.0 announcement</a>.</li>
+      <li><strong>You can flash Tasmota through DIY mode itself, with no cable.</strong> DIY mode&rsquo;s over-the-air update function accepts a firmware file you point it at, and community guides use exactly that door to install Tasmota on a Basic R3 &mdash; the manufacturer&rsquo;s own escape hatch from the cloud doubles as the community firmware&rsquo;s front door. The guides warn the trip is one-way: there is no documented path back to stock ITEAD firmware. Source: <a href="https://cgomesu.com/blog/ota-tasmota-sonoff/">Flashing Tasmota onto Sonoff devices over-the-air &mdash; guide</a>.</li>
+      <li><strong>The manual covers a radio this model does not have.</strong> The combined BASICR3/BASICRFR3 manual lists a 433.92 MHz RF receiver in its specifications &mdash; then notes that the BASICR3 does <em>not</em> support the 433.92 MHz remote controller. That feature belongs to the RFR3 sibling; the plain R3&rsquo;s only radio is 2.4 GHz Wi-Fi. Source: <a href="https://manuals.plus/sonoff/diy-basic-wi-fi-smart-switch-manual">Sonoff BASICR3/BASICRFR3 user manual</a>.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2 id="reading">Further Reading</h2>
+    <ul>
+      <li><a href="https://www.edn.com/sonoff-basic-wi-fi-switch/">Sonoff Basic Wi-Fi Smart Switch — Untangling the Ropes</a> &mdash; EDN</li>
+      <li><a href="https://tasmota.github.io/docs/devices/Sonoff-Basic/">Sonoff Basic</a> &mdash; Tasmota device documentation</li>
+    </ul>
+  </section>
+  <section>
+    <h2 id="end">End &mdash; verify, preserve, go live your life</h2>
+    <h3>Verify it worked</h3>
+    <ul>
+      <li>On mains power (case closed first): the LED lights, the button toggles the relay with an audible click, and the load follows.</li>
+      <li>The device appears on your network under your firmware &mdash; your router&rsquo;s client list or its own local page answers. If it answers to you and not to a cloud, you&rsquo;re done.</li>
+      <li>Toggle it ten times. Boring is the sound of success.</li>
+    </ul>
+    <h3>Preservation</h3>
+    <p>Keep <code>backup-stock.bin</code> somewhere that survives this laptop &mdash; it is the only stock image of <em>your</em> unit, pairing data included. BareBoard&rsquo;s own collected documents for devices like this one live in <a href="https://bareboard.org/library.html">the Library</a>; your dump is your unit&rsquo;s entry in yours.</p>
+    <h3>Next, if you want it</h3>
+    <ul>
+      <li><a href="https://bareboard.org/devices/kasa-hs103/">TP-Link Kasa HS103</a> &mdash; the plug-format cousin, same questions, different vendor.</li>
+      <li><a href="https://bareboard.org/devices/esp32/">Espressif ESP32</a> &mdash; the bigger Espressif chip, same esptool discipline.</li>
+      <li><a href="https://bareboard.org/library.html">The Library</a> &mdash; collected manuals and public documents.</li>
+    </ul>
+    <p>Switch fixed, cloud fired, evening back. That&rsquo;s the whole business model here: you leave. &mdash; BareBoard</p>
+    <div class="bb-vrecord">
+    <!-- bb-vrecord-v1 -->
+    <h3>Page record</h3>
+    <ul>
+    <li><strong>Firmware commands:</strong> present — copy-paste commands in the sections above, each with its source stated in place.</li>
+    <li><strong>Exploded view:</strong> on this page, with its components linked.</li>
+    <li><strong>Component pages linked:</strong> 14</li>
+    <li><strong>Outbound source links:</strong> 15</li>
+    </ul>
+    <p>Claims on this page are graded under the site&rsquo;s one evidence scheme &mdash; <a href="https://bareboard.org/evidence.html">how BareBoard grades evidence</a>. Anything not yet settled is marked in place, on this page, where it stands.</p>
+    </div>
+    <!-- bb-bunker-v1 -->
+    <p class="bb-bunker-link">Bench copy: <a href="https://bareboard.org/downloads/sonoff-basic-r3.html">this page as one file</a> &mdash; a single HTML download that works with no connection.</p>
+    <p class="bb-last-verified">Last verified: 2026-12-18.</p>
+  </section>
+  <blockquote class="bb-quote"><p>&ldquo;The only sin is to make a choice without knowing you are making one.&rdquo;</p><p class="bb-quote-by">&mdash; Jonathan Shewchuk</p></blockquote>
+<footer>
+    <div class="epigraph" aria-hidden="true"><div class="epigraph-inner"><p class="epigraph-text"></p><p class="epigraph-by"></p></div></div>
+    <a href="https://bareboard.org/tarpit/" class="hp-link" aria-hidden="true" tabindex="-1">device index</a>
+    <p><strong class="bb-dict-name">BareBoard</strong> /ˈbɛərˌbɔːrd/ (BAIR-bord) <em>noun</em> &mdash; free repair knowledge for everything with firmware. Text and findings published under open terms; nothing here is for sale.</p>
+        <nav>
+      <a href="https://bareboard.org/">Home</a> &middot; <a href="https://bareboard.org/about.html">About</a> &middot; <a href="https://bareboard.org/colophon.html">Colophon</a>
+    </nav>
+
+    <div class="legal-framework">
+      <p><strong>BareBoard Legal Framework &amp; Declarations</strong></p>
+      <ul>
+      <li><strong>No AI training:</strong> All text, findings, and original photography on this site are copyrighted. Automated scraping for AI model training is prohibited. Crawlers that ignore robots.txt are trespassing.</li>
+        <li><strong>Educational nature:</strong> BareBoard operates exclusively as a non-commercial, open educational resource. Some third-party material is reproduced for education, commentary or preservation where we believe the use is lawful, including where fair use applies; rights and circumstances vary by item.</li>
+        <li><strong>Zero-leak / no-binary clause:</strong> This site does not host, distribute, or mirror proprietary firmware binaries, encrypted operating system keys, or weaponizable exploits. Documentation covers only the public, physical realities of circuit hardware.</li>
+        <li><strong>Property verification:</strong> Every hardware autopsy is performed on personally owned, legally acquired equipment. No rented or third-party infrastructure is used.</li>
+        <li><strong>Public source sourcing:</strong> Comparative and regulatory data is aggregated from official public filings, including the U.S. Federal Communications Commission equipment authorization database.</li>
+      </ul>
+      <p class="legal-note"><em>BareBoard &mdash; open hardware allies, documented in alignment with the <a href="https://oshwa.org">Open Source Hardware Association</a> framework. Text and original photography published under open terms; nothing here is for sale.</em></p>
+    </div>
+  </footer>
+</main>
+
+
+
+
+</body>
+</html>
