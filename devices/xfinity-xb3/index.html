@@ -238,6 +238,70 @@
     </ul>
   </section>
 
+  <!-- bb-tree-v1 -->
+  <section>
+    <h2 id="tree">Diagnose &mdash; follow the tree</h2>
+    <details>
+      <summary>Games and calls stutter in a regular rhythm while speed tests look fine</summary>
+      <details>
+        <summary>Latency spikes on a rhythm, speed otherwise fine</summary>
+        <p>That is the Puma 6 latency defect, a property of the silicon, not your wiring. No user-side fix exists. Your remedies are evidence (the DSLReports Puma 6 test, your logs), an exchange lottery, or your own modem for data with the gateway kept only if you need its voice service. See <a href="#controversies">the defect&rsquo;s record</a> and <a href="#listen">Troubleshooting</a>.</p>
+      </details>
+    </details>
+    <details>
+      <summary>The box works but you can&rsquo;t get into its settings</summary>
+      <details>
+        <summary>Do the documented default credentials work?</summary>
+        <p>The admin interface and its documented default credentials are in <a href="#firmware">Firmware &amp; access</a>. If those still work on your box, changing them is the single highest-value minute you can spend on this page.</p>
+      </details>
+      <details>
+        <summary>Admin page rejects admin/password</summary>
+        <p>Credentials were changed (by you, a tech, or a firmware push). A factory reset restores defaults &mdash; and wipes your configuration with them. Write your settings down first. See <a href="#listen">Troubleshooting</a>.</p>
+      </details>
+    </details>
+    <details>
+      <summary>One Wi-Fi band is gone</summary>
+      <details>
+        <summary>2.4 GHz or 5 GHz band missing entirely</summary>
+        <p>Radio subsystem failure. Note which band, cite the component (AR9381 for 2.4 GHz / QCA9880 for 5 GHz), and exchange the box with the diagnosis in hand. See <a href="#listen">Troubleshooting</a>.</p>
+      </details>
+    </details>
+    <details>
+      <summary>Dead entirely</summary>
+      <details>
+        <summary>Have you tried a known-good power supply?</summary>
+        <p>Power brick first: try a known-good 12 V supply of the right rating before condemning the gateway, then accept the exchange. Internal power-stage repair on rented ISP hardware is effort spent on someone else&rsquo;s property. That exchange is the stop point stated in <a href="#probe">Probe</a>.</p>
+      </details>
+    </details>
+    <details>
+      <summary>You just want to see what it says when it boots</summary>
+      <details>
+        <summary>Start with the console procedure</summary>
+        <p>See <a href="#entry">the console procedure</a>: the capture is receive-only, and the box narrates everything.</p>
+      </details>
+      <details>
+        <summary>Console capture is total silence</summary>
+        <p>Adapter on the wrong pin, or VCC confusion. Confirm you are on the gateway&rsquo;s TX; GND must be shared; VCC stays disconnected. Power-cycle after the capture starts. See <a href="#listen">Troubleshooting</a>.</p>
+      </details>
+      <details>
+        <summary>Capture is gibberish</summary>
+        <p>Baud rate mismatch. Use 115200 8N1. See <a href="#listen">Troubleshooting</a>.</p>
+      </details>
+      <details>
+        <summary>Clean boot log, but no prompt ever appears</summary>
+        <p>That is the documented behaviour: 0-second autoboot, receive-only console. Nothing is wrong. See <a href="#listen">Troubleshooting</a>.</p>
+      </details>
+    </details>
+    <details>
+      <summary>You want to dump or reflash its firmware</summary>
+      <details>
+        <summary>Is a procedure documented for this board?</summary>
+        <p>No. Full firmware dump: no documented procedure exists on this site&rsquo;s record for reading the NAND out yourself, so none is printed. Wipe / reflash with user-chosen firmware: not documented, for the same reason. JTAG: a J4 header was mapped, no session was established, and its pinout is unpublished. The tree stops here. See <a href="#firmware">Firmware &amp; access &mdash; what is documented, and what is not</a>.</p>
+      </details>
+    </details>
+  </section>
+
+
 
   <section>
     <h2 id="fcc">FCC ID</h2>

@@ -242,6 +242,59 @@
     </ul>
   </section>
 
+  <!-- bb-tree-v1 -->
+  <section>
+    <h2 id="tree">Diagnose &mdash; follow the tree</h2>
+    <details>
+      <summary>Stone dead, no LED, no click</summary>
+      <details>
+        <summary>Dead on mains, alive on the bench supply</summary>
+        <p>Power supply section failure. Component-level PSU repair, or replace the unit &mdash; do not &ldquo;test&rdquo; a suspect PSU by plugging it in and poking it. Before that, the Probe section says to confirm the outlet and the wiring, with the board&rsquo;s AC-to-DC supply section as the suspect. See <a href="#listen">Troubleshooting</a>.</p>
+      </details>
+    </details>
+    <details>
+      <summary>Clicks, LED works, load stays off (or stays on)</summary>
+      <details>
+        <summary>Relay clicks, load stays off</summary>
+        <p>Worn or welded relay contacts. Replace the relay (same part) or retire the board from mains duty. See <a href="#listen">Troubleshooting</a>.</p>
+      </details>
+    </details>
+    <details>
+      <summary>Works in the app, dead from the local network</summary>
+      <details>
+        <summary>Works locally, app says offline</summary>
+        <p>eWeLink cloud, being the cloud. Not a hardware fault. The Probe section calls the fix an exit, not a repair. See <a href="#record">The Full Record</a> and <a href="#firmware">Firmware</a>.</p>
+      </details>
+    </details>
+    <details>
+      <summary>Won&rsquo;t pair, or paired and then vanished</summary>
+      <details>
+        <summary>Read the pairing record first</summary>
+        <p>Pairing on this platform has a documented record. Read <a href="#record">The Full Record</a>, then decide whether stock firmware deserves another evening of your life.</p>
+      </details>
+    </details>
+    <details>
+      <summary>Flashing does not work</summary>
+      <details>
+        <summary>esptool never connects (&ldquo;Failed to connect&rdquo;)</summary>
+        <p>The chip did not enter download mode, or TX/RX are not crossed. Hold the button before applying 3.3 V, release after power; swap TX/RX once; check the adapter is really set to 3.3 V. See <a href="#listen">Troubleshooting</a>.</p>
+      </details>
+      <details>
+        <summary>Board never powers from the adapter</summary>
+        <p>The 3.3 V wire is not connected, or it is on the 5 V pin. The adapter&rsquo;s 3.3 V line is what powers the board during flashing: 3.3 V to 3.3 V, GND to GND &mdash; and never the 5 V line, anywhere. See <a href="#listen">Troubleshooting</a>.</p>
+      </details>
+      <details>
+        <summary>Flashed fine, now boot-loops</summary>
+        <p>Wrong flash image for a 1 MB part, or a dirty erase. Run <code>erase_flash</code>, then write a build made for ESP8285/1 MB; restore <code>backup-stock.bin</code> if it still loops. See <a href="#listen">Troubleshooting</a>.</p>
+      </details>
+    </details>
+    <details>
+      <summary>Fine, and you just want it off the cloud</summary>
+      <p>Skip straight to <a href="#entry">the flash procedure</a>.</p>
+    </details>
+  </section>
+
+
 
   <section>
     <h2 id="fcc">FCC ID</h2>

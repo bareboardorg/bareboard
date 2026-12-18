@@ -239,6 +239,58 @@
     </ul>
   </section>
 
+  <!-- bb-tree-v1 -->
+  <section>
+    <h2 id="tree">Diagnose &mdash; follow the tree</h2>
+    <details>
+      <summary>Nothing at all when plugged in</summary>
+      <details>
+        <summary>Computer doesn&rsquo;t react at all</summary>
+        <p>Charge-only USB cable, or a dead port. Swap in a known data cable first &mdash; before any other debugging, every time. See <a href="#listen">Troubleshooting</a>.</p>
+      </details>
+    </details>
+    <details>
+      <summary>The RPI-RP2 drive never appears</summary>
+      <details>
+        <summary>Was BOOTSEL held while plugging in?</summary>
+        <p>Hold the button while plugging in, then release. See <a href="#entry">the entry procedure</a>.</p>
+      </details>
+      <details>
+        <summary>picotool: no RP2040 device found</summary>
+        <p>The board is not in BOOTSEL mode. Hold BOOTSEL while plugging in; confirm <code>RPI-RP2</code> mounted, then re-run. See <a href="#listen">Troubleshooting</a>.</p>
+      </details>
+    </details>
+    <details>
+      <summary>Program runs, Wi-Fi doesn&rsquo;t</summary>
+      <details>
+        <summary>Program runs, no Wi-Fi, LED code does nothing</summary>
+        <p>Firmware built for the plain Pico. On the Pico W the LED and radios hang off the CYW43439; build for the <code>pico_w</code> board target. See <a href="#firmware">Firmware</a>.</p>
+      </details>
+    </details>
+    <details>
+      <summary>It worked until your code ran</summary>
+      <details>
+        <summary>Board enumerates, code crashes instantly</summary>
+        <p>A RAM-only build meeting erratum RP2040-E9&rsquo;s cache quirk, or a bad build. Flash a known-good release UF2 to prove the board, then bisect your build. See <a href="#listen">Troubleshooting</a>.</p>
+      </details>
+    </details>
+    <details>
+      <summary>UF2 copied, board reboots, old program still runs (or nothing runs)</summary>
+      <details>
+        <summary>Was the UF2 made for this chip?</summary>
+        <p>Wrong UF2 family &mdash; for example a plain-Pico or RP2350 build on an RP2040 board. Rebuild or download the RP2040 (Pico W) build; the ROM ignores files that are not for its chip. See <a href="#listen">Troubleshooting</a>.</p>
+      </details>
+    </details>
+    <details>
+      <summary>ADC readings look coarse or steppy</summary>
+      <details>
+        <summary>Is this documented silicon behaviour?</summary>
+        <p>Yes &mdash; erratum RP2040-E11, documented silicon behaviour, not your code. Average samples, or use an external ADC. See <a href="#record">The Full Record</a>.</p>
+      </details>
+    </details>
+  </section>
+
+
 
   <section>
     <h2 id="fcc">FCC ID</h2>

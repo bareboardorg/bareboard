@@ -239,6 +239,55 @@
     </ul>
   </section>
 
+  <!-- bb-tree-v1 -->
+  <section>
+    <h2 id="tree">Diagnose &mdash; follow the tree</h2>
+    <details>
+      <summary>esptool says &ldquo;Failed to connect&rdquo;</summary>
+      <details>
+        <summary>&ldquo;Failed to connect to ESP32&rdquo;</summary>
+        <p>Not in download mode; GPIO0 not low at reset. Hold BOOT, tap EN, release BOOT, retry immediately. On bare modules, check the GPIO0 wire and that nothing else drives the pin. See <a href="#listen">Troubleshooting</a> and <a href="#entry">the procedure, step 1</a>.</p>
+      </details>
+    </details>
+    <details>
+      <summary>Serial output is garbage</summary>
+      <details>
+        <summary>Garbage on the serial monitor</summary>
+        <p>Baud mismatch. Use 115200 for the ROM log and most applications; match the firmware&rsquo;s configured rate before blaming the chip. The Probe section also notes a chip strapped for a different crystal can garble both. See <a href="#listen">Troubleshooting</a>.</p>
+      </details>
+    </details>
+    <details>
+      <summary>Runs, then resets under load (Wi-Fi on, brownout detector messages)</summary>
+      <details>
+        <summary>&ldquo;Brownout detector was triggered&rdquo; resets</summary>
+        <p>The 3.3 V rail sags under transmit load. Use a real power supply, shorter leads, and bulk capacitance at the module. See <a href="#listen">Troubleshooting</a>.</p>
+      </details>
+      <details>
+        <summary>Connects, then times out mid-write</summary>
+        <p>Weak 3.3 V supply or a long/thin cable. Use a shorter cable, a powered hub, or a supply that can hold the radio&rsquo;s bursts; lower the baud with <code>--baud 115200</code> to prove it. See <a href="#listen">Troubleshooting</a>.</p>
+      </details>
+    </details>
+    <details>
+      <summary>Dead after a flash that &ldquo;worked&rdquo;</summary>
+      <details>
+        <summary>Boots to a bootloader loop after flashing</summary>
+        <p>Image written at the wrong offset, or for the wrong flash size. Erase, rewrite at <code>0x0</code> (combined image) or the documented part offsets; restore <code>esp32-backup.bin</code> to prove the hardware. See <a href="#listen">Troubleshooting</a> and <a href="#firmware">Firmware</a>.</p>
+      </details>
+    </details>
+    <details>
+      <summary>Wi-Fi dead after a full erase</summary>
+      <details>
+        <summary>Did the erase take the calibration data with it?</summary>
+        <p>Yes &mdash; the erase took the RF calibration and NVS data with it. Restore your backup, or rewrite only the application region next time. See <a href="#listen">Troubleshooting</a>.</p>
+      </details>
+    </details>
+    <details>
+      <summary>Works, and you just want your own firmware on it</summary>
+      <p>Go straight to <a href="#entry">the dump-and-reflash procedure</a>.</p>
+    </details>
+  </section>
+
+
 
   <section>
     <h2 id="fcc">FCC ID</h2>

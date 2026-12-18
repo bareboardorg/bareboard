@@ -203,6 +203,76 @@
     <p><em>Provenance: these tables are compiled from the manufacturers&rsquo; own published manuals &mdash; the PG Drives VR2 and R-net technical manuals and the <a href="/library/collected-public-docs/pmd/dynamic-controls_linx-le_technical.pdf">Dynamic Controls LiNX manuals</a> &mdash; and checked line by line against them (R-net Technical Manual SK77981-14; PP1A Programmer Guide SK73747). Codes that could not be confirmed in the manuals are not listed. The PG Drives manuals in the library: the <a href="/library/collected-public-docs/pmd/pg-drives_mobility-diagnostics_fault-codes.pdf">Mobility Diagnostic Guide (newVSI, VSI, VR2, Pilot+, S-Drive)</a>, the <a href="/library/collected-public-docs/pmd/pg-drives_vsi_technical.pdf">VSI Technical Manual (SK80151-1)</a>, and the <a href="/library/collected-public-docs/pmd/pg-drives_r-net_programming.pdf">R-net On-Board Programming Manual (SK78571)</a>. Documentation, not bench measurement: if your chair disagrees with this page, the chair wins &mdash; write down what yours actually does.</em></p>
   </section>
 
+
+  <!-- bb-tree-v1 -->
+  <section>
+    <h2 id="tree">Start here &mdash; what is the chair doing?</h2>
+    <details>
+      <summary>Chair dead / won&rsquo;t move</summary>
+      <details>
+        <summary>Parking brake fault &mdash; VR2 9 bars, R-net 1505 / 1506, or LiNX 5 or 6 flashes</summary>
+        <p>One or both freewheel levers are in the PUSH position, or a brake plug is loose. Flip both levers firmly to DRIVE and power-cycle. See <a href="#vr2">VR2 &amp; VSI</a> and <a href="/pmd-fixes.html">Cheap Fixes, Procedure 1 &mdash; Freewheel lever &amp; brake switch reset</a>.</p>
+      </details>
+      <details>
+        <summary>Low battery &mdash; VR2 1 bar, R-net 2C00, or LiNX 2 flashes</summary>
+        <p>Charge the batteries overnight and check the main battery plugs and the circuit breaker/fuse; if it keeps happening, load-test each battery. See <a href="#vr2">VR2 &amp; VSI</a> and <a href="/pmd-fixes.html">Cheap Fixes, Procedure 3 &mdash; Battery pair load test</a>.</p>
+      </details>
+      <details>
+        <summary>Mechanical drag from a seized caster bearing</summary>
+        <p>Procedure 5 states this fixes mechanical drag &mdash; seized caster bearings that overheat the power module and kill batteries early. See <a href="/pmd-fixes.html">Cheap Fixes, Procedure 5 &mdash; Caster bearing replacement</a>.</p>
+      </details>
+    </details>
+    <details>
+      <summary>Chair shows flashing bars or a screen code</summary>
+      <details>
+        <summary>Flashing bars on a VR2 or VSI chair</summary>
+        <p>Count how many bars are flashing, then use the table at <a href="#vr2">Curtiss-Wright VR2 &amp; VSI &mdash; count the flashing bars</a>.</p>
+      </details>
+      <details>
+        <summary>A code on an R-net colour screen</summary>
+        <p>Read the module, the short text, and the 4-digit code, then use the table at <a href="#rnet">Curtiss-Wright R-net &mdash; read the screen</a>.</p>
+      </details>
+      <details>
+        <summary>Red flashes on a LiNX chair</summary>
+        <p>Count the flashes in the round on/off button, then use the table at <a href="#linx">Dynamic Controls LiNX &mdash; count the red flashes</a>.</p>
+      </details>
+      <details>
+        <summary>Shark, DX / DX2, or MK6i</summary>
+        <p>Those systems are on the second fault-code page: <a href="/pmd-fault-codes-2.html#shark">Dynamic Controls Shark</a>, <a href="/pmd-fault-codes-2.html#dx">Dynamic Controls DX &amp; DX2</a>, and <a href="/pmd-fault-codes-2.html#mk6i">Invacare MK6i</a>.</p>
+      </details>
+      <details>
+        <summary>Q-Logic screen</summary>
+        <p>Q-Logic 3 shows words on the colour screen and Q-Logic 2 shows numbers on the LCD: see <a href="/pmd-fault-codes-qlogic.html#qlogic3">Q-Logic 3</a> and <a href="/pmd-fault-codes-qlogic.html#qlogic2">Q-Logic 2</a>.</p>
+      </details>
+    </details>
+    <details>
+      <summary>Charger / inhibit behaviour</summary>
+      <details>
+        <summary>VR2 6 bars &mdash; inhibit active (charger connected)</summary>
+        <p>The chair thinks it must not drive &mdash; usually because the charger is plugged in. Unplug the charger. If it is already unplugged, check the charger socket for a bent pin or dirt, and check for a stuck seating lockout switch. See <a href="#vr2">VR2 &amp; VSI</a> and <a href="/pmd-fixes.html">Cheap Fixes, Procedure 2 &mdash; Charger socket &amp; inhibit pin cleaning</a>.</p>
+      </details>
+      <details>
+        <summary>Q-Logic charger inhibit or not charging</summary>
+        <p>Q-Logic 2 #107 is charger drive inhibit: disconnect the charger. Q-Logic 3 #75 is &ldquo;Chair is not charging / Please check charger.&rdquo; See <a href="/pmd-fault-codes-qlogic.html#qlogic2">Q-Logic 2</a>, <a href="/pmd-fault-codes-qlogic.html#qlogic3">Q-Logic 3</a>, and <a href="/pmd-fault-codes-qlogic.html#checks">Owner checks before any module is condemned</a>.</p>
+      </details>
+    </details>
+    <details>
+      <summary>Joystick fault</summary>
+      <details>
+        <summary>Joystick fault at power-up &mdash; VR2 7 bars, R-net 2F00, or LiNX out of neutral</summary>
+        <p>Something was resting on the joystick when you switched on. Switch off, take everything off the stick, let it center, switch on without touching it. See <a href="#vr2">VR2 &amp; VSI</a>, <a href="#rnet">R-net</a>, and <a href="#linx">LiNX</a>.</p>
+      </details>
+      <details>
+        <summary>Bus communication fault &mdash; VR2 7 bars + S light, or LiNX 1 flash</summary>
+        <p>The joystick and the power module lost contact. Unplug the round bus cable between them, check the pins for corrosion or bends, and plug it firmly back in. See <a href="#vr2">VR2 &amp; VSI</a> and <a href="/pmd-fixes.html">Cheap Fixes, Procedure 4 &mdash; Bus cable inspection &amp; contact restoration</a>.</p>
+      </details>
+      <details>
+        <summary>R-net 1D05 &mdash; joystick stationary time exceeded</summary>
+        <p>The joystick was held in one position too long. Power-cycle the chair &mdash; this code clears on restart. If it returns at once, check that the stick springs back freely to center. See <a href="#rnet">R-net</a>.</p>
+      </details>
+    </details>
+  </section>
+
   <section id="vr2">
     <p><strong>Before any check in these tables that touches a plug, cable, motor, brake, actuator, or battery terminal:</strong> put the chair on level ground, switch it OFF, and disconnect the main battery harness or trip the main circuit breaker. Do not do the check while seated in the chair. Connector pins can remain live after switch-off. Keep a disconnected cable from touching skin, jewelry, tools, or metal, and cover or restrain it so the pins cannot short. At a battery terminal, work on one terminal at a time with an insulated tool. If you cannot disconnect power, inspect visually only and stop.</p>
     <h2>Curtiss-Wright VR2 &amp; VSI &mdash; count the flashing bars</h2>
