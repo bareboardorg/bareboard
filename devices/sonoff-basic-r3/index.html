@@ -304,7 +304,7 @@
         </g></a>
         <text x="330" y="255" font-size="12" text-anchor="middle" fill="#1d1d1f">Mains in &rarr; PSU &rarr; relay contacts &rarr; load out &middot; ESP8285 drives the relay on GPIO12</text>
       </svg>
-      <figcaption class="bb-figcaption">Sonoff Basic R3, schematic exploded view. The serial header (3.3 V / TX / RX / GND) sits on the board edge by the button; the button is GPIO0, the flash-mode select.</figcaption>
+      <figcaption class="bb-figcaption">Sonoff Basic R3, schematic exploded view. The unpopulated serial header footprint (3.3 V / TX / RX / GND) sits on the board edge by the button; the button is GPIO0, the flash-mode select.</figcaption>
     </figure>
     <h3>Component index</h3>
     <ul>
@@ -319,7 +319,7 @@
     <h3>Flash mode with one button and one cable</h3>
     <p><strong>You need:</strong> A 3.3 V USB-to-serial adapter (about $3) and four Dupont wires. <strong>Mains-voltage warning:</strong> disconnect from wall power; power the board only from the 3.3 V adapter during this procedure.</p>
     <ol>
-      <li>Wire the adapter to the serial header: 3.3 V to 3.3 V, GND to GND, TX to RX, RX to TX. The 3.3 V wire is what powers the board during flashing &mdash; without it the chip never comes up. Do not connect the adapter&rsquo;s 5 V line anywhere.</li>
+      <li>The serial header footprint is unpopulated &mdash; solder a header into it or hold pogo pins on the pads, then wire the adapter to it: 3.3 V to 3.3 V, GND to GND, TX to RX, RX to TX. The 3.3 V wire is what powers the board during flashing &mdash; without it the chip never comes up. Do not connect the adapter&rsquo;s 5 V line anywhere.</li>
       <li>Press and hold the case button (GPIO0 low), then apply 3.3 V power. Release the button &mdash; the ESP8285 is now in UART download mode.</li>
       <li>Back up the original firmware first, then write your replacement firmware with esptool.</li>
     </ol>

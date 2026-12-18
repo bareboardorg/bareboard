@@ -363,14 +363,14 @@
   <p><strong>Windows (WSL):</strong> Use the Linux <code>screen</code> command above with your WSL serial port, after confirming it in Windows Device Manager.</p>
 
   <h3>Step 2B — Speak over SWD / JTAG / debug (when the device page names a debug probe)</h3>
-  <p>Replace <code>[PROBE]</code> with your probe (for example <code>stlink</code>, <code>cmsis-dap</code>, or <code>picoprobe</code>) and <code>[TARGET]</code> with the chip named on the device page. Identification only — no writing yet.</p>
+  <p>Replace <code>[PROBE]</code> with your probe (for example <code>stlink</code> or <code>cmsis-dap</code> (a Pico running debugprobe)) and <code>[TARGET]</code> with the chip named on the device page. Identification only — no writing yet.</p>
   <p><strong>OpenOCD, all operating systems (same command, once OpenOCD is installed):</strong></p>
   <pre class="term bb-term-dark"><code><span class="p">$</span> openocd -f interface/[PROBE].cfg -f target/[TARGET].cfg -c "init; dap info; shutdown"
 # Look for the chip ID / TAP ID. If it does not match the device page, STOP.</code></pre>
   <p><strong>Black Magic Probe (GDB, as used on BareBoard's Watchmen bench):</strong></p>
   <pre class="term bb-term-dark"><code><span class="p">$</span> arm-none-eabi-gdb
 (gdb) target extended-remote [PORT]
-(gdb) monitor swdp_scan
+(gdb) monitor swd_scan
 # Your target appears here. Then, and only then, attach with: attach 1</code></pre>
   <p><strong>JTAG chain check (OpenOCD):</strong></p>
   <pre class="term bb-term-dark"><code><span class="p">$</span> openocd -f interface/[PROBE].cfg -f target/[TARGET].cfg -c "init; scan_chain; shutdown"

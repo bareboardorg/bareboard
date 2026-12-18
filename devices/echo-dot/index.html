@@ -242,7 +242,7 @@
   <section>
     <h2 id="chips">Key Chips</h2>
     <ul>
-      <li><strong><a href="http://www.briandorey.com/post/echo-dot-5th-gen-smart-speaker-teardown">Amazon AZ2 Neural Edge</a></strong> (marked MT8519BAAV) &mdash; the main application processor &mdash; Amazon&rsquo;s second-generation on-device ML chip, also used in the Echo Show 15. No public datasheet; marking suggests a MediaTek-fabbed custom part.</li>
+      <li><strong><a href="http://www.briandorey.com/post/echo-dot-5th-gen-smart-speaker-teardown">Amazon AZ2 Neural Edge</a></strong> (marked MT8519BAAV) &mdash; the main application processor &mdash; Amazon&rsquo;s second-generation on-device ML chip, also used in the Echo Show 15. Its predecessor in the 4th-generation Dot was the <a href="http://www.briandorey.com/post/echo-dot-4th-gen-smart-speaker-teardown">AZ1 Neural Edge</a> (marked MT8512BAAV), per Brian Dorey&rsquo;s 4th-generation teardown. No public datasheet; marking suggests a MediaTek-fabbed custom part.</li>
       <li><strong><a href="http://www.briandorey.com/post/echo-dot-5th-gen-smart-speaker-teardown">MediaTek MT7653BSN</a></strong> &mdash; Wi-Fi/Bluetooth combo on a small daughterboard, with PCB antennas on both sides.</li>
       <li><strong><a href="http://www.briandorey.com/post/echo-dot-5th-gen-smart-speaker-teardown">Micron NW942</a></strong> &mdash; NAND flash for OS and data storage.</li>
       <li><strong><a href="http://www.briandorey.com/post/echo-dot-5th-gen-smart-speaker-teardown">SK Hynix H54926AY</a></strong> &mdash; 0.5 GB DRAM.</li>
@@ -257,7 +257,7 @@
     <ul>
       <li>The fabric-covered sphere opens from the bottom: peel back the non-slip rubber base to find four T5 Torx screws and a recessed nine-pin header that appears to be a debug or programming port.</li>
       <li>Inside, the main PCB mounts to a cast metal housing &mdash; the metal doubles as a heatsink and RF shield. A small ribbon cable links the processor board to the button/microphone/LED board at the top.</li>
-      <li>The speaker connects to the main board through spring-loaded metal prongs touching metalized pads &mdash; no wires to desolder, a genuinely serviceable touch.</li>
+      <li>The speaker sits in a metal housing under the main board. Neither cited 5th-generation teardown documents a spring-prong connection: Brian Dorey&rsquo;s teardown notes only that removing the metal housing reveals the speaker, and iFixit&rsquo;s 5th-generation speaker guide frees the speaker by pulling its two speaker cables off it.</li>
       <li>Twelve RGB LEDs ring the perimeter of the main PCB, producing the familiar light ring through the fabric.</li>
       <li>Three microphones on the top board &mdash; one fewer than the previous generation. The board still carries a fourth microphone position, unpopulated (per the Brian Dorey teardown).</li>
       <li>The 5th generation adds a built-in temperature sensor &mdash; the one Alexa Routines can act on. Which chip it is has not been identified in any teardown we can check; when somebody names it with a source, it goes on this page.</li>

@@ -252,9 +252,9 @@
     <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Raspberry_Pi_Pico_top_and_bottom.jpg/1280px-Raspberry_Pi_Pico_top_and_bottom.jpg" alt="Raspberry Pi Pico microcontroller board, top and bottom" loading="lazy" class="bb-img-fluid">
     <p class="small">Photo: Ogidya, CC BY-SA 4.0, via <a href="https://commons.wikimedia.org/wiki/File:Raspberry_Pi_Pico_top_and_bottom.jpg">Wikimedia Commons</a>.</p>
     <p class="small"><strong>Links:</strong> <a href="https://www.raspberrypi.com/products/raspberry-pi-pico/">Product page</a> · <a href="https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf">RP2040 datasheet (PDF)</a> · <a href="https://github.com/raspberrypi/pico-sdk">Pico SDK (GitHub)</a> · <a href="https://github.com/microsoft/uf2">UF2 spec (GitHub)</a></p>
-    <p><strong>What it is:</strong> a $4 microcontroller board, widely used on this bench as a USB-to-serial adapter and as a debug probe (running Picoprobe firmware) for SWD targets.</p>
+    <p><strong>What it is:</strong> a $4 microcontroller board, widely used on this bench as a USB-to-serial adapter and as a debug probe (running debugprobe firmware (formerly Picoprobe)) for SWD targets.</p>
     <p><strong>What is on the board:</strong> the RP2040 microcontroller (dual Arm Cortex-M0+, 264&nbsp;KB SRAM) plus 2&nbsp;MB of external flash. The RP2040 contains a mask-ROM bootloader that presents the board as a USB drive &mdash; firmware is installed by dragging a file onto it.</p>
-    <p><strong>How open is it:</strong> Raspberry Pi publishes the board design files, the RP2040 datasheet is unusually thorough for the industry, and the Picoprobe firmware is open source. The mask-ROM bootloader itself is fixed in silicon and cannot be independently rebuilt, but its behavior (USB mass storage + UF2 flashing) is documented and observable.</p>
+    <p><strong>How open is it:</strong> Raspberry Pi publishes the board design files, the RP2040 datasheet is unusually thorough for the industry, and the debugprobe firmware is open source. The mask-ROM bootloader itself is fixed in silicon and cannot be independently rebuilt, but its behavior (USB mass storage + UF2 flashing) is documented and observable.</p>
     <p><strong>Can you verify it:</strong> largely yes. The firmware you run is firmware you can build from source; the ROM bootloader&rsquo;s behavior is simple and well documented.</p>
     <p><strong>Anything to watch:</strong> the ROM is the one closed corner &mdash; small, documented, and fixed, but closed. For a $4 probe, this is an acceptable and conscious trade.</p>
   </article>
@@ -298,7 +298,7 @@
     <p class="small"><strong>Links:</strong> <a href="https://www.sigrok.org/wiki/Saleae_Logic">sigrok wiki: Saleae Logic & the FX2 clones</a> · <a href="https://support.saleae.com/">Saleae support</a></p>
     <p><strong>What it is:</strong> inexpensive 8-channel, 24&nbsp;MHz USB logic analyzers, widely sold as low-cost alternatives to the original Saleae Logic.</p>
     <p><strong>What is on the board:</strong> a Cypress CY7C68013A (FX2LP) USB controller, an NXP LVC245A transceiver, a 24C02N I&sup2;C EEPROM, and a 24&nbsp;MHz crystal. (Documented by the sigrok project&rsquo;s hardware notes.)</p>
-    <p><strong>How open is it:</strong> the hardware is an unlicensed copy of the original design &mdash; not open, and not authorized. The redeeming factor is the firmware: sigrok&rsquo;s <strong>fx2lafw</strong> is fully open-source firmware that these boards can run, replacing the factory-installed firmware.</p>
+    <p><strong>How open is it:</strong> the hardware is a close copy of the original Saleae Logic design, built around the same FX2 chip (documented by the sigrok project, linked above) &mdash; not an open design, and not a Saleae product. The redeeming factor is the firmware: sigrok&rsquo;s <strong>fx2lafw</strong> is fully open-source firmware that these boards can run, replacing the factory-installed firmware.</p>
     <p><strong>Can you verify it:</strong> yes, when running fx2lafw under sigrok/PulseView. The firmware is built from source and loaded onto the FX2LP at each session.</p>
     <p><strong>Anything to watch:</strong> two things. First, the hardware&rsquo;s provenance is a copy &mdash; buy it for the price, not the brand story. Second, always run the open firmware; the firmware a clone ships with is of unknown origin. With fx2lafw loaded, the instrument is verifiable.</p>
   </article>
@@ -321,11 +321,16 @@
   <h2 id="amassed-bench">The Amassed Bench</h2>
   <section class="w3r2">
 <p><em>Who watches the watchmen? You do.</em> The amassed bench: <strong>28 devices</strong>,
-21 examined in full below and 7 summarized in the table, awaiting full examination. Each full examination carries the same
-fields — <strong>pictures</strong> (public, including the internal photos inside FCC
-filings), <strong>FCC ID</strong>, <strong>datasheets</strong>, <strong>documentation</strong>,
-a <strong>litigation &amp; controversy check</strong>, and a <strong>basic-as-basic,
-do-it-yourself audit</strong> that anyone can run without any education. The goal is for
+all examined on this page — 7 in the short W&sup3; form above the table (what is on the
+board, how open it is, whether you can verify it) and 21 in the numbered examinations
+(&sect;1&ndash;&sect;21) below it. Each numbered examination carries the same core
+fields — what it is, how open it is, the <strong>public record</strong> (<strong>pictures</strong>
+where public, including the internal photos inside FCC filings, <strong>FCC ID</strong>,
+<strong>datasheets</strong>, <strong>documentation</strong>, and a <strong>litigation &amp;
+controversy check</strong>, where those exist for the device), <strong>watch-outs</strong> —
+and ends with a <strong>basic-as-basic, do-it-yourself audit</strong> that anyone can run
+without any education. The examinations are compiled from the public sources cited in
+each one; where a finding is our own bench measurement, the examination says so. The goal is for
 the people: understand your tools, verify them yourself, fix what you rightfully own.</p>
 <div class="card">
 <strong>The rules of the bench.</strong>
@@ -337,13 +342,13 @@ that <em>is</em> the finding. A closed design is a trust decision, not a shoppin
 <li><strong>Nothing weaponizable.</strong> We document behavior; we don't publish exploits.</li>
 <li><strong>Verified findings only.</strong> Litigation and controversy checks are
 point-in-time (2026-10-08) and dated. Re-run the search before relying on a clean result.</li>
-<li><strong>Every full examination ends with a DIY audit</strong> written for a complete beginner.
+<li><strong>Every numbered examination (&sect;1&ndash;&sect;21) ends with a DIY audit</strong> written for a complete beginner.
 If you can read this page, you can run it.</li>
 </ul>
 </div>
 
 <h2>The amassed index — 28 devices</h2>
-<p class="small">Full examinations for 21 of the 28 below the table; 7 are summarized here and await full examination. Verdicts in one line; the sections carry the evidence.</p>
+<p class="small">All 28 devices are examined on this page: the 7 short-form W&sup3; examinations above the table and the 21 numbered examinations (&sect;1&ndash;&sect;21) below it. Verdicts in one line; the sections carry the evidence.</p>
 <table>
 <tr><th>Device</th><th>Type</th><th>Open?</th><th>Verdict</th><th>Exam</th></tr>
 <tr><td><a href="#glasgow">Glasgow Interface Explorer</a></td><td>USB multitool</td><td>Full</td><td>Fully verifiable — the reference example</td><td><a href="#glasgow">W³</a></td></tr>
@@ -356,7 +361,7 @@ If you can read this page, you can run it.</li>
 <tr><td><a href="#saleae">Saleae Logic 8 / Pro 8</a></td><td>Logic analyzer</td><td>Closed</td><td>Good hardware; trust rests on the vendor</td><td><a href="#saleae">§1</a></td></tr>
 <tr><td><a href="#rigol">Rigol DS1054Z</a></td><td>Oscilloscope</td><td>Closed</td><td>The most-hacked scope in history; network-exposed</td><td><a href="#rigol">§2</a></td></tr>
 <tr><td><a href="#siglent">Siglent SDS1104X-E</a></td><td>Oscilloscope</td><td>Closed</td><td>Documented backdoor accounts on the sibling SDS1202X-E — the textbook W³ case</td><td><a href="#siglent">§3</a></td></tr>
-<tr><td><a href="#hantek">Hantek 6022BE</a></td><td>USB scope</td><td>High</td><td>Community replaced the vendor firmware entirely</td><td><a href="#hantek">§4</a></td></tr>
+<tr><td><a href="#hantek">Hantek 6022BE</a></td><td>USB scope</td><td>Firmware: High / Hardware: Low</td><td>Community replaced the vendor firmware entirely</td><td><a href="#hantek">§4</a></td></tr>
 <tr><td><a href="#fluke">Fluke 87V</a></td><td>Multimeter</td><td>Docs partly public</td><td>The reference meter; 2014 trademark seizure on record</td><td><a href="#fluke">§5</a></td></tr>
 <tr><td><a href="#unite">UNI-T UT61E</a></td><td>Multimeter</td><td>High</td><td>The hacker's meter; EEPROM hack documented publicly</td><td><a href="#unite">§6</a></td></tr>
 <tr><td><a href="#aneng">Aneng AN8008</a></td><td>Multimeter</td><td>Medium</td><td>Great value; minimal input protection — low voltage only</td><td><a href="#aneng">§7</a></td></tr>
@@ -369,20 +374,24 @@ If you can read this page, you can run it.</li>
 <tr><td><a href="#ftdi">FTDI FT232RL</a></td><td>USB-serial chip</td><td>Chip closed</td><td>The 2014 driver kill-switch — the canonical case</td><td><a href="#ftdi">§14</a></td></tr>
 <tr><td><a href="#wch">WCH CH340 / CH341A</a></td><td>USB chips</td><td>Chips closed</td><td>macOS driver saga; community driver is the fix</td><td><a href="#wch">§15</a></td></tr>
 <tr><td><a href="#flipper">Flipper Zero</a></td><td>Pocket multi-tool</td><td>Full</td><td>Open device; regulatory seizures on record; app trust boundary</td><td><a href="#flipper">§16</a></td></tr>
-<tr><td>Proxmark3 (RDV4)</td><td>RFID/NFC tool</td><td>Full (GPLv3)</td><td>Open; dual-use — use on your own systems only</td><td>§17</td></tr>
-<tr><td>DSLogic</td><td>Logic analyzer</td><td>High (GPLv2+)</td><td>Mixed — FX2 firmware open, FPGA bitstream closed</td><td>§18</td></tr>
-<tr><td>CMSIS-DAP / DAPLink</td><td>Debug interface</td><td>Full (Apache 2.0)</td><td>Arm's open reference; on nearly every dev board</td><td>§19</td></tr>
-<tr><td>HackRF One</td><td>SDR</td><td>Full</td><td>Open hardware and firmware</td><td>§20</td></tr>
-<tr><td>GreatFET</td><td>USB multitool</td><td>Full</td><td>Open hardware and firmware</td><td>§21</td></tr>
+<tr><td><a href="#proxmark">Proxmark3 (RDV4)</a></td><td>RFID/NFC tool</td><td>Full (GPLv3)</td><td>Open; dual-use — use on your own systems only</td><td><a href="#proxmark">§17</a></td></tr>
+<tr><td><a href="#dslogic">DSLogic</a></td><td>Logic analyzer</td><td>High (GPLv2+)</td><td>Mixed — FX2 firmware open, FPGA bitstream closed</td><td><a href="#dslogic">§18</a></td></tr>
+<tr><td><a href="#cmsisdap">CMSIS-DAP / DAPLink</a></td><td>Debug interface</td><td>Full (Apache 2.0)</td><td>Arm's open reference; on nearly every dev board</td><td><a href="#cmsisdap">§19</a></td></tr>
+<tr><td><a href="#hackrf">HackRF One</a></td><td>SDR</td><td>Full</td><td>Open hardware and firmware</td><td><a href="#hackrf">§20</a></td></tr>
+<tr><td><a href="#greatfet">GreatFET</a></td><td>USB multitool</td><td>Full</td><td>Open hardware and firmware</td><td><a href="#greatfet">§21</a></td></tr>
 </table>
 
-<h2>The examinations, sections 1&ndash;16</h2>
+<h2>The examinations, sections 1&ndash;21</h2>
 
 <h3 id="saleae">§1 — Saleae Logic 8 / Logic Pro 8</h3>
 <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/E-mu_Systems_Emulator_II_Serial_No._729_-_closeup_-_emulator_2_memory_option_board%2C_with_Saleae_Logic_analyzer_connected_to_one_of_the_many_DRAM_chips_%282011-01-22_19.25.56_by_John_R._Southern_%40Flickr5404785842%29.jpg/1280px-thumbnail.jpg" alt="Saleae Logic analyzer connected to a board under test" loading="lazy">
 <p class="small">Photo: John R. Southern from Toronto, Ontario, Canada, CC BY-SA 2.0, via <a href="https://commons.wikimedia.org/wiki/File:E-mu_Systems_Emulator_II_Serial_No._729_-_closeup_-_emulator_2_memory_option_board,_with_Saleae_Logic_analyzer_connected_to_one_of_the_many_DRAM_chips_(2011-01-22_19.25.56_by_John_R._Southern_@Flickr5404785842).jpg">Wikimedia Commons</a>. Pictured: the original Saleae Logic in use, clipped onto a board.</p>
-<p><strong>What it is:</strong> the industry-standard USB logic analyzer — 8 digital
-channels (Pro adds analog, ±10 V, 12-bit, up to 500 MS/s digital — analog sampling is 50 MS/s). The software is the product:
+<p><strong>What it is:</strong> the industry-standard USB logic analyzer — 8 channels,
+and on <em>both</em> models each channel records digital or analog. The Logic 8 samples
+digital at up to 100 MS/s and analog at up to 10 MS/s (10-bit, 0 to +5 V input). The
+Logic Pro 8 samples digital at up to 500 MS/s — on up to 4 channels; 100 MS/s on all
+8 — and analog at up to 50 MS/s (12-bit, ±10 V input). (Figures: Saleae&rsquo;s own
+compare page and Logic Pro 8 datasheet, saleae.com.) The software is the product:
 Logic 2, with an SDK for custom protocol analyzers.</p>
 <p><strong>How open is it:</strong> hardware closed — no public schematics, no firmware
 source. The software is proprietary. What <em>is</em> public: an EEVblog teardown of the
@@ -446,7 +455,7 @@ guts unlock to 200 MHz), Linux-based, telnet-enabled.</p>
 <p><strong>How open is it:</strong> closed. No public schematics, no firmware source.</p>
 <p><strong>Public record:</strong> <strong>FCC ID:</strong> not yet verified — look it
 up (DIY step 2). <strong>Datasheet:</strong> siglent.com. <strong>Controversies &amp;
-litigation (checked 2026-10-08):</strong> two documented cases. <strong>(1)</strong>
+litigation (checked 2026-10-08):</strong> three documented cases. <strong>(1)</strong>
 The license-key extraction hack (2018): the scope's license keys are readable from its
 shadow file, and bandwidth licenses are activated over SCPI — 100 MHz → 200 MHz for
 free [8]. <strong>(2)</strong> SEC Consult (2018, disclosed via VDE CERT): the
@@ -454,12 +463,18 @@ SDS1202X-E has <strong>two backdoor accounts with hardcoded passwords reachable 
 telnet port 23</strong> on the local network; the EasyScopeX control software answers
 without authentication and speaks unencrypted TCP; BusyBox, glibc, and the kernel are
 outdated with known vulnerabilities; no patch at disclosure. SEC Consult's verdict:
-"all procedures executed with this device are untrustworthy" [7]. No public litigation
+"all procedures executed with this device are untrustworthy" [7]. <strong>(3)</strong>
+CVE-2023-25369 (2023): a finding for the SDS1104X-E itself — Check Point&rsquo;s
+advisory CPAI-2023-5393 lists the SDS1104X-E, SDS1204X-E, and SDS1074X-E on firmware
+6.1.37R9 as remotely crashable, a denial of service on the user interface triggered
+by a malformed SCPI command; the NVD entry for CVE-2023-25369 carries the same three
+models on that firmware [64][65]. No public litigation
 found. <strong>Model gap, stated plainly:</strong> the documented backdoor case is the
 SDS1202X-E — the 2-channel sibling of this section's 4-channel SDS1104X-E, not the
 1104X-E itself. The two share the X-E platform and firmware lineage, which is why the
-case belongs in this audit, but no equivalent finding has been published for the
-SDS1104X-E itself.</p>
+case belongs in this audit. The backdoor finding itself has not been published for
+the SDS1104X-E; the published finding for the 1104X-E itself is the SCPI denial of
+service in case (3) — a different flaw.</p>
 <p><strong>Watch-outs:</strong> this is the textbook case of why W³ exists — a bench
 instrument with hardcoded root backdoors, shipped to labs. Do not attach it to a
 network you don't control. Treat measurements from a network-attached Siglent scope
@@ -746,7 +761,7 @@ but check your wiring).</p>
 <li>Search fccid.io for "Black Magic" or "1BitSquared".</li>
 <li>Clone github.com/blackmagic-debug/blackmagic and build the firmware — it compiles with free tools.</li>
 <li>Flash it to the probe.</li>
-<li>Run <code>arm-none-eabi-gdb</code>, type <code>target extended-remote /dev/ttyACM0</code>, then <code>monitor swdp_scan</code> — your target appears.</li>
+<li>Run <code>arm-none-eabi-gdb</code>, type <code>target extended-remote /dev/ttyACM0</code>, then <code>monitor swd_scan</code> — your target appears.</li>
 <li>Read the source. It's GPL. Yours.</li>
 </ol>
 
@@ -770,7 +785,8 @@ Dart, 24 Oct 2014) without apologizing [41]. February 2016: a second driver with
 that replaces all data with "NON GENUINE DEVICE FOUND!" [42]. No vendor-vs-user
 litigation found; the episode is documented in the press.</p>
 <p><strong>Watch-outs:</strong> if your USB-serial adapter died after a Windows Update
-and shows PID 0000, this is probably what happened. Recovery: reprogram the PID with
+and shows PID 0000, this is probably what happened. Reported recovery — widely
+described, but not verified on our bench: reprogram the PID with
 FTDI's own tool (FT_PROG) — with the datasheet on the bench. Genuine chips are
 unaffected. This is the canonical example of a vendor using a driver as a kill switch
 against hardware its users own.</p>
@@ -780,7 +796,7 @@ against hardware its users own.</p>
 <li>If you see 0403:0000 — the device was bricked by the 2014 driver [41].</li>
 <li>Download FT_PROG from ftdichip.com.</li>
 <li>Read the current PID, set it back to 6001, program.</li>
-<li>The device works again.</li>
+<li>The device should work again — this recovery is reported, not bench-verified by us.</li>
 <li>Keep a genuine FTDI (or a CH340, §15) as your daily driver — and know which one you're holding.</li>
 </ol>
 
@@ -993,6 +1009,8 @@ we ask for your scrutiny.</p>
 <li><a href="https://hacking.fubsypoly.com/hackrf-one/vol-1/">Fubsy Polymath — HackRF One series (CERN OHL hardware, GPL firmware; LPC4320, MAX2837, RFFC5072)</a></li>
 <li><a href="https://arm-software.github.io/CMSIS-DAP/latest/">Arm — CMSIS-DAP overview (Apache 2.0; v2 WinUSB and SWO trace)</a></li>
 <li><a href="https://ringmast4r.substack.com/p/the-cheap-sdr-is-disappearing">Ringmast4r — The Cheap SDR Is Disappearing (HackRF Pro certified April 2026 as the One&rsquo;s replacement)</a></li>
+<li><a href="https://advisories.checkpoint.com/defense/advisories/public/2026/cpai-2023-5393.html">Check Point — Advisory CPAI-2023-5393: Siglent SDS1xx4X-E Denial of Service (CVE-2023-25369); SDS1104X-E, SDS1204X-E, SDS1074X-E on firmware 6.1.37R9</a></li>
+<li><a href="https://nvd.nist.gov/vuln/detail/cve-2023-25369">NVD — CVE-2023-25369: Siglent SDS1xx4X-E firmware 6.1.37R9, denial of service via malformed SCPI command</a></li>
 </ol>
 <p class="small">All sources accessed 2026-10-08. Litigation and controversy checks are
 point-in-time; re-run before relying on a clean result. License: CC BY-SA 4.0 — BareBoard.</p>
@@ -1004,11 +1022,11 @@ point-in-time; re-run before relying on a clean result. License: CC BY-SA 4.0 �
     <thead><tr><th>Tool</th><th>Board design</th><th>Firmware</th><th>Independently verifiable?</th><th>Watch-outs</th></tr></thead>
     <tbody>
       <tr><td>Glasgow</td><td>Open</td><td>Open (Amaranth, 0BSD/Apache-2.0)</td><td>Fully</td><td>None significant</td></tr>
-      <tr><td>Raspberry Pi Pico</td><td>Open</td><td>Open (Picoprobe); mask-ROM bootloader documented</td><td>Largely</td><td>ROM is closed but fixed and documented</td></tr>
+      <tr><td>Raspberry Pi Pico</td><td>Open</td><td>Open (debugprobe); mask-ROM bootloader documented</td><td>Largely</td><td>ROM is closed but fixed and documented</td></tr>
       <tr><td>Bus Pirate v3</td><td>Open (CC-0)</td><td>Open (CC-0; bootloader GPL v3)</td><td>Yes</td><td>FTDI USB chip is closed (transport only)</td></tr>
       <tr><td>Tigard</td><td>Open (CC BY-SA 4.0)</td><td>Open host tools; FTDI chip closed</td><td>Board: yes</td><td>Check level-shifter voltage before use</td></tr>
       <tr><td>Shikra</td><td>Limited public docs</td><td>Standard FTDI-compatible behavior</td><td>Partially</td><td>Weakest verifiability; candidate for replacement</td></tr>
-      <tr><td>Saleae-compatible (FX2)</td><td>Unlicensed copy</td><td>Open (sigrok fx2lafw)</td><td>Yes, with fx2lafw</td><td>Always replace shipped firmware with fx2lafw</td></tr>
+      <tr><td>Saleae-compatible (FX2)</td><td>Copy of the Saleae design</td><td>Open (sigrok fx2lafw)</td><td>Yes, with fx2lafw</td><td>Always replace shipped firmware with fx2lafw</td></tr>
       <tr><td>CH341A programmers</td><td>Varies by vendor</td><td>Use open tools (AsProgrammer, flashrom)</td><td>Behaviorally (read-back verify)</td><td>Verify 3.3V/5V selection before connecting</td></tr>
     </tbody>
   </table></div>
@@ -1016,7 +1034,7 @@ point-in-time; re-run before relying on a clean result. License: CC BY-SA 4.0 �
 </section>
 <section>
     <h2 id="who-watches">You do.</h2>
-    <p>Every claim on this site is designed to be checked. We publish our methodology, our tools, our measurements, and our sources. We photograph the boards. We link the datasheets. We show our work &mdash; not because we&rsquo;re confident we&rsquo;re always right, but because we&rsquo;re confident the process is honest.</p>
+    <p>Every claim on this site is designed to be checked. We publish our methodology, our tools, our measurements, and our sources. Photographs are credited to whoever took them. We link the datasheets. We show our work &mdash; not because we&rsquo;re confident we&rsquo;re always right, but because we&rsquo;re confident the process is honest.</p>
     <p>We don&rsquo;t ask for your trust. We ask for your scrutiny.</p>
   </section>
 
@@ -1031,7 +1049,7 @@ point-in-time; re-run before relying on a clean result. License: CC BY-SA 4.0 �
       <li><strong>No sponsored findings.</strong> No advertiser, no vendor, no affiliate deal influences what gets published or what it says.</li>
       <li><strong>Responsible disclosure first.</strong> Manufacturers hear about a finding before the public does.</li>
       <li><strong>Nothing weaponizable.</strong> We never publish weaponizable material or reconstructed commercial firmware in ways that could put people at risk.</li>
-      <li><strong>Verified findings only.</strong> Every claim is backed by our own hardware work, not rumors or leaks.</li>
+      <li><strong>Verified findings only.</strong> A claim is either backed by our own hardware work or traced to a named public source — and the entry says which. Nothing rests on rumors or leaks.</li>
     </ul>
     <p>BareBoard is not a collective for unauthorized access, not a leak site, and not a shortcut around anyone&rsquo;s security. It is a bench, a notebook, and a publishing desk &mdash; in that order.</p>
   </section>

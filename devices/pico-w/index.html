@@ -278,7 +278,7 @@
     <h2 id="teardown">Teardown Notes</h2>
     <ul>
       <li>There is barely anything to tear down &mdash; and that&rsquo;s the point. The Pico W is a single small PCB with castellated edges, a micro-USB port, the RP2040, the wireless chip under a shield can, and 2 MB of flash.</li>
-      <li>The debug interface is fully documented: three pins on the board edge carry SWD (serial wire debug) for the RP2040, and Raspberry Pi publishes the Picoprobe firmware that turns a second $4 Pico into a debug probe.</li>
+      <li>The debug interface is fully documented: three pins on the board edge carry SWD (serial wire debug) for the RP2040, and Raspberry Pi publishes the debugprobe firmware (formerly Picoprobe) that turns a second $4 Pico into a debug probe.</li>
       <li>This is the reference example of how open hardware documentation should work: full datasheet, hardware design files, and open-source SDK with no NDA.</li>
     </ul>
   </section>
@@ -324,7 +324,7 @@
     <ol>
       <li>Hold the BOOTSEL button, plug the Pico W into your computer, release the button. It appears as a USB mass-storage drive.</li>
       <li>Drag a .uf2 firmware file onto the drive. The board reboots running your code.</li>
-      <li>For debugging, flash Picoprobe onto a second Pico and connect its GP2/GP3 to the target&rsquo;s SWD pins &mdash; a complete debug probe for $4.</li>
+      <li>For debugging, flash debugprobe onto a second Pico and connect its GP2/GP3 to the target&rsquo;s SWD pins &mdash; a complete debug probe for $4.</li>
     </ol>
 <pre class="term bb-term-dark"><code>$ ls /media/$USER/
 RPI-RP2
@@ -358,8 +358,8 @@ OK</code></pre>
     <p><strong>Success checks:</strong> <code>save -a</code> ends with &ldquo;done&rdquo; and leaves a 2 MB-class UF2 on your disk; <code>load -v -x</code> verifies as it writes and reboots the board into the new program; <code>verify</code> answers, simply, <code>OK</code>. <strong>Wipe:</strong> current picotool versions add <code>picotool erase</code>; the long-standing documented route is Raspberry Pi&rsquo;s <code>flash_nuke.uf2</code> from the pico-examples &mdash; drop it on <code>RPI-RP2</code> like any other UF2 and the flash is blank. <strong>Restore:</strong> <code>picotool load -v -x pico-w-backup.uf2</code> puts your board back exactly as found.</p>
 
     <h3>3. SWD &mdash; debug and flash with a second Pico</h3>
-    <p>Flash a spare Pico with Raspberry Pi&rsquo;s Picoprobe firmware, wire its GP2/GP3 to the target&rsquo;s SWD pins (documented in the teardown notes above), and OpenOCD gives you a real debugger&rsquo;s grip on the chip &mdash; halt it, single-step it, and program the flash from the command line:</p>
-<pre class="term bb-term-dark"><code>$ openocd -f interface/picoprobe.cfg -f target/rp2040.cfg     -c "program your-firmware.elf verify reset exit"
+    <p>Flash a spare Pico with Raspberry Pi&rsquo;s debugprobe firmware, wire its GP2/GP3 to the target&rsquo;s SWD pins (documented in the teardown notes above), and OpenOCD gives you a real debugger&rsquo;s grip on the chip &mdash; halt it, single-step it, and program the flash from the command line:</p>
+<pre class="term bb-term-dark"><code>$ openocd -f interface/cmsis-dap.cfg -f target/rp2040.cfg     -c "program your-firmware.elf verify reset exit"
 ** Verified OK **
 ** Resetting Target **</code></pre>
     <p><strong>Success check:</strong> OpenOCD prints <code>** Verified OK **</code> and the target restarts running your build. This is also the door that stays open when USB doesn&rsquo;t: SWD talks to the silicon, not to whatever your code did to the USB stack.</p>
@@ -368,10 +368,10 @@ OK</code></pre>
     <ul>
       <li><strong>Just run code:</strong> UF2 drag-and-drop.</li>
       <li><strong>Back up / restore / wipe / verify:</strong> picotool.</li>
-      <li><strong>Debug a running program, or recover a board whose USB face is wedged:</strong> SWD + Picoprobe.</li>
+      <li><strong>Debug a running program, or recover a board whose USB face is wedged:</strong> SWD + debugprobe.</li>
       <li><strong>Edit:</strong> there is no on-device editor and no configuration partition to sweet-talk &mdash; you edit source (C SDK or MicroPython), rebuild, and reflash. The board&rsquo;s honesty about this is a feature.</li>
     </ul>
-    <p><strong>Sources:</strong> BOOTSEL/UF2 behaviour, Picoprobe, and the SWD wiring are documented in Raspberry Pi&rsquo;s <em>Getting Started with Raspberry Pi Pico</em> and the <a href="https://www.raspberrypi.com/documentation/microcontrollers/">Raspberry Pi microcontroller documentation</a>. picotool&rsquo;s command set (<code>info</code>, <code>save</code>, <code>load</code>, <code>verify</code>, <code>reboot</code>; <code>erase</code> in current versions) is from picotool&rsquo;s own documentation, Raspberry Pi&rsquo;s tool. The flash chip and crystal identifications are from the Raspberry Pi Pico W datasheet.</p>
+    <p><strong>Sources:</strong> BOOTSEL/UF2 behaviour, debugprobe, and the SWD wiring are documented in Raspberry Pi&rsquo;s <em>Getting Started with Raspberry Pi Pico</em> and the <a href="https://www.raspberrypi.com/documentation/microcontrollers/">Raspberry Pi microcontroller documentation</a>. picotool&rsquo;s command set (<code>info</code>, <code>save</code>, <code>load</code>, <code>verify</code>, <code>reboot</code>; <code>erase</code> in current versions) is from picotool&rsquo;s own documentation, Raspberry Pi&rsquo;s tool. The flash chip and crystal identifications are from the Raspberry Pi Pico W datasheet.</p>
   </section>
 
   <section>
