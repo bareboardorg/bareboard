@@ -131,7 +131,7 @@ function guessFromPath(relPath) {
    records override these when collection crews land richer data. */
 const KNOWN = {
   "/library/collected-public-docs/buhren-blackhat2020-amd-psp.pdf": {
-    title: "All You Ever Wanted to Know About the AMD PSP — Black Hat USA 2020 (Buhren et al.)",
+    title: "All You Ever Wanted to Know About the AMD Platform Security Processor and Were Afraid to Emulate — Black Hat USA 2020 (Buhren et al.)",
     maker: "AMD", model: "Platform Security Processor (PSP)", platform: "AMD",
     category: "documentation", doc_type: "Conference paper (PDF)",
     source_url: "https://github.com/PSPReverse/psp-docs/blob/master/Presentations/BlackHat2020/us-20-BuhrenEichner-All-you-ever-wanted-to-know-about-the-AMD-Platform-Security-Processor-and-were-Afraid-to-Emulate.pdf",
