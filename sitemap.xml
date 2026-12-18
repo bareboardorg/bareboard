@@ -2287,6 +2287,12 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://bareboard.org/verify/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://bareboard.org/watchmen.html</loc>
     <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>

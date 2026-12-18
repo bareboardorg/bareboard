@@ -227,6 +227,7 @@
         <p><code>python3 verify_bareseal.py /path/to/your/site-copy --key bareseal.pub --manifest site.bareseal</code></p></li>
       <li><strong>Read the verdict.</strong> The checker re-fingerprints every file with its own from-specification code, confirms the list&rsquo;s root and the signature, and prints one line per file &mdash; <strong>OK</strong> or <strong>FAIL</strong> &mdash; followed by a single final word: <strong>SEALED</strong> if everything matches, <strong>BROKEN</strong> if anything does not, naming the file or check that failed.</li>
     </ol>
+    <p>New to this? The <a href="/verify/"><strong>Verify page</strong></a> walks through the same check step by step &mdash; what to download, the exact commands, what the verdict lines mean, the test vectors the checker passes, and what a seal does not prove.</p>
     <p>One thing that surprises people: the seal is remade every time the site changes, so an old manifest checked against newer files reports BROKEN and names the files that changed. That is the system working, not failing &mdash; a seal that waved through changed files would be worthless. Always check against the current manifest, the one beside the files you downloaded.</p>
   </section>
 
@@ -243,7 +244,7 @@
     <ul>
       <li><strong>File fingerprints:</strong> SHA-256, implemented from FIPS 180-4.</li>
       <li><strong>List root:</strong> SHA-512, from the same specification, over the file lines exactly as written.</li>
-      <li><strong>Signatures:</strong> Ed25519, implemented from RFC 8032. Keyed hashing (HMAC, RFC 2104) is part of the language for the parts of our stack that need it.</li>
+      <li><strong>Signatures:</strong> Ed25519, implemented from RFC 8032. Keyed hashing (HMAC) is part of the language for the parts of our stack that need it &mdash; specified today by RFC 4231, the active HMAC standard for the SHA-2 family; RFC 2104 is its historical predecessor, kept here as history only.</li>
       <li><strong>Proof, not promises:</strong> the implementations are tested against the specifications&rsquo; own published examples &mdash; the FIPS 180-4 example digests, RFC 4231 HMAC test cases 1&ndash;2, and RFC 8032 section 7.1 test vectors 1&ndash;3 &mdash; and cross-checked against a reference implementation on random inputs. A test also fails the build if any core module imports a cryptographic library.</li>
       <li><strong>Stated plainly, because this page states everything plainly:</strong> our Ed25519 code is not constant-time &mdash; pure Python cannot honestly promise that. It does not need to be: sealing happens offline, on the owner&rsquo;s machine, over public data (a website), and checking a seal involves no secrets at all.</li>
       <li><strong>Key rotation:</strong> if the key is ever replaced, a new keypair makes a new seal, and manifests name their key by fingerprint &mdash; so an old seal stays checkable against the old published key, forever distinguishable from the new one.</li>
