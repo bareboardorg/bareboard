@@ -62,6 +62,11 @@
       (local ? "" : ' target="_blank" rel="noopener"') + ">" +
       BB.esc(doc.title) + (local ? "" : " \u2197") + "</a>";
     if (doc.model) link += '<br><span class="small">' + BB.esc(doc.model) + "</span>";
+    var prov = doc.source_url
+      ? 'Source: <a href="' + BB.esc(doc.source_url) + '" target="_blank" rel="noopener">original source</a>'
+      : "Source: source not yet documented";
+    link += '<br><span class="small prov">' + prov + " &middot; Provenance status: " +
+      BB.esc(doc.provenance_status || "not yet documented") + "</span>";
     return "<tr><td>" + link + "</td>" +
       "<td>" + BB.esc(doc.maker || "\u2014") + "</td>" +
       "<td>" + BB.esc(doc.platform || "\u2014") + "</td>" +
