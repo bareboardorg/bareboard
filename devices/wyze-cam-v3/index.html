@@ -202,6 +202,16 @@
     <figcaption class="bb-figcaption">Wyze Cam v3. Product photo via retailer.</figcaption>
   </figure>
 
+<!-- bb-rollout-v1 -->
+  <section class="bb-rollout">
+    <h2 id="approach">Approach &mdash; start here</h2>
+    <p>You are here because your Wyze Cam v3 stopped answering to you. This page is the whole job in five steps &mdash; <strong>Approach</strong> (this section), <strong>Probe</strong>, <strong>Present</strong>, <strong>Listen</strong>, <strong>End</strong> &mdash; and everything already documented for this device sits inside that shape, below. Nothing on this page asks you to stay: find the step you need, do the work, go back to your people.</p>
+    <p>Already documented on this page: <a href="#entry">Simple Entry Points</a>; <a href="#record">The Full Record</a>.</p>
+    <h3 id="hazards">Hazards &mdash; read before you open anything</h3>
+    <ul>
+      <li>Disconnect power before opening the device. A device that is still connected to power is not a shortcut; it is the accident.</li>
+    </ul>
+  </section>
   <section>
     <h2 id="fcc">FCC ID</h2>
     <p><strong>FCC ID: <a href="https://fccid.io/2AUIUWYZEC3">2AUIUWYZEC3</a></strong> (Grantee: 2AUIU = Wyze Labs). Internal photos in the filing show the board layout, including test pads near the main SoC.</p>
@@ -298,7 +308,39 @@ SF: Detected MX25L12805D with page size 256 Bytes
       <li><a href="http://mobilemodding.info/wyze-cam-pan-v3-teardown/">Wyze Cam Pan v3 Teardown</a> &mdash; MobileModding (sibling model, same SoC family)</li>
     </ul>
   </section>
-  <blockquote class="bb-quote"><p>&ldquo;Things which any idiot could write usually have the quality of having been written by an idiot.&rdquo;</p><p class="bb-quote-by">&mdash; Bram Cohen</p></blockquote>
+<section class="bb-rollout">
+    <h2 id="probe">Probe &mdash; what&rsquo;s yours doing?</h2>
+    <p>A symptom checklist for this device is not yet documented on this page. What the record does support is in the sections above; if your symptom is not there, it has not been verified for this device yet &mdash; that is a gap in this page, not a verdict on your device.</p>
+    <h2 id="present">Present &mdash; the work itself</h2>
+    <p>The procedure material already on this page &mdash; <a href="#entry">Simple Entry Points</a> &mdash; is this page&rsquo;s Present step. A single numbered start-to-finish procedure for this device is not yet documented; what exists is the documented material at that anchor, and nothing has been padded around it.</p>
+    <h3 id="bash-box">Bash box</h3>
+    <p>This page&rsquo;s verified copy-paste commands live in its terminal blocks &mdash; 1 block on this page, set in the dark terminal style. They are reproduced exactly as documented for this device; no command has been added, completed, or &ldquo;improved&rdquo; by this rollout.</p>
+    <h2 id="firmware">Firmware</h2>
+    <p>Firmware access for this device is documented where this page already documents it &mdash; <a href="#entry">Simple Entry Points</a>. The checklist below states only what that record supports.</p>
+    <h3>Hardware-state checklist</h3>
+    <ul>
+      <li><strong>Target voltage:</strong> this page&rsquo;s own procedures use a 3.3&nbsp;V serial adapter. Treat any other voltage as not yet documented for this device.</li>
+      <li><strong>Write-protect state:</strong> not yet documented for this device.</li>
+      <li><strong>Expected-signature stop condition:</strong> not yet documented for this device. Until it is, any tool output that does not match what a procedure on this page describes is a stop, not a suggestion.</li>
+    </ul>
+    <h3>Silicon reality check</h3>
+    <p>Whether this device&rsquo;s silicon is fused, encrypted, or read-protected is not yet documented on this page. No claim is made either way.</p>
+    <h2 id="listen">Listen &mdash; troubleshooting &amp; objections</h2>
+    <p>A troubleshooting table for this device is not yet documented on this page.</p>
+    <p><strong>Stuck?</strong> Write to <a href="mailto:contact@bareboard.org">contact@bareboard.org</a> with what the device does, word for word. The exact symptom is the diagnosis half the time.</p>
+    <h2 id="end">End &mdash; verify, preserve, go live your life</h2>
+    <p>Reassembly and verification for this device follow the order the documented material above was written in; a dedicated verify-it-worked checklist is not yet documented for this page. When the device answers to you again, you are done &mdash; close the tab and go live your life.</p>
+    <p>Preserved documents and background live with this page&rsquo;s <a href="#reading">Further Reading</a> and in <a href="/library.html">the Library</a>.</p>
+    <h3 id="doesnt-cover">What this page doesn&rsquo;t cover</h3>
+    <ul>
+      <li>No exploded view.</li>
+      <li>No component pages linked from this page yet.</li>
+      <li>No device-specific safety section beyond the hazards list above.</li>
+      <li>No step-by-step reassembly and post-repair verification procedure.</li>
+    </ul>
+    <p class="bb-last-verified">Last verified: 2026-12-06.</p>
+  </section>
+    <blockquote class="bb-quote"><p>&ldquo;Things which any idiot could write usually have the quality of having been written by an idiot.&rdquo;</p><p class="bb-quote-by">&mdash; Bram Cohen</p></blockquote>
 <footer>
     <div class="epigraph" aria-hidden="true"><div class="epigraph-inner"><p class="epigraph-text"></p><p class="epigraph-by"></p></div></div>
     <a href="/tarpit/" class="hp-link" aria-hidden="true" tabindex="-1">device index</a>

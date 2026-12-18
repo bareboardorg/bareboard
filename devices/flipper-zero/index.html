@@ -199,6 +199,18 @@
   <h1>Flipper Zero</h1>
   <p class="lede">A $169 pocket multi-tool for RFID, NFC, sub-GHz, infrared, iButton, Bluetooth, and GPIO — with open firmware and schematics. Use it on your own systems, or with written authorization.</p>
 
+<!-- bb-rollout-v1 -->
+  <section class="bb-rollout">
+    <h2 id="approach">Approach &mdash; start here</h2>
+    <p>You are here because your Flipper Zero stopped answering to you. This page is the whole job in five steps &mdash; <strong>Approach</strong> (this section), <strong>Probe</strong>, <strong>Present</strong>, <strong>Listen</strong>, <strong>End</strong> &mdash; and everything already documented for this device sits inside that shape, below. Nothing on this page asks you to stay: find the step you need, do the work, go back to your people.</p>
+    <p>Already documented on this page: <a href="#record">The Full Record</a>.</p>
+    <h3 id="hazards">Hazards &mdash; read before you open anything</h3>
+    <ul>
+      <li>Disconnect power before opening the device. A device that is still connected to power is not a shortcut; it is the accident.</li>
+      <li>This device&rsquo;s record involves a battery. Do not puncture, crush, bend, or short it. If a battery is swollen, stop, keep it away from heat and anything that burns, and treat it as damaged goods, not a part.</li>
+      <li>Capacitors can hold a charge after power is removed. Give the board a moment after unplugging, and do not bridge capacitor terminals with tools or jewellery.</li>
+    </ul>
+  </section>
   <section>
     <h2 id="overview">What it is</h2>
     <p>A handheld, microcontroller-based multi-tool, not a phone and not a computer. It reads, stores, and replays low-power radio and contactless signals, and it can act as a USB HID device, a serial terminal, and a GPIO tool. Its strength is also its warning: the same tool that shows a weak access system can be misused on a system you do not own. Use it only on your own equipment or with written authorization.</p>
@@ -332,20 +344,20 @@
 
   <h3>Step 1 — Find the port (connect first, then type)</h3>
   <p><strong>macOS:</strong></p>
-  <pre class="term"><code><span class="p">$</span> ls /dev/tty.usb* /dev/ttyACM*
+  <pre class="term bb-term-dark"><code><span class="p">$</span> ls /dev/tty.usb* /dev/ttyACM*
 /dev/tty.usbmodem1234567</code></pre>
   <p><strong>Linux:</strong></p>
-  <pre class="term"><code><span class="p">$</span> ls /dev/ttyUSB* /dev/ttyACM*
+  <pre class="term bb-term-dark"><code><span class="p">$</span> ls /dev/ttyUSB* /dev/ttyACM*
 /dev/ttyACM0</code></pre>
   <p><strong>Windows (PowerShell):</strong></p>
-  <pre class="term"><code>PS&gt; Get-PnpDevice -Class Ports | Select-Object FriendlyName, InstanceId
+  <pre class="term bb-term-dark"><code>PS&gt; Get-PnpDevice -Class Ports | Select-Object FriendlyName, InstanceId
 # Look for a COM number, for example COM4</code></pre>
   <p>Your port name is the <code>[PORT]</code> in every command below. If nothing appears, unplug, replug, and try again — do not guess a port.</p>
 
   <h3>Step 2A — Speak over UART / serial (most devices, first)</h3>
   <p>UART is a text conversation. <code>115200</code> is the speed (baud) unless the device page says otherwise.</p>
   <p><strong>macOS / Linux:</strong></p>
-  <pre class="term"><code><span class="p">$</span> screen [PORT] 115200
+  <pre class="term bb-term-dark"><code><span class="p">$</span> screen [PORT] 115200
 # Type, and watch for a prompt. To quit screen later: Ctrl-A, then K.</code></pre>
   <p><strong>Windows (PuTTY):</strong> Open PuTTY, choose Serial, enter <code>COM4</code> (your COM number), set Speed to <code>115200</code>, click Open.</p>
   <p><strong>Windows (WSL):</strong> Use the Linux <code>screen</code> command above with your WSL serial port, after confirming it in Windows Device Manager.</p>
@@ -353,15 +365,15 @@
   <h3>Step 2B — Speak over SWD / JTAG / debug (when the device page names a debug probe)</h3>
   <p>Replace <code>[PROBE]</code> with your probe (for example <code>stlink</code>, <code>cmsis-dap</code>, or <code>picoprobe</code>) and <code>[TARGET]</code> with the chip named on the device page. Identification only — no writing yet.</p>
   <p><strong>OpenOCD, all operating systems (same command, once OpenOCD is installed):</strong></p>
-  <pre class="term"><code><span class="p">$</span> openocd -f interface/[PROBE].cfg -f target/[TARGET].cfg -c "init; dap info; shutdown"
+  <pre class="term bb-term-dark"><code><span class="p">$</span> openocd -f interface/[PROBE].cfg -f target/[TARGET].cfg -c "init; dap info; shutdown"
 # Look for the chip ID / TAP ID. If it does not match the device page, STOP.</code></pre>
   <p><strong>Black Magic Probe (GDB, as used on BareBoard's Watchmen bench):</strong></p>
-  <pre class="term"><code><span class="p">$</span> arm-none-eabi-gdb
+  <pre class="term bb-term-dark"><code><span class="p">$</span> arm-none-eabi-gdb
 (gdb) target extended-remote [PORT]
 (gdb) monitor swdp_scan
 # Your target appears here. Then, and only then, attach with: attach 1</code></pre>
   <p><strong>JTAG chain check (OpenOCD):</strong></p>
-  <pre class="term"><code><span class="p">$</span> openocd -f interface/[PROBE].cfg -f target/[TARGET].cfg -c "init; scan_chain; shutdown"
+  <pre class="term bb-term-dark"><code><span class="p">$</span> openocd -f interface/[PROBE].cfg -f target/[TARGET].cfg -c "init; scan_chain; shutdown"
 # This lists the JTAG chain. It writes nothing to flash.</code></pre>
 
   <h3>Step 3 — Verify, then stop safely</h3>
@@ -413,7 +425,39 @@
   
 </section>
 <blockquote class="bb-quote"><p>&ldquo;Any program that tries to be so generalized and configurable that it could handle any kind of task will either fall short of this goal, or will be horribly broken.&rdquo;</p><p class="bb-quote-by">&mdash; Chris Wenham</p></blockquote>
-<footer>
+<section class="bb-rollout">
+    <h2 id="probe">Probe &mdash; what&rsquo;s yours doing?</h2>
+    <p>A symptom checklist for this device is not yet documented on this page. What the record does support is in the sections above; if your symptom is not there, it has not been verified for this device yet &mdash; that is a gap in this page, not a verdict on your device.</p>
+    <h2 id="present">Present &mdash; the work itself</h2>
+    <p>A step-by-step procedure for this device is not yet documented on this page. Nothing is presented here because nothing verified exists to present &mdash; an invented procedure is worse than an honest gap.</p>
+    <h3 id="bash-box">Bash box</h3>
+    <p>This page&rsquo;s verified copy-paste commands live in its terminal blocks &mdash; 7 blocks on this page, set in the dark terminal style. They are reproduced exactly as documented for this device; no command has been added, completed, or &ldquo;improved&rdquo; by this rollout.</p>
+    <h2 id="firmware">Firmware</h2>
+    <p>No firmware dump, save, edit, or reflash procedure is documented for this device yet. The checklist below is the honest state of the record.</p>
+    <h3>Hardware-state checklist</h3>
+    <ul>
+      <li><strong>Target voltage:</strong> not yet documented for this device.</li>
+      <li><strong>Write-protect state:</strong> not yet documented for this device.</li>
+      <li><strong>Expected-signature stop condition:</strong> not yet documented for this device. Until it is, any tool output that does not match what a procedure on this page describes is a stop, not a suggestion.</li>
+    </ul>
+    <h3>Silicon reality check</h3>
+    <p>Whether this device&rsquo;s silicon is fused, encrypted, or read-protected is not yet documented on this page. No claim is made either way.</p>
+    <h2 id="listen">Listen &mdash; troubleshooting &amp; objections</h2>
+    <p>A troubleshooting table for this device is not yet documented on this page.</p>
+    <p><strong>Stuck?</strong> Write to <a href="mailto:contact@bareboard.org">contact@bareboard.org</a> with what the device does, word for word. The exact symptom is the diagnosis half the time.</p>
+    <h2 id="end">End &mdash; verify, preserve, go live your life</h2>
+    <p>Reassembly and verification for this device follow the order the documented material above was written in; a dedicated verify-it-worked checklist is not yet documented for this page. When the device answers to you again, you are done &mdash; close the tab and go live your life.</p>
+    <h3 id="doesnt-cover">What this page doesn&rsquo;t cover</h3>
+    <ul>
+      <li>No verified firmware dump / reflash procedure.</li>
+      <li>No exploded view.</li>
+      <li>No component pages linked from this page yet.</li>
+      <li>No device-specific safety section beyond the hazards list above.</li>
+      <li>No step-by-step reassembly and post-repair verification procedure.</li>
+    </ul>
+    <p class="bb-last-verified">Last verified: 2026-12-06.</p>
+  </section>
+  <footer>
     <div class="epigraph" aria-hidden="true"><div class="epigraph-inner"><p class="epigraph-text"></p><p class="epigraph-by"></p></div></div>
     <a href="/tarpit/" class="hp-link" aria-hidden="true" tabindex="-1">device index</a>
     <p><strong class="bb-dict-name">BareBoard</strong> /ˈbɛərˌbɔːrd/ (BAIR-bord) <em>noun</em> &mdash; free repair knowledge for everything with firmware. Text and findings published under open terms; nothing here is for sale.</p>
