@@ -475,6 +475,8 @@ $ python -m esptool --port /dev/ttyUSB0 write_flash     0x1000 bootloader.bin 0x
 
   <section>
     <h2 id="record">The Full Record</h2>
+    <details class="bb-deep">
+      <summary>The full record — history, filings, and receipts. The job above does not need it; it is here for the deep reader. It ends with the popular claims we could not verify, labeled as such.</summary>
     <p>Everything in this timeline is documented &mdash; a court outcome, a regulator&rsquo;s action, a published security analysis, or Espressif&rsquo;s own statements &mdash; and each entry links its source. Where a popular claim about the ESP32 is <em>not</em> proven, it is labeled Unverified at the end, with the evidence on both sides.</p>
     <table>
       <tr><th>Year</th><th>What happened</th><th>Source</th></tr>
@@ -488,6 +490,7 @@ $ python -m esptool --port /dev/ttyUSB0 write_flash     0x1000 bootloader.bin 0x
     <aside class="bb-notice-amber">
       <p><strong>Unverified: &ldquo;The ESP32 has a backdoor.&rdquo;</strong> The 29 undocumented commands are documented fact (above); the <em>backdoor</em> label &mdash; a deliberately planted, hidden access route &mdash; is not proven. Evidence for the label: Tarlogic&rsquo;s March 6, 2025 press release used the word &ldquo;backdoor,&rdquo; and the commands were undocumented and include direct memory write (opcode 0xFC02). Evidence against: Tarlogic itself replaced &ldquo;backdoor&rdquo; with &ldquo;hidden feature&rdquo; within days, its own slides never claimed a backdoor, Espressif states the commands are debug commands in the Bluetooth controller IP that require code already running on the chip (or a compromised host) and cannot be triggered remotely, and independent analysis notes that comparable vendor-specific memory commands exist in Bluetooth chips from Broadcom, Cypress, and Texas Instruments. No court, regulator, or CVE record calls it a backdoor; CVE-2025-27840 records undocumented commands, nothing more. Sources: <a href="https://www.bleepingcomputer.com/news/security/undocumented-commands-found-in-bluetooth-chip-used-by-a-billion-devices/">BleepingComputer (updated reporting)</a>, <a href="https://darkmentor.com/blog/esp32_non-backdoor/">Dark Mentor &mdash; &ldquo;The ESP32 &lsquo;backdoor&rsquo; that wasn&rsquo;t&rdquo;</a>.</p>
     </aside>
+    </details>
   </section>
 
   <section>
