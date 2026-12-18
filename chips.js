@@ -10,6 +10,7 @@
   var funcEl = document.getElementById("chip-func");
   var evEl = document.getElementById("chip-ev");
   var entries = [];
+  var chipDevices = {};
 
   /* Fill a <select> with the sorted distinct values of one field. */
   function populateOptions(select, values) {
@@ -37,9 +38,31 @@
     return true;
   }
 
+  /* chip -> devices it ships in, in entry order. Derived from the same
+     entries the table renders, so a chip in >= 2 devices can name the
+     others on each of its rows ("Also in: ..."), exactly as the static
+     HTML carries it with scripts off. */
+  function buildChipDevices(list) {
+    var map = {};
+    list.forEach(function (e) {
+      var devices = map[e.chip] || (map[e.chip] = []);
+      if (devices.indexOf(e.device) === -1) devices.push(e.device);
+    });
+    return map;
+  }
+
+  function alsoIn(entry) {
+    var others = (chipDevices[entry.chip] || []).filter(function (device) {
+      return device !== entry.device;
+    });
+    if (!others.length) return "";
+    return ' <span class="also-in">Also in: ' +
+      others.map(BB.esc).join(", ") + "</span>";
+  }
+
   function rowHtml(entry) {
     return "<tr><td><strong>" + BB.esc(entry.chip) + "</strong></td>" +
-      "<td>" + BB.esc(entry.device) + "</td>" +
+      "<td>" + BB.esc(entry.device) + alsoIn(entry) + "</td>" +
       '<td class="cat">' + BB.esc(entry.chip_manufacturer) + "</td>" +
       "<td>" + BB.esc(entry["function"]) + "</td>" +
       "<td>" + BB.evBadge(entry.evidence) + "</td>" +
@@ -62,6 +85,7 @@
   BB.loadJson("chip-database.json",
     function (data) {
       entries = (data && data.entries) || [];
+      chipDevices = buildChipDevices(entries);
       populateOptions(mfrEl, entries.map(function (e) { return e.chip_manufacturer; }));
       populateOptions(funcEl, entries.map(function (e) { return e["function"]; }));
       render();
