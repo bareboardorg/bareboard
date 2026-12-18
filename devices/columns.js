@@ -356,6 +356,19 @@
           ]
         },
         {
+          name: "Arduino",
+          url: "/devices/arduino/",
+          status: "Published",
+          title: "Arduino",
+          blurb: "Arduino: the open boards, the 2015 trademark schism, the Qualcomm acquisition, and the 2025 terms-of-service fight.",
+          facts: [
+            "The open-source board that taught a generation to blink an LED \u2014 the hardware was always open",
+            "The 2015 trademark schism and lawsuits over who owned the Arduino name",
+            "The Qualcomm acquisition",
+            "The 2025 terms-of-service fight"
+          ]
+        },
+        {
           name: "Raspberry Pi Family",
           url: "/devices/raspberry-pi/",
           status: "Published",

@@ -632,17 +632,17 @@ footer .bb-dict-name {
 
 /* Headings and prose. */
 h1 {
-  font-size: 2.4rem;
+  font-size: 3rem;
   font-weight: 700;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.04em;
   line-height: 1.12;
   margin-bottom: 1rem;
 }
 
 h2 {
-  font-size: 1.45rem;
+  font-size: 2rem;
   font-weight: 700;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.03em;
   margin: 0 0 0.9rem;
 }
 
@@ -1907,4 +1907,161 @@ p {
 
 table {
   font-variant-numeric: tabular-nums;
+}
+
+/* Wave 6 (Pass D) — display heroes, sticky in-page sub-nav, and the
+   image-led card grid. Purpose is routing, not showcase: a tech
+   mid-job, phone in one hand, should reach their device in seconds.
+   Apple chrome values above (blur nav, 980px pills, palette) are
+   untouched; these classes only add the missing presentation layer. */
+.bb-hero {
+  padding: 1rem 0 0.5rem;
+}
+
+.bb-hero img {
+  border-radius: 18px;
+  display: block;
+  height: auto;
+  width: 100%;
+}
+
+.bb-hero figcaption {
+  color: var(--secondary);
+  font-size: 0.92rem;
+  margin-top: 0.6rem;
+}
+
+.bb-subnav {
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  backdrop-filter: blur(20px) saturate(180%);
+  background: rgba(251, 251, 253, 0.72);
+  border-bottom: 1px solid var(--hairline);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.1rem;
+  margin: 0 -0.25rem 1.5rem;
+  padding: 0.55rem 0.25rem;
+  position: sticky;
+  top: 52px;
+  z-index: 40;
+}
+
+.bb-subnav a {
+  color: var(--secondary);
+  font-size: 0.88rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.bb-subnav a:hover {
+  color: var(--text);
+  text-decoration: none;
+}
+
+.bb-card-grid {
+  display: grid;
+  gap: 1.25rem;
+  grid-template-columns: repeat(auto-fill, minmax(13.5rem, 1fr));
+  margin: 1.5rem 0;
+}
+
+.bb-route-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  overflow: hidden;
+  padding-bottom: 1rem;
+}
+
+.bb-route-card img {
+  aspect-ratio: 4 / 3;
+  display: block;
+  height: auto;
+  object-fit: cover;
+  width: 100%;
+}
+
+.bb-route-card h3 {
+  font-size: 1.05rem;
+  margin: 0.8rem 1rem 0.3rem;
+}
+
+.bb-route-card p {
+  color: var(--secondary);
+  font-size: 0.9rem;
+  margin: 0 1rem;
+}
+
+.bb-route-card--text {
+  background: #f5f5f7;
+  padding-top: 1rem;
+}
+
+.bb-route-tile {
+  align-items: center;
+  background: #f5f5f7;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  color: var(--text);
+  display: flex;
+  font-size: 1.6rem;
+  font-weight: 700;
+  justify-content: center;
+  letter-spacing: -0.02em;
+  min-height: 7.5rem;
+  padding: 1rem;
+  text-align: center;
+}
+
+.bb-index-details {
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  margin: 1.5rem 0;
+  padding: 0.5rem 1rem 1rem;
+}
+
+.bb-index-details > summary {
+  cursor: pointer;
+  font-size: 1.05rem;
+  font-weight: 700;
+  padding: 0.6rem 0;
+}
+
+/* ============================================================
+ * Wave 7 device template (2026-12-18): Approach quick block,
+ * on-page jump nav, and the exploded view. Shared classes live
+ * here because every page CSP is style-src 'self' — per-page
+ * <style> blocks and style="" attributes are silently blocked.
+ * Exploded view: parts sit assembled by default (the static,
+ * no-hover/no-JS view is the correct assembled view); they
+ * separate only while the figure is hovered or focus is inside
+ * it. Reduced-motion users get the assembled view, labeled.
+ * ============================================================ */
+.bb-jump {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  font-size: 0.92rem;
+  margin: 14px 0 4px;
+}
+.bb-quick {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  padding: 14px 18px;
+  margin: 16px 0 8px;
+}
+.bb-quick p { margin: 4px 0; }
+.bb-quick ul { margin: 6px 0 2px; padding-left: 20px; }
+.bb-xv { margin: 18px 0; }
+.bb-xv svg { max-width: 100%; height: auto; display: block; }
+.bb-xv-part { transition: transform 0.55s ease; }
+.bb-xv:hover .bb-xv-l1, .bb-xv:focus-within .bb-xv-l1 { transform: translateX(-26px); }
+.bb-xv:hover .bb-xv-l2, .bb-xv:focus-within .bb-xv-l2 { transform: translateX(-56px); }
+.bb-xv:hover .bb-xv-r1, .bb-xv:focus-within .bb-xv-r1 { transform: translateX(26px); }
+.bb-xv:hover .bb-xv-r2, .bb-xv:focus-within .bb-xv-r2 { transform: translateX(56px); }
+.bb-xv:hover .bb-xv-u1, .bb-xv:focus-within .bb-xv-u1 { transform: translateY(-24px); }
+.bb-xv:hover .bb-xv-d1, .bb-xv:focus-within .bb-xv-d1 { transform: translateY(24px); }
+@media (prefers-reduced-motion: reduce) {
+  .bb-xv-part { transition: none; }
 }

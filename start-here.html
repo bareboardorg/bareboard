@@ -193,13 +193,20 @@
 
 <main id="main">
 <section class="hero">
-<h1>Start Here</h1>
+<h1>Your first board, opened today.</h1>
 <p class="lede">Never opened a device? Never typed a command? Perfect &mdash; this page was written for you. You will not open, break, or damage anything. By the end, you will have updated the software on a tiny computer with your own hands &mdash; and you will understand what is inside your gadgets.</p>
 <figure>
-<img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/PXL_20220703_104511558.PORTRAIT_%28cropped%29.jpg/1280px-PXL_20220703_104511558.PORTRAIT_%28cropped%29.jpg" alt="Raspberry Pi Pico microcontroller board" loading="lazy">
-<figcaption>The Raspberry Pi Pico &mdash; a $4 computer the size of a stick of gum, and the best first tool you can own.</figcaption>
+<img src="/devices/pico-w/img/pico-w.jpg" alt="Raspberry Pi Pico W microcontroller board" loading="lazy">
+<figcaption>A Raspberry Pi Pico-family board &mdash; a tiny computer the size of a stick of gum, and the best first tool you can own.</figcaption>
 </figure>
 </section>
+
+<nav class="bb-subnav" aria-label="On this page">
+<a href="#buy">What to buy</a>
+<a href="#project">First project</a>
+<a href="#glossary">Glossary</a>
+<a href="#next">What next</a>
+</nav>
 
 <section>
 <h2>What is this site?</h2>
@@ -210,15 +217,15 @@
 </section>
 
 <section>
-<h2>What do I need to buy?</h2>
+<h2 id="buy">What do I need to buy?</h2>
 <p>Everything on this list is cheap, and most of it you will use for years. Total cost to get started: <strong>about $7</strong> — the Pico and the adapter; the cable you probably already own. The whole list, including the for-later items, comes to about $18.</p>
 
 <div class="card">
 <p class="kicker">Item 1 &mdash; about $4</p>
 <h3>Raspberry Pi Pico</h3>
 <figure>
-<img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/PXL_20220703_104511558.PORTRAIT_%28cropped%29.jpg/1280px-PXL_20220703_104511558.PORTRAIT_%28cropped%29.jpg" alt="Raspberry Pi Pico microcontroller board" loading="lazy">
-<figcaption>A Raspberry Pi Pico. Photo: Wikimedia Commons.</figcaption>
+<img src="/devices/pico-w/img/pico-w-480.jpg" alt="Raspberry Pi Pico W microcontroller board" loading="lazy">
+<figcaption>A Raspberry Pi Pico W &mdash; the Pico&rsquo;s wireless sibling; same board, same first project.</figcaption>
 </figure>
 <p>A tiny computer on a circuit board &mdash; and your first project subject. It is designed to be reprogrammed over USB with no tools at all. Buy the plain Pico (not the Pico W) to start &mdash; it is the cheapest.</p>
 </div>
@@ -265,7 +272,7 @@
 </section>
 
 <section>
-<h2>Your first project: update the firmware on your Pico</h2>
+<h2 id="project">Your first project: update the firmware on your Pico</h2>
 <p class="lede">Goal: replace the software on your Raspberry Pi Pico with MicroPython, then talk to it. No screwdriver. No opened enclosures. Nothing gets broken. About 30 minutes.</p>
 <p>Why this matters: manufacturers update &mdash; or abandon &mdash; the software on your devices all the time. Here you will do it yourself, on hardware you own, and see exactly what &ldquo;firmware&rdquo; means. If software you don&rsquo;t want ever ships on your device, this is the skill that lets you remove it.</p>
 
@@ -321,7 +328,7 @@ Type "help()" for more information.
 </section>
 
 <section>
-<h2>Glossary</h2>
+<h2 id="glossary">Glossary</h2>
 <p>Every field has jargon. Here is ours, in one sentence each.</p>
 <dl class="glossary">
 <div><dt>Firmware</dt><dd>The software stored inside a device that tells its chip what to do &mdash; replaceable, if you know how.</dd></div>
@@ -344,7 +351,7 @@ Type "help()" for more information.
 </section>
 
 <section>
-<h2>What can I do next?</h2>
+<h2 id="next">What can I do next?</h2>
 <p class="lede">You have the basics &mdash; and you did it without opening a single enclosure. Here is where each part of BareBoard takes you:</p>
 
 <div class="card">
@@ -353,6 +360,7 @@ Type "help()" for more information.
 </div>
 
 <div class="card">
+<img src="/img/pmd-btm805-chip.jpg" alt="A Bluetooth module chip on a board" loading="lazy">
 <h3><a href="/chips.html">Chip Database</a></h3>
 <p class="status">Look up exactly which chips are inside 47 popular devices &mdash; phones, consoles, smart home gear. When you wonder &ldquo;what is that square?&rdquo;, start here.</p>
 </div>
@@ -368,11 +376,13 @@ Type "help()" for more information.
 </div>
 
 <div class="card">
+<img src="/img/pmd-connectme-board.jpg" alt="A controller board" loading="lazy">
 <h3><a href="/datasheets.html">Datasheet Index</a></h3>
 <p class="status">103 manufacturer datasheets for common chips, searchable. Reading a datasheet is the core hardware skill; this is where you practice.</p>
 </div>
 
 <div class="card">
+<img src="/devices/wyze-cam-v3/img/wyze-v3-480.jpg" alt="Wyze Cam v3" loading="lazy">
 <h3><a href="/devices/">Device Pages</a></h3>
 <p class="status">Teardowns and reference pages for consoles, single-board computers, calculators, and more &mdash; each with its FCC ID so you can look up the official filings yourself.</p>
 </div>

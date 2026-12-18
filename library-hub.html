@@ -192,10 +192,34 @@
 </header>
 
 <main id="main">
-<h1>The Library Hub</h1>
+<section class="bb-hero">
+<h1>Find the document. Get back to work.</h1>
 <p class="lede">Every document BareBoard has collected, in one searchable index:
 manuals, schematics, documentation, datasheets, lawsuits, FDA records, and
 FCC filings.</p>
+</section>
+<div class="bb-card-grid">
+  <article class="bb-route-card">
+    <img src="/img/pmd-joystick-board.jpg" alt="A power-chair joystick controller board" loading="lazy">
+    <h3><a href="/pmd.html">PMD</a></h3>
+    <p>Power-chair manuals, parts books, and fault codes.</p>
+  </article>
+  <article class="bb-route-card">
+    <div class="bb-route-tile" aria-hidden="true">FCC ID</div>
+    <h3><a href="/devices/">FCC</a></h3>
+    <p>Filings and internal photos, linked from each device page.</p>
+  </article>
+  <article class="bb-route-card">
+    <img src="/img/pmd-btm805-chip.jpg" alt="A Bluetooth module chip on a board" loading="lazy">
+    <h3><a href="/datasheets.html">Datasheets</a></h3>
+    <p>Manufacturer datasheets for the chips inside.</p>
+  </article>
+  <article class="bb-route-card">
+    <div class="bb-route-tile" aria-hidden="true">FDA</div>
+    <h3><a href="#hub-index">Recalls</a></h3>
+    <p>FDA recall records, in the full index below.</p>
+  </article>
+</div>
 <p>Documents we preserve download straight from this site. Entries marked
 &nearr; are link-only: they point at the public source (a manufacturer page,
 an archive.org copy, a court or agency record) rather than a local file.
@@ -209,6 +233,8 @@ The shelves behind this index: <a href="/library.html">The Library</a> &middot;
 </div>
 <div class="pills" id="hub-cat-filter" role="group" aria-label="Filter by category"></div>
 <p id="hub-count" aria-live="polite"></p>
+<details class="bb-index-details" id="hub-index">
+<summary>Browse the full index</summary>
 <div class="table-wrap">
 <table class="hot100">
 <thead><tr><th>Document</th><th>Maker</th><th>Platform</th><th>Category</th><th>Type</th><th>Size</th></tr></thead>
@@ -857,6 +883,7 @@ The shelves behind this index: <a href="/library.html">The Library</a> &middot;
 </table>
 </div>
 <p id="hub-no-results" hidden>No documents match. Try clearing the search or choosing another category.</p>
+</details>
 <noscript><p>The hub index needs JavaScript to load. The shelves work without it: <a href="/library.html">The Library</a>, <a href="/datasheets.html">Datasheet Index</a>, <a href="/rare-manuals.html">Rare Manuals</a>.</p></noscript>
 
   <blockquote class="bb-quote"><p>&ldquo;Incorrect documentation is often worse than no documentation.&rdquo;</p><p class="bb-quote-by">&mdash; Bertrand Meyer</p></blockquote>
