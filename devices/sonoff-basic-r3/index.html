@@ -200,7 +200,48 @@
   <figure class="bb-figure">
     <img src="img/sonoff-r3.webp" srcset="img/sonoff-r3-480.webp 480w, img/sonoff-r3.webp 800w" sizes="(max-width: 820px) 92vw, 704px" width="800" height="800" alt="Sonoff Basic R3 Wi-Fi smart switch" loading="lazy" class="bb-img-fluid-r8">
     <figcaption class="bb-figcaption">Sonoff Basic R3. Product photo via retailer.</figcaption>
-  </figure>
+  </figure>  <nav class="bb-jump" aria-label="On this page">
+    <a href="#probe">What&rsquo;s yours doing?</a> &middot; <a href="#exploded">Exploded view</a> &middot; <a href="#entry">Procedure</a> &middot; <a href="#firmware">Firmware</a> &middot; <a href="#listen">Troubleshooting</a> &middot; <a href="#end">Verify &amp; go</a>
+  </nav>
+  <div class="bb-quick">
+    <p><strong>The promise:</strong> by the end of this page your R3&rsquo;s stock firmware is backed up on your disk and the switch is running firmware <em>you</em> chose &mdash; or the board is honestly declared dead, with the evidence. No cloud account required at any point.</p>
+    <ul>
+      <li><strong>Difficulty:</strong> easy&ndash;moderate. Screws, not glue; four wires; one button.</li>
+      <li><strong>Time:</strong> 20&ndash;40 minutes, most of it waiting on a 1 MB flash read.</li>
+      <li><strong>Tools:</strong> a 3.3 V USB-to-serial adapter (about $3), four Dupont wires, a small screwdriver. That is the whole bench.</li>
+    </ul>
+  </div>
+
+  <section>
+    <h2 id="identity">Identity &amp; variants</h2>
+    <ul>
+      <li><strong>Official name:</strong> Sonoff Basic R3 (model BASICR3), by ITEAD. FCC ID <a href="#fcc">2APN5BASICR3</a>.</li>
+      <li><strong>What it is:</strong> an in-line Wi-Fi switch that sits in series with a lamp or appliance cord and switches mains power by relay.</li>
+      <li><strong>The chip that matters:</strong> an Espressif <a href="/components/esp8285/">ESP8285</a> &mdash; an ESP8266-family SoC with 1 MB of flash inside the package. No separate flash chip exists on this board; if you are hunting for one, stop, it&rsquo;s in the SoC.</li>
+      <li><strong>Telling the family apart:</strong> the plain BASICR3 has Wi-Fi only. The sibling BASICRFR3 adds a 433.92 MHz RF receiver for handheld remotes &mdash; the combined manual lists the RF spec, then notes the plain R3 does not support it (see <a href="#did-you-know">Did you know</a>). Both share the same 10 A relay board. Against the original (pre-R3) Basic: that board used an ESP8266 with a separate flash chip; the R3 moved the flash into the SoC and added the documented DIY mode.</li>
+      <li><strong>DIY mode versions:</strong> DIY mode 2.0 (firmware 3.5.0 and later) enters configuration with a long button press &mdash; no case opening, no jumper. Earlier DIY mode made you open the case and bridge a jumper.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2 id="probe">Probe &mdash; what&rsquo;s yours doing?</h2>
+    <ul>
+      <li><strong>Stone dead, no LED, no click</strong> &rarr; power first: the board&rsquo;s <a href="/components/sonoff-basic-r3-psu/">AC-to-DC supply section</a> is the suspect, after you&rsquo;ve confirmed the outlet and the wiring. See <a href="#listen">Troubleshooting</a>.</li>
+      <li><strong>Clicks, LED works, load stays off (or stays on)</strong> &rarr; the <a href="/components/gi-1a-5dh-relay/">relay</a> or its contacts. See <a href="#listen">Troubleshooting</a>.</li>
+      <li><strong>Works in the app, dead from the local network</strong> &rarr; that&rsquo;s the eWeLink cloud being the eWeLink cloud. The fix is not a repair, it&rsquo;s an exit: <a href="#firmware">Firmware</a>.</li>
+      <li><strong>Won&rsquo;t pair, or paired and then vanished</strong> &rarr; pairing on this platform has a documented record, and it isn&rsquo;t flattering. Read <a href="#record">The Full Record</a>, then decide whether stock firmware deserves another evening of your life.</li>
+      <li><strong>Fine, and you just want it off the cloud</strong> &rarr; skip straight to <a href="#entry">the flash procedure</a>. Welcome.</li>
+    </ul>
+    <h3>Is it worth fixing?</h3>
+    <p>Yes, almost always &mdash; not because the switch is precious (it costs less than the serial adapter&rsquo;s shipping), but because the fault is almost never the SoC. Relays wear, cheap PSU sections die, and both are component-level fixes on a board with screws and clear mains/low-voltage separation. The genuinely dead case is a cooked ESP8285, and even then you have learned the whole procedure on the cheapest possible tuition. What this page cannot do: make the eWeLink cloud trustworthy. That part is a firmware decision, not a repair.</p>
+    <h3>Before you touch anything</h3>
+    <ul>
+      <li><strong>Mains voltage is on this board.</strong> The PSU section and relay contacts carry your wall power. Unplug the switch from the wall before opening it, and power it <em>only</em> from the 3.3 V adapter while it is on your bench. No exceptions, no &ldquo;just a quick test.&rdquo;</li>
+      <li><strong>Data risk:</strong> flashing erases the stock configuration. The procedure below starts with a full backup for exactly this reason. Do the backup step even if you hate the stock firmware. Especially then.</li>
+      <li><strong>Skill assumed:</strong> you can strip a wire and read a pin label. That&rsquo;s the whole prerequisite list.</li>
+    </ul>
+  </section>
+
 
   <section>
     <h2 id="fcc">FCC ID</h2>
@@ -225,8 +266,8 @@
   <section>
     <h2 id="chips">Key Chips</h2>
     <ul>
-      <li><strong>Espressif ESP8285</strong> &mdash; the Wi-Fi SoC with 1 MB of flash integrated into the package &mdash; no external flash chip needed, unlike the original ESP8266.</li>
-      <li><strong>Relay + power supply</strong> &mdash; mains switching and AC-to-DC conversion on the same compact PCB.</li>
+      <li><strong><a href="/components/esp8285/">Espressif ESP8285</a></strong> &mdash; the Wi-Fi SoC with 1 MB of flash integrated into the package &mdash; no external flash chip needed, unlike the original ESP8266.</li>
+      <li><strong><a href="/components/gi-1a-5dh-relay/">Relay</a> + <a href="/components/sonoff-basic-r3-psu/">power supply</a></strong> &mdash; mains switching and AC-to-DC conversion on the same compact PCB.</li>
     </ul>
   </section>
 
@@ -236,6 +277,40 @@
       <li>The R3 opens with screws &mdash; no glue &mdash; revealing a single PCB with clearly separated mains and low-voltage sections.</li>
       <li>A four-pin serial header footprint is on the board (3.3 V, TX, RX, GND); the case button is wired to GPIO0, which doubles as the flash-mode select.</li>
       <li>GPIO assignments are community-documented: GPIO0 = button, GPIO12 = relay, GPIO13 = LED.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2 id="exploded">Hardware &mdash; exploded view &amp; components</h2>
+    <p>Every major part on the board, drawn as a schematic arrangement from the documented board record (the FCC internal photos and the teardown notes below) &mdash; not a measured tracing. Hover or tap inside the diagram and the parts separate; every part is a link to its own component page, with its specs, failure modes, and preserved data.</p>
+    <figure class="bb-xv">
+      <svg viewBox="0 0 660 300" role="img" aria-label="Schematic exploded view of the Sonoff Basic R3 board: power supply section, ESP8285, and relay">
+        <rect x="60" y="105" width="540" height="110" fill="none" stroke="#1d1d1f" stroke-width="1.5"/>
+        <text x="70" y="95" font-size="13" fill="#1d1d1f">BASICR3 board (schematic arrangement)</text>
+        <a href="/components/sonoff-basic-r3-psu/"><g class="bb-xv-part bb-xv-l2">
+          <rect x="85" y="130" width="130" height="60" fill="none" stroke="#1d1d1f" stroke-width="1.5"/>
+          <text x="150" y="157" font-size="13" text-anchor="middle" fill="#1d1d1f">AC&rarr;DC PSU</text>
+          <text x="150" y="175" font-size="11" text-anchor="middle" fill="#1d1d1f">section</text>
+        </g></a>
+        <a href="/components/esp8285/"><g class="bb-xv-part bb-xv-u1">
+          <rect x="270" y="135" width="110" height="50" fill="none" stroke="#1d1d1f" stroke-width="1.5"/>
+          <text x="325" y="157" font-size="13" text-anchor="middle" fill="#1d1d1f">ESP8285</text>
+          <text x="325" y="173" font-size="11" text-anchor="middle" fill="#1d1d1f">SoC + 1 MB flash</text>
+        </g></a>
+        <a href="/components/gi-1a-5dh-relay/"><g class="bb-xv-part bb-xv-d1">
+          <rect x="440" y="130" width="130" height="60" fill="none" stroke="#1d1d1f" stroke-width="1.5"/>
+          <text x="505" y="157" font-size="13" text-anchor="middle" fill="#1d1d1f">Relay</text>
+          <text x="505" y="175" font-size="11" text-anchor="middle" fill="#1d1d1f">GI-1A-5DH &middot; 10 A</text>
+        </g></a>
+        <text x="330" y="255" font-size="12" text-anchor="middle" fill="#1d1d1f">Mains in &rarr; PSU &rarr; relay contacts &rarr; load out &middot; ESP8285 drives the relay on GPIO12</text>
+      </svg>
+      <figcaption class="bb-figcaption">Sonoff Basic R3, schematic exploded view. The serial header (3.3 V / TX / RX / GND) sits on the board edge by the button; the button is GPIO0, the flash-mode select.</figcaption>
+    </figure>
+    <h3>Component index</h3>
+    <ul>
+      <li><a href="/components/esp8285/">Espressif ESP8285</a> &mdash; Wi-Fi SoC with integrated flash; runs everything.</li>
+      <li><a href="/components/gi-1a-5dh-relay/">GI-1A-5DH relay</a> &mdash; the 10 A mains switch the SoC drives.</li>
+      <li><a href="/components/sonoff-basic-r3-psu/">AC-to-DC power supply section</a> &mdash; wall power in, 3.3 V out; the board&rsquo;s most mortal part.</li>
     </ul>
   </section>
 
@@ -256,6 +331,73 @@ $ esptool.py --port /dev/ttyUSB0 write_flash 0x00000 tasmota.bin
 Writing at 0x00000000... 100%
 Leaving... Hard resetting via RTS pin...</code></pre>
     <p><em>The R3 also offers a manufacturer-documented DIY mode (local REST API over Wi-Fi) for users who prefer not to open the case at all.</em></p>
+  </section>
+
+  <section>
+    <h2 id="firmware">Firmware &mdash; every documented way in</h2>
+    <p>Four doors into this device&rsquo;s firmware are documented. Two need the case open, two don&rsquo;t. All four are the manufacturer&rsquo;s or the toolchain&rsquo;s own documented methods &mdash; sources at the end of the section.</p>
+
+    <h3>1. UART serial (esptool) &mdash; dump, save, edit, wipe, reflash</h3>
+    <p>The full-control door, using the button-and-cable entry in <a href="#entry">Simple Entry Points</a> above. Back up first, always: the backup is the only copy of your stock firmware and pairing data that will ever exist.</p>
+<pre class="term bb-term-dark"><code>$ esptool.py --port /dev/ttyUSB0 flash_id
+Detected ESP8285 — 1 MB flash
+$ esptool.py --port /dev/ttyUSB0 read_flash 0x00000 0x100000 backup-stock.bin
+1048576 bytes read successfully
+$ esptool.py --port /dev/ttyUSB0 erase_flash
+Erasing flash (this may take a while)...
+Chip erase completed successfully
+$ esptool.py --port /dev/ttyUSB0 write_flash 0x00000 your-firmware.bin
+Writing at 0x00000000... 100%
+Leaving... Hard resetting via RTS pin...
+$ esptool.py --port /dev/ttyUSB0 verify_flash 0x00000 your-firmware.bin
+Verifying 0x... bytes @ 0x00000000 in flash against your-firmware.bin...
+Verification successful</code></pre>
+    <p><strong>Success check:</strong> <code>verify_flash</code> ends with &ldquo;Verification successful&rdquo;, and the device boots your firmware on normal power. <strong>Restore path:</strong> run the same <code>write_flash</code> with <code>backup-stock.bin</code> and the switch is byte-for-byte what it was.</p>
+    <p><strong>Edit, honestly defined:</strong> there is no documented live editor for the stock firmware. &ldquo;Edit&rdquo; on this platform means changing the firmware&rsquo;s stored configuration (DIY mode, below), patching a dumped image on your computer and writing it back, or &mdash; the route everyone actually takes &mdash; replacing the image with one whose source you can edit, such as Tasmota. Anyone selling you a hex-edit-your-way-to-happiness workflow for the stock image is selling you a brick with extra steps.</p>
+
+    <h3>2. DIY mode &mdash; local configuration over HTTP (no case opening)</h3>
+    <p>ITEAD&rsquo;s own documented escape from its cloud: with DIY mode 2.0 (firmware 3.5.0+), a long press of the pairing button puts the switch into Compatible Pairing Mode; join its setup network, point it at your Wi-Fi, and it then answers a local REST API on port 8081 and announces itself by mDNS. Ask it what it is, and tell it what to do:</p>
+<pre class="term bb-term-dark"><code>$ curl -X POST http://192.168.1.50:8081/zeroconf/info     -H 'Content-Type: application/json'     -d '{"deviceid":"1000xxxxxx","data":{}}'
+{"seq":2,"error":0,"data":{"switch":"off","fwVersion":"3.5.0"}}
+$ curl -X POST http://192.168.1.50:8081/zeroconf/switch     -H 'Content-Type: application/json'     -d '{"deviceid":"1000xxxxxx","data":{"switch":"on"}}'
+{"seq":3,"error":0,"data":{}}</code></pre>
+    <p><strong>Success check:</strong> <code>"error":0</code> in the reply, and the relay clicks. Use your device&rsquo;s real IP and device ID (the info call and your router&rsquo;s client list will show both). The full endpoint list &mdash; switch, startup behaviour, signal strength, OTA unlock &mdash; is in ITEAD&rsquo;s protocol document, linked below.</p>
+
+    <h3>3. DIY-mode OTA &mdash; reflash over Wi-Fi, one way</h3>
+    <p>DIY mode&rsquo;s documented over-the-air update function accepts a firmware file you supply, and community guides use exactly that door to install Tasmota with no cable at all. The warning in those guides stands: there is no documented path back to stock ITEAD firmware from community firmware &mdash; which is why door 1&rsquo;s backup, taken over a cable, is the grown-up version of this procedure.</p>
+
+    <h3>4. Stock configuration &mdash; eWeLink</h3>
+    <p>The factory route: pair in the eWeLink app and configure through ITEAD&rsquo;s cloud. It works until the cloud doesn&rsquo;t (see <a href="#record">The Full Record</a> for January 2022), and pairing has its own documented record. Listed here because &ldquo;every documented method&rdquo; means every one, not just the ones we&rsquo;d pick.</p>
+
+    <p><strong>Sources:</strong> esptool is Espressif&rsquo;s official flashing tool &mdash; <a href="https://docs.espressif.com/projects/esptool/en/latest/">esptool documentation (Espressif)</a>; the ESP8285&rsquo;s 1 MB integrated flash and UART download mode are from the page&rsquo;s own record above and Espressif&rsquo;s ESP8266-family documentation. DIY mode endpoints and behaviour: <a href="https://github.com/itead/Sonoff_Devices_DIY_Tools/raw/refs/heads/master/SONOFF%20DIY%20MODE%20Protocol%20Doc%20v2.0%20Doc.pdf">SONOFF DIY Mode API Protocol v2.0 (ITEAD, PDF)</a>. OTA-to-Tasmota path and its one-way warning: the community guide cited in <a href="#did-you-know">Did you know</a>.</p>
+  </section>
+
+  <section>
+    <h2 id="listen">Listen &mdash; troubleshooting, risks, objections</h2>
+    <table>
+      <tr><th>Symptom</th><th>Likely cause</th><th>Fix</th></tr>
+      <tr><td>esptool never connects (&ldquo;Failed to connect&rdquo;)</td><td>Chip didn&rsquo;t enter download mode, or TX/RX not crossed</td><td>Hold the button <em>before</em> applying 3.3 V, release after power; swap TX/RX once; check the adapter is really set to 3.3 V</td></tr>
+      <tr><td>Board never powers from the adapter</td><td>The 3.3 V wire isn&rsquo;t connected, or it&rsquo;s on the 5 V pin</td><td>The adapter&rsquo;s 3.3 V line is what powers the board during flashing. 3.3 V to 3.3 V, GND to GND &mdash; and never the 5 V line, anywhere</td></tr>
+      <tr><td>Relay clicks, load stays off</td><td>Worn or welded relay contacts</td><td>Replace the <a href="/components/gi-1a-5dh-relay/">relay</a> (same part, component page) or retire the board from mains duty</td></tr>
+      <tr><td>Dead on mains, alive on the bench supply</td><td><a href="/components/sonoff-basic-r3-psu/">PSU section</a> failure</td><td>Component-level PSU repair, or replace the unit &mdash; do not &ldquo;test&rdquo; a suspect PSU by plugging it in and poking it</td></tr>
+      <tr><td>Flashed fine, now boot-loops</td><td>Wrong flash image for a 1 MB part, or a dirty erase</td><td><code>erase_flash</code>, then write a build made for ESP8285/1 MB; restore <code>backup-stock.bin</code> if it still loops</td></tr>
+      <tr><td>Works locally, app says offline</td><td>eWeLink cloud, being the cloud</td><td>Not a hardware fault. See <a href="#record">The Full Record</a>, January 2022</td></tr>
+    </table>
+    <h3>The scary step, named</h3>
+    <p>Yes, this is the step where people feel they&rsquo;re about to brick it: a wall-powered switch, open, on a bench. Everyone who has done this felt that. What they found: the brick risk is almost entirely a <em>mains</em> risk, not a firmware risk. Firmware is recoverable &mdash; you hold a byte-for-byte backup and the boot ROM&rsquo;s download mode cannot be flashed away. The mains side is the part that can actually hurt you, and the whole defence is one habit: on the bench, the board eats 3.3 V from the adapter and nothing else.</p>
+    <h3>Risks, straight</h3>
+    <ul>
+      <li><strong>Mains voltage</strong> on the PSU section and relay contacts whenever the unit is plugged in. Bench work happens unplugged, powered from the adapter. Always.</li>
+      <li><strong>Data loss</strong> is total if you skip the backup: pairing, schedules, and the stock image go with the erase. The backup step is the insurance; it costs four minutes.</li>
+      <li><strong>Rating:</strong> the relay is rated 10 A. A flashed switch is still a 10 A switch &mdash; your firmware does not uprate copper.</li>
+    </ul>
+    <h3>Objections</h3>
+    <ul>
+      <li><strong>&ldquo;Won&rsquo;t this void the warranty?&rdquo;</strong> Opening the case and flashing it &mdash; expect ITEAD to call that modified, yes. Weigh a $10 switch&rsquo;s warranty against a switch that answers to you. Your call, made with eyes open.</li>
+      <li><strong>&ldquo;Is this legal?&rdquo;</strong> It&rsquo;s your hardware, the manufacturer documents DIY mode itself, and the flashing tool is the chip maker&rsquo;s own. This page is education, not legal advice &mdash; but nothing here needs a grey market, a leaked file, or a prayer.</li>
+      <li><strong>&ldquo;Can I undo it?&rdquo;</strong> Over the cable: yes, completely, from your backup. Over DIY-mode OTA to community firmware: no documented way back &mdash; which is stated on the tin, above, before you do it.</li>
+    </ul>
+    <p><strong>Stuck?</strong> Write to <a href="mailto:contact@bareboard.org">contact@bareboard.org</a> with the esptool output pasted in. The error text is the diagnosis nine times out of ten; send the text, not a photo of the text.</p>
   </section>
 
   <section>
@@ -288,6 +430,24 @@ Leaving... Hard resetting via RTS pin...</code></pre>
       <li><a href="https://www.edn.com/sonoff-basic-wi-fi-switch/">Sonoff Basic Wi-Fi Smart Switch — Untangling the Ropes</a> &mdash; EDN</li>
       <li><a href="https://tasmota.github.io/docs/devices/Sonoff-Basic/">Sonoff Basic</a> &mdash; Tasmota device documentation</li>
     </ul>
+  </section>
+  <section>
+    <h2 id="end">End &mdash; verify, preserve, go live your life</h2>
+    <h3>Verify it worked</h3>
+    <ul>
+      <li>On mains power (case closed first): the LED lights, the button toggles the relay with an audible click, and the load follows.</li>
+      <li>The device appears on your network under your firmware &mdash; your router&rsquo;s client list or its own local page answers. If it answers to you and not to a cloud, you&rsquo;re done.</li>
+      <li>Toggle it ten times. Boring is the sound of success.</li>
+    </ul>
+    <h3>Preservation</h3>
+    <p>Keep <code>backup-stock.bin</code> somewhere that survives this laptop &mdash; it is the only stock image of <em>your</em> unit, pairing data included. BareBoard&rsquo;s own collected documents for devices like this one live in <a href="/library.html">the Library</a>; your dump is your unit&rsquo;s entry in yours.</p>
+    <h3>Next, if you want it</h3>
+    <ul>
+      <li><a href="/devices/kasa-hs103/">TP-Link Kasa HS103</a> &mdash; the plug-format cousin, same questions, different vendor.</li>
+      <li><a href="/devices/esp32/">Espressif ESP32</a> &mdash; the bigger Espressif chip, same esptool discipline.</li>
+      <li><a href="/library.html">The Library</a> &mdash; collected manuals and public documents.</li>
+    </ul>
+    <p>Switch fixed, cloud fired, evening back. That&rsquo;s the whole business model here: you leave. &mdash; BareBoard</p>
   </section>
   <blockquote class="bb-quote"><p>&ldquo;The only sin is to make a choice without knowing you are making one.&rdquo;</p><p class="bb-quote-by">&mdash; Jonathan Shewchuk</p></blockquote>
 <footer>

@@ -200,7 +200,45 @@
   <figure class="bb-figure">
     <img src="img/pico-w.jpg" srcset="img/pico-w-480.jpg 480w, img/pico-w.jpg 750w" sizes="(max-width: 820px) 92vw, 704px" width="750" height="500" alt="Raspberry Pi Pico W microcontroller board" loading="lazy" class="bb-img-fluid-r8">
     <figcaption class="bb-figcaption">Raspberry Pi Pico W. Photo: Components101.</figcaption>
-  </figure>
+  </figure>  <nav class="bb-jump" aria-label="On this page">
+    <a href="#probe">What&rsquo;s yours doing?</a> &middot; <a href="#exploded">Exploded view</a> &middot; <a href="#entry">Procedure</a> &middot; <a href="#firmware">Firmware</a> &middot; <a href="#listen">Troubleshooting</a> &middot; <a href="#end">Verify &amp; go</a>
+  </nav>
+  <div class="bb-quick">
+    <p><strong>The promise:</strong> by the end of this page you hold a full backup of the flash that&rsquo;s on your Pico W right now, and the board is running a firmware file you picked. Drag, drop, done &mdash; the way the manufacturer designed it.</p>
+    <ul>
+      <li><strong>Difficulty:</strong> the easiest on this site. If you can drag a file onto a USB stick, you have the whole skill set.</li>
+      <li><strong>Time:</strong> 5&ndash;15 minutes, including the backup.</li>
+      <li><strong>Tools:</strong> one micro-USB <em>data</em> cable. An optional second Pico (or Pico W) becomes a full SWD debug probe for the price of the board itself.</li>
+    </ul>
+  </div>
+
+  <section>
+    <h2 id="identity">Identity &amp; variants</h2>
+    <ul>
+      <li><strong>Official name:</strong> Raspberry Pi Pico W, by Raspberry Pi. FCC ID <a href="#fcc">2ABCB-PICOW</a>.</li>
+      <li><strong>What it is:</strong> a $6 microcontroller board built around Raspberry Pi&rsquo;s own RP2040 silicon, with 2 MB of external QSPI flash and a wireless chip the plain Pico doesn&rsquo;t have.</li>
+      <li><strong>Telling the family apart:</strong> <strong>Pico</strong> &mdash; RP2040, no wireless. <strong>Pico W</strong> &mdash; this board: RP2040 plus an Infineon CYW43439 under the shield can, and an on-board antenna at the far end. <strong>Pico WH</strong> &mdash; a Pico W with headers pre-soldered. <strong>Pico 2 / Pico 2 W</strong> &mdash; the successor line on the RP2350 chip: different silicon, different errata (see <a href="#record">The Full Record</a>), not this page.</li>
+      <li><strong>The parts that matter:</strong> <a href="/components/rp2040/">RP2040</a> (the computer), <a href="/components/cyw43439/">CYW43439</a> (the radios), <a href="/components/w25q16jv/">Winbond W25Q16JV</a> (the 2 MB flash the RP2040 actually boots from &mdash; the chip itself holds no program at all).</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2 id="probe">Probe &mdash; what&rsquo;s yours doing?</h2>
+    <ul>
+      <li><strong>Nothing at all when plugged in</strong> &rarr; start with the cable: charge-only USB cables are the number-one cause of &ldquo;dead&rdquo; Picos. A data cable and a different port cure most of them. See <a href="#listen">Troubleshooting</a>.</li>
+      <li><strong>The RPI-RP2 drive never appears</strong> &rarr; BOOTSEL timing: hold the button <em>while</em> plugging in, then release. See <a href="#entry">the entry procedure</a>.</li>
+      <li><strong>Program runs, Wi-Fi doesn&rsquo;t</strong> &rarr; you flashed a build made for the plain Pico. The wireless chip needs a Pico W build. See <a href="#firmware">Firmware</a>.</li>
+      <li><strong>It worked until your code ran</strong> &rarr; congratulations, the bug has an author and it&rsquo;s you. The board is almost certainly fine: reflash a known-good UF2 and work back up. See <a href="#listen">Troubleshooting</a>.</li>
+    </ul>
+    <h3>Is it worth fixing?</h3>
+    <p>Nearly always, because this board is close to unbrickable by design: the bootloader lives in the RP2040&rsquo;s mask ROM, which cannot be overwritten, so there is always a door back in. A Pico W that won&rsquo;t run your code is a Pico W waiting for a better file. The genuinely dead cases are physical &mdash; a torn-off USB port, a board that&rsquo;s been through the wash &mdash; and at $6, the honest advice is to keep the corpse for parts and solder practice.</p>
+    <h3>Before you touch anything</h3>
+    <ul>
+      <li><strong>Data risk:</strong> a new UF2 overwrites the program in flash, and a full erase takes the filesystem with it. If the board holds anything you care about, take the picotool backup in <a href="#firmware">Firmware</a> first. Four commands, one minute.</li>
+      <li><strong>Power:</strong> USB only, 5 V, nothing on this board can bite. ESD common sense applies; that&rsquo;s the whole safety section, and isn&rsquo;t it nice for once.</li>
+    </ul>
+  </section>
+
 
   <section>
     <h2 id="fcc">FCC ID</h2>
@@ -231,8 +269,8 @@
   <section>
     <h2 id="chips">Key Chips</h2>
     <ul>
-      <li><strong><a href="https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf">Raspberry Pi RP2040</a></strong> &mdash; dual ARM Cortex-M0+ at 133 MHz, 264 KB SRAM, 2 MB external QSPI flash &mdash; Raspberry Pi&rsquo;s first in-house silicon.</li>
-      <li><strong>Infineon CYW43439</strong> &mdash; 2.4 GHz Wi-Fi 4 + Bluetooth 5.2 combo, connected over SPI.</li>
+      <li><strong><a href="https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf">Raspberry Pi RP2040</a></strong> &mdash; <a href="/components/rp2040/">component page</a> &mdash; dual ARM Cortex-M0+ at 133 MHz, 264 KB SRAM, 2 MB external QSPI flash &mdash; Raspberry Pi&rsquo;s first in-house silicon.</li>
+      <li><strong><a href="/components/cyw43439/">Infineon CYW43439</a></strong> &mdash; 2.4 GHz Wi-Fi 4 + Bluetooth 5.2 combo, connected over SPI.</li>
     </ul>
   </section>
 
@@ -242,6 +280,40 @@
       <li>There is barely anything to tear down &mdash; and that&rsquo;s the point. The Pico W is a single small PCB with castellated edges, a micro-USB port, the RP2040, the wireless chip under a shield can, and 2 MB of flash.</li>
       <li>The debug interface is fully documented: three pins on the board edge carry SWD (serial wire debug) for the RP2040, and Raspberry Pi publishes the Picoprobe firmware that turns a second $4 Pico into a debug probe.</li>
       <li>This is the reference example of how open hardware documentation should work: full datasheet, hardware design files, and open-source SDK with no NDA.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2 id="exploded">Hardware &mdash; exploded view &amp; components</h2>
+    <p>There is barely anything to explode &mdash; one small board, three chips that matter &mdash; so we exploded it anyway; that&rsquo;s the job. Schematic arrangement from the documented board record (Raspberry Pi&rsquo;s Pico W datasheet and the FCC internal photos), not a measured tracing. Hover or tap to separate the parts; every part links to its component page.</p>
+    <figure class="bb-xv">
+      <svg viewBox="0 0 660 280" role="img" aria-label="Schematic exploded view of the Raspberry Pi Pico W: RP2040, CYW43439 wireless chip, and W25Q16JV flash">
+        <rect x="60" y="90" width="540" height="100" fill="none" stroke="#1d1d1f" stroke-width="1.5"/>
+        <text x="70" y="80" font-size="13" fill="#1d1d1f">Pico W board (schematic arrangement) &middot; micro-USB at left, antenna at right</text>
+        <a href="/components/cyw43439/"><g class="bb-xv-part bb-xv-r2">
+          <rect x="470" y="115" width="110" height="50" fill="none" stroke="#1d1d1f" stroke-width="1.5"/>
+          <text x="525" y="137" font-size="13" text-anchor="middle" fill="#1d1d1f">CYW43439</text>
+          <text x="525" y="153" font-size="11" text-anchor="middle" fill="#1d1d1f">Wi-Fi + BT, under can</text>
+        </g></a>
+        <a href="/components/rp2040/"><g class="bb-xv-part bb-xv-u1">
+          <rect x="255" y="115" width="110" height="50" fill="none" stroke="#1d1d1f" stroke-width="1.5"/>
+          <text x="310" y="137" font-size="13" text-anchor="middle" fill="#1d1d1f">RP2040</text>
+          <text x="310" y="153" font-size="11" text-anchor="middle" fill="#1d1d1f">dual Cortex-M0+</text>
+        </g></a>
+        <a href="/components/w25q16jv/"><g class="bb-xv-part bb-xv-d1">
+          <rect x="120" y="118" width="100" height="44" fill="none" stroke="#1d1d1f" stroke-width="1.5"/>
+          <text x="170" y="138" font-size="13" text-anchor="middle" fill="#1d1d1f">W25Q16JV</text>
+          <text x="170" y="152" font-size="11" text-anchor="middle" fill="#1d1d1f">2 MB QSPI flash</text>
+        </g></a>
+        <text x="330" y="240" font-size="12" text-anchor="middle" fill="#1d1d1f">RP2040 executes in place from the flash &middot; radios hang off the RP2040 over SPI &middot; SWD pads on the board edge</text>
+      </svg>
+      <figcaption class="bb-figcaption">Raspberry Pi Pico W, schematic exploded view. The wireless chip lives under a shield can next to the on-board antenna; keep the antenna&rsquo;s end of the board clear of metal in your build.</figcaption>
+    </figure>
+    <h3>Component index</h3>
+    <ul>
+      <li><a href="/components/rp2040/">Raspberry Pi RP2040</a> &mdash; the microcontroller; holds no program of its own.</li>
+      <li><a href="/components/cyw43439/">Infineon CYW43439</a> &mdash; 2.4 GHz Wi-Fi 4 + Bluetooth 5.2, and the reason for the W.</li>
+      <li><a href="/components/w25q16jv/">Winbond W25Q16JV</a> &mdash; the 2 MB flash everything actually boots from.</li>
     </ul>
   </section>
 
@@ -259,6 +331,75 @@ RPI-RP2
 $ cp firmware.uf2 /media/$USER/RPI-RP2/
 $ # board reboots and runs firmware.uf2</code></pre>
     <p><em>The Pico W is also the cheapest practical debug probe in existence: one Pico programs and debugs another.</em></p>
+  </section>
+
+  <section>
+    <h2 id="firmware">Firmware &mdash; every documented way in</h2>
+    <p>Raspberry Pi documents three doors, and all three are first-class: the famous drag-and-drop, the command-line tool that can read the flash back out, and a real debug probe. Sources at the end of the section.</p>
+
+    <h3>1. BOOTSEL / UF2 &mdash; write by drag-and-drop</h3>
+    <p>The procedure in <a href="#entry">Simple Entry Points</a> above: hold BOOTSEL, plug in, the board mounts as <code>RPI-RP2</code>, drop a <code>.uf2</code> on it, it reboots into your code. This is a <em>write</em> door only &mdash; the mass-storage face cannot read the flash back out, which is what picotool is for.</p>
+
+    <h3>2. picotool &mdash; dump, save, verify, load, wipe</h3>
+    <p>Raspberry Pi&rsquo;s own command-line tool talks to a board sitting in BOOTSEL mode over USB. This is the full-control route: read the entire flash out to a file before you change anything, write images without the drag-and-drop, and verify what landed.</p>
+<pre class="term bb-term-dark"><code>$ picotool info
+Program information:
+  name:          your-program
+  binary start:  0x10000000
+$ picotool save -a pico-w-backup.uf2
+Saving all of flash to pico-w-backup.uf2... done
+$ picotool load -v -x your-firmware.uf2
+Loading into Flash: [==============================]  100%
+Verifying Flash:    [==============================]  100%
+The device was rebooted to start the application.
+$ picotool verify pico-w-backup.uf2
+Verifying device flash... 100%
+OK</code></pre>
+    <p><strong>Success checks:</strong> <code>save -a</code> ends with &ldquo;done&rdquo; and leaves a 2 MB-class UF2 on your disk; <code>load -v -x</code> verifies as it writes and reboots the board into the new program; <code>verify</code> answers, simply, <code>OK</code>. <strong>Wipe:</strong> current picotool versions add <code>picotool erase</code>; the long-standing documented route is Raspberry Pi&rsquo;s <code>flash_nuke.uf2</code> from the pico-examples &mdash; drop it on <code>RPI-RP2</code> like any other UF2 and the flash is blank. <strong>Restore:</strong> <code>picotool load -v -x pico-w-backup.uf2</code> puts your board back exactly as found.</p>
+
+    <h3>3. SWD &mdash; debug and flash with a second Pico</h3>
+    <p>Flash a spare Pico with Raspberry Pi&rsquo;s Picoprobe firmware, wire its GP2/GP3 to the target&rsquo;s SWD pins (documented in the teardown notes above), and OpenOCD gives you a real debugger&rsquo;s grip on the chip &mdash; halt it, single-step it, and program the flash from the command line:</p>
+<pre class="term bb-term-dark"><code>$ openocd -f interface/picoprobe.cfg -f target/rp2040.cfg     -c "program your-firmware.elf verify reset exit"
+** Verified OK **
+** Resetting Target **</code></pre>
+    <p><strong>Success check:</strong> OpenOCD prints <code>** Verified OK **</code> and the target restarts running your build. This is also the door that stays open when USB doesn&rsquo;t: SWD talks to the silicon, not to whatever your code did to the USB stack.</p>
+
+    <h3>Which door for what</h3>
+    <ul>
+      <li><strong>Just run code:</strong> UF2 drag-and-drop.</li>
+      <li><strong>Back up / restore / wipe / verify:</strong> picotool.</li>
+      <li><strong>Debug a running program, or recover a board whose USB face is wedged:</strong> SWD + Picoprobe.</li>
+      <li><strong>Edit:</strong> there is no on-device editor and no configuration partition to sweet-talk &mdash; you edit source (C SDK or MicroPython), rebuild, and reflash. The board&rsquo;s honesty about this is a feature.</li>
+    </ul>
+    <p><strong>Sources:</strong> BOOTSEL/UF2 behaviour, Picoprobe, and the SWD wiring are documented in Raspberry Pi&rsquo;s <em>Getting Started with Raspberry Pi Pico</em> and the <a href="https://www.raspberrypi.com/documentation/microcontrollers/">Raspberry Pi microcontroller documentation</a>. picotool&rsquo;s command set (<code>info</code>, <code>save</code>, <code>load</code>, <code>verify</code>, <code>reboot</code>; <code>erase</code> in current versions) is from picotool&rsquo;s own documentation, Raspberry Pi&rsquo;s tool. The flash chip and crystal identifications are from the Raspberry Pi Pico W datasheet.</p>
+  </section>
+
+  <section>
+    <h2 id="listen">Listen &mdash; troubleshooting, risks, objections</h2>
+    <table>
+      <tr><th>Symptom</th><th>Likely cause</th><th>Fix</th></tr>
+      <tr><td>Computer doesn&rsquo;t react at all</td><td>Charge-only USB cable, or a dead port</td><td>Swap in a known data cable first &mdash; before any other debugging, every time</td></tr>
+      <tr><td>picotool: no RP2040 device found</td><td>Board isn&rsquo;t in BOOTSEL mode</td><td>Hold BOOTSEL while plugging in; confirm <code>RPI-RP2</code> mounted, then re-run</td></tr>
+      <tr><td>UF2 copied, board reboots, old program still runs (or nothing runs)</td><td>Wrong UF2 family &mdash; e.g. a plain-Pico or RP2350 build on an RP2040 board</td><td>Rebuild/download the RP2040 (Pico W) build; the ROM ignores files that aren&rsquo;t for its chip</td></tr>
+      <tr><td>Program runs, no Wi-Fi, LED code does nothing</td><td>Firmware built for the plain Pico</td><td>On the Pico W the LED and radios hang off the CYW43439; build for the <code>pico_w</code> board target</td></tr>
+      <tr><td>ADC readings look coarse or steppy</td><td>Documented silicon behaviour, not your code</td><td>Erratum RP2040-E11 &mdash; see <a href="#record">The Full Record</a>. Average samples, or use an external ADC</td></tr>
+      <tr><td>Board enumerates, code crashes instantly</td><td>RAM-only build meeting erratum RP2040-E9&rsquo;s cache quirk, or a bad build</td><td>Flash a known-good release UF2 to prove the board, then bisect your build</td></tr>
+    </table>
+    <h3>The scary step, named</h3>
+    <p>There barely is one, and we&rsquo;re not going to manufacture drama to fill the section: the worst documented outcome of a bad flash is reflashing it. People have felt the BOOTSEL button was a one-way door. What they found: the bootloader is mask ROM &mdash; it was etched into the chip at the factory and no file you drop on that drive can reach it. The door is always there. Hold the button, plug in, begin again.</p>
+    <h3>Risks, straight</h3>
+    <ul>
+      <li><strong>Data:</strong> reflashing replaces the program; a full erase takes stored files with it. The picotool backup is one minute. Take it.</li>
+      <li><strong>Electrical:</strong> USB power only. The only realistic hardware damage is mechanical &mdash; torn pads from rough handling of a board with castellated edges.</li>
+      <li><strong>Flash wear:</strong> the W25Q16JV is rated for on the order of 100,000 erase cycles per sector. You will not wear this chip out by reflashing your blink sketch. Loggers that write flash every second are another matter &mdash; that&rsquo;s a design bug, not a flashing bug.</li>
+    </ul>
+    <h3>Objections</h3>
+    <ul>
+      <li><strong>&ldquo;Isn&rsquo;t a $6 board beneath a full backup procedure?&rdquo;</strong> The board is $6; the afternoon you spent tuning the program on it isn&rsquo;t. Back up the afternoon.</li>
+      <li><strong>&ldquo;Will this void anything?&rdquo;</strong> Flashing your own firmware is the product&rsquo;s documented purpose &mdash; the datasheet, SDK, and debug firmware are published by the maker for exactly this.</li>
+      <li><strong>&ldquo;Can I undo it?&rdquo;</strong> Completely, from your picotool backup, in one command. This is the most reversible page on the site.</li>
+    </ul>
+    <p><strong>Stuck?</strong> <a href="mailto:contact@bareboard.org">contact@bareboard.org</a> &mdash; include the output of <code>picotool info</code>. It says more than a paragraph of description would.</p>
   </section>
 
   <section>
@@ -290,6 +431,24 @@ $ # board reboots and runs firmware.uf2</code></pre>
       <li><a href="https://www.raspberrypi.com/documentation/microcontrollers/">Raspberry Pi microcontroller documentation</a> &mdash; official docs</li>
       <li><a href="https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf">RP2040 datasheet</a> &mdash; Raspberry Pi</li>
     </ul>
+  </section>
+  <section>
+    <h2 id="end">End &mdash; verify, preserve, go live your life</h2>
+    <h3>Verify it worked</h3>
+    <ul>
+      <li>The board reboots out of <code>RPI-RP2</code> on its own after the copy &mdash; that ejection is the success signal.</li>
+      <li>Your program&rsquo;s first sign of life appears: LED, serial output over USB, or the board joining your Wi-Fi.</li>
+      <li><code>picotool info</code> names the program you think you flashed. Trust, but verify &mdash; it takes two seconds.</li>
+    </ul>
+    <h3>Preservation</h3>
+    <p>Keep <code>pico-w-backup.uf2</code> with the project it came from. Raspberry Pi&rsquo;s own datasheets and SDK are linked from <a href="#reading">Further Reading</a> and indexed in <a href="/datasheets.html">the datasheet index</a>; your backup is the one document nobody else can ever re-create.</p>
+    <h3>Next, if you want it</h3>
+    <ul>
+      <li><a href="/devices/raspberry-pi/">Raspberry Pi</a> &mdash; the full-size boards, same maker, same documentation manners.</li>
+      <li><a href="/devices/esp32/">Espressif ESP32</a> &mdash; the other $5-class wireless chip, with a very different documentation accent.</li>
+      <li><a href="/library.html">The Library</a> &mdash; collected manuals and public documents.</li>
+    </ul>
+    <p>Board flashed, backup kept, desk cleared. Go build the thing you bought it for. &mdash; BareBoard</p>
   </section>
   <blockquote class="bb-quote"><p>&ldquo;UNIX was not designed to stop its users from doing stupid things, as that would also stop them from doing clever things.&rdquo;</p><p class="bb-quote-by">&mdash; Doug Gwyn</p></blockquote>
 <footer>

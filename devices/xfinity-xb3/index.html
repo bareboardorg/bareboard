@@ -196,7 +196,48 @@
     <strong>Educational purpose.</strong> Everything on this page is published for education and research. Teardowns document hardware the author legally owns. Datasheets link to public sources. FCC filings are public record. Lawsuits and controversies cite public reporting. Nothing here is stolen, leaked, or confidential. If you use this information, you&rsquo;re responsible for complying with the laws where you live. This isn&rsquo;t legal advice &mdash; it&rsquo;s a workbench.
   </aside>
   <h1>Xfinity XB3 (Arris TG1682G)</h1>
-  <p class="lede">Comcast&rsquo;s workhorse DOCSIS 3.0 gateway &mdash; a 24&times;8 cable modem, dual-band Wi-Fi router, and telephone adapter in one rented box. Powered by Intel&rsquo;s controversial Puma 6 chipset. One framing note: &ldquo;XB3&rdquo; was Comcast&rsquo;s tier name for boxes from several makers &mdash; this page documents the Arris TG1682G; Cisco&rsquo;s DPC3941T and a Technicolor model were also sold as XB3s, with different hardware inside.</p>
+  <p class="lede">Comcast&rsquo;s workhorse DOCSIS 3.0 gateway &mdash; a 24&times;8 cable modem, dual-band Wi-Fi router, and telephone adapter in one rented box. Powered by Intel&rsquo;s controversial Puma 6 chipset. One framing note: &ldquo;XB3&rdquo; was Comcast&rsquo;s tier name for boxes from several makers &mdash; this page documents the Arris TG1682G; Cisco&rsquo;s DPC3941T and a Technicolor model were also sold as XB3s, with different hardware inside.</p>  <nav class="bb-jump" aria-label="On this page">
+    <a href="#probe">What&rsquo;s yours doing?</a> &middot; <a href="#exploded">Exploded view</a> &middot; <a href="#entry">Procedure</a> &middot; <a href="#firmware">Firmware</a> &middot; <a href="#listen">Troubleshooting</a> &middot; <a href="#end">Verify &amp; go</a>
+  </nav>
+  <div class="bb-quick">
+    <p><strong>The promise, stated honestly because this box demands it:</strong> by the end of this page you will have the gateway&rsquo;s own boot log in a file on your computer, its documented configuration surface in your hands (including the default credentials changed to yours), and a straight answer on what cannot be done &mdash; there is no documented way to dump or reflash this gateway&rsquo;s firmware yourself, and this page will not invent one.</p>
+    <ul>
+      <li><strong>Difficulty:</strong> moderate. The case opens with screws; the console header is unpopulated, so header pins or a steady hand with test clips are part of the job.</li>
+      <li><strong>Time:</strong> 30&ndash;60 minutes for the console capture, most of it case screws and pin-hunting.</li>
+      <li><strong>Tools:</strong> a 3.3 V USB-to-UART adapter (or a Glasgow Interface Explorer), a screwdriver, and a computer that can record a text file. That&rsquo;s all the documented procedure needs.</li>
+      <li><strong>Imagery note:</strong> this page carries no board photo of its own &mdash; the verified internal photos live in the FCC filing and in our <a href="/autopsy/xfinity-xb3/">autopsy report</a>, and we don&rsquo;t publish pictures we haven&rsquo;t verified. The exploded view below is a labeled schematic.</li>
+    </ul>
+  </div>
+
+  <section>
+    <h2 id="identity">Identity &amp; variants</h2>
+    <ul>
+      <li><strong>Official name:</strong> Arris TG1682G, sold to subscribers as the Xfinity XB3. FCC ID <a href="#fcc">UIDTG1682</a>.</li>
+      <li><strong>What it is:</strong> a DOCSIS 3.0 cable gateway &mdash; 24&times;8 cable modem, dual-band Wi-Fi router, two-line telephone adapter, and MoCA 2.0 bridge in one rented enclosure.</li>
+      <li><strong>The XB3 name is a tier, not a device.</strong> Comcast applied &ldquo;XB3&rdquo; to gateways from several makers. This page documents the Arris TG1682G only; Cisco&rsquo;s DPC3941T and a Technicolor model were also issued as XB3s with different hardware inside, and nothing on this page should be assumed about them. Read the label on <em>your</em> box before using anything here.</li>
+      <li><strong>The parts that matter:</strong> <a href="/components/intel-puma-6-dhce2652/">Intel Puma 6 SoC (DHCE2652)</a> &mdash; the chip with the famous flaw; <a href="/components/spansion-s34ml01g200/">Spansion S34ML01G200 NAND</a> &mdash; 128 MB of flash holding the firmware; <a href="/components/qualcomm-atheros-ar9381/">Atheros AR9381</a> and <a href="/components/qualcomm-atheros-qca9880/">QCA9880</a> &mdash; the 2.4 GHz and 5 GHz radios. Full specifications are in the <a href="#specs">spec list</a> below.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2 id="probe">Probe &mdash; what&rsquo;s yours doing?</h2>
+    <ul>
+      <li><strong>Games and calls stutter in a regular rhythm while speed tests look fine</strong> &rarr; that is the Puma 6 latency defect, and it is a property of the silicon, not your wiring. Read <a href="#controversies">the defect&rsquo;s record</a> before you spend an evening swapping cables.</li>
+      <li><strong>The box works but you can&rsquo;t get into its settings</strong> &rarr; the admin interface and its documented default credentials are in <a href="#firmware">Firmware &amp; access</a>.</li>
+      <li><strong>One Wi-Fi band is gone</strong> &rarr; band-specific failure points at the radios &mdash; <a href="/components/qualcomm-atheros-ar9381/">AR9381</a> (2.4 GHz) or <a href="/components/qualcomm-atheros-qca9880/">QCA9880</a> (5 GHz). On a rented box the remedy is an exchange; the diagnosis is still worth having before the support call.</li>
+      <li><strong>Dead entirely</strong> &rarr; power brick first (it&rsquo;s a separate adapter; try a known-good 12 V supply of the right rating before condemning the gateway), then accept the exchange. Internal power-stage repair on rented ISP hardware is effort spent on someone else&rsquo;s property.</li>
+      <li><strong>You just want to see what it says when it boots</strong> &rarr; <a href="#entry">the console procedure</a>. It&rsquo;s a good want. The box narrates everything.</li>
+    </ul>
+    <h3>Is it worth fixing?</h3>
+    <p>Reframe it: this is rented equipment, so &ldquo;fixing&rdquo; splits in two. <strong>Configuration and evidence are yours to fix</strong> &mdash; your credentials, your settings, your boot log, your documented case when the Puma defect is ruining your calls. <strong>Hardware is Comcast&rsquo;s to fix</strong> &mdash; a dead radio or a sick power stage is an exchange, and walking into that exchange knowing exactly which subsystem failed is the difference between a swap and a script-reading. What is not on either list: the Puma 6 latency flaw. No firmware you can install fixes it, because no firmware is yours to install &mdash; mitigations shipped only through the ISP. That is recorded, not spun, in <a href="#record">The Full Record</a>.</p>
+    <h3>Before you touch anything</h3>
+    <ul>
+      <li><strong>It isn&rsquo;t yours.</strong> The gateway is Comcast&rsquo;s property on loan. Opening it is documented here as an educational procedure performed on a unit for study (see the autopsy); weigh your rental agreement before your own box meets a screwdriver, and expect an opened box to be your problem at return time.</li>
+      <li><strong>Mains is inside.</strong> The internal power supply section carries wall voltage. The console procedure needs no power-stage contact &mdash; keep it that way.</li>
+      <li><strong>Data risk:</strong> a factory reset wipes your Wi-Fi names, passwords, and port rules. Write them down first. The console capture itself is read-only and risks nothing.</li>
+    </ul>
+  </section>
+
 
   <section>
     <h2 id="fcc">FCC ID</h2>
@@ -267,6 +308,111 @@
   </section>
 
   <section>
+    <h2 id="exploded">Hardware &mdash; exploded view &amp; components</h2>
+    <p>The TG1682G&rsquo;s main board as a labeled schematic arrangement, built from the documented record (the FCC internal photos and our <a href="/autopsy/xfinity-xb3/">autopsy</a>&rsquo;s board mapping) &mdash; a schematic, not a tracing. Hover or tap to separate the parts; every part links to its component page.</p>
+    <figure class="bb-xv">
+      <svg viewBox="0 0 660 320" role="img" aria-label="Schematic exploded view of the Arris TG1682G board: Puma 6 SoC, NAND flash, and the two Wi-Fi radios">
+        <rect x="60" y="95" width="540" height="130" fill="none" stroke="#1d1d1f" stroke-width="1.5"/>
+        <text x="70" y="85" font-size="13" fill="#1d1d1f">TG1682G main board (schematic arrangement)</text>
+        <a href="/components/intel-puma-6-dhce2652/"><g class="bb-xv-part bb-xv-u1">
+          <rect x="255" y="125" width="130" height="60" fill="none" stroke="#1d1d1f" stroke-width="1.5"/>
+          <text x="320" y="150" font-size="13" text-anchor="middle" fill="#1d1d1f">Puma 6 SoC</text>
+          <text x="320" y="166" font-size="11" text-anchor="middle" fill="#1d1d1f">Intel DHCE2652</text>
+        </g></a>
+        <a href="/components/spansion-s34ml01g200/"><g class="bb-xv-part bb-xv-d1">
+          <rect x="420" y="130" width="110" height="50" fill="none" stroke="#1d1d1f" stroke-width="1.5"/>
+          <text x="475" y="152" font-size="12" text-anchor="middle" fill="#1d1d1f">NAND flash</text>
+          <text x="475" y="166" font-size="11" text-anchor="middle" fill="#1d1d1f">128 MB</text>
+        </g></a>
+        <a href="/components/qualcomm-atheros-ar9381/"><g class="bb-xv-part bb-xv-l2">
+          <rect x="95" y="120" width="100" height="50" fill="none" stroke="#1d1d1f" stroke-width="1.5"/>
+          <text x="145" y="142" font-size="12" text-anchor="middle" fill="#1d1d1f">AR9381</text>
+          <text x="145" y="156" font-size="11" text-anchor="middle" fill="#1d1d1f">Wi-Fi 2.4 GHz</text>
+        </g></a>
+        <a href="/components/qualcomm-atheros-qca9880/"><g class="bb-xv-part bb-xv-r2">
+          <rect x="470" y="185" width="100" height="50" fill="none" stroke="#1d1d1f" stroke-width="1.5"/>
+          <text x="520" y="207" font-size="12" text-anchor="middle" fill="#1d1d1f">QCA9880</text>
+          <text x="520" y="221" font-size="11" text-anchor="middle" fill="#1d1d1f">Wi-Fi 5 GHz</text>
+        </g></a>
+        <text x="330" y="285" font-size="12" text-anchor="middle" fill="#1d1d1f">UART header and J4 (JTAG) sit near the SoC &middot; the console narrates boot and never offers a shell</text>
+      </svg>
+      <figcaption class="bb-figcaption">Arris TG1682G, schematic exploded view. Not shown: the Broadcom Ethernet switch, the DSP Group voice SoC, and the DDR3 &mdash; all in the <a href="#specs">spec list</a>; component pages for them are being collected.</figcaption>
+    </figure>
+    <h3>Component index</h3>
+    <ul>
+      <li><a href="/components/intel-puma-6-dhce2652/">Intel Puma 6 (DHCE2652)</a> &mdash; modem + host SoC, and the latency defect&rsquo;s home address.</li>
+      <li><a href="/components/spansion-s34ml01g200/">Spansion S34ML01G200</a> &mdash; the 128 MB NAND the firmware lives on.</li>
+      <li><a href="/components/qualcomm-atheros-ar9381/">Qualcomm Atheros AR9381</a> &mdash; 2.4 GHz Wi-Fi.</li>
+      <li><a href="/components/qualcomm-atheros-qca9880/">Qualcomm Atheros QCA9880</a> &mdash; 5 GHz 802.11ac Wi-Fi.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2 id="entry">Present &mdash; capture the boot console</h2>
+    <p><strong>You need:</strong> a 3.3 V UART adapter, a screwdriver, and a text editor&rsquo;s worth of patience. This is the procedure our <a href="/autopsy/xfinity-xb3/">autopsy</a> performed and documented; it is <strong>receive-only</strong> &mdash; the gateway talks, you listen, nothing is written to the device.</p>
+    <ol>
+      <li><strong>Open the case</strong> (screws, documented in the autopsy) and find the 4-pin unpopulated UART header near the SoC. <em>Expected result:</em> four empty plated holes/pads where a header was designed to be. Fit pins or use test clips.</li>
+      <li><strong>Wire three lines only:</strong> gateway GND to adapter GND, gateway TX to adapter RX. Do <em>not</em> connect the adapter&rsquo;s VCC &mdash; the gateway powers itself. The autopsy&rsquo;s board mapping identifies the pins; if your capture is blank, TX and RX are the first suspects. <em>Expected result:</em> a wired, silent console, waiting for power.</li>
+      <li><strong>Start the capture first</strong> (box below), <em>then</em> power the gateway on. The boot log starts the instant power lands; a capture started late is a story missing its first chapter.</li>
+      <li><strong>Let it finish.</strong> <em>Expected result:</em> U-Boot&rsquo;s banner, a kernel boot log, and the dual-processor startup scroll past and settle. There is no login prompt and no shell &mdash; the autoboot window is 0 seconds and the console never accepts input. That is the documented behaviour of this box, not a failure of your wiring.</li>
+      <li><strong>Save the file.</strong> Timestamp it. A boot log from a healthy day is the comparison that makes a sick day diagnosable.</li>
+    </ol>
+<pre class="term bb-term-dark"><code>$ ls /dev/ttyUSB*
+/dev/ttyUSB0
+$ python -m serial.tools.miniterm /dev/ttyUSB0 115200 | tee xb3-boot-$(date +%F).log
+--- Miniterm on /dev/ttyUSB0  115200,8,N,1 ---
+U-Boot ... (banner)
+... kernel boot messages ...
+# (log settles — no prompt appears; Ctrl+] ends the capture)</code></pre>
+    <p><strong>Settings that matter:</strong> 115200 baud, 8 data bits, no parity, 1 stop bit (115200 8N1), 3.3 V logic levels. Any terminal program works &mdash; <code>screen /dev/ttyUSB0 115200</code> is the other common spelling; the autopsy used a Glasgow Interface Explorer running its UART applet to the same settings. <strong>Success check:</strong> a readable U-Boot banner at power-on. Gibberish means the baud rate is wrong; silence means the TX pin is.</p>
+  </section>
+
+  <section>
+    <h2 id="firmware">Firmware &amp; access &mdash; what is documented, and what is not</h2>
+    <h3>Documented access methods</h3>
+    <ul>
+      <li><strong>UART console (read-only).</strong> The procedure above: 115200 8N1, receive-only, boot logs and nothing else &mdash; no shell was obtained, because the firmware offers none on this interface. Source: our <a href="/autopsy/xfinity-xb3/">autopsy report</a>.</li>
+      <li><strong>Web admin interface (configuration).</strong> The gateway&rsquo;s local admin pages are the documented configuration surface &mdash; Wi-Fi names and passwords, port forwarding, bridge mode. The TG1682G shipped with the well-known default login <code>admin</code> / <code>password</code>, documented in the filed manual and in <a href="#controversies">Controversies</a> above. If those still work on your box, changing them is the single highest-value minute you can spend on this page.</li>
+      <li><strong>Firmware updates: the ISP&rsquo;s door, not yours.</strong> Gateway firmware is delivered by Comcast over the cable plant, on Comcast&rsquo;s schedule &mdash; including the Puma mitigations Intel described. There is no user-facing update mechanism to document, because there isn&rsquo;t one.</li>
+    </ul>
+    <h3>Not yet documented &mdash; stated, not papered over</h3>
+    <ul>
+      <li><strong>Full firmware dump:</strong> no documented procedure exists on this site&rsquo;s record for reading the NAND out yourself. The chip is a standard Spansion NAND and bench programmers exist as a class, but a verified, repeatable procedure <em>for this board</em> has not been documented here, so none is printed. When one is verified, it will appear in this section with its source.</li>
+      <li><strong>Wipe / reflash with user-chosen firmware:</strong> not documented, for the same reason, compounded: the gateway&rsquo;s boot chain and ISP provisioning expect Comcast&rsquo;s signed world. Anyone who tells you they flashed custom firmware to a TG1682G owes you a boot log, a procedure, and a second unit doing the same thing.</li>
+      <li><strong>JTAG:</strong> the autopsy mapped a J4 JTAG header near the SoC; no session was established and its pinout is unpublished. Mapped is not the same as working, and this page prints the difference.</li>
+    </ul>
+    <p><strong>Sources:</strong> console behaviour, header locations, and the JTAG status are from the BareBoard <a href="/autopsy/xfinity-xb3/">XB3 autopsy</a>; default credentials and the admin surface from the TG1682G&rsquo;s FCC-filed manual (FCC ID <a href="#fcc">UIDTG1682</a>) as recorded above; update delivery and the Puma mitigation path from Intel advisory INTEL-SA-00097 in <a href="#record">The Full Record</a>.</p>
+  </section>
+
+  <section>
+    <h2 id="listen">Listen &mdash; troubleshooting, risks, objections</h2>
+    <table>
+      <tr><th>Symptom</th><th>Likely cause</th><th>Fix</th></tr>
+      <tr><td>Console capture is total silence</td><td>Adapter on the wrong pin, or VCC confusion</td><td>Confirm you&rsquo;re on the gateway&rsquo;s TX; GND must be shared; VCC stays disconnected. Power-cycle after the capture starts</td></tr>
+      <tr><td>Capture is gibberish</td><td>Baud rate mismatch</td><td>115200 8N1. This console has spoken one speed its whole life</td></tr>
+      <tr><td>Clean boot log, but no prompt ever appears</td><td>That is the documented behaviour</td><td>0-second autoboot, receive-only console. Nothing is wrong; see the <a href="/autopsy/xfinity-xb3/">autopsy</a></td></tr>
+      <tr><td>Latency spikes on a rhythm, speed otherwise fine</td><td>Puma 6 defect (silicon)</td><td>No user-side fix exists. Your remedies are evidence (the DSLReports Puma 6 test, your logs), an exchange lottery, or your own modem for data with the gateway kept only if you need its voice service</td></tr>
+      <tr><td>Admin page rejects admin/password</td><td>Credentials were changed (by you, a tech, or a firmware push)</td><td>A factory reset restores defaults &mdash; and wipes your configuration with them. Write your settings down first</td></tr>
+      <tr><td>2.4 GHz or 5 GHz band missing entirely</td><td>Radio subsystem failure</td><td>Note which band, cite the component (<a href="/components/qualcomm-atheros-ar9381/">AR9381</a> / <a href="/components/qualcomm-atheros-qca9880/">QCA9880</a>), and exchange the box with the diagnosis in hand</td></tr>
+    </table>
+    <h3>The scary step, named</h3>
+    <p>Opening a box that isn&rsquo;t yours, with a power supply inside, feels like two mistakes at once. People have felt exactly that. What they found: the console procedure itself is the gentlest on this page&rsquo;s menu &mdash; receive-only, three wires, no writes, nothing to brick, because listening cannot break the speaker. The real risks are the rental agreement and the mains section, and both are handled the same way: eyes open, hands only where the procedure puts them.</p>
+    <h3>Risks, straight</h3>
+    <ul>
+      <li><strong>Property:</strong> rented equipment. An opened gateway can become a fee at return. The autopsy unit was a study unit; make your own call about yours, informed.</li>
+      <li><strong>Mains:</strong> internal power supply. The console header is on the low-voltage side; keep your hands and clips there.</li>
+      <li><strong>Service:</strong> a factory reset during troubleshooting will drop your internet and phone until reconfigured. Schedule your experiments like you mean it.</li>
+    </ul>
+    <h3>Objections</h3>
+    <ul>
+      <li><strong>&ldquo;Is reading the console legal?&rdquo;</strong> The autopsy works this through properly &mdash; the short version: passively receiving output a device broadcasts on its own console port, on hardware in your home, is observation, and the full analysis (including the Texas statute) is in the <a href="/autopsy/xfinity-xb3/">autopsy report</a>. Read it there rather than taking a summary&rsquo;s word.</li>
+      <li><strong>&ldquo;Why is there no reflash procedure? Other sites would print one.&rdquo;</strong> Other sites print a lot of things. Nothing unverified carries this site&rsquo;s name: when a TG1682G dump-and-reflash procedure is verified end to end, it will be printed here with its evidence. Until then the honest section is the one above.</li>
+      <li><strong>&ldquo;Can&rsquo;t I just stop renting?&rdquo;</strong> For internet, generally yes &mdash; a retail modem of your own ends the fee. Voice service has historically been the hook that keeps the gateway in the house; that&rsquo;s recorded in <a href="#controversies">Controversies</a>, and it&rsquo;s a purchasing decision, not a repair.</li>
+    </ul>
+    <p><strong>Stuck?</strong> <a href="mailto:contact@bareboard.org">contact@bareboard.org</a> &mdash; attach the boot log. On this device the log <em>is</em> the diagnosis.</p>
+  </section>
+
+  <section>
     <h2 id="record">The Full Record</h2>
     <p>Everything in this timeline is documented &mdash; a court outcome, a regulator&rsquo;s action, a published security analysis, or Comcast&rsquo;s and Arris&rsquo;s own statements &mdash; and each entry links its source. Where a popular claim about the XB3 is <em>not</em> proven, it is labeled Unverified at the end, with the evidence on both sides.</p>
     <table>
@@ -305,6 +451,24 @@
       <li><a href="https://fccid.io/UIDTG1682">FCC filing UIDTG1682</a> &mdash; internal photos, test reports</li>
       <li><a href="/datasheets.html">BareBoard datasheet index</a> &mdash; Puma 6, AR9381, QCA9880, BCM53124S</li>
     </ul>
+  </section>
+  <section>
+    <h2 id="end">End &mdash; verify, preserve, go live your life</h2>
+    <h3>Verify it worked</h3>
+    <ul>
+      <li>Your log file opens with a U-Boot banner and ends with a settled system &mdash; a complete boot, captured whole.</li>
+      <li>The gateway is back in service: internet up, both Wi-Fi bands broadcasting, phone line with dial tone if you use it.</li>
+      <li>The admin password is no longer the factory default. Check it now, while the tab is open.</li>
+    </ul>
+    <h3>Preservation</h3>
+    <p>Keep the boot log with the date in its name &mdash; gateway firmware changes silently when the ISP pushes it, and last month&rsquo;s log is how you&rsquo;d ever know. Our full board-level record for this device is preserved in the <a href="/autopsy/xfinity-xb3/">autopsy report</a>, and the device&rsquo;s public documents are in its <a href="#fcc">FCC filing</a>.</p>
+    <h3>Next, if you want it</h3>
+    <ul>
+      <li><a href="/autopsy/xfinity-xb3/">The XB3 autopsy</a> &mdash; the full chip-by-chip teardown this page summarises.</li>
+      <li><a href="/devices/mesh-wifi/">Mesh Wi-Fi systems</a> &mdash; the boxes people buy to route around a gateway like this one.</li>
+      <li><a href="/library.html">The Library</a> &mdash; collected manuals and public documents.</li>
+    </ul>
+    <p>Log captured, password changed, box back on the shelf doing its one job. The rest of the evening is yours. &mdash; BareBoard</p>
   </section>
   <blockquote class="bb-quote"><p>&ldquo;Deleted code is debugged code.&rdquo;</p><p class="bb-quote-by">&mdash; Jeff Sickel</p></blockquote>
 <footer>

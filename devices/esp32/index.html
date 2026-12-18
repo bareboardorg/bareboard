@@ -195,8 +195,50 @@
   <aside class="legal-notice bb-notice-amber">
     <strong>Educational purpose.</strong> Everything on this page is published for education and research. Teardowns document hardware the author legally owns. Datasheets link to public sources. FCC filings are public record. Lawsuits and controversies cite public reporting. Nothing here is stolen, leaked, or confidential. If you use this information, you&rsquo;re responsible for complying with the laws where you live. This isn&rsquo;t legal advice &mdash; it&rsquo;s a workbench.
   </aside>
-  <h1>ESP32 Family</h1>
-  <p class="lede">Espressif&rsquo;s Wi-Fi + Bluetooth microcontroller that ate the IoT world. Cheap, capable, and &mdash; unusually for the industry &mdash; genuinely well documented.</p>
+  <h1>Espressif ESP32</h1>
+  <p class="lede">Espressif&rsquo;s Wi-Fi + Bluetooth microcontroller that ate the IoT world. Cheap, capable, and &mdash; unusually for the industry &mdash; genuinely well documented.</p>  <nav class="bb-jump" aria-label="On this page">
+    <a href="#probe">What&rsquo;s yours doing?</a> &middot; <a href="#exploded">Exploded view</a> &middot; <a href="#entry">Procedure</a> &middot; <a href="#firmware">Firmware</a> &middot; <a href="#listen">Troubleshooting</a> &middot; <a href="#end">Verify &amp; go</a>
+  </nav>
+  <div class="bb-quick">
+    <p><strong>The promise:</strong> by the end of this page you hold a complete, byte-for-byte dump of the flash on your ESP32, and the chip is running firmware you chose &mdash; with the stock image saved, so every step is reversible.</p>
+    <ul>
+      <li><strong>Difficulty:</strong> easy on a development board (two buttons do the work); moderate on a bare module, where the boot pins are yours to wire.</li>
+      <li><strong>Time:</strong> 15&ndash;30 minutes; a full 4 MB dump at default speed is most of it.</li>
+      <li><strong>Tools:</strong> a USB cable for a dev board, or a 3.3 V USB-to-serial adapter for a bare module, plus esptool &mdash; Espressif&rsquo;s own Python tool, free.</li>
+      <li><strong>Imagery note:</strong> this page currently carries no photo of the module &mdash; we don&rsquo;t publish pictures of hardware we haven&rsquo;t verified against the real thing. The exploded view below is a labeled schematic.</li>
+    </ul>
+  </div>
+
+  <section>
+    <h2 id="identity">Identity &amp; variants</h2>
+    <p>The ESP32 is a chip family wearing a module&rsquo;s clothes. Most people meet it as the <strong>ESP32-WROOM-32</strong>: a shielded module &mdash; ESP32 silicon, SPI flash, a 40 MHz crystal, and a PCB antenna under one can &mdash; carrying its own FCC grant, <a href="#fcc">2AC7Z-ESPWROOM32</a>. The full variant table is <a href="#variants">below</a>; the identifications that matter at the bench:</p>
+    <ul>
+      <li><strong>Read the can.</strong> The module&rsquo;s shield is printed with the exact variant (WROOM-32, WROOM-32E, WROVER, and so on) and its FCC ID. Photograph it before you desolder anything.</li>
+      <li><strong>WROOM vs WROVER:</strong> the WROVER adds PSRAM and is physically longer. Firmware builds are not interchangeable between them by default.</li>
+      <li><strong>-U variants</strong> (WROOM-32U/UE) replace the PCB antenna with a connector for an external one &mdash; if yours has a little coaxial socket, that&rsquo;s why.</li>
+      <li><strong>Not this page:</strong> the S2, S3, C3, C6, and H2 in the table below are different chips, not variants of this one. The esptool discipline here is the same family-wide; the boot pins, USB behaviour, and feature sets are not.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2 id="probe">Probe &mdash; what&rsquo;s yours doing?</h2>
+    <ul>
+      <li><strong>esptool says &ldquo;Failed to connect&rdquo;</strong> &rarr; the chip isn&rsquo;t in download mode. That&rsquo;s a boot-strapping problem, not a dead chip &mdash; see <a href="#entry">the procedure</a>, step 1.</li>
+      <li><strong>Serial output is garbage</strong> &rarr; wrong baud rate, almost every time. Application output is usually 115200; the ROM boot log speaks 115200 too, but a chip strapped for a different crystal can garble both. See <a href="#listen">Troubleshooting</a>.</li>
+      <li><strong>Runs, then resets under load (Wi-Fi on, brownout detector messages)</strong> &rarr; power. The radio&rsquo;s transmit bursts are the hungriest thing the chip does, and a weak 3.3 V rail confesses exactly then. See <a href="#listen">Troubleshooting</a>.</li>
+      <li><strong>Dead after a flash that &ldquo;worked&rdquo;</strong> &rarr; wrong offset or wrong flash size in the write. The dump-first discipline in <a href="#firmware">Firmware</a> is what makes this a ten-minute embarrassment instead of a funeral.</li>
+      <li><strong>Works, and you just want your own firmware on it</strong> &rarr; <a href="#entry">Procedure</a>. Straight there.</li>
+    </ul>
+    <h3>Is it worth fixing?</h3>
+    <p>The chip costs less than the cable you&rsquo;ll flash it with, so &ldquo;worth it&rdquo; was never about the silicon &mdash; it&rsquo;s about the device the module is soldered into, and the configuration and data in its flash. A bare module that won&rsquo;t enter download mode after the strapping checks is a parts donor. A module inside a product you own is worth the full dump-and-reflash, because the dump is frequently the only copy of that product&rsquo;s firmware and calibration data in the world.</p>
+    <h3>Before you touch anything</h3>
+    <ul>
+      <li><strong>3.3 V logic only.</strong> The ESP32&rsquo;s pins are not 5 V tolerant. A 5 V serial adapter is a small, cheap way to own a dead chip.</li>
+      <li><strong>eFuses are forever.</strong> Secure Boot and Flash Encryption, once enabled by burning eFuses, cannot be un-burned. Nothing on this page asks you to touch them. Keep it that way until you&rsquo;ve read Espressif&rsquo;s security documentation end to end &mdash; see the warning in <a href="#firmware">Firmware</a>.</li>
+      <li><strong>Data risk:</strong> a chip erase is total. Dump first (the procedure does), and treat the dump as the product&rsquo;s birth certificate.</li>
+    </ul>
+  </section>
+
 
   <section>
     <h2 id="fcc">FCC ID</h2>
@@ -271,6 +313,118 @@
   </section>
 
   <section>
+    <h2 id="exploded">Hardware &mdash; exploded view &amp; components</h2>
+    <p>The ESP32-WROOM-32 module, drawn as a labeled schematic arrangement from Espressif&rsquo;s module documentation &mdash; the geometry under the shield can is documented in the module datasheet, but this drawing is a schematic, not a tracing, and says so. Hover or tap to separate the parts; every part links to its component page.</p>
+    <figure class="bb-xv">
+      <svg viewBox="0 0 660 300" role="img" aria-label="Schematic exploded view of the ESP32-WROOM-32 module: PCB antenna, ESP32 chip, flash, and 40 MHz crystal">
+        <rect x="110" y="80" width="440" height="150" fill="none" stroke="#1d1d1f" stroke-width="1.5"/>
+        <text x="120" y="70" font-size="13" fill="#1d1d1f">ESP32-WROOM-32 module (schematic arrangement) &middot; shield can outline</text>
+        <a href="/components/esp32-pcb-antenna/"><g class="bb-xv-part bb-xv-l2">
+          <rect x="130" y="100" width="90" height="110" fill="none" stroke="#1d1d1f" stroke-width="1.5"/>
+          <text x="175" y="150" font-size="12" text-anchor="middle" fill="#1d1d1f">PCB</text>
+          <text x="175" y="166" font-size="12" text-anchor="middle" fill="#1d1d1f">antenna</text>
+        </g></a>
+        <a href="/components/esp32-wroom-32/"><g class="bb-xv-part bb-xv-u1">
+          <rect x="260" y="120" width="110" height="70" fill="none" stroke="#1d1d1f" stroke-width="1.5"/>
+          <text x="315" y="150" font-size="13" text-anchor="middle" fill="#1d1d1f">ESP32</text>
+          <text x="315" y="166" font-size="11" text-anchor="middle" fill="#1d1d1f">the SoC itself</text>
+        </g></a>
+        <a href="/components/esp32-module-flash/"><g class="bb-xv-part bb-xv-d1">
+          <rect x="395" y="125" width="90" height="60" fill="none" stroke="#1d1d1f" stroke-width="1.5"/>
+          <text x="440" y="150" font-size="12" text-anchor="middle" fill="#1d1d1f">SPI flash</text>
+          <text x="440" y="166" font-size="11" text-anchor="middle" fill="#1d1d1f">4 MB</text>
+        </g></a>
+        <a href="/components/esp32-crystal-40mhz/"><g class="bb-xv-part bb-xv-r1">
+          <rect x="500" y="135" width="40" height="40" fill="none" stroke="#1d1d1f" stroke-width="1.5"/>
+          <text x="520" y="159" font-size="11" text-anchor="middle" fill="#1d1d1f">40 MHz</text>
+        </g></a>
+        <text x="330" y="275" font-size="12" text-anchor="middle" fill="#1d1d1f">One module: SoC + flash + crystal + antenna &middot; the crystal sets every clock the chip has</text>
+      </svg>
+      <figcaption class="bb-figcaption">ESP32-WROOM-32, schematic exploded view. On -U variants the PCB antenna is replaced by an external antenna connector.</figcaption>
+    </figure>
+    <h3>Component index</h3>
+    <ul>
+      <li><a href="/components/esp32-wroom-32/">ESP32-WROOM-32 module</a> &mdash; the unit as bought and soldered; the ESP32 SoC lives inside it.</li>
+      <li><a href="/components/esp32-module-flash/">Module SPI flash</a> &mdash; 4 MB, holds everything; identifiable in one esptool command.</li>
+      <li><a href="/components/esp32-crystal-40mhz/">40 MHz crystal</a> &mdash; the reference clock; small, cheap, and capable of silencing the whole chip.</li>
+      <li><a href="/components/esp32-pcb-antenna/">PCB antenna</a> &mdash; the meander at the module&rsquo;s edge; keep metal and fingers away.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2 id="entry">Present &mdash; the dump-and-reflash procedure</h2>
+    <p><strong>You need:</strong> esptool installed (<code>pip install esptool</code>), a cable, and ten unhurried minutes. On a development board the BOOT and EN buttons do the strapping; on a bare module, wire GPIO0 to ground and pulse EN (reset) yourself.</p>
+    <ol>
+      <li><strong>Enter download mode.</strong> Hold BOOT (GPIO0 low), tap EN/RESET, release BOOT. <em>Expected result:</em> the chip sits silent, waiting on the serial port &mdash; silence is success here.</li>
+      <li><strong>Identify the chip and its flash</strong> with the first command in the box. <em>Expected result:</em> esptool names the chip and reports the flash manufacturer, device ID, and detected size. Write the size down; the dump command needs it.</li>
+      <li><strong>Dump the whole flash</strong> (second command; the example uses the WROOM-32&rsquo;s 4 MB &mdash; substitute your detected size). <em>Expected result:</em> a progress bar, then a file on your disk of exactly the flash size. This file is the product&rsquo;s firmware, calibration and all.</li>
+      <li><strong>Erase, then write your firmware</strong> (third and fourth commands). A single combined image goes at <code>0x0</code>; ESP-IDF builds write in pieces at their documented offsets (see <a href="#firmware">Firmware</a>). <em>Expected result:</em> write completes at 100% and esptool hard-resets the chip.</li>
+      <li><strong>Verify and watch it boot</strong> (fifth command, then open the port in any serial terminal at 115200). <em>Expected result:</em> verification passes and your firmware&rsquo;s first log lines scroll. It lives.</li>
+    </ol>
+<pre class="term bb-term-dark"><code>$ python -m esptool --port /dev/ttyUSB0 flash_id
+Chip is ESP32-D0WD-V3 (revision v3.1)
+Detected flash size: 4MB
+$ python -m esptool --port /dev/ttyUSB0 read_flash 0x0 0x400000 esp32-backup.bin
+4194304 bytes read successfully
+$ python -m esptool --port /dev/ttyUSB0 erase_flash
+Chip erase completed successfully
+$ python -m esptool --port /dev/ttyUSB0 write_flash 0x0 your-firmware.bin
+Writing at 0x00000000... 100%
+Leaving... Hard resetting via RTS pin...
+$ python -m esptool --port /dev/ttyUSB0 verify_flash 0x0 your-firmware.bin
+Verification successful</code></pre>
+    <p><strong>Success check:</strong> <code>verify_flash</code> ends &ldquo;Verification successful&rdquo; and the chip boots your code on a plain reset &mdash; no buttons held.</p>
+  </section>
+
+  <section>
+    <h2 id="firmware">Firmware &mdash; every documented way in</h2>
+    <p>Espressif documents one serial door and documents it completely: the ROM bootloader + esptool. That single door does every job &mdash; the jobs differ only in the command.</p>
+    <h3>Dump &amp; save (preserve what&rsquo;s on the chip)</h3>
+<pre class="term bb-term-dark"><code>$ python -m esptool --port /dev/ttyUSB0 read_flash 0x0 0x400000 esp32-backup.bin
+$ python -m esptool --port /dev/ttyUSB0 read_flash 0x10000 0x100000 app-only.bin</code></pre>
+    <p>The first reads the entire 4 MB flash; the second shows the general skill &mdash; any region, by address and length (here, a 1 MB application at its usual ESP-IDF offset). Your backup&rsquo;s sha256 belongs in your notes: <code>sha256sum esp32-backup.bin</code>.</p>
+    <h3>Wipe &amp; reflash with firmware of your choice</h3>
+<pre class="term bb-term-dark"><code>$ python -m esptool --port /dev/ttyUSB0 erase_flash
+$ python -m esptool --port /dev/ttyUSB0 write_flash 0x0 your-firmware.bin
+# ESP-IDF build, written in pieces at the documented offsets:
+$ python -m esptool --port /dev/ttyUSB0 write_flash     0x1000 bootloader.bin 0x8000 partitions.bin 0x10000 application.bin</code></pre>
+    <p>The offsets in the second form are ESP-IDF&rsquo;s documented default flash layout: bootloader at <code>0x1000</code>, partition table at <code>0x8000</code>, first application at <code>0x10000</code>. If your project&rsquo;s partition table says otherwise, the table wins &mdash; it&rsquo;s a file you can read, not a rumour.</p>
+    <h3>Edit &amp; configure</h3>
+    <p>There is no live configuration shell on a stock ESP32 and no vendor cloud to sweet-talk: you edit source (ESP-IDF or Arduino), rebuild, and reflash, or you change the data your firmware reads from its NVS partition and write that partition back with the same <code>write_flash</code>. Espressif&rsquo;s documentation covers the partition tooling (<code>gen_esp32part.py</code>, <code>parttool.py</code>) for reading and building partition tables from a dump.</p>
+    <h3>The one-way doors, labeled</h3>
+    <p><strong>Secure Boot and Flash Encryption are eFuse features: enabling them is permanent.</strong> esptool and its companion <code>espefuse.py</code> can burn eFuses, and a burned eFuse cannot be un-burned by anyone, including Espressif. They are legitimate, documented tools for locking a product down &mdash; and they are the only commands anywhere near this page that cannot be undone with your backup. Read Espressif&rsquo;s security documentation in full before either word is typed. (The Full Record below shows what researchers with lab gear did to these features; your backup does not put you in that weight class, and that&rsquo;s fine.)</p>
+    <p><strong>Sources:</strong> every command above is from Espressif&rsquo;s official <a href="https://docs.espressif.com/projects/esptool/en/latest/">esptool documentation</a>; flash layout offsets from the <a href="https://docs.espressif.com/">ESP-IDF documentation</a>; chip and module facts from the ESP32 and ESP32-WROOM-32 datasheets, indexed in <a href="/datasheets.html">our datasheet index</a>.</p>
+  </section>
+
+  <section>
+    <h2 id="listen">Listen &mdash; troubleshooting, risks, objections</h2>
+    <table>
+      <tr><th>Symptom</th><th>Likely cause</th><th>Fix</th></tr>
+      <tr><td>&ldquo;Failed to connect to ESP32&rdquo;</td><td>Not in download mode; GPIO0 not low at reset</td><td>Hold BOOT, tap EN, release BOOT, retry immediately. On bare modules, check the GPIO0 wire and that nothing else drives the pin</td></tr>
+      <tr><td>Connects, then times out mid-write</td><td>Weak 3.3 V supply or a long/thin cable</td><td>Shorter cable, powered hub, or a supply that can hold the radio&rsquo;s bursts; lower the baud with <code>--baud 115200</code> to prove it</td></tr>
+      <tr><td>Garbage on the serial monitor</td><td>Baud mismatch</td><td>115200 for the ROM log and most applications; match the firmware&rsquo;s configured rate before blaming the chip</td></tr>
+      <tr><td>&ldquo;Brownout detector was triggered&rdquo; resets</td><td>3.3 V rail sags under transmit load</td><td>Real power supply, shorter leads, bulk capacitance at the module. The chip is reporting your power supply, accurately</td></tr>
+      <tr><td>Boots to a bootloader loop after flashing</td><td>Image written at the wrong offset, or for the wrong flash size</td><td>Erase, rewrite at <code>0x0</code> (combined image) or the documented part offsets; restore <code>esp32-backup.bin</code> to prove the hardware</td></tr>
+      <tr><td>Wi-Fi dead after a full erase</td><td>Erase took the RF calibration and NVS data with it</td><td>Restore your backup, or rewrite only the application region next time. This is why the dump comes first</td></tr>
+    </table>
+    <h3>The scary step, named</h3>
+    <p>The erase. People feel it &mdash; one command and 4 MB of someone else&rsquo;s product firmware is gone. What experienced hands found: the fear is rational exactly once, before the backup exists, and irrational forever after. With <code>esp32-backup.bin</code> on disk and verified, erase-and-reflash is a revolving door: out one side, back in the other, byte for byte. The only irreversible things on this chip are eFuses, and this page never asks you to burn one.</p>
+    <h3>Risks, straight</h3>
+    <ul>
+      <li><strong>Electrical:</strong> 3.3 V logic, never 5 V into the pins. Modules inside mains-powered products inherit that product&rsquo;s safety rules &mdash; this procedure is for the module on your bench, powered by your supply.</li>
+      <li><strong>Data:</strong> full erase is total &mdash; firmware, calibration, credentials, everything. The dump is the whole defence, and it&rsquo;s step 2, not an afterthought.</li>
+      <li><strong>Permanence:</strong> eFuse security features, once enabled, are permanent (see Firmware). Everything else on this page is reversible from your backup.</li>
+    </ul>
+    <h3>Objections</h3>
+    <ul>
+      <li><strong>&ldquo;Didn&rsquo;t I read this chip has a backdoor?&rdquo;</strong> You read a headline; the correction is in <a href="#record">The Full Record</a>, with sources on both sides. Short version: undocumented debug commands, documented; &ldquo;backdoor,&rdquo; not proven.</li>
+      <li><strong>&ldquo;Will flashing a module inside a product void its warranty?&rdquo;</strong> Very likely, yes &mdash; it&rsquo;s the manufacturer&rsquo;s product and your modification. The chip on your bench, bought as a module, is a different matter: this is its documented purpose.</li>
+      <li><strong>&ldquo;Is the radio code open?&rdquo;</strong> No &mdash; the SDK and documentation are open; the Wi-Fi/Bluetooth libraries are closed binaries. That boundary is recorded honestly in <a href="#controversies">Security Research &amp; Notes</a>, because it&rsquo;s part of what you&rsquo;re choosing when you choose this chip.</li>
+    </ul>
+    <p><strong>Stuck?</strong> <a href="mailto:contact@bareboard.org">contact@bareboard.org</a> &mdash; paste the full esptool output, including the <code>flash_id</code> lines. The chip introduces itself there; let it.</p>
+  </section>
+
+  <section>
     <h2 id="record">The Full Record</h2>
     <p>Everything in this timeline is documented &mdash; a court outcome, a regulator&rsquo;s action, a published security analysis, or Espressif&rsquo;s own statements &mdash; and each entry links its source. Where a popular claim about the ESP32 is <em>not</em> proven, it is labeled Unverified at the end, with the evidence on both sides.</p>
     <table>
@@ -310,6 +464,24 @@
       <li><a href="https://www.youtube.com/watch?v=-Nu0tjDCbbM">Espressif ESP32-P4 Reverse Engineering</a> &mdash; electronupdate</li>
       <li><a href="https://www.youtube.com/watch?v=FDAFLsIcGxk">The ESP32-P4 Mystery: Why Did They Kill the Wi-Fi?</a> &mdash; Electronics Innovation</li>
     </ul>
+  </section>
+  <section>
+    <h2 id="end">End &mdash; verify, preserve, go live your life</h2>
+    <h3>Verify it worked</h3>
+    <ul>
+      <li>A plain reset &mdash; no buttons held &mdash; boots your firmware. If it only boots with BOOT held, you proved download mode works, not the flash.</li>
+      <li><code>verify_flash</code> against your written image passes.</li>
+      <li>The application&rsquo;s own first behaviour shows: a log line, a blink, a network join. The chip&rsquo;s opinion is the one that counts.</li>
+    </ul>
+    <h3>Preservation</h3>
+    <p>Keep <code>esp32-backup.bin</code> and its sha256 with the device it came out of &mdash; for a module inside a product, that file may be the only copy of the product&rsquo;s firmware and calibration in existence. Espressif&rsquo;s datasheets are indexed in <a href="/datasheets.html">the datasheet index</a>; your dump is the document only you can preserve.</p>
+    <h3>Next, if you want it</h3>
+    <ul>
+      <li><a href="/devices/sonoff-basic-r3/">Sonoff Basic R3</a> &mdash; the ESP32&rsquo;s little brother (ESP8285) switching real mains, same esptool discipline.</li>
+      <li><a href="/devices/pico-w/">Raspberry Pi Pico W</a> &mdash; the other ecosystem&rsquo;s answer, for comparison.</li>
+      <li><a href="/library.html">The Library</a> &mdash; collected manuals and public documents.</li>
+    </ul>
+    <p>Dump saved, firmware yours, chip booting. Bench clear, evening back. &mdash; BareBoard</p>
   </section>
   <blockquote class="bb-quote"><p>&ldquo;Any program that tries to be so generalized and configurable that it could handle any kind of task will either fall short of this goal, or will be horribly broken.&rdquo;</p><p class="bb-quote-by">&mdash; Chris Wenham</p></blockquote>
 <footer>
