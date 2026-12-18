@@ -20,7 +20,7 @@
 
 "use strict";
 
-var VERSION = "v1";
+var VERSION = "v2";
 var STATIC_CACHE = "bareboard-static-" + VERSION;
 var PAGES_CACHE = "bareboard-pages-" + VERSION;
 var KEEP_CACHES = [STATIC_CACHE, PAGES_CACHE];

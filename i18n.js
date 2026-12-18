@@ -451,15 +451,42 @@
     return { parts: matched, failed: failed };
   }
 
+  /* The endpoint refuses some client identities from some networks:
+     it answers a refusal either as HTTP 429 or as a 302 redirect to a
+     "sorry" page on a host the pages' CSP does not allow, and either
+     way the fetch fails and the page would stay English. Two client
+     identities are therefore tried in order — dict-chrome-ex (the
+     identity Chrome's own dictionary translation uses, and the one
+     still answered on networks where gtx is refused) first, then the
+     original gtx — against the same endpoint host and path, in the
+     same segment format, so the parser below is unchanged. Whichever
+     identity answers first is remembered and tried first for the rest
+     of the page view, so a working network still costs exactly one
+     request per batch; the second identity is only ever contacted
+     when the first has failed. */
+  var CLIENTS = ["dict-chrome-ex", "gtx"];
+  var workingClient = 0; // index into CLIENTS that last answered
+
   function requestBatch(lines, code) {
     /* Query keys and values are the endpoint's required interface:
        client, source/target languages, result type, query text. */
-    var url = ENDPOINT + "?client=gtx&sl=en&tl=" + encodeURIComponent(code) +
-      "&dt=t&q=" + encodeURIComponent(lines.join("\n"));
-    return fetch(url).then(function (response) {
-      if (!response.ok) throw new Error(response.status);
-      return response.json();
-    }).then(function (data) {
+    function attempt(clientIndex) {
+      var url = ENDPOINT + "?client=" + CLIENTS[clientIndex] +
+        "&sl=en&tl=" + encodeURIComponent(code) +
+        "&dt=t&q=" + encodeURIComponent(lines.join("\n"));
+      return fetch(url).then(function (response) {
+        if (!response.ok) throw new Error(response.status);
+        return response.json();
+      }).then(function (data) {
+        workingClient = clientIndex;
+        return data;
+      }).catch(function (err) {
+        var next = (clientIndex + 1) % CLIENTS.length;
+        if (next === workingClient) throw err; // every identity tried
+        return attempt(next);
+      });
+    }
+    return attempt(workingClient).then(function (data) {
       var segments = [];
       (data[0] || []).forEach(function (segment) {
         if (segment && segment[0] != null && segment[1] != null) {
