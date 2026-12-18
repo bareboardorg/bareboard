@@ -1,0 +1,146 @@
+/* Find (homepage search, /find.html, /symptoms.html) — page styles.
+   Builds on the shared site variables from /style.css, in the same
+   visual language as .card, .pills and .search-inner. No frameworks,
+   no new fonts or colours. Everything here is decoration: both pages
+   work in full with this file missing. */
+
+/* The search block: a card holding a real GET form. */
+.find-card {
+  margin-top: 1.6rem;
+}
+
+.find-form {
+  margin: 0;
+}
+
+.find-label {
+  display: block;
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  margin-bottom: 0.6rem;
+}
+
+.find-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.find-input {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  color: var(--text);
+  flex: 1 1 14rem;
+  font: inherit;
+  min-height: 48px;
+  min-width: 0;
+  padding: 0.55rem 0.8rem;
+}
+
+.find-input::placeholder {
+  color: var(--secondary);
+}
+
+.find-input:focus {
+  border-color: var(--accent);
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.find-button {
+  background: var(--accent);
+  border: 1px solid var(--accent);
+  border-radius: 10px;
+  color: #fff;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 600;
+  min-height: 48px;
+  padding: 0.55rem 1.2rem;
+}
+
+.find-button:hover {
+  background: var(--accent-ink);
+  border-color: var(--accent-ink);
+}
+
+/* The one line of browsable routes under the form. */
+.find-routes {
+  color: var(--secondary);
+  font-size: 0.92rem;
+  margin: 0.9rem 0 0;
+}
+
+/* Results region on /find.html (filled by /find.js when scripts run). */
+#find-results {
+  margin: 1.5rem 0;
+}
+
+#find-results p {
+  color: var(--secondary);
+}
+
+.find-results-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.find-results-list li {
+  border-top: 1px solid var(--line);
+  margin: 0;
+  padding: 0.6rem 0.2rem;
+}
+
+.find-results-list li:first-child {
+  border-top: none;
+}
+
+.find-hint {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  margin-bottom: 1rem;
+  padding: 0.7rem 1rem;
+}
+
+/* Fault-code index tables on /symptoms.html. */
+.fault-index {
+  border-collapse: collapse;
+  font-size: 0.92rem;
+  margin: 0.8rem 0 2rem;
+  width: 100%;
+}
+
+.fault-index th,
+.fault-index td {
+  border-bottom: 1px solid var(--line);
+  padding: 0.55rem 0.7rem;
+  text-align: left;
+  vertical-align: top;
+}
+
+.fault-index th {
+  color: var(--secondary);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.fault-index tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.fault-index td:first-child {
+  font-family: var(--mono);
+  white-space: nowrap;
+}
+
+@media (max-width: 640px) {
+  .fault-index td:first-child {
+    white-space: normal;
+  }
+}

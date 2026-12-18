@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://translate.googleapis.com; img-src 'self' data:; style-src 'self'; script-src 'self'; object-src 'none'; frame-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://translate.googleapis.com; img-src 'self' data:; style-src 'self'; script-src 'self'; object-src 'none'; frame-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noai, noimageai">
   <meta name="tdm-reservation" content="1">
@@ -26,6 +26,7 @@
 <link rel="alternate" type="application/rss+xml" title="BareBoard &mdash; What&apos;s New" href="/feed.xml">
 <link rel="stylesheet" href="/i18n.css">
 <link rel="stylesheet" href="/quotes.css">
+<link rel="stylesheet" href="/find.css">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -222,6 +223,17 @@
       <span class="pill">Free forever</span>
       <span class="pill">No paywall</span>
       <span class="pill">Verified findings only</span>
+    </div>
+
+    <div class="card find-card">
+      <form class="find-form" method="get" action="/find.html" role="search">
+        <label class="find-label" for="home-find-q">Find your device</label>
+        <div class="find-row">
+          <input class="find-input" type="search" id="home-find-q" name="q" placeholder="Model name, symptom, part number, or fault code" autocomplete="off">
+          <button class="find-button" type="submit">Find it</button>
+        </div>
+      </form>
+      <p class="find-routes">Browse instead: <a href="/devices/">devices by category</a> &middot; <a href="/symptoms.html">fault codes &amp; symptoms</a> &middot; <a href="/chips.html">chip &rarr; device</a></p>
     </div>
 
     <div class="card bb-mt-2rem">

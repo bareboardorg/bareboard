@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://translate.googleapis.com; img-src 'self' data: upload.wikimedia.org www.espressif.com quartzcomponents.com cdn-shop.adafruit.com cart-products.cdn.ifixit.com; style-src 'self'; script-src 'self'; object-src 'none'; frame-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noai, noimageai">
+  <meta name="tdm-reservation" content="1">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Find a device — BareBoard</title>
+<meta name="description" content="Find a device on BareBoard by model name, symptom, part number, or fault code, or browse the full A–Z index of every device on the site.">
+<meta name="theme-color" content="#fbfbfc">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BareBoard">
+<meta property="og:title" content="Find a device">
+<meta property="og:description" content="Find a device on BareBoard by model name, symptom, part number, or fault code, or browse the full A–Z index of every device on the site.">
+<meta property="og:url" content="https://bareboard.org/find.html">
+<meta property="og:image" content="https://bareboard.org/img/frank-clean.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://bareboard.org/find.html">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='14'%20fill='%231d1d1f'/%3E%3Ctext%20x='32'%20y='45'%20font-family='system-ui,-apple-system,sans-serif'%20font-size='36'%20font-weight='700'%20fill='white'%20text-anchor='middle'%3EB%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/mobile.css" media="(max-width: 820px)">
+<link rel="alternate" type="application/rss+xml" title="BareBoard &mdash; What's New" href="/feed.xml">
+<link rel="stylesheet" href="/i18n.css">
+<link rel="stylesheet" href="/quotes.css">
+<link rel="stylesheet" href="/find.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-nav">
+  <div class="nav-inner">
+    <nav aria-label="Primary">
+      <ul>
+        <li><a href="/" class="brand-word">BareBoard</a></li>
+        <li class="has-children"><a href="/hot-100.html" aria-haspopup="true" aria-expanded="false">Top 100</a>
+          <div class="col-panel">
+            <div class="dropdown-inner">
+              <div class="colnav">
+                <ul class="colnav-col">
+                <li class="colnav-col-head">Top 100</li>
+                <li><a href="/hot-100.html">The Top 100</a></li>
+                <li><a href="/devices/">Device Hubs</a></li>
+                <li><a href="/device-explorer.html">Device Explorer</a></li>
+                <li><a href="/autopsy/">Autopsies</a></li>
+                <li><a href="/eras.html">Eras</a></li>
+                </ul>
+              </div>
+            </div>
+          </div></li>
+        <li class="has-children"><a href="/most-wanted.html" aria-haspopup="true" aria-expanded="false">Most Wanted</a>
+          <div class="col-panel">
+            <div class="dropdown-inner">
+              <div class="colnav">
+                <ul class="colnav-col">
+                <li class="colnav-col-head">Most Wanted</li>
+                <li><a href="/most-wanted.html#board">The Board</a></li>
+                <li><a href="/registry.html">Registry</a></li>
+                <li><a href="/contribute.html">Contribute</a></li>
+                <li><a href="/ask-the-bench.html">Ask the Bench</a></li>
+                </ul>
+              </div>
+            </div>
+          </div></li>
+        <li class="has-children"><a href="/watchmen.html" aria-haspopup="true" aria-expanded="false">W&sup3;</a>
+          <div class="col-panel">
+            <div class="dropdown-inner">
+              <div class="colnav">
+                <ul class="colnav-col">
+                <li class="colnav-col-head">W³</li>
+                <li><a href="/watchmen.html">The Watchmen</a></li>
+                <li><a href="/watchmen.html#amassed-bench">The Amassed Bench</a></li>
+                <li><a href="/glossary.html">Glossary</a></li>
+                <li><a href="/protocols.html">Protocols</a></li>
+                </ul>
+              </div>
+            </div>
+          </div></li>
+        <li class="has-children"><a href="/foundry.html" aria-haspopup="true" aria-expanded="false">Foundry</a>
+          <div class="col-panel">
+            <div class="dropdown-inner">
+              <div class="colnav">
+                <ul class="colnav-col">
+                <li class="colnav-col-head">Foundry</li>
+                <li><a href="/foundry.html">The Foundry</a></li>
+                <li><a href="/datasheets.html">Datasheet Index</a></li>
+                <li><a href="/chips.html">Chip Database</a></li>
+                <li><a href="/obsolescence.html">Planned Obsolescence</a></li>
+                <li><a href="/harmful.html">Considered Harmful</a></li>
+                <li><a href="/repair.html">Repair Guides</a></li>
+                </ul>
+              </div>
+            </div>
+          </div></li>
+        <li class="has-children"><a href="/datasheets.html#gpus-ai-accelerators-what-s-actually-public" aria-haspopup="true" aria-expanded="false">GPU</a>
+          <div class="col-panel">
+            <div class="dropdown-inner">
+              <div class="colnav">
+                <ul class="colnav-col">
+                <li class="colnav-col-head">GPU</li>
+                <li><a href="/gpu-repair.html">GPU Repair</a></li>
+                <li><a href="/datasheets.html#gpus-ai-accelerators-what-s-actually-public">GPUs &amp; AI Accelerators</a></li>
+                <li><a href="/devices/nintendo-switch/">Nintendo Switch — Tegra X1</a></li>
+                <li><a href="/devices/playstation/">PlayStation — AMD Graphics</a></li>
+                <li><a href="/level-0-silicon/lithography-nodes.html">Fabs &amp; Lithography Nodes</a></li>
+                </ul>
+              </div>
+            </div>
+          </div></li>
+        <li class="has-children"><a href="/rare-manuals.html" aria-haspopup="true" aria-expanded="false">Rare Manuals</a>
+          <div class="col-panel">
+            <div class="dropdown-inner">
+              <div class="colnav">
+                <ul class="colnav-col">
+                <li class="colnav-col-head">Rare Manuals</li>
+                <li><a href="/rare-manuals.html">Rare Manuals</a></li>
+                <li><a href="/library.html">The Library</a></li>
+                </ul>
+              </div>
+            </div>
+          </div></li>
+        <li class="has-children"><a href="/support.html" aria-haspopup="true" aria-expanded="false">Support</a>
+          <div class="col-panel">
+            <div class="dropdown-inner">
+              <div class="colnav">
+                <ul class="colnav-col">
+                <li class="colnav-col-head">Support</li>
+                <li><a href="/support.html#mission">Mission</a></li>
+                <li><a href="/support.html#chip-in">Donate</a></li>
+                <li><a href="/support.html#allies">Allies</a></li>
+                <li><a href="/start-here.html">Start Here</a></li>
+                <li><a href="/about.html">About</a></li>
+                </ul>
+              </div>
+            </div>
+          </div></li>
+        <li class="has-children"><a href="/terms.html" aria-haspopup="true" aria-expanded="false">Legal</a>
+          <div class="col-panel">
+            <div class="dropdown-inner">
+              <div class="colnav">
+                <ul class="colnav-col">
+                <li class="colnav-col-head">Legal</li>
+                <li><a href="/terms.html">Terms</a></li>
+                <li><a href="/privacy.html">Privacy</a></li>
+                <li><a href="/dmca.html">DMCA</a></li>
+                <li><a href="/copyright.html">Copyright</a></li>
+                </ul>
+              </div>
+            </div>
+          </div></li>
+        <li class="has-children"><a href="/pmd.html" aria-haspopup="true" aria-expanded="false">PMD</a>
+          <div class="col-panel">
+            <div class="dropdown-inner">
+              <div class="colnav">
+                <ul class="colnav-col">
+                <li class="colnav-col-head">PMD</li>
+                <li><a href="/pmd.html">Power Mobility Devices</a></li>
+                <li><a href="/pmd-start.html">Start Here: Your Chair Stopped</a></li>
+                <li><a href="/pmd-fault-codes.html">Fault Codes, Translated</a></li>
+                <li><a href="/pmd-settings.html">The Settings</a></li>
+                <li><a href="/pmd-fixes.html">The Cheap Fixes</a></li>
+                <li><a href="/pmd-parts.html">Parts, Not Assemblies</a></li>
+                <li><a href="/pmd-reading.html">Reading the Chair</a></li>
+                <li><a href="/pmd.html#honest-limits">Honest Limits</a></li>
+                <li><a href="/pmd.html#the-law">The Law</a></li>
+                </ul>
+              </div>
+            </div>
+          </div></li>
+        <li class="nav-search-item">
+          <button type="button" class="search-toggle" aria-label="Search BareBoard" aria-expanded="false" aria-controls="search-panel"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="7" cy="7" r="5.2" stroke="currentColor" stroke-width="1.7"/><line x1="11.2" y1="11.2" x2="14.6" y2="14.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
+        </li>
+</ul>
+    </nav>
+  </div>
+  <div class="search-panel" id="search-panel" hidden>
+    <div class="search-inner">
+      <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true" class="search-icon"><circle cx="7" cy="7" r="5.2" stroke="currentColor" stroke-width="1.7"/><line x1="11.2" y1="11.2" x2="14.6" y2="14.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+      <input type="search" id="site-search" placeholder="Search BareBoard" aria-label="Search BareBoard" autocomplete="off" spellcheck="false">
+      <button type="button" class="search-close" aria-label="Close search">&times;</button>
+    </div>
+    <ul class="search-results" id="search-results" aria-live="polite"></ul>
+  </div>
+</header>
+<main id="main">
+<h1>Find a device</h1>
+<form class="find-form" method="get" action="/find.html" role="search"><label class="find-label" for="find-q">Find your device</label><div class="find-row"><input class="find-input" type="search" id="find-q" name="q" placeholder="Model name, symptom, part number, or fault code" autocomplete="off"><button class="find-button" type="submit">Find it</button></div></form>
+<div id="find-results" aria-live="polite"><p>Search runs in your browser; with scripts off, use the full index below — every device on the site is listed.</p></div>
+<section>
+<h2>Every device, A–Z</h2>
+<h3>A</h3>
+<ul>
+<li><a href="/devices/airpods/">AirPods — BareBoard — Free Hardware Education</a></li>
+<li><a href="/computing/models/">All the models — Computing — BareBoard</a></li>
+<li><a href="/devices/echo-dot/">Amazon Echo Dot (5th Gen) — BareBoard — Free Hardware Education</a></li>
+<li><a href="/computing/chipset/amd-b550/">AMD B550 — Computing — BareBoard</a></li>
+<li><a href="/devices/apple-tv/">Apple TV — BareBoard — Free Hardware Education</a></li>
+<li><a href="/devices/apple-watch/">Apple Watch — BareBoard — Free Hardware Education</a></li>
+<li><a href="/devices/arduino/">Arduino — BareBoard — Free Hardware Education</a></li>
+<li><a href="/computing/motherboards/asus/p-i-p55t2p4/">ASUS P/I-P55T2P4</a></li>
+<li><a href="/computing/motherboards/asus/p8z77-v/">ASUS P8Z77-V</a></li>
+<li><a href="/computing/motherboards/asus/prime/">ASUS Prime — Computing — BareBoard</a></li>
+<li><a href="/computing/motherboards/asus/rog/">ASUS ROG — Computing — BareBoard</a></li>
+<li><a href="/computing/motherboards/asus/tuf/">ASUS TUF — Computing — BareBoard</a></li>
+<li><a href="/computing/motherboards/asus/">ASUS — Computing — BareBoard</a></li>
+<li><a href="/level-3-systems/autopsy-001-s7-300.html">Autopsy Report #001 — Siemens SIMATIC S7-300 PLC Family — BareBoard</a></li>
+<li><a href="/level-3-systems/autopsy-002-intellivue.html">Autopsy Report #002 — Philips IntelliVue Patient Monitor Family — BareBoard</a></li>
+<li><a href="/level-3-systems/autopsy-003-controllogix.html">Autopsy Report #003 — Allen-Bradley ControlLogix 1756 Platform — BareBoard</a></li>
+<li><a href="/autopsy/s7-300-cpu-315-2dp.html">Autopsy Report BB-AR-001 — Siemens S7-300 CPU 315-2 DP — BareBoard</a></li>
+</ul>
+<h3>B</h3>
+<ul>
+<li><a href="/pmd-batteries.html">Batteries &amp; Chargers — PMD — BareBoard</a></li>
+<li><a href="/pmd-insurance.html">Beyond Medicare: Medicaid, the VA, and Private Plans — PMD — BareBoard</a></li>
+<li><a href="/computing/boards/">Board numbers — BareBoard</a></li>
+</ul>
+<h3>C</h3>
+<ul>
+<li><a href="/computing/years/2011/">2011 — Computing — BareBoard</a></li>
+<li><a href="/computing/years/2012/">2012 — Computing — BareBoard</a></li>
+<li><a href="/pmd-control.html">Chair Control — The Owner Tool — PMD — BareBoard</a></li>
+<li><a href="/devices/chromebooks/">Chromebooks — BareBoard — Free Hardware Education</a></li>
+<li><a href="/computing/">Computing — BareBoard</a></li>
+<li><a href="/devices/cpap/">CPAP Machines — BareBoard — Free Hardware Education</a></li>
+</ul>
+<h3>D</h3>
+<ul>
+<li><a href="/devices/">Devices — BareBoard</a></li>
+<li><a href="/devices/dji-drones/">DJI Drones — BareBoard — Free Hardware Education</a></li>
+<li><a href="/pmd-alt-controls.html">Driving Without a Standard Joystick — PMD — BareBoard</a></li>
+</ul>
+<h3>E</h3>
+<ul>
+<li><a href="/devices/ebike-controllers/">E-Bike Controllers — BareBoard — Free Hardware Education</a></li>
+<li><a href="/components/esp32-crystal-40mhz/">ESP32 40 MHz Crystal — BareBoard Component</a></li>
+<li><a href="/devices/esp32/">ESP32 Family — BareBoard — Free Hardware Education</a></li>
+<li><a href="/components/esp32-pcb-antenna/">ESP32 Module PCB Antenna — BareBoard Component</a></li>
+<li><a href="/components/esp32-module-flash/">ESP32 Module SPI Flash — BareBoard Component</a></li>
+<li><a href="/components/esp32-wroom-32/">ESP32-WROOM-32 Module — BareBoard Component</a></li>
+<li><a href="/components/esp8285/">Espressif ESP8285 — BareBoard Component</a></li>
+<li><a href="/devices/ev-chargers/">EV Chargers — BareBoard — Free Hardware Education</a></li>
+<li><a href="/pmd-exploded-alber-adventure-a10.html">Exploded View: Alber Adventure A10 — PMD — BareBoard</a></li>
+<li><a href="/pmd-exploded-alber-e-fix-e35-e36.html">Exploded View: Alber e-fix E35/E36 — PMD — BareBoard</a></li>
+<li><a href="/pmd-exploded-alber-e-motion.html">Exploded View: Alber e-motion — PMD — BareBoard</a></li>
+<li><a href="/pmd-exploded-alber-smoov-one-o10.html">Exploded View: Alber SMOOV one O10 — PMD — BareBoard</a></li>
+<li><a href="/pmd-exploded-alber-twion.html">Exploded View: Alber twion — PMD — BareBoard</a></li>
+<li><a href="/pmd-exploded-alltrack-m3.html">Exploded View: Amylior Alltrack M3 — PMD — BareBoard</a></li>
+<li><a href="/pmd-exploded-amylior-alltrack-m3-hd.html">Exploded View: Amylior Alltrack M3-HD — PMD — BareBoard</a></li>
+<li><a href="/pmd-exploded-aviva-fx.html">Exploded View: Invacare AVIVA FX — PMD — BareBoard</a></li>
+<li><a href="/pmd-exploded-tdx-sp.html">Exploded View: Invacare TDX SP — PMD — BareBoard</a></li>
+<li><a href="/pmd-exploded-tdx-sp2.html">Exploded View: Invacare TDX SP2 — PMD — BareBoard</a></li>
+<li><a href="/pmd-exploded-c300.html">Exploded View: Permobil C300 — PMD — BareBoard</a></li>
+<li><a href="/pmd-exploded-f3-corpus.html">Exploded View: Permobil F3 Corpus — PMD — BareBoard</a></li>
+<li><a href="/pmd-exploded-f5-corpus.html">Exploded View: Permobil F5 Corpus &amp; F5 Corpus VS — PMD — BareBoard</a></li>
+<li><a href="/pmd-exploded-m3-corpus.html">Exploded View: Permobil M3 Corpus — PMD — BareBoard</a></li>
+<li><a href="/pmd-exploded-m5-corpus.html">Exploded View: Permobil M5 Corpus — PMD — BareBoard</a></li>
+<li><a href="/pmd-exploded-jazzy-1107.html">Exploded View: Pride Jazzy 1107 — PMD — BareBoard</a></li>
+<li><a href="/pmd-exploded-jazzy-1450.html">Exploded View: Pride Jazzy 1450 — PMD — BareBoard</a></li>
+<li><a href="/pmd-exploded-jazzy-600-es.html">Exploded View: Pride Jazzy 600 ES — PMD — BareBoard</a></li>
+<li><a href="/pmd-exploded-jazzy-600.html">Exploded View: Pride Jazzy 600 — PMD — BareBoard</a></li>
+<li><a href="/pmd-exploded-jazzy-614-hd.html">Exploded View: Pride Jazzy 614 &amp; 614 HD — PMD — BareBoard</a></li>
+<li><a href="/pmd-exploded-jazzy-623.html">Exploded View: Pride Jazzy 623 — PMD — BareBoard</a></li>
+<li><a href="/pmd-exploded-jazzy-air-2.html">Exploded View: Pride Jazzy Air 2 — PMD — BareBoard</a></li>
+<li><a href="/pmd-exploded-jazzy-carbon.html">Exploded View: Pride Jazzy Carbon — PMD — BareBoard</a></li>
+<li><a href="/pmd-exploded-jazzy-evo-613.html">Exploded View: Pride Jazzy EVO 613 — PMD — BareBoard</a></li>
+<li><a href="/pmd-exploded-jazzy-evo-614.html">Exploded View: Pride Jazzy EVO 614 &amp; EVO 614HD — PMD — BareBoard</a></li>
+<li><a href="/pmd-exploded-4front-2.html">Exploded View: Quantum 4Front 2 / 4Front 2 HD — PMD — BareBoard</a></li>
+<li><a href="/pmd-exploded-q6-edge-2.html">Exploded View: Quantum Q6 Edge 2.0 — PMD — BareBoard</a></li>
+<li><a href="/pmd-exploded-q6-edge-3-stretto.html">Exploded View: Quantum Q6 Edge 3 Stretto — PMD — BareBoard</a></li>
+<li><a href="/pmd-exploded-q6-edge-3.html">Exploded View: Quantum Q6 Edge 3 — PMD — BareBoard</a></li>
+<li><a href="/pmd-exploded-q6-edge-4.html">Exploded View: Quantum Q6 Edge 4 — PMD — BareBoard</a></li>
+<li><a href="/pmd-exploded-q6-edge.html">Exploded View: Quantum Q6 Edge — PMD — BareBoard</a></li>
+<li><a href="/pmd-exploded-quickie-pulse-6.html">Exploded View: Sunrise Quickie Pulse 6 — PMD — BareBoard</a></li>
+<li><a href="/pmd-exploded-q500-m.html">Exploded View: Sunrise Quickie Q500 M — PMD — BareBoard</a></li>
+<li><a href="/pmd-exploded-q700-m.html">Exploded View: Sunrise Quickie Q700 M — PMD — BareBoard</a></li>
+<li><a href="/pmd-exploded.html">Exploded Views — PMD — BareBoard</a></li>
+</ul>
+<h3>F</h3>
+<ul>
+<li><a href="/pmd-fault-codes.html">Fault Codes, Translated — PMD — BareBoard</a></li>
+<li><a href="/pmd-fault-codes-2.html">Fault Codes, Translated: The Other Systems — PMD — BareBoard</a></li>
+<li><a href="/devices/flipper-zero/">Flipper Zero — BareBoard — Free Hardware Education</a></li>
+<li><a href="/pmd-travel.html">Flying With Your Chair — PMD — BareBoard</a></li>
+</ul>
+<h3>G</h3>
+<ul>
+<li><a href="/pmd-repairs.html">Getting a Repair Paid For — PMD — BareBoard</a></li>
+<li><a href="/components/gi-1a-5dh-relay/">GI-1A-5DH Relay — BareBoard Component</a></li>
+<li><a href="/computing/motherboards/gigabyte/b550-aorus-elite-v2/">Gigabyte B550 AORUS ELITE V2</a></li>
+<li><a href="/computing/motherboards/gigabyte/">Gigabyte — Computing — BareBoard</a></li>
+<li><a href="/devices/nest-mini/">Google Nest Mini (2nd Gen) — BareBoard — Free Hardware Education</a></li>
+<li><a href="/devices/gopro/">GoPro — BareBoard — Free Hardware Education</a></li>
+</ul>
+<h3>H</h3>
+<ul>
+<li><a href="/devices/hearing-aids/">Hearing Aids — BareBoard — Free Hardware Education</a></li>
+</ul>
+<h3>I</h3>
+<ul>
+<li><a href="/components/cyw43439/">Infineon CYW43439 — BareBoard Component</a></li>
+<li><a href="/computing/chipset/intel-430hx/">Intel 430HX — Computing — BareBoard</a></li>
+<li><a href="/components/intel-puma-6-dhce2652/">Intel Puma 6 (DHCE2652) — BareBoard Component</a></li>
+<li><a href="/computing/chipset/intel-z77/">Intel Z77 — Computing — BareBoard</a></li>
+<li><a href="/devices/ipad/">iPad — BareBoard — Free Hardware Education</a></li>
+<li><a href="/devices/iphone/">iPhone Family — BareBoard — Free Hardware Education</a></li>
+</ul>
+<h3>K</h3>
+<ul>
+<li><a href="/devices/e-readers/">Kindle &amp; Kobo E-Readers — BareBoard — Free Hardware Education</a></li>
+</ul>
+<h3>L</h3>
+<ul>
+<li><a href="/computing/laptops/">Laptops — BareBoard</a></li>
+<li><a href="/computing/laptops/lenovo/">Lenovo laptops — BareBoard</a></li>
+<li><a href="/computing/brands/lenovo/">Lenovo — Computing — BareBoard</a></li>
+<li><a href="/level-0-silicon/">Level 0 — Silicon — BareBoard</a></li>
+<li><a href="/level-0-silicon/lithography-nodes.html">Level 0 — Silicon: Fabs &amp; Lithography Nodes — BareBoard</a></li>
+<li><a href="/level-0-silicon/secure-elements.html">Level 0 — Silicon: Secure Elements &amp; Root of Trust — BareBoard</a></li>
+<li><a href="/level-1-interconnect/bus-standards.html">Level 1 — Interconnect: Bus Standards &amp; Protocols — BareBoard</a></li>
+<li><a href="/level-1-interconnect/">Level 1 — Interconnect: Logic Boards — BareBoard</a></li>
+<li><a href="/level-2-controllers/">Level 2 — Controllers — BareBoard</a></li>
+<li><a href="/level-2-controllers/firmware-flash.html">Level 2 — Controllers: Firmware &amp; Flash — BareBoard</a></li>
+<li><a href="/level-3-systems/">Level 3 — Systems: Critical Infrastructure, Medical &amp; Avionics — BareBoard</a></li>
+<li><a href="/computing/socket/lga1155/">LGA1155 — Computing — BareBoard</a></li>
+<li><a href="/computing/components/">Look up a part — Computing — BareBoard</a></li>
+</ul>
+<h3>M</h3>
+<ul>
+<li><a href="/computing/components/system-board/">Main boards — Computing — BareBoard</a></li>
+<li><a href="/devices/mesh-wifi/">Mesh Wi-Fi — BareBoard — Free Hardware Education</a></li>
+<li><a href="/computing/motherboards/">Motherboards — BareBoard</a></li>
+<li><a href="/pmd-motors.html">Motors &amp; Brakes on the Meter — PMD — BareBoard</a></li>
+</ul>
+<h3>N</h3>
+<ul>
+<li><a href="/devices/nintendo-switch/">Nintendo Switch Family — BareBoard — Free Hardware Education</a></li>
+<li><a href="/computing/not-found.html">Not on the shelf (yet) — BareBoard</a></li>
+</ul>
+<h3>P</h3>
+<ul>
+<li><a href="/pmd-parts.html">Parts, Not Assemblies — PMD — BareBoard</a></li>
+<li><a href="/computing/brands/">Pick a brand — Computing — BareBoard</a></li>
+<li><a href="/computing/years/">Pick a year — Computing — BareBoard</a></li>
+<li><a href="/devices/playstation/">PlayStation Family — BareBoard — Free Hardware Education</a></li>
+<li><a href="/pmd-seating.html">Power Seating, Part by Part — PMD — BareBoard</a></li>
+</ul>
+<h3>Q</h3>
+<ul>
+<li><a href="/pmd-fault-codes-qlogic.html">Q-Logic, Translated — PMD — BareBoard</a></li>
+<li><a href="/components/qualcomm-atheros-ar9381/">Qualcomm Atheros AR9381 — BareBoard Component</a></li>
+<li><a href="/components/qualcomm-atheros-qca9880/">Qualcomm Atheros QCA9880 — BareBoard Component</a></li>
+<li><a href="/pmd-q6-edge-3.html">Quantum Q6 Edge 3, Opened — Every Part, Named — PMD — BareBoard</a></li>
+</ul>
+<h3>R</h3>
+<ul>
+<li><a href="/devices/raspberry-pi/">Raspberry Pi Family — BareBoard — Free Hardware Education</a></li>
+<li><a href="/devices/pico-w/">Raspberry Pi Pico W — BareBoard — Free Hardware Education</a></li>
+<li><a href="/components/rp2040/">Raspberry Pi RP2040 — BareBoard Component</a></li>
+<li><a href="/pmd-reading.html">Reading the Chair: The Bench Method — PMD — BareBoard</a></li>
+<li><a href="/devices/robot-vacuums/">Robot Vacuums — BareBoard — Free Hardware Education</a></li>
+</ul>
+<h3>S</h3>
+<ul>
+<li><a href="/pmd-scooters.html">Scooters Are PMDs Too — PMD — BareBoard</a></li>
+<li><a href="/devices/smart-locks/">Smart Locks — BareBoard — Free Hardware Education</a></li>
+<li><a href="/devices/smart-thermostats/">Smart Thermostats — BareBoard — Free Hardware Education</a></li>
+<li><a href="/devices/smart-tv/">Smart TVs &amp; Streaming — BareBoard — Free Hardware Education</a></li>
+<li><a href="/computing/socket/socket-7/">Socket 7 — Computing — BareBoard</a></li>
+<li><a href="/computing/socket/am4/">Socket AM4 — Computing — BareBoard</a></li>
+<li><a href="/devices/solar-basics/">Solar Basics — BareBoard — Free Hardware Education</a></li>
+<li><a href="/components/sonoff-basic-r3-psu/">Sonoff Basic R3 Power Supply Section — BareBoard Component</a></li>
+<li><a href="/devices/sonoff-basic-r3/">Sonoff Basic R3 — BareBoard — Free Hardware Education</a></li>
+<li><a href="/components/spansion-s34ml01g200/">Spansion S34ML01G200 — BareBoard Component</a></li>
+</ul>
+<h3>T</h3>
+<ul>
+<li><a href="/autopsy/">Teardowns — BareBoard — Free Hardware Education</a></li>
+<li><a href="/pmd-attendant.html">The Attendant Control — PMD — BareBoard</a></li>
+<li><a href="/pmd-fixes.html">The Cheap Fixes — PMD — BareBoard</a></li>
+<li><a href="/pmd-programmers.html">The Keys: Programmers, Dongles and Access Tiers — PMD — BareBoard</a></li>
+<li><a href="/pmd-legacy-pg.html">The Older PG Systems: Pilot+, Egis and S-Drive — PMD — BareBoard</a></li>
+<li><a href="/pmd-settings.html">The Settings, in Plain Language — PMD — BareBoard</a></li>
+<li><a href="/computing/laptops/lenovo/thinkpad-g40/">ThinkPad G40</a></li>
+<li><a href="/computing/laptops/lenovo/thinkpad-g41/">ThinkPad G41</a></li>
+<li><a href="/computing/laptops/lenovo/thinkpad-l412/">ThinkPad L412</a></li>
+<li><a href="/computing/laptops/lenovo/thinkpad-l420/">ThinkPad L420</a></li>
+<li><a href="/computing/laptops/lenovo/thinkpad-l512/">ThinkPad L512</a></li>
+<li><a href="/computing/laptops/lenovo/thinkpad-l520/">ThinkPad L520</a></li>
+<li><a href="/computing/laptops/lenovo/thinkpad-r40/">ThinkPad R40</a></li>
+<li><a href="/computing/laptops/lenovo/thinkpad-r400/">ThinkPad R400</a></li>
+<li><a href="/computing/laptops/lenovo/thinkpad-r40e/">ThinkPad R40e</a></li>
+<li><a href="/computing/laptops/lenovo/thinkpad-r500/">ThinkPad R500</a></li>
+<li><a href="/computing/laptops/lenovo/thinkpad-r50e/">ThinkPad R50e</a></li>
+<li><a href="/computing/laptops/lenovo/thinkpad-r51/">ThinkPad R51</a></li>
+<li><a href="/computing/laptops/lenovo/thinkpad-r51e/">ThinkPad R51e</a></li>
+<li><a href="/computing/laptops/lenovo/thinkpad-r52/">ThinkPad R52</a></li>
+<li><a href="/computing/laptops/lenovo/thinkpad-r60/">ThinkPad R60</a></li>
+<li><a href="/computing/laptops/lenovo/thinkpad-r60e/">ThinkPad R60e</a></li>
+<li><a href="/computing/laptops/lenovo/thinkpad-r61/">ThinkPad R61</a></li>
+<li><a href="/computing/laptops/lenovo/thinkpad-r61e/">ThinkPad R61e</a></li>
+<li><a href="/computing/laptops/lenovo/thinkpad-t-series-2011-2013/">ThinkPad T series, 2011–2013</a></li>
+<li><a href="/computing/laptops/lenovo/thinkpad-t400/">ThinkPad T400</a></li>
+<li><a href="/computing/laptops/lenovo/thinkpad-t400s/">ThinkPad T400s</a></li>
+<li><a href="/computing/laptops/lenovo/thinkpad-t41/">ThinkPad T41</a></li>
+<li><a href="/computing/laptops/lenovo/thinkpad-t410/">ThinkPad T410</a></li>
+<li><a href="/computing/laptops/lenovo/thinkpad-t410s/">ThinkPad T410s</a></li>
+<li><a href="/computing/laptops/lenovo/thinkpad-t41p/">ThinkPad T41p</a></li>
+<li><a href="/computing/laptops/lenovo/thinkpad-t42/">ThinkPad T42</a></li>
+<li><a href="/computing/boards/lenovo-thinkpad-t420-planar-integrated/">ThinkPad T420 main board — built-in graphics — BareBoard</a></li>
+<li><a href="/computing/boards/lenovo-thinkpad-t420-planar-discrete/">ThinkPad T420 main board — separate graphics chip — BareBoard</a></li>
+<li><a href="/computing/laptops/lenovo/thinkpad-t420/">ThinkPad T420 — BareBoard</a></li>
+<li><a href="/computing/boards/lenovo-thinkpad-t420s-planar-integrated/">ThinkPad T420s main board — built-in graphics — BareBoard</a></li>
+<li><a href="/computing/boards/lenovo-thinkpad-t420s-planar-optimus/">ThinkPad T420s main board — Optimus graphics — BareBoard</a></li>
+<li><a href="/computing/laptops/lenovo/thinkpad-t420s/">ThinkPad T420s — BareBoard</a></li>
+<li><a href="/computing/laptops/lenovo/thinkpad-t42p/">ThinkPad T42p</a></li>
+<li><a href="/computing/laptops/lenovo/thinkpad-t43/">ThinkPad T43</a></li>
+<li><a href="/computing/boards/lenovo-thinkpad-t430-planar/">ThinkPad T430 main board — BareBoard</a></li>
+<li><a href="/computing/laptops/lenovo/thinkpad-t430/">ThinkPad T430 — BareBoard</a></li>
+<li><a href="/computing/boards/lenovo-thinkpad-t430s-planar/">ThinkPad T430s main board — BareBoard</a></li>
+<li><a href="/computing/laptops/lenovo/thinkpad-t430s/">ThinkPad T430s — BareBoard</a></li>
+<li><a href="/computing/laptops/lenovo/thinkpad-t43p/">ThinkPad T43p</a></li>
+<li><a href="/computing/laptops/lenovo/thinkpad-t500/">ThinkPad T500</a></li>
+<li><a href="/computing/laptops/lenovo/thinkpad-t510/">ThinkPad T510</a></li>
+<li><a href="/computing/laptops/lenovo/thinkpad-t520/">ThinkPad T520</a></li>
+<li><a href="/computing/boards/lenovo-thinkpad-t520-planar-integrated/">ThinkPad T520 main board — built-in graphics</a></li>
+<li><a href="/computing/boards/lenovo-thinkpad-t520-planar-optimus/">ThinkPad T520 main board — NVIDIA Optimus graphics</a></li>
+<li><a href="/computing/laptops/lenovo/thinkpad-t530/">ThinkPad T530</a></li>
+<li><a href="/computing/boards/lenovo-thinkpad-t530-planar/">ThinkPad T530 main board</a></li>
+<li><a href="/computing/laptops/lenovo/thinkpad-t60/">ThinkPad T60</a></li>
+<li><a href="/computing/laptops/lenovo/thinkpad-t60p/">ThinkPad T60p</a></li>
+<li><a href="/computing/laptops/lenovo/thinkpad-t61/">ThinkPad T61</a></li>
+<li><a href="/computing/laptops/lenovo/thinkpad-t61p/">ThinkPad T61p</a></li>
+<li><a href="/computing/laptops/lenovo/thinkpad-tablet/">ThinkPad Tablet</a></li>
+<li><a href="/computing/laptops/lenovo/thinkpad-w-series-2011-2013/">ThinkPad W series, 2011–2013</a></li>
+<li><a href="/computing/laptops/lenovo/thinkpad-w500/">ThinkPad W500</a></li>
+<li><a href="/computing/laptops/lenovo/thinkpad-w510/">ThinkPad W510</a></li>
+<li><a href="/computing/laptops/lenovo/thinkpad-w520/">ThinkPad W520</a></li>
+<li><a href="/computing/boards/lenovo-thinkpad-w520-planar-quadro-1000m/">ThinkPad W520 main board — Quadro 1000M</a></li>
+<li><a href="/computing/boards/lenovo-thinkpad-w520-planar-quadro-2000m/">ThinkPad W520 main board — Quadro 2000M</a></li>
+<li><a href="/computing/laptops/lenovo/thinkpad-w530/">ThinkPad W530</a></li>
+<li><a href="/computing/boards/lenovo-thinkpad-w530-planar/">ThinkPad W530 main board</a></li>
+<li><a href="/computing/laptops/lenovo/thinkpad-w700/">ThinkPad W700</a></li>
+<li><a href="/computing/laptops/lenovo/thinkpad-w700ds/">ThinkPad W700ds</a></li>
+<li><a href="/computing/laptops/lenovo/thinkpad-w701/">ThinkPad W701</a></li>
+<li><a href="/computing/laptops/lenovo/thinkpad-w701ds/">ThinkPad W701ds</a></li>
+<li><a href="/computing/laptops/lenovo/thinkpad-x-series-2011-2013/">ThinkPad X series, 2011–2013</a></li>
+<li><a href="/computing/laptops/lenovo/thinkpad-x1/">ThinkPad X1</a></li>
+<li><a href="/computing/laptops/lenovo/thinkpad-x1-carbon/">ThinkPad X1 Carbon (1st Gen)</a></li>
+<li><a href="/computing/boards/lenovo-thinkpad-x1-carbon-planar/">ThinkPad X1 Carbon (1st Gen) main board</a></li>
+<li><a href="/computing/laptops/lenovo/thinkpad-x100e/">ThinkPad X100e</a></li>
+<li><a href="/computing/laptops/lenovo/thinkpad-x120e/">ThinkPad X120e</a></li>
+<li><a href="/computing/laptops/lenovo/thinkpad-x130e/">ThinkPad X130e</a></li>
+<li><a href="/computing/laptops/lenovo/thinkpad-x200/">ThinkPad X200</a></li>
+<li><a href="/computing/laptops/lenovo/thinkpad-x200-tablet/">ThinkPad X200 Tablet</a></li>
+<li><a href="/computing/laptops/lenovo/thinkpad-x200s/">ThinkPad X200s</a></li>
+<li><a href="/computing/laptops/lenovo/thinkpad-x201/">ThinkPad X201</a></li>
+<li><a href="/computing/laptops/lenovo/thinkpad-x201-tablet/">ThinkPad X201 Tablet</a></li>
+<li><a href="/computing/laptops/lenovo/thinkpad-x201s/">ThinkPad X201s</a></li>
+<li><a href="/computing/laptops/lenovo/thinkpad-x220/">ThinkPad X220</a></li>
+<li><a href="/computing/boards/lenovo-thinkpad-x220-planar/">ThinkPad X220 main board</a></li>
+<li><a href="/computing/laptops/lenovo/thinkpad-x220-tablet/">ThinkPad X220 Tablet</a></li>
+<li><a href="/computing/laptops/lenovo/thinkpad-x230/">ThinkPad X230</a></li>
+<li><a href="/computing/boards/lenovo-thinkpad-x230-planar/">ThinkPad X230 main board</a></li>
+<li><a href="/computing/laptops/lenovo/thinkpad-x230-tablet/">ThinkPad X230 Tablet</a></li>
+<li><a href="/computing/boards/lenovo-thinkpad-x230-tablet-planar/">ThinkPad X230 Tablet main board</a></li>
+<li><a href="/computing/laptops/lenovo/thinkpad-x300/">ThinkPad X300</a></li>
+<li><a href="/computing/laptops/lenovo/thinkpad-x301/">ThinkPad X301</a></li>
+<li><a href="/computing/laptops/lenovo/thinkpad-x31/">ThinkPad X31</a></li>
+<li><a href="/computing/laptops/lenovo/thinkpad-x32/">ThinkPad X32</a></li>
+<li><a href="/computing/laptops/lenovo/thinkpad-x40/">ThinkPad X40</a></li>
+<li><a href="/computing/laptops/lenovo/thinkpad-x41/">ThinkPad X41</a></li>
+<li><a href="/computing/laptops/lenovo/thinkpad-x41-tablet/">ThinkPad X41 Tablet</a></li>
+<li><a href="/computing/laptops/lenovo/thinkpad-x60/">ThinkPad X60</a></li>
+<li><a href="/computing/laptops/lenovo/thinkpad-x60-tablet/">ThinkPad X60 Tablet</a></li>
+<li><a href="/computing/laptops/lenovo/thinkpad-x60s/">ThinkPad X60s</a></li>
+<li><a href="/computing/laptops/lenovo/thinkpad-x61/">ThinkPad X61</a></li>
+<li><a href="/computing/laptops/lenovo/thinkpad-x61-tablet/">ThinkPad X61 Tablet</a></li>
+<li><a href="/computing/laptops/lenovo/thinkpad-x61s/">ThinkPad X61s</a></li>
+<li><a href="/computing/laptops/lenovo/thinkpad-z60m/">ThinkPad Z60m</a></li>
+<li><a href="/computing/laptops/lenovo/thinkpad-z60t/">ThinkPad Z60t</a></li>
+<li><a href="/computing/laptops/lenovo/thinkpad-z61e/">ThinkPad Z61e</a></li>
+<li><a href="/computing/laptops/lenovo/thinkpad-z61m/">ThinkPad Z61m</a></li>
+<li><a href="/computing/laptops/lenovo/thinkpad-z61p/">ThinkPad Z61p</a></li>
+<li><a href="/computing/laptops/lenovo/thinkpad-z61t/">ThinkPad Z61t</a></li>
+<li><a href="/computing/years/2003/">ThinkPads of 2003</a></li>
+<li><a href="/computing/years/2004/">ThinkPads of 2004</a></li>
+<li><a href="/computing/years/2005/">ThinkPads of 2005</a></li>
+<li><a href="/computing/years/2006/">ThinkPads of 2006</a></li>
+<li><a href="/computing/years/2007/">ThinkPads of 2007</a></li>
+<li><a href="/computing/years/2008/">ThinkPads of 2008</a></li>
+<li><a href="/computing/years/2009/">ThinkPads of 2009</a></li>
+<li><a href="/computing/years/2010/">ThinkPads of 2010</a></li>
+<li><a href="/devices/ti-84-plus/">TI-84 Plus Family — BareBoard — Free Hardware Education</a></li>
+<li><a href="/devices/kasa-hs103/">TP-Link Kasa HS103 Smart Plug — BareBoard — Free Hardware Education</a></li>
+</ul>
+<h3>W</h3>
+<ul>
+<li><a href="/pmd-onboard.html">What You Can Change From the Joystick Itself — PMD — BareBoard</a></li>
+<li><a href="/pmd-telematics.html">What Your Chair Phones Home — PMD — BareBoard</a></li>
+<li><a href="/components/w25q16jv/">Winbond W25Q16JV — BareBoard Component</a></li>
+<li><a href="/devices/windows-pcs/">Windows Laptops, Desktops &amp; Surface — BareBoard — Free Hardware Education</a></li>
+<li><a href="/devices/wyze-cam-v3/">Wyze Cam v3 — BareBoard — Free Hardware Education</a></li>
+</ul>
+<h3>X</h3>
+<ul>
+<li><a href="/devices/xbox/">Xbox Family — BareBoard — Free Hardware Education</a></li>
+<li><a href="/autopsy/xfinity-xb3/">Xfinity XB3 (Arris TG1682G) — BareBoard</a></li>
+<li><a href="/devices/xfinity-xb3/">Xfinity XB3 (Arris TG1682G) — BareBoard — Free Hardware Education</a></li>
+</ul>
+<h3>Y</h3>
+<ul>
+<li><a href="/pmd-start.html">Your Chair Stopped: Start Here — PMD — BareBoard</a></li>
+</ul>
+</section>
+<section>
+<h2>Other ways in</h2>
+<ul><li><a href="/symptoms.html">Fault codes &amp; symptoms</a></li><li><a href="/devices/">Devices by category</a></li><li><a href="/chips.html">Chip database — chip to device</a></li><li><a href="/library-hub.html">The Library</a></li></ul>
+</section>
+</main>
+
+<footer>
+    <div class="epigraph" aria-hidden="true"><div class="epigraph-inner"><p class="epigraph-text"></p><p class="epigraph-by"></p></div></div>
+    <a href="/tarpit/" class="hp-link" aria-hidden="true" tabindex="-1">device index</a>
+    <p><strong class="bb-dict-name">BareBoard</strong> /ˈbɛərˌbɔːrd/ (BAIR-bord) <em>noun</em> &mdash; free repair knowledge for everything with firmware. Text and findings published under open terms; nothing here is for sale.</p>
+        <nav>
+      <a href="/">Home</a> &middot; <a href="/about.html">About</a> &middot; <a href="/colophon.html">Colophon</a>
+    </nav>
+
+    <div class="legal-framework">
+      <p><strong>BareBoard Legal Framework &amp; Declarations</strong></p>
+      <ul>
+      <li><strong>No AI training:</strong> All text, findings, and original photography on this site are copyrighted. Automated scraping for AI model training is prohibited. Crawlers that ignore robots.txt are trespassing.</li>
+        <li><strong>Educational nature:</strong> BareBoard operates exclusively as a non-commercial, open educational resource. Some third-party material is reproduced for education, commentary or preservation where we believe the use is lawful, including where fair use applies; rights and circumstances vary by item.</li>
+        <li><strong>Zero-leak / no-binary clause:</strong> This site does not host, distribute, or mirror proprietary firmware binaries, encrypted operating system keys, or weaponizable exploits. Documentation covers only the public, physical realities of circuit hardware.</li>
+        <li><strong>Property verification:</strong> Every hardware autopsy is performed on personally owned, legally acquired equipment. No rented or third-party infrastructure is used.</li>
+        <li><strong>Public source sourcing:</strong> Comparative and regulatory data is aggregated from official public filings, including the U.S. Federal Communications Commission equipment authorization database.</li>
+      </ul>
+      <p class="legal-note"><em>BareBoard &mdash; open hardware allies, documented in alignment with the <a href="https://oshwa.org">Open Source Hardware Association</a> framework. Text and original photography published under open terms; nothing here is for sale.</em></p>
+    </div>
+  </footer>
+<script src="/nav.js" defer></script>
+<script src="/search.js" defer></script>
+<script src="/i18n.js" defer></script>
+<script src="/quotes.js" defer></script>
+<script src="/find.js" defer></script>
+</body>
+</html>
