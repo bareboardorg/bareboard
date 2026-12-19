@@ -454,39 +454,62 @@
   /* The endpoint refuses some client identities from some networks:
      it answers a refusal either as HTTP 429 or as a 302 redirect to a
      "sorry" page on a host the pages' CSP does not allow, and either
-     way the fetch fails and the page would stay English. Two client
-     identities are therefore tried in order — dict-chrome-ex (the
-     identity Chrome's own dictionary translation uses, and the one
-     still answered on networks where gtx is refused) first, then the
-     original gtx — against the same endpoint host and path, in the
-     same segment format, so the parser below is unchanged. Whichever
-     identity answers first is remembered and tried first for the rest
-     of the page view, so a working network still costs exactly one
-     request per batch; the second identity is only ever contacted
-     when the first has failed. */
-  var CLIENTS = ["dict-chrome-ex", "gtx"];
-  var workingClient = 0; // index into CLIENTS that last answered
+     way the fetch fails and the page would stay English. Several
+     request shapes are therefore tried in order, all against the same
+     endpoint host and path and all answering in the same segment
+     format, so the parser below is unchanged:
+       1. a POST with the gtx identity — one request carries a whole
+          batch, so a working network makes the fewest requests and
+          trips the fewest rate limits;
+       2. a GET with dict-chrome-ex — the identity Chrome's own
+          dictionary translation uses, still answered on networks
+          where gtx is refused;
+       3. a GET with gtx — the original shape;
+       4. a GET with the at identity.
+     Whichever shape answers first is remembered and tried first for
+     the rest of the page view, so a working network still costs
+     exactly one request per batch; the later shapes are only ever
+     contacted when the ones before them have failed. */
+  var SHAPES = [
+    { client: "gtx", post: true },
+    { client: "dict-chrome-ex", post: false },
+    { client: "gtx", post: false },
+    { client: "at", post: false }
+  ];
+  var workingShape = 0; // index into SHAPES that last answered
 
   function requestBatch(lines, code) {
     /* Query keys and values are the endpoint's required interface:
-       client, source/target languages, result type, query text. */
-    function attempt(clientIndex) {
-      var url = ENDPOINT + "?client=" + CLIENTS[clientIndex] +
-        "&sl=en&tl=" + encodeURIComponent(code) +
-        "&dt=t&q=" + encodeURIComponent(lines.join("\n"));
-      return fetch(url).then(function (response) {
+       client, source/target languages, result type, query text. For
+       the POST shape the query text travels in the request body
+       instead of the URL, which is what lets one batch carry a whole
+       page section without running into URL length limits. */
+    function attempt(shapeIndex, tried) {
+      var shape = SHAPES[shapeIndex];
+      var url = ENDPOINT + "?client=" + shape.client +
+        "&sl=en&tl=" + encodeURIComponent(code) + "&dt=t";
+      var options;
+      if (shape.post) {
+        options = {
+          method: "POST",
+          headers: { "Content-Type": "application/x-www-form-urlencoded" },
+          body: "q=" + encodeURIComponent(lines.join("\n"))
+        };
+      } else {
+        url += "&q=" + encodeURIComponent(lines.join("\n"));
+      }
+      return fetch(url, options).then(function (response) {
         if (!response.ok) throw new Error(response.status);
         return response.json();
       }).then(function (data) {
-        workingClient = clientIndex;
+        workingShape = shapeIndex;
         return data;
       }).catch(function (err) {
-        var next = (clientIndex + 1) % CLIENTS.length;
-        if (next === workingClient) throw err; // every identity tried
-        return attempt(next);
+        if (tried + 1 >= SHAPES.length) throw err; // every shape tried
+        return attempt((shapeIndex + 1) % SHAPES.length, tried + 1);
       });
     }
-    return attempt(workingClient).then(function (data) {
+    return attempt(workingShape, 0).then(function (data) {
       var segments = [];
       (data[0] || []).forEach(function (segment) {
         if (segment && segment[0] != null && segment[1] != null) {
@@ -516,13 +539,18 @@
   }
 
   function fetchMissing(keys, code, run, waiting) {
-    /* Batches stay small enough for a URL: at most 40 strings and
-       about 4000 characters each. */
+    /* Batch size follows the shape that will carry the batch: a POST
+       batch holds at most 100 strings and about 12000 characters; a
+       GET batch stays small enough for a URL, at most 40 strings and
+       about 4000 characters. */
+    var postFirst = SHAPES[workingShape].post;
+    var maxStrings = postFirst ? 100 : 40;
+    var maxChars = postFirst ? 12000 : 4000;
     var batches = [];
     var batch = [];
     var batchLen = 0;
     keys.forEach(function (key) {
-      if (batch.length && (batch.length >= 40 || batchLen + key.length > 4000)) {
+      if (batch.length && (batch.length >= maxStrings || batchLen + key.length > maxChars)) {
         batches.push(batch);
         batch = [];
         batchLen = 0;
@@ -913,11 +941,9 @@
  * ~/workspace/bareboard-runtime/i18n.js so the QC byte-identity check
  * between the two copies keeps passing.
  *
- * Known exceptions (pages that load no scripts, so they never register;
- * the worker still serves them from cache once another page has
- * registered it):
- *  - projects/ai-crawler-defense/index.html — CSP script-src 'none' by
- *    design. Deliberate; do not "fix".
+ * Every page loads this script, so every page registers the worker;
+ * the worker still serves any page from cache once another page has
+ * registered it.
  *
  * Registration is same-origin and the registering script is same-origin,
  * so the site CSP (script-src 'self') permits it on every page that
