@@ -229,20 +229,20 @@
 
 <section>
 <h2>The site, counted</h2>
-<p>Counted on 2026-12-18 by script, from the pages themselves. Method: each device page&rsquo;s own body &mdash; from its <code>&lt;main&gt;</code> to the shared footer &mdash; was read and its page record derived from what is actually on it; the library count is the number of entries in the library index (<code>data/library-index.json</code>); the errata count is the number of correction entries (the list items carrying a Was / Now pair) on the <a href="/errata.html">errata page</a>.</p>
+<p>Counted on 2026-12-19 by script, from the pages themselves. Method: each device page&rsquo;s own body &mdash; from its <code>&lt;main&gt;</code> to the shared footer &mdash; was read and its page record derived from what is actually on it; a terminal block inside a block the page itself labels an unverified lead does not count as a verified command; the library count is the number of entries in the library index (<code>data/library-index.json</code>); the errata count is the number of correction entries (the list items carrying a Was / Now pair) on the <a href="/errata.html">errata page</a>.</p>
 <ul>
-<li>Device pages carrying the page record: 179.</li>
-<li>Of those, pages carrying verified copy-paste commands today: 10. Pages that state, in the open, that no verified commands exist for them yet: 157. The remaining 12 carry no verified commands and mark firmware commands as not yet documented.</li>
+<li>Device pages carrying the page record: 228.</li>
+<li>Of those, pages carrying verified copy-paste commands today: 23. Pages that state, in the open, that no verified commands exist for them yet: 157. The remaining 48 carry no verified commands and mark firmware commands as not yet documented.</li>
 <li>Pages carrying an exploded view, on the page itself or on a linked exploded page: 60.</li>
-<li>Pages linking at least one component page: 4.</li>
+<li>Pages linking at least one component page: 13.</li>
 <li>Documents in the library index: 640.</li>
-<li>Corrections on the public errata log: 49.</li>
+<li>Corrections on the public errata log: 58.</li>
 </ul>
 </section>
 
 <section>
 <h2>How a page&rsquo;s record is built</h2>
-<p>Each device page carries a short record at its end, under the heading &ldquo;Page record&rdquo;. It is derived from the page&rsquo;s own content by script &mdash; the same script that produced the counts above, run on 2026-12-18 &mdash; not written by hand and not estimated. When the underlying work is done (a command verified, a view drawn), the record changes in the same commit as the work.</p>
+<p>Each device page carries a short record at its end, under the heading &ldquo;Page record&rdquo;. It is derived from the page&rsquo;s own content by script &mdash; the same script that produced the counts above, run on 2026-12-19 &mdash; not written by hand and not estimated. When the underlying work is done (a command verified, a view drawn), the record changes in the same commit as the work.</p>
 </section>
 </main>
 

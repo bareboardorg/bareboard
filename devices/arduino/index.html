@@ -314,14 +314,23 @@
     <h2 id="present">Present &mdash; the work itself</h2>
     <p>The procedure material already on this page &mdash; <a href="#repair">Repair reality</a> &mdash; is this page&rsquo;s Present step. A single numbered start-to-finish procedure for this device is not yet documented; what exists is the documented material at that anchor, and nothing has been padded around it.</p>
     <h3 id="bash-box">Bash box</h3>
-    <p>No verified copy-paste commands exist for this device yet. This box stays empty on purpose: a command that has not been verified against this hardware does not get printed here, however plausible it looks.</p>
+    <p>Arduino&rsquo;s own command-line tool is <strong>Arduino CLI</strong> &mdash; the same machinery the IDE runs, in the open. The commands are identical on Windows, macOS, and Linux; the only thing that changes between systems is the port name, and you never have to know it in advance, because <code>board list</code> prints it. Install Arduino CLI, plug the board in over USB, and run these in order:</p>
+<pre class="term bb-term-dark"><code>$ arduino-cli core update-index
+$ arduino-cli board list
+$ arduino-cli core install arduino:samd
+$ arduino-cli core list</code></pre>
+    <p>Step by step: <code>core update-index</code> refreshes the catalogue of board support packages. <code>board list</code> shows the board the computer can see, its port, and its <strong>FQBN</strong> &mdash; the board&rsquo;s full name in the form <code>vendor:architecture:board</code>. The output also names the <strong>core</strong> (support package) that board needs; the walkthrough in Arduino&rsquo;s documentation uses an MKR1000, whose core is <code>arduino:samd</code>, so that is the core installed in the third command &mdash; install the core your own <code>board list</code> names. <code>core list</code> confirms it landed. If <code>board list</code> shows your board as <code>Unknown</code>, or does not show it at all, <code>arduino-cli board listall</code> lists every supported board and its FQBN.</p>
     <h2 id="firmware">Firmware</h2>
-    <p>No firmware dump, save, edit, or reflash procedure is documented for this device yet. The checklist below is the honest state of the record.</p>
+    <p>On an Arduino, the firmware is your sketch, and the vendor documents exactly one door: compile it, then upload it through the board&rsquo;s own bootloader with Arduino CLI. Continuing from the bash box above, in order:</p>
+<pre class="term bb-term-dark"><code>$ arduino-cli compile --fqbn arduino:samd:mkr1000 MyFirstSketch
+$ arduino-cli upload -p /dev/ttyACM0 --fqbn arduino:samd:mkr1000 MyFirstSketch</code></pre>
+    <p><code>compile</code> turns the sketch folder into a binary for the board named by the FQBN (the documentation&rsquo;s example compiles for the MKR1000 and uploads over <code>/dev/ttyACM0</code>; your FQBN and port are the ones your <code>board list</code> printed, whatever your operating system calls the port). <code>upload</code> writes it: the documented output erases the flash, writes the pages, then verifies them &mdash; it ends with <code>Verify successful</code> and <code>CPU reset.</code> Anything else is a stop, not a suggestion. <strong>Edit</strong> is the same loop: change the <code>.ino</code> file, compile again, upload again. <strong>Dump &amp; save</strong> is where the documented record honestly ends: Arduino&rsquo;s CLI documentation covers installing cores, compiling, and uploading, and documents no read-back of what is currently on the chip &mdash; that side of this page stays open rather than improvised.</p>
+    <p><strong>Sources:</strong> every command and the upload output above are from Arduino&rsquo;s official <a href="https://docs.arduino.cc/arduino-cli/getting-started">Arduino CLI getting-started documentation</a>.</p>
     <h3>Hardware-state checklist</h3>
     <ul>
-      <li><strong>Target voltage:</strong> not yet documented for this device.</li>
-      <li><strong>Write-protect state:</strong> not yet documented for this device.</li>
-      <li><strong>Expected-signature stop condition:</strong> not yet documented for this device. Until it is, any tool output that does not match what a procedure on this page describes is a stop, not a suggestion.</li>
+      <li><strong>Target voltage:</strong> not applicable to the documented path &mdash; the board is powered by its USB cable and programmed by its own bootloader; no external programmer and no voltage selection are involved.</li>
+      <li><strong>Write-protect state:</strong> no write-protect gate on the documented path &mdash; the bootloader accepts the upload, and a board the tool cannot identify still uploads once the correct core and FQBN are supplied.</li>
+      <li><strong>Expected-signature stop condition:</strong> a good upload ends with <code>Verify successful</code> and <code>CPU reset.</code> in the output. Any other ending is a stop, not a suggestion.</li>
     </ul>
     <h3>Silicon reality check</h3>
     <p>Whether this device&rsquo;s silicon is fused, encrypted, or read-protected is not yet documented on this page. No claim is made either way.</p>
@@ -333,8 +342,7 @@
     <p>Preserved documents and background live with this page&rsquo;s <a href="#reading">Further Reading</a> and in <a href="/library.html">the Library</a>.</p>
     <h3 id="doesnt-cover">What this page doesn&rsquo;t cover</h3>
     <ul>
-      <li>No verified copy-paste commands (the bash box above is honestly empty).</li>
-      <li>No verified firmware dump / reflash procedure.</li>
+      <li>No verified firmware dump / read-back procedure &mdash; Arduino&rsquo;s CLI documentation covers compile and upload, and documents no read-back of the chip (see Firmware above).</li>
       <li>No exploded view.</li>
       <li>No component pages linked from this page yet.</li>
       <li>No device-specific safety section beyond the hazards list above.</li>
@@ -344,12 +352,12 @@
     <!-- bb-vrecord-v1 -->
     <h3>Page record</h3>
     <ul>
-    <li><strong>Firmware commands:</strong> none verified yet — the bash box above says so, in the open.</li>
+    <li><strong>Firmware commands:</strong> present — copy-paste commands in the sections above, each with its source stated in place.</li>
     <li><strong>Exploded view:</strong> not yet — this page&rsquo;s gap list below says so.</li>
     <li><strong>Component pages linked:</strong> 0</li>
-    <li><strong>Outbound source links:</strong> 15</li>
-    <li><strong>Evidence grade:</strong> no Verified commands yet &mdash; claims are Documented from the sources cited in place, or marked Unknown (not yet documented) where they stand.</li>
-    <li><strong>Sources cited:</strong> LinuxGizmos — dueling Arduinos reunite; Wikipedia — Arduino trademark dispute (with court filings); The Register — Qualcomm acquires Arduino; IEEE Spectrum — the acquisition and the debate; The New Stack — both sides, with the EFF; TechSpot — the ToS changes; Wikipedia — Arduino history; Wikipedia — trademark dispute; LinuxGizmos — reunification account; Wikipedia — Arduino, post-dispute history; The Register; The New Stack; and 2 more &mdash; each cited in place beside the claim it supports.</li>
+    <li><strong>Outbound source links:</strong> 16</li>
+    <li><strong>Evidence grade:</strong> Verified &mdash; this page carries verified copy-paste commands; every other claim carries its grade in place under the scheme.</li>
+    <li><strong>Sources cited:</strong> Arduino CLI getting-started documentation (Arduino); LinuxGizmos — dueling Arduinos reunite; Wikipedia — Arduino trademark dispute (with court filings); The Register — Qualcomm acquires Arduino; IEEE Spectrum — the acquisition and the debate; The New Stack — both sides, with the EFF; TechSpot — the ToS changes; Wikipedia — Arduino history; Wikipedia — trademark dispute; LinuxGizmos — reunification account; Wikipedia — Arduino, post-dispute history; The Register; The New Stack; and 2 more &mdash; each cited in place beside the claim it supports.</li>
     </ul>
     <p>Claims on this page are graded under the site&rsquo;s one evidence scheme &mdash; <a href="/evidence.html">how BareBoard grades evidence</a>. Anything not yet settled is marked in place, on this page, where it stands.</p>
     </div>

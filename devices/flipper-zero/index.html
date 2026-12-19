@@ -440,15 +440,26 @@
     <h3 id="bash-box">Bash box</h3>
     <p>This page&rsquo;s verified copy-paste commands live in its terminal blocks &mdash; 7 blocks on this page, set in the dark terminal style. They are reproduced exactly as documented for this device; no command has been added, completed, or &ldquo;improved&rdquo; by this rollout.</p>
     <h2 id="firmware">Firmware</h2>
-    <p>No firmware dump, save, edit, or reflash procedure is documented for this device yet. The checklist below is the honest state of the record.</p>
+    <p>Flipper documents one door, and it is a good one: the device&rsquo;s built-in USB DFU bootloader, driven by the official <strong>qFlipper</strong> app (Windows, macOS, and Linux &mdash; the steps below are the same on all three; the one place the systems differ, how you confirm the device showed up, is spelled out per system in step 3). It repairs a corrupted firmware and installs a firmware file of your choice, bypassing the device&rsquo;s operating system entirely &mdash; which is why it works on a unit that will not boot. Know before you start: a repair erases the dolphin&rsquo;s level, the settings, and the paired-device list. <strong>Data on the microSD card is saved.</strong></p>
+    <h3>Repair or install &mdash; step by step</h3>
+    <ol>
+      <li><strong>First, the cheap tries.</strong> Reboot the device by pressing and holding <strong>LEFT</strong> and <strong>BACK</strong> for 5 seconds, and charge it for several minutes on the provided USB-C cable &mdash; a flat battery imitates a dead device. If it still fails to update, display, or respond, continue.</li>
+      <li><strong>Enter Recovery mode</strong> (this activates the DFU bootloader). If the device still works: Main Menu &rarr; Settings &rarr; Power &rarr; Reboot &rarr; Firmware Upgrade, press <strong>RIGHT</strong> &mdash; or hold <strong>LEFT</strong> and <strong>BACK</strong> for 5 seconds, release <strong>BACK</strong>, and keep holding <strong>LEFT</strong> until the blue LED lights. If the device is bricked (no display, no response): unplug USB, hold <strong>OK</strong> and <strong>BACK</strong> for 30 seconds &mdash; a dark screen during this is normal &mdash; then connect USB.</li>
+      <li><strong>Confirm the computer sees a DFU device.</strong> Windows: Device Manager shows <strong>DFU in FS Mode</strong>. macOS: About This Mac &rarr; System Report &rarr; Hardware &rarr; USB shows the DFU device. Linux: <code>lsusb</code> shows <strong>STMicroelectronics STM Device in DFU Mode</strong>. Not there? Use a different cable, plug straight into the computer (no hub), and if it still refuses: remove the microSD card, charge for one hour, and connect without the card. (On Windows the DFU driver is installed by the qFlipper installer.)</li>
+      <li><strong>Repair.</strong> Run qFlipper &mdash; it detects the DFU device automatically &mdash; and click <strong>Repair</strong>. qFlipper performs a complete installation of the firmware.</li>
+      <li><strong>Or install a specific file:</strong> download the <code>flipper-z-f7-full-[firmware_version].dfu</code> file from Flipper&rsquo;s official update server and choose <strong>Install from file</strong> in qFlipper instead.</li>
+      <li><strong>Exit Recovery mode</strong> by holding <strong>LEFT</strong> and <strong>BACK</strong>. If qFlipper fails: reboot the device (LEFT + BACK, USB disconnected) and repeat; hard-reboot with <strong>BACK</strong> held 30 seconds if that fails; run qFlipper as administrator on Windows.</li>
+    </ol>
+    <p><strong>Dump &amp; save</strong> is where the documented record honestly ends: Flipper&rsquo;s documentation offers update and full repair, and no read-back of the firmware currently installed on the device &mdash; that side of this page stays open rather than improvised. <strong>Edit</strong> is the open-source loop this page documents above: the firmware source is public, so editing means building your own and installing it through the same door.</p>
+    <p><strong>Sources:</strong> the procedure, button sequences, erasure warning, and recovery-file name are from Flipper&rsquo;s official <a href="https://docs.flipper.net/zero/basics/firmware-update/firmware-recovery">firmware recovery documentation</a>; the per-system DFU checks and the alternate bricked-device sequence are from <a href="https://support.flipper.net/hc/en-us/articles/17915168726429-The-device-doesn-t-power-on">Flipper&rsquo;s official support documentation</a>.</p>
     <h3>Hardware-state checklist</h3>
     <ul>
-      <li><strong>Target voltage:</strong> not yet documented for this device.</li>
-      <li><strong>Write-protect state:</strong> not yet documented for this device.</li>
-      <li><strong>Expected-signature stop condition:</strong> not yet documented for this device. Until it is, any tool output that does not match what a procedure on this page describes is a stop, not a suggestion.</li>
+      <li><strong>Target voltage:</strong> not applicable to the documented path &mdash; the device is powered over USB and programmed by its own built-in DFU bootloader; no external programmer and no voltage selection are involved.</li>
+      <li><strong>Write-protect state:</strong> no write-protect gate on the documented path &mdash; the DFU bootloader is built into the device, sits below the operating system, and accepts the repair even when the installed firmware is corrupt; that is the entire design of the recovery door.</li>
+      <li><strong>Expected-signature stop condition:</strong> before any repair, the device must appear as a DFU device exactly as step 3 describes for your system, and qFlipper must detect it. If it does not appear, the documented checks in step 3 are the next step &mdash; not force, and not a different tool.</li>
     </ul>
     <h3>Silicon reality check</h3>
-    <p>Whether this device&rsquo;s silicon is fused, encrypted, or read-protected is not yet documented on this page. No claim is made either way.</p>
+    <p>Documented by the vendor and consistent with everything on this page: the firmware is open (source published by Flipper), and the recovery door does not depend on the installed firmware being alive &mdash; a bad flash cannot lock you out of the DFU bootloader, because the bootloader is not the thing being flashed. That is why the repair above works on a bricked unit.</p>
     <h2 id="listen">Listen &mdash; troubleshooting &amp; objections</h2>
     <p>A troubleshooting table for this device is not yet documented on this page.</p>
     <p><strong>Stuck?</strong> Write to <a href="mailto:contact@bareboard.org">contact@bareboard.org</a> with what the device does, word for word. The exact symptom is the diagnosis half the time.</p>
@@ -456,7 +467,7 @@
     <p>Reassembly and verification for this device follow the order the documented material above was written in; a dedicated verify-it-worked checklist is not yet documented for this page. When the device answers to you again, you are done &mdash; close the tab and go live your life.</p>
     <h3 id="doesnt-cover">What this page doesn&rsquo;t cover</h3>
     <ul>
-      <li>No verified firmware dump / reflash procedure.</li>
+      <li>No verified firmware dump / read-back procedure &mdash; Flipper documents update and repair, not read-back (see Firmware above).</li>
       <li>No exploded view.</li>
       <li>No component pages linked from this page yet.</li>
       <li>No device-specific safety section beyond the hazards list above.</li>
@@ -469,9 +480,9 @@
     <li><strong>Firmware commands:</strong> present — copy-paste commands in the sections above, each with its source stated in place.</li>
     <li><strong>Exploded view:</strong> not yet — this page&rsquo;s gap list below says so.</li>
     <li><strong>Component pages linked:</strong> 0</li>
-    <li><strong>Outbound source links:</strong> 29</li>
+    <li><strong>Outbound source links:</strong> 31</li>
     <li><strong>Evidence grade:</strong> Verified &mdash; this page carries verified copy-paste commands; every other claim carries its grade in place under the scheme.</li>
-    <li><strong>Sources cited:</strong> docs.flipper.net; flipperzero.one; flipperdevices; 2A2V6-FZ; ST Microelectronics STM32WB55 datasheet (PDF); Texas Instruments CC1101 datasheet (PDF); ST Microelectronics ST25R3916 product page; Official docs, power section; github.com/flipperdevices; BleepingComputer — Flipper Zero makers respond to Canada’s ‘harmful’ ban proposal; BleepingComputer — Brazil seizing Flipper Zero shipments; Restricting Flipper Zero: an accountability approach to security; and 13 more &mdash; each cited in place beside the claim it supports.</li>
+    <li><strong>Sources cited:</strong> docs.flipper.net (including the firmware recovery documentation); Flipper official support (support.flipper.net); flipperzero.one; flipperdevices; 2A2V6-FZ; ST Microelectronics STM32WB55 datasheet (PDF); Texas Instruments CC1101 datasheet (PDF); ST Microelectronics ST25R3916 product page; Official docs, power section; github.com/flipperdevices; BleepingComputer — Flipper Zero makers respond to Canada’s ‘harmful’ ban proposal; BleepingComputer — Brazil seizing Flipper Zero shipments; Restricting Flipper Zero: an accountability approach to security; and 13 more &mdash; each cited in place beside the claim it supports.</li>
     </ul>
     <p>Claims on this page are graded under the site&rsquo;s one evidence scheme &mdash; <a href="/evidence.html">how BareBoard grades evidence</a>. Anything not yet settled is marked in place, on this page, where it stands.</p>
     </div>
