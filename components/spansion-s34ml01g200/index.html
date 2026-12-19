@@ -215,6 +215,26 @@
   </section>
 
   <section>
+    <h2 id="bash-box">Bash box</h2>
+    <p>The only verified commands that reach this chip&rsquo;s world are observational &mdash; the console capture from the <a href="/devices/xfinity-xb3/">XB3 device page&rsquo;s</a> procedure, which records the bootloader finding and loading from this NAND, and where it stops:</p>
+<pre class="term bb-term-dark"><code>$ ls /dev/ttyUSB*
+$ python -m serial.tools.miniterm /dev/ttyUSB0 115200 | tee xb3-boot-$(date +%F).log</code></pre>
+    <p>Be clear about what that is: a recording of the chip being read by its own machine. It is not a dump of the chip, and no verified dump command for this NAND on this board exists in this site&rsquo;s record &mdash; direct in-circuit reading is not yet documented here, so no programmer command is printed, however standard the chip is.</p>
+    <p><strong>Sources:</strong> the XB3 device page procedure and the BareBoard XB3 autopsy behind it.</p>
+  </section>
+
+  <section>
+    <h2 id="firmware">Firmware</h2>
+    <p>Stated, not papered over &mdash; the same words the device page uses, because they are the record:</p>
+    <ul>
+      <li><strong>Dump &amp; save:</strong> no documented procedure exists in this site&rsquo;s record for reading this NAND out yourself. The chip is a standard Spansion NAND and bench programmers exist as a class, but a verified, repeatable procedure for this board has not been documented here, so none is printed. When one is verified, it appears in this section with its source.</li>
+      <li><strong>Wipe &amp; reflash:</strong> not documented, for the same reason, compounded: the gateway&rsquo;s boot chain and ISP provisioning expect Comcast&rsquo;s signed world, and every ISP firmware push lands on this chip through their door alone.</li>
+      <li><strong>Edit:</strong> configuration changes run through the gateway&rsquo;s documented admin surface, on the device page &mdash; not through this chip.</li>
+    </ul>
+    <p><strong>Sources:</strong> the XB3 device page specifications, cross-checked against the TechInfoDepot TG1682G record &mdash; this page&rsquo;s stated sources.</p>
+  </section>
+
+  <section>
     <h2 id="data">Collected &amp; preserved data</h2>
     <ul>
       <li><a href="/devices/xfinity-xb3/">Xfinity XB3 (Arris TG1682G) — device page</a></li>

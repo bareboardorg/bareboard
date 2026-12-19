@@ -215,6 +215,29 @@
   </section>
 
   <section>
+    <h2 id="bash-box">Bash box</h2>
+    <p>Nothing on your desk talks to this chip directly &mdash; every command reaches it through the RP2040 it serves, over the boot ROM&rsquo;s USB door. Hold BOOTSEL, plug in, and picotool does the talking:</p>
+<pre class="term bb-term-dark"><code>$ picotool save -a pico-w-backup.uf2
+$ picotool verify pico-w-backup.uf2
+$ picotool load -v -x your-firmware.uf2
+$ cp flash_nuke.uf2 /media/$USER/RPI-RP2/</code></pre>
+    <p><code>save -a</code> reads this chip&rsquo;s whole 2 MB out to a file; <code>verify</code> checks the chip against that file and answers <code>OK</code>; <code>load</code> writes a new image into it; and the last line is the wipe &mdash; Raspberry Pi&rsquo;s <code>flash_nuke.uf2</code> copied onto the <code>RPI-RP2</code> drive blanks the chip. Same commands as the <a href="/devices/pico-w/">Pico W device page</a>, because on that board this chip is the whole of storage.</p>
+    <p><strong>Sources:</strong> picotool&rsquo;s own documentation (Raspberry Pi&rsquo;s tool) and Raspberry Pi&rsquo;s <em>Getting Started with Raspberry Pi Pico</em>, as cited on the device page. This part&rsquo;s identity is from the Raspberry Pi Pico W datasheet. (The hosted datasheet in the index is for the sibling W25Q16JW variant &mdash; a different part, indexed as its own; it is not the source for anything on this page.)</p>
+  </section>
+
+  <section>
+    <h2 id="firmware">Firmware</h2>
+    <p>What lives on this chip is the board&rsquo;s firmware entire &mdash; second-stage bootloader first, then your program &mdash; so its firmware procedure is the Pico W&rsquo;s, with this chip as the destination:</p>
+    <ul>
+      <li><strong>Dump &amp; save:</strong> <code>picotool save -a</code> &mdash; the whole 2 MB, before any other step, every time.</li>
+      <li><strong>Wipe:</strong> <code>flash_nuke.uf2</code> on <code>RPI-RP2</code>, or <code>picotool erase</code> in current picotool versions.</li>
+      <li><strong>Reflash:</strong> <code>picotool load -v -x</code> with a firmware of your choice; load the backup UF2 and the chip holds exactly what it held when you arrived.</li>
+      <li><strong>Edit:</strong> the contents are edited as a build, not in place &mdash; change the source, rebuild the UF2, load it.</li>
+    </ul>
+    <p>The chip&rsquo;s internal sector map and command set are Winbond&rsquo;s datasheet territory; what this site preserves is the part&rsquo;s identity on this board and the verified procedures above that read and write it. <strong>Sources:</strong> Raspberry Pi documentation, as cited on the <a href="/devices/pico-w/">device page</a>.</p>
+  </section>
+
+  <section>
     <h2 id="data">Collected &amp; preserved data</h2>
     <ul>
       <li><a href="/devices/pico-w/">Raspberry Pi Pico W — device page</a></li>

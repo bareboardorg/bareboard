@@ -215,6 +215,30 @@
   </section>
 
   <section>
+    <h2 id="bash-box">Bash box</h2>
+    <p>Wire the serial header (3.3 V, TX, RX, GND), hold the case button so GPIO0 is low at power-up, and the chip&rsquo;s ROM enters UART download mode &mdash; where Espressif&rsquo;s esptool asks it who it is:</p>
+<pre class="term bb-term-dark"><code>$ esptool.py --port /dev/ttyUSB0 flash_id
+$ esptool.py --port /dev/ttyUSB0 read_flash 0x00000 0x100000 backup-stock.bin
+$ esptool.py --port /dev/ttyUSB0 erase_flash
+$ esptool.py --port /dev/ttyUSB0 write_flash 0x00000 your-firmware.bin
+$ esptool.py --port /dev/ttyUSB0 verify_flash 0x00000 your-firmware.bin</code></pre>
+    <p>The full set is the <a href="/devices/sonoff-basic-r3/">Sonoff Basic R3 device page&rsquo;s</a> firmware block verbatim: identify, dump the whole 1 MB, erase, write firmware of your choice, verify. The dump comes first because on this chip the stock firmware is the only way back.</p>
+    <p><strong>Sources:</strong> Espressif&rsquo;s official esptool documentation; the ESP8285&rsquo;s 1 MB integrated flash and UART download mode from Espressif&rsquo;s ESP8266-family documentation &mdash; the same sources cited on the device page.</p>
+  </section>
+
+  <section>
+    <h2 id="firmware">Firmware</h2>
+    <p>This SoC swallowed its flash: the 1 MB inside the package holds the bootloader, the firmware, and the configuration, and the documented door is the ROM&rsquo;s UART download mode.</p>
+    <ul>
+      <li><strong>Dump &amp; save:</strong> <code>read_flash 0x00000 0x100000</code> &mdash; the entire integrated flash, before anything else.</li>
+      <li><strong>Wipe:</strong> <code>erase_flash</code>, only with the backup on disk.</li>
+      <li><strong>Reflash:</strong> <code>write_flash 0x00000</code> with firmware of your choice, then <code>verify_flash</code>. Match the replacement image to the 1 MB flash or it will not fit.</li>
+      <li><strong>Edit &amp; configure:</strong> configuration lives in the firmware and its data partitions &mdash; edit, rebuild, reflash; there is no live configuration shell on the chip itself. (The stock firmware&rsquo;s network-facing DIY mode is a device-level surface, documented on the device page.)</li>
+    </ul>
+    <p>The numbered procedure, safety warnings and all, is on the <a href="/devices/sonoff-basic-r3/">device page</a>. <strong>Sources:</strong> Espressif&rsquo;s esptool and ESP8266-family documentation, as cited there.</p>
+  </section>
+
+  <section>
     <h2 id="data">Collected &amp; preserved data</h2>
     <ul>
       <li><a href="/devices/sonoff-basic-r3/">Sonoff Basic R3 — device page (procedure, firmware, record)</a></li>

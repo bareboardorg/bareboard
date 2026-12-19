@@ -216,6 +216,17 @@
   </section>
 
   <section>
+    <h2 id="bash-box">Bash box</h2>
+    <p>No verified copy-paste commands exist for this component &mdash; and the reason is structural, not a hole in the record: the CYW43439 has no command line of its own. It takes orders from the RP2040 over SPI, so every command you can aim at this radio is a command you send its host, and those live in the bash box on the <a href="/devices/pico-w/">Pico W device page</a>. A command printed here would be theatre, so the box stays empty on purpose.</p>
+  </section>
+
+  <section>
+    <h2 id="firmware">Firmware</h2>
+    <p>This chip&rsquo;s firmware is a binary blob that ships inside Pico W builds and is loaded into the chip by the host driver at runtime &mdash; part of why the board target (<code>pico_w</code>) matters when you compile. There is no documented standalone dump, edit, or reflash path for the radio by itself, and this site prints none. Changing what this chip runs means changing the host build: rebuild with the wireless stack included and flash the RP2040 the way the <a href="/devices/pico-w/">device page</a> describes.</p>
+    <p><strong>Sources:</strong> the Pico W device page record and Raspberry Pi&rsquo;s Pico W datasheet &mdash; this page&rsquo;s stated sources.</p>
+  </section>
+
+  <section>
     <h2 id="data">Collected &amp; preserved data</h2>
     <ul>
       <li><a href="/devices/pico-w/">Raspberry Pi Pico W — device page</a></li>

@@ -217,6 +217,29 @@
   </section>
 
   <section>
+    <h2 id="bash-box">Bash box</h2>
+    <p>The RP2040&rsquo;s command surface is <strong>picotool</strong>, Raspberry Pi&rsquo;s own tool, talking to the chip over the USB door its boot ROM provides. Hold BOOTSEL while plugging in &mdash; the <code>RPI-RP2</code> drive appears &mdash; then:</p>
+<pre class="term bb-term-dark"><code>$ picotool info
+$ picotool save -a pico-w-backup.uf2
+$ picotool load -v -x your-firmware.uf2
+$ picotool verify pico-w-backup.uf2</code></pre>
+    <p>These are the commands the <a href="/devices/pico-w/">Pico W device page</a> runs, because the Pico W is this chip on a board: <code>info</code> asks the chip what it is running, <code>save -a</code> reads the whole of the attached flash out, <code>load</code> writes new firmware and verifies as it goes, and <code>verify</code> checks the flash against a file and answers <code>OK</code>. The drag-and-drop door is the same ROM: copy any <code>.uf2</code> onto the <code>RPI-RP2</code> drive and the chip writes it to flash and reboots.</p>
+    <p><strong>Sources:</strong> picotool&rsquo;s command set is from picotool&rsquo;s own documentation (Raspberry Pi&rsquo;s tool); BOOTSEL/UF2 behaviour from Raspberry Pi&rsquo;s <em>Getting Started with Raspberry Pi Pico</em> &mdash; the same sources cited on the device page.</p>
+  </section>
+
+  <section>
+    <h2 id="firmware">Firmware</h2>
+    <p>This chip holds no firmware of its own to dump: its <strong>boot ROM is mask ROM</strong>, fused at the factory and unchangeable by anyone, and the program that ROM loads lives in the external flash &mdash; the <a href="/components/w25q16jv/">W25Q16JV</a> on the Pico W. The dump / save / edit / reflash story for this component is therefore the flash&rsquo;s story, told in full on the <a href="/devices/pico-w/">device page</a>:</p>
+    <ul>
+      <li><strong>Dump &amp; save:</strong> <code>picotool save -a</code> reads the entire flash out to a UF2 on your disk &mdash; before anything else, always.</li>
+      <li><strong>Wipe:</strong> Raspberry Pi&rsquo;s <code>flash_nuke.uf2</code> (from the pico-examples), dropped on <code>RPI-RP2</code> like any other UF2, blanks the flash; current picotool versions also offer <code>picotool erase</code>.</li>
+      <li><strong>Reflash:</strong> <code>picotool load -v -x</code>, or a UF2 drag-and-drop, writes firmware of your choice; loading your backup UF2 restores the board exactly as found.</li>
+      <li><strong>Edit:</strong> there is no in-place editing on this chip &mdash; you edit source, rebuild a UF2, and load it. The ROM&rsquo;s doors make that loop nearly unbrickable.</li>
+    </ul>
+    <p><strong>Sources:</strong> Raspberry Pi&rsquo;s microcontroller documentation and picotool documentation, as cited on the device page; the flash chip&rsquo;s identity is from the Raspberry Pi Pico W datasheet.</p>
+  </section>
+
+  <section>
     <h2 id="data">Collected &amp; preserved data</h2>
     <ul>
       <li><a href="/devices/pico-w/">Raspberry Pi Pico W — device page</a></li>

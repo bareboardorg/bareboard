@@ -216,6 +216,30 @@
   </section>
 
   <section>
+    <h2 id="bash-box">Bash box</h2>
+    <p>The module&rsquo;s whole test-and-service surface is <strong>esptool</strong>, Espressif&rsquo;s official tool, over the serial door the device page&rsquo;s procedure opens (BOOT held, EN tapped):</p>
+<pre class="term bb-term-dark"><code>$ python -m esptool --port /dev/ttyUSB0 flash_id
+$ python -m esptool --port /dev/ttyUSB0 read_flash 0x0 0x400000 esp32-backup.bin
+$ python -m esptool --port /dev/ttyUSB0 erase_flash
+$ python -m esptool --port /dev/ttyUSB0 write_flash 0x0 your-firmware.bin
+$ python -m esptool --port /dev/ttyUSB0 verify_flash 0x0 your-firmware.bin</code></pre>
+    <p><code>flash_id</code> names the chip and reports the flash size &mdash; write the size down; <code>read_flash</code> dumps the module&rsquo;s whole 4 MB before anything is erased; <code>write_flash</code> and <code>verify_flash</code> put firmware of your choice on and prove it landed. These are the <a href="/devices/esp32/">ESP32 device page&rsquo;s</a> commands verbatim, because this module is that page&rsquo;s subject as bought and soldered.</p>
+    <p><strong>Sources:</strong> Espressif&rsquo;s official esptool documentation, as cited on the device page.</p>
+  </section>
+
+  <section>
+    <h2 id="firmware">Firmware</h2>
+    <p>Everything this module knows lives in its 4 MB flash, and the one documented door &mdash; ROM bootloader plus esptool &mdash; does every job:</p>
+    <ul>
+      <li><strong>Dump &amp; save:</strong> <code>read_flash 0x0 0x400000</code> takes the entire flash, calibration and credentials included. This file may be the only copy of a product&rsquo;s firmware in existence; keep its sha256 with it.</li>
+      <li><strong>Wipe &amp; reflash:</strong> <code>erase_flash</code>, then <code>write_flash</code> &mdash; a single combined image at <code>0x0</code>, or an ESP-IDF build in pieces at the documented offsets (bootloader <code>0x1000</code>, partition table <code>0x8000</code>, first application <code>0x10000</code>).</li>
+      <li><strong>Edit &amp; configure:</strong> edit source and reflash, or rewrite the NVS partition your firmware reads &mdash; the device page covers Espressif&rsquo;s partition tooling.</li>
+      <li><strong>One-way doors:</strong> Secure Boot and Flash Encryption are eFuse features; enabling them is permanent. The device page labels them, and nothing here asks you to burn one.</li>
+    </ul>
+    <p>The full numbered procedure, with expected results at each step, is on the <a href="/devices/esp32/">ESP32 device page</a>. <strong>Sources:</strong> Espressif&rsquo;s esptool and ESP-IDF documentation and the module datasheet, as cited there.</p>
+  </section>
+
+  <section>
     <h2 id="data">Collected &amp; preserved data</h2>
     <ul>
       <li><a href="/devices/esp32/">Espressif ESP32 — device page (procedure, firmware, record)</a></li>

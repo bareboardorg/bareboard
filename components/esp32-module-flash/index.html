@@ -215,6 +215,30 @@
   </section>
 
   <section>
+    <h2 id="bash-box">Bash box</h2>
+    <p>One command identifies this chip and sizes it, and the rest of the set is the dump-before-you-touch-anything discipline, all through the module&rsquo;s serial door with Espressif&rsquo;s esptool:</p>
+<pre class="term bb-term-dark"><code>$ python -m esptool --port /dev/ttyUSB0 flash_id
+$ python -m esptool --port /dev/ttyUSB0 read_flash 0x0 0x400000 esp32-backup.bin
+$ python -m esptool --port /dev/ttyUSB0 erase_flash
+$ python -m esptool --port /dev/ttyUSB0 write_flash 0x0 your-firmware.bin
+$ python -m esptool --port /dev/ttyUSB0 verify_flash 0x0 your-firmware.bin</code></pre>
+    <p>Believe <code>flash_id</code> over any listing &mdash; it prints the manufacturer and device IDs the chip itself reports. <code>read_flash</code> takes the whole 4 MB; <code>verify_flash</code> proves a write landed byte for byte. These are the <a href="/devices/esp32/">ESP32 device page&rsquo;s</a> commands, scoped to the chip they operate on.</p>
+    <p><strong>Sources:</strong> Espressif&rsquo;s official esptool documentation (identification and the command set), as cited on the device page.</p>
+  </section>
+
+  <section>
+    <h2 id="firmware">Firmware</h2>
+    <p>This chip is where the ESP32&rsquo;s firmware physically lives, at the documented ESP-IDF addresses: bootloader at <code>0x1000</code>, partition table at <code>0x8000</code>, applications from <code>0x10000</code>, with NVS and RF calibration data in their own partitions. Its procedures:</p>
+    <ul>
+      <li><strong>Dump &amp; save:</strong> <code>read_flash 0x0 0x400000 esp32-backup.bin</code> &mdash; the whole chip, before any erase. A full dump is not just firmware; it is the unit&rsquo;s identity.</li>
+      <li><strong>Wipe:</strong> <code>erase_flash</code> &mdash; total, calibration included, which is why the dump is step one and not an afterthought.</li>
+      <li><strong>Reflash:</strong> <code>write_flash</code> with a combined image at <code>0x0</code> or a build in pieces at the offsets above; <code>verify_flash</code> closes the loop.</li>
+      <li><strong>Edit:</strong> partition-level edits (NVS data, partition tables) are written back with the same <code>write_flash</code>; Espressif&rsquo;s partition tooling (<code>gen_esp32part.py</code>, <code>parttool.py</code>) reads and builds tables from a dump, per the device page.</li>
+    </ul>
+    <p><strong>Sources:</strong> Espressif&rsquo;s esptool and ESP-IDF documentation, as cited on the <a href="/devices/esp32/">ESP32 device page</a>.</p>
+  </section>
+
+  <section>
     <h2 id="data">Collected &amp; preserved data</h2>
     <ul>
       <li><a href="/devices/esp32/">Espressif ESP32 — device page</a></li>
