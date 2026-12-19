@@ -211,11 +211,11 @@
   <section>
     <h2 id="fcc">Model &amp; FCC ID</h2>
     <p><strong>Model: C2N6L4</strong> &mdash; the 5th-generation Echo Dot&rsquo;s model number, confirmed by Amazon&rsquo;s own compliance documentation and by the label on the device.</p>
-    <p><strong>FCC ID: not yet verified.</strong> This page previously carried an FCC ID for this device that we cannot stand behind &mdash; the ID in our device index belonged to an unrelated product (an industrial PDA), and it has been removed everywhere it appeared. The correct ID goes up only when it has been confirmed against the FCC&rsquo;s own grant records (the EAS database). Third-party ID listings for this model conflict with each other, and we don&rsquo;t print guesses.</p>
+    <p><strong>FCC ID: <a href="https://fccid.io/2A4DH-0821">2A4DH-0821</a></strong> &mdash; grantee Amazon.com Services LLC (grantee code 2A4DH), granted September 15, 2022. The filing&rsquo;s own test reports name this model &mdash; C2N6L4, equipment &ldquo;Digital Media Receiver&rdquo; &mdash; under this ID (Sporton reports FR1D0934-01B and FR1D0934-01E), and the grant record is published at the link. This page previously carried an ID belonging to an unrelated product (a 2012 industrial PDA); it was removed, and the correction is recorded on the <a href="/errata.html">errata page</a>.</p>
   </section>
   <section>
     <h2 id="fcc-revealed">What an FCC filing reveals</h2>
-    <p>An FCC filing includes the documents manufacturers are required to submit: external photos, internal photos, test setup photos, RF test reports, and the user manual. These are public record at <a href="https://fccid.io/">fccid.io</a>. When this device&rsquo;s grant is confirmed, its filing will be linked here.</p>
+    <p>An FCC filing includes the documents manufacturers are required to submit: external photos, internal photos, test setup photos, RF test reports, and the user manual. These are public record at <a href="https://fccid.io/">fccid.io</a>. This device&rsquo;s filing: <a href="https://fccid.io/2A4DH-0821">FCC ID 2A4DH-0821</a>.</p>
     <p>What you can typically find:</p>
     <ul>
       <li><strong>Internal photos</strong> &mdash; board layout, chip placement, shielding, antenna design</li>
@@ -270,12 +270,12 @@
       <li>Remove the rubber base and the four T5 Torx screws to separate the enclosure.</li>
       <li>Locate the recessed nine-pin header on the bottom of the main PCB &mdash; documented by community teardowns as a likely debug/programming port.</li>
       <li>Find ground with the meter, before anything is connected: device powered off, meter in continuity mode &mdash; the ground pin is the one that beeps against any known ground (the USB shield, a shield can, a mounting-screw post). Mark it.</li>
-      <li>Find the power pins the same way, before they find you: power the Dot from its own supply &mdash; never from your adapter &mdash; and measure DC volts on each remaining pin. A pin sitting at a steady rail voltage is power. Mark it, and stay off it.</li>
+      <li>Find the power pins the same way, before they find you. This is the first step with power on: connect the Dot&rsquo;s own supply &mdash; never power it from your adapter &mdash; and measure DC volts on each remaining pin. A pin sitting at a steady rail voltage is power. Mark it, and stay off it.</li>
       <li>Probe what&rsquo;s left for TX: a UART transmit pin idles high (around 3.3 V) and wiggles while the device boots. Connect the adapter&rsquo;s GND to the ground pin and the adapter&rsquo;s RX to one unmarked pin, open the terminal at 115200 baud, and power-cycle the Dot while watching for boot text. Work through the remaining unmarked pins the same way &mdash; receive-only, with your adapter&rsquo;s TX disconnected until a pin proves it talks.</li>
       <li>Whether this header carries a working console is <strong>unverified</strong> &mdash; no confirmed boot log from it has been published that we can check. If it does carry one, expect the bootloader and kernel messages, which identify the firmware layout and available recovery options.</li>
     </ol>
-<p>Opening the serial terminal, by operating system &mdash; same objective on each: a terminal attached to the adapter at 115200 baud before you power-cycle the Dot.</p>
-<p><strong>Linux:</strong></p>
+<p>Opening the serial terminal, by operating system &mdash; same objective on each: a terminal attached to the adapter at 115200 baud, 8 data bits, no parity, 1 stop bit (8N1), before you power-cycle the Dot.</p>
+<p><strong>Linux:</strong> attach <span class="mono">screen</span> to the adapter. Leave with Ctrl-A, then K, then Y to confirm.</p>
 <pre class="term bb-term-dark"><code>$ ls /dev/ttyUSB*
 /dev/ttyUSB0
 $ screen /dev/ttyUSB0 115200
@@ -371,7 +371,7 @@ $ screen /dev/cu.usbserial-1410 115200
     </div>
     <p class="bb-last-verified">Last verified: 2026-12-18.</p>
   </section>
-    <blockquote class="bb-quote"><p>&ldquo;Threads [and] signals [are] a platform-dependant trail of misery, despair, horror and madness.&rdquo;</p><p class="bb-quote-by">&mdash; Anthony Baxter [http://mail.python.org/pipermail/python-dev/2005-July/]</p></blockquote>
+    <blockquote class="bb-quote"><p>&ldquo;Threads [and] signals [are] a platform-dependant trail of misery, despair, horror and madness.&rdquo;</p><p class="bb-quote-by">&mdash; Anthony Baxter, on the python-dev list (July 2005)</p></blockquote>
 <footer>
     <div class="epigraph" aria-hidden="true"><div class="epigraph-inner"><p class="epigraph-text"></p><p class="epigraph-by"></p></div></div>
     <a href="/tarpit/" class="hp-link" aria-hidden="true" tabindex="-1">device index</a>
