@@ -203,6 +203,28 @@
 <p>A correction gets here in one of two ways. The site&rsquo;s own audits check published claims against primary sources &mdash; manufacturer documents, official records, statutes, and standards. Readers can also propose a correction through <a href="/ask-the-bench.html#edit">Ask the Bench, lane 4 (propose an edit)</a>, or by writing to contact@bareboard.org. A proposed correction is checked against a primary source before anything is changed; suggestions that fail that check are not applied, and the ones from the 2026-12-18 sweep are listed at the bottom of this page.</p>
 <p>This page is not the <a href="/changelog.html">Changelog</a>. The changelog records what is new; this page records what was wrong.</p>
 
+<h2>2026-12-19</h2>
+
+<h3>Echo Dot (5th generation)</h3>
+<ul>
+  <li><a href="/devices/echo-dot/">Echo Dot (5th Gen)</a> &mdash; <strong>Was:</strong> the nine-pin header material stood as a numbered entry procedure under &ldquo;Simple Entry Points&rdquo;, and the lede called the device &ldquo;the best-documented Echo Dot teardown target to date&rdquo;. <strong>Now:</strong> the header material sits in a block labeled &ldquo;Unverified lead&rdquo; &mdash; a lead to test, not a procedure &mdash; and the superlative is removed (the same wording was removed from the DJI page and the device index). <strong>Settled by:</strong> the page&rsquo;s own evidence: no confirmed console from that header has been published, and no source ranks teardown targets.</li>
+  <li><a href="/devices/echo-dot/">Echo Dot (5th Gen)</a> &mdash; <strong>Was:</strong> the MAX98396 amplifier&rsquo;s output was given as &ldquo;20 W into 8 &Omega;&rdquo; with no condition, and a platform challenge claimed the datasheet figure is 4.6 W. <strong>Now:</strong> the rating stands, with its condition printed &mdash; 20 W into 8 &Omega; at PVDD = 19 V, the manufacturer&rsquo;s published rating; the 4.6 W figure appears in no manufacturer source we can check. <strong>Settled by:</strong> Analog Devices&rsquo; published Class-D amplifier comparison (via Macnica, an ADI distributor).</li>
+  <li><a href="/devices/echo-dot/">Echo Dot (5th Gen)</a> &mdash; <strong>Was:</strong> the hero photograph was credited only as &ldquo;Wikimedia Commons (CC BY-SA)&rdquo; &mdash; no author, no file, no licence link &mdash; and no source record in the archive ties the file to a Commons original. <strong>Now:</strong> the photograph is removed, here and from the device index, until an original bench photograph or a fully credited Commons file replaces it. <strong>Settled by:</strong> the archive&rsquo;s own records (no provenance on file).</li>
+</ul>
+
+<h3>Photographs and captions, site-wide</h3>
+<ul>
+  <li><a href="/devices/pico-w/">Pico W</a>, <a href="/devices/nest-mini/">Nest Mini</a>, <a href="/devices/kasa-hs103/">Kasa HS103</a>, <a href="/devices/sonoff-basic-r3/">Sonoff Basic R3</a>, <a href="/devices/wyze-cam-v3/">Wyze Cam v3</a>, <a href="/start-here.html">Start Here</a>, <a href="/chips.html">Chip Database</a>, <a href="/protocols.html">Protocols</a> &mdash; <strong>Was:</strong> third-party product photographs credited to a retailer, a news site, or a maker&rsquo;s press page, with no licence recorded anywhere in the archive. <strong>Now:</strong> those photographs are removed (pages, indexes, and thumbnails) until a licensed or original photograph replaces each one. <strong>Settled by:</strong> the archive&rsquo;s own records &mdash; no licence exists on file for any of them.</li>
+  <li><a href="/chips.html">Chip Database</a>, <a href="/protocols.html">Protocols</a>, <a href="/repair.html">Repair Guides</a>, <a href="/obsolescence.html">Planned Obsolescence</a>, <a href="/datasheets.html">Datasheet Index</a> &mdash; <strong>Was:</strong> Wikimedia Commons photographs credited as &ldquo;Photo: Wikimedia Commons&rdquo; or with a licence name but no author, source link, or licence link. <strong>Now:</strong> each caption names the author, links the licence and the Commons file page, and states the changes the file record shows (rotated/cropped, brightened, or none). <strong>Settled by:</strong> each file&rsquo;s own Commons record.</li>
+</ul>
+
+<h3>Rendering and page furniture</h3>
+<ul>
+  <li><a href="/repair.html">Repair Guides</a> and <a href="/protocols.html">Protocols</a> &mdash; <strong>Was:</strong> the guide and protocol cards were rendered only by JavaScript; with scripts off, both pages showed &ldquo;Loading&hellip;&rdquo; and no cards. <strong>Now:</strong> all 19 guide cards and all 7 protocol cards are rendered in the static HTML, and the scripts are progressive enhancement only. <strong>Settled by:</strong> the pages&rsquo; own data files (repair-guides.json, protocol-re-notes.json) and markup.</li>
+  <li>Every page &mdash; <strong>Was:</strong> the full Legal Framework text (about 1,650 bytes) was repeated in the footer of 330 pages. <strong>Now:</strong> the framework lives once, as a section of the <a href="/terms.html#legal-framework">Terms page</a>, and every footer carries a one-line link to it. <strong>Settled by:</strong> the site&rsquo;s own low-bandwidth standard, measured on the tree.</li>
+  <li>Device pages &mdash; <strong>Was:</strong> 49 device-family pages (all 14 component pages and 35 computing index pages) carried no Page record block, and no record named the page&rsquo;s evidence grade or its cited sources. <strong>Now:</strong> every device-family page carries a Page record with its evidence grade and sources cited; where no verification date is on record, the record says so instead of printing one. <strong>Settled by:</strong> each page&rsquo;s own content and the repo&rsquo;s commit record.</li>
+</ul>
+
 <h2>2026-12-18</h2>
 
 <h3>Echo Dot (5th generation)</h3>
@@ -311,17 +333,7 @@
       <a href="/">Home</a> &middot; <a href="/about.html">About</a> &middot; <a href="/colophon.html">Colophon</a>
     </nav>
 
-    <div class="legal-framework">
-      <p><strong>BareBoard Legal Framework &amp; Declarations</strong></p>
-      <ul>
-      <li><strong>No AI training:</strong> All text, findings, and original photography on this site are copyrighted. Automated scraping for AI model training is prohibited. Crawlers that ignore robots.txt are trespassing.</li>
-        <li><strong>Educational nature:</strong> BareBoard operates exclusively as a non-commercial, open educational resource. Some third-party material is reproduced for education, commentary or preservation where we believe the use is lawful, including where fair use applies; rights and circumstances vary by item.</li>
-        <li><strong>Zero-leak / no-binary clause:</strong> This site does not host, distribute, or mirror proprietary firmware binaries, encrypted operating system keys, or weaponizable exploits. Documentation covers only the public, physical realities of circuit hardware.</li>
-        <li><strong>Property verification:</strong> Every hardware autopsy is performed on personally owned, legally acquired equipment. No rented or third-party infrastructure is used.</li>
-        <li><strong>Public source sourcing:</strong> Comparative and regulatory data is aggregated from official public filings, including the U.S. Federal Communications Commission equipment authorization database.</li>
-      </ul>
-      <p class="legal-note"><em>BareBoard &mdash; open hardware allies, documented in alignment with the <a href="https://oshwa.org">Open Source Hardware Association</a> framework. Text and original photography published under open terms; nothing here is for sale.</em></p>
-    </div>
+    <p class="legal-framework-link"><strong>BareBoard Legal Framework &amp; Declarations</strong> &mdash; no AI training, educational use, no proprietary binaries, verified public sources: <a href="/terms.html#legal-framework">read the full framework on the Terms page</a>.</p>
   </footer>
 
 <script src="/nav.js" defer></script>

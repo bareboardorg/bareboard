@@ -196,10 +196,6 @@
 <section class="hero">
 <h1>Your first board, opened today.</h1>
 <p class="lede">Never opened a device? Never typed a command? Perfect &mdash; this page was written for you. You will not open, break, or damage anything. By the end, you will have updated the software on a tiny computer with your own hands &mdash; and you will understand what is inside your gadgets.</p>
-<figure>
-<img src="/devices/pico-w/img/pico-w.jpg" alt="Raspberry Pi Pico W microcontroller board" loading="lazy">
-<figcaption>A Raspberry Pi Pico-family board &mdash; a tiny computer the size of a stick of gum, and the best first tool you can own.</figcaption>
-</figure>
 </section>
 
 <nav class="bb-subnav" aria-label="On this page">
@@ -225,7 +221,6 @@
 <p class="kicker">Item 1 &mdash; about $4</p>
 <h3>Raspberry Pi Pico</h3>
 <figure>
-<img src="/devices/pico-w/img/pico-w-480.jpg" alt="Raspberry Pi Pico W microcontroller board" loading="lazy">
 <figcaption>A Raspberry Pi Pico W &mdash; the Pico&rsquo;s wireless sibling; same board, same first project.</figcaption>
 </figure>
 <p>A tiny computer on a circuit board &mdash; and your first project subject. It is designed to be reprogrammed over USB with no tools at all. Buy the plain Pico (not the Pico W) to start &mdash; it is the cheapest.</p>
@@ -234,40 +229,24 @@
 <div class="card">
 <p class="kicker">Item 2 &mdash; about $3</p>
 <h3>USB-to-serial adapter</h3>
-<figure>
-<img src="https://quartzcomponents.com/cdn/shop/products/USB-to-TTL-Converter_785x.jpg?v=1652256300" alt="CH340 USB to TTL serial adapter board" loading="lazy">
-<figcaption>A CH340 USB-to-serial adapter. Photo: Quartz Components.</figcaption>
-</figure>
 <p>A translator between your computer and gadgets: one end plugs into USB, the other end speaks the simple serial language that device firmware understands. Search for <span class="mono">CH340 USB to TTL</span> or <span class="mono">CP2102 USB to TTL</span>. Either works. Make sure it has a <strong>3.3V / 5V switch</strong> and set it to <strong>3.3V</strong>.</p>
 </div>
 
 <div class="card">
 <p class="kicker">Item 3 &mdash; you probably own one</p>
 <h3>Micro USB cable</h3>
-<figure>
-<img src="https://cdn-shop.adafruit.com/970x728/3879-01.jpg" alt="Micro USB cable" loading="lazy">
-<figcaption>A micro USB cable. Photo: Adafruit.</figcaption>
-</figure>
 <p>The small, trapezoid-shaped plug &mdash; the kind older Android phones used. It carries both power and data. If you have a drawer of old cables, you already own this. Make sure it is a <strong>data</strong> cable, not a charge-only cable (charge-only cables have no data wires inside).</p>
 </div>
 
 <div class="card">
 <p class="kicker">Item 4 &mdash; about $5, for later</p>
 <h3>Small screwdriver set</h3>
-<figure>
-<img src="https://cart-products.cdn.ifixit.com/cart-products/CDEfZPcFPEOWRjBm.size1000" alt="Precision screwdriver bit set" loading="lazy">
-<figcaption>A precision bit set, like the iFixit Mako. Photo: iFixit.</figcaption>
-</figure>
 <p>You will not need this today &mdash; nothing on this page requires opening anything. But when you are ready for the <a href="/repair.html">Repair Guides</a>, gadgets use tiny screws, and a precision bit set (Phillips, Torx, pentalobe, tri-point) will last you years.</p>
 </div>
 
 <div class="card">
 <p class="kicker">Item 5 &mdash; about $6, your second patient</p>
 <h3>ESP32 development board</h3>
-<figure>
-<img src="https://www.espressif.com/sites/default/files/dev-board/ESP32-S2-DevKitC-1%20large.png" alt="ESP32-S2 DevKitC development board" loading="lazy">
-<figcaption>An ESP32 development board. Photo: Espressif.</figcaption>
-</figure>
 <p>The chip inside most smart plugs, bulbs, and sensors &mdash; on a board you can reprogram over USB, with no mains voltage and nothing to open. Once you finish the Pico project below, this is your next step: the same skills, applied to the chip that runs the smart home.</p>
 </div>
 </section>
@@ -383,7 +362,6 @@ Type "help()" for more information.
 </div>
 
 <div class="card">
-<img src="/devices/wyze-cam-v3/img/wyze-v3-480.jpg" alt="Wyze Cam v3" loading="lazy">
 <h3><a href="/devices/">Device Pages</a></h3>
 <p class="status">Teardowns and reference pages for consoles, single-board computers, calculators, and more &mdash; each with its FCC ID so you can look up the official filings yourself.</p>
 </div>
@@ -393,7 +371,6 @@ Type "help()" for more information.
 <h3><a href="/ask-the-bench.html">Ask the Bench</a></h3>
 <p class="status">Your device isn&rsquo;t posted yet, or it&rsquo;s broken in a way no page covers? Request it, ask for help, contribute a manual, or propose a fix &mdash; one page, no account, under a minute.</p>
 </div>
-</section>
 
 <section>
 <h2>A note on staying safe and legal</h2>
@@ -409,17 +386,7 @@ Type "help()" for more information.
       <a href="/">Home</a> &middot; <a href="/about.html">About</a> &middot; <a href="/colophon.html">Colophon</a>
     </nav>
 
-    <div class="legal-framework">
-      <p><strong>BareBoard Legal Framework &amp; Declarations</strong></p>
-      <ul>
-      <li><strong>No AI training:</strong> All text, findings, and original photography on this site are copyrighted. Automated scraping for AI model training is prohibited. Crawlers that ignore robots.txt are trespassing.</li>
-        <li><strong>Educational nature:</strong> BareBoard operates exclusively as a non-commercial, open educational resource. Some third-party material is reproduced for education, commentary or preservation where we believe the use is lawful, including where fair use applies; rights and circumstances vary by item.</li>
-        <li><strong>Zero-leak / no-binary clause:</strong> This site does not host, distribute, or mirror proprietary firmware binaries, encrypted operating system keys, or weaponizable exploits. Documentation covers only the public, physical realities of circuit hardware.</li>
-        <li><strong>Property verification:</strong> Every hardware autopsy is performed on personally owned, legally acquired equipment. No rented or third-party infrastructure is used.</li>
-        <li><strong>Public source sourcing:</strong> Comparative and regulatory data is aggregated from official public filings, including the U.S. Federal Communications Commission equipment authorization database.</li>
-      </ul>
-      <p class="legal-note"><em>BareBoard &mdash; open hardware allies, documented in alignment with the <a href="https://oshwa.org">Open Source Hardware Association</a> framework. Text and original photography published under open terms; nothing here is for sale.</em></p>
-    </div>
+    <p class="legal-framework-link"><strong>BareBoard Legal Framework &amp; Declarations</strong> &mdash; no AI training, educational use, no proprietary binaries, verified public sources: <a href="/terms.html#legal-framework">read the full framework on the Terms page</a>.</p>
   </footer>
 </main>
 

@@ -276,7 +276,7 @@
   </section>
 
   <section id="ps4">
-    <h2>PS4 &mdash; the best-documented PlayStation</h2>
+    <h2>PS4 &mdash; the deepest PlayStation record on this site</h2>
     <p>The PS4 (2013) kept the owner&rsquo;s storage door: Sony publishes the procedure for replacing the 2.5-inch internal drive yourself, and Safe Mode&rsquo;s reinstall option (option 7) puts the system back from a USB stick afterwards. Its Safe Mode is the PS3&rsquo;s, refined &mdash; the full menu is listed above.</p>
     <p>The pairing wall followed it here. On the PS4, the optical drive&rsquo;s <strong>daughterboard</strong> &mdash; the small circuit board bolted to the drive &mdash; is married to the motherboard. iFixit&rsquo;s drive replacement guide states it in plain terms: the optical drive is &ldquo;married&rdquo; to the motherboard, and a replacement drive must carry your original daughterboard to work. The mechanics, the laser, the motors can all be swapped; the identity board cannot. If the daughterboard itself is dead, iFixit&rsquo;s repair community is blunt that there is no owner-level way to pair a new one.</p>
     <p>Below the surface, the PS4 is the most openly documented console Sony has shipped &mdash; not by Sony. The community wiki <strong>PSDevWiki</strong> maps its motherboards board by board, including a <strong>UART</strong> on the board &mdash; a simple serial connection (three wires: send, receive, ground) that prints diagnostic text as the machine works. The wiki documents the UART debug interface of the PS4&rsquo;s companion processor (the small chip that manages power, standby and the drive), including the error logs it will print for a console that will not boot. The fail0verflow research team&rsquo;s published work uses the same interfaces. For a repairer, that output is the difference between guessing which board section died and reading it. Sony publishes none of it. The same is true of the console&rsquo;s serial flash: readable with community tools, documented by the community, invisible in Sony&rsquo;s manuals.</p>
@@ -377,17 +377,7 @@
       <a href="/">Home</a> &middot; <a href="/about.html">About</a> &middot; <a href="/colophon.html">Colophon</a>
     </nav>
 
-    <div class="legal-framework">
-      <p><strong>BareBoard Legal Framework &amp; Declarations</strong></p>
-      <ul>
-      <li><strong>No AI training:</strong> All text, findings, and original photography on this site are copyrighted. Automated scraping for AI model training is prohibited. Crawlers that ignore robots.txt are trespassing.</li>
-        <li><strong>Educational nature:</strong> BareBoard operates exclusively as a non-commercial, open educational resource. Some third-party material is reproduced for education, commentary or preservation where we believe the use is lawful, including where fair use applies; rights and circumstances vary by item.</li>
-        <li><strong>Zero-leak / no-binary clause:</strong> This site does not host, distribute, or mirror proprietary firmware binaries, encrypted operating system keys, or weaponizable exploits. Documentation covers only the public, physical realities of circuit hardware.</li>
-        <li><strong>Property verification:</strong> Every hardware autopsy is performed on personally owned, legally acquired equipment. No rented or third-party infrastructure is used.</li>
-        <li><strong>Public source sourcing:</strong> Comparative and regulatory data is aggregated from official public filings, including the U.S. Federal Communications Commission equipment authorization database.</li>
-      </ul>
-      <p class="legal-note"><em>BareBoard &mdash; open hardware allies, documented in alignment with the <a href="https://oshwa.org">Open Source Hardware Association</a> framework. Text and original photography published under open terms; nothing here is for sale.</em></p>
-    </div>
+    <p class="legal-framework-link"><strong>BareBoard Legal Framework &amp; Declarations</strong> &mdash; no AI training, educational use, no proprietary binaries, verified public sources: <a href="/terms.html#legal-framework">read the full framework on the Terms page</a>.</p>
   </footer>
 
 <script src="/nav.js" defer></script>

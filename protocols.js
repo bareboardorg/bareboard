@@ -9,6 +9,10 @@
   var container = document.getElementById("proto-cards");
   if (!container) return;
 
+  /* The cards are rendered into the static HTML; this script is
+     progressive enhancement only and never replaces them. */
+  if (container.querySelector("article")) return;
+
   function resourceList(items) {
     if (!items || items.length === 0) return "";
     var rows = items.map(function (item) {
