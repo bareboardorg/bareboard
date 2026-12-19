@@ -381,19 +381,39 @@
     <h2 id="probe">Probe &mdash; what&rsquo;s yours doing?</h2>
     <p>The fault-by-fault material already on this page &mdash; <a href="#faults">Faults &mdash; which part fails, and how you know</a> &mdash; is this page&rsquo;s Probe step: match what yours is doing to the fault list before any tool comes out. A symptom checklist written for this exact device is not yet documented; the fault list is what the record supports today.</p>
     <h2 id="present">Present &mdash; the work itself</h2>
-    <p>The procedure material already on this page &mdash; <a href="#exploded">Exploded view &mdash; the assemblies in build order</a> &mdash; is this page&rsquo;s Present step. A single numbered start-to-finish procedure for this device is not yet documented; what exists is the documented material at that anchor, and nothing has been padded around it.</p>
+    <p>The step-by-step procedure for these devices is the firmware work below &mdash; <a href="#firmware">Firmware</a> &mdash; this page&rsquo;s Present step: DJI&rsquo;s two documented firmware update routes &mdash; through the DJI Fly app, and through DJI Assistant 2 on a computer &mdash; in order, with their source stated in place.</p>
     <h3 id="bash-box">Bash box</h3>
-    <p>No verified copy-paste commands exist for this device yet. This box stays empty on purpose: a command that has not been verified against this hardware does not get printed here, however plausible it looks.</p>
+    <p>These devices&rsquo; documented firmware work has no typed commands to copy: one route is a prompt and a progress bar in DJI&rsquo;s phone app, the other is a device list and an UPGRADE button in DJI&rsquo;s computer program. Both are printed in full under Firmware below. This box stays without a terminal block on purpose &mdash; inventing commands for an app prompt and a button would be inventing a procedure. DJI documents no user firmware dump, save, or edit for these aircraft, and none is printed here.</p>
     <h2 id="firmware">Firmware</h2>
-    <p>No firmware dump, save, edit, or reflash procedure is documented for this device yet. The checklist below is the honest state of the record.</p>
+    <p>DJI documents two firmware update routes for its consumer drones, and both are printed here from DJI&rsquo;s own support documentation: through the DJI app, and through DJI Assistant 2 on a computer. DJI&rsquo;s framing, printed with the routes: when the app prompts that new firmware is available, DJI recommends updating in a timely manner, because running an earlier firmware version for a long time may affect the product&rsquo;s performance. Operating systems: the app route needs no computer at all; DJI&rsquo;s support page does not tie the Assistant 2 route to a single computer OS, and this page does not invent one.</p>
+    <p><strong>Before you start (from the aircrafts&rsquo; own user manuals):</strong> check the battery minimums for your model before updating &mdash; the Mini 4 Pro user manual states aircraft battery at 40% or more and remote controller at 20% or more; the Avata 2 user manual states goggles at 20% or more and controller at 15% or more. The manuals also state that an update takes about 10 minutes, that the gimbal going limp and the aircraft rebooting during it are normal, and that the battery firmware is contained in the aircraft firmware &mdash; so every battery you fly needs the update run with it fitted.</p>
+    <h3>Route 1 &mdash; update via the DJI Fly app</h3>
+    <p>DJI&rsquo;s article walks this route with the DJI Fly app and the Mavic Air 2 as its example; the shape is the documented one for the app-connected models on this page.</p>
+    <ol>
+      <li>Power on the drone and the remote controller. After the drone is connected to the app, tap <strong>Update</strong> when the app displays a prompt indicating that new firmware is available.</li>
+      <li>During the download, keep the mobile device&rsquo;s network connected; the app downloads the firmware automatically.</li>
+      <li>After the firmware is downloaded, tap <strong>Update</strong> to start updating. When the progress bar is complete, the firmware is updated successfully, and the drone restarts automatically.</li>
+    </ol>
+    <p>DJI&rsquo;s warning, in its words: do not power off your drone or exit the app during the update process.</p>
+    <h3>Route 2 &mdash; update via DJI Assistant 2 (computer)</h3>
+    <ol>
+      <li>Power on the drone, connect a USB cable to the drone, and connect it to the computer. (The manuals add: the computer must be online, and the USB-C cable must not be unplugged during the update.)</li>
+      <li>Launch DJI Assistant 2, log in with your DJI account, and click the device shown under <strong>CONNECTED DEVICES</strong>.</li>
+      <li>Wait for the software interface to load the drone firmware list, and click <strong>UPGRADE</strong>.</li>
+      <li>After the upgrade is completed, the drone restarts automatically.</li>
+    </ol>
+    <p><strong>Which Assistant 2:</strong> different aircraft use different versions of DJI Assistant 2, and DJI&rsquo;s page carries the per-model download table. In the table&rsquo;s own groupings: the current consumer line on this page &mdash; the Mini, Air, Mavic 3, Avata, Flip, and Neo series, the DJI FPV, and the Mavic 2 Pro/Zoom &mdash; uses DJI Assistant 2 (Consumer Drones Series); the Mavic 2 Enterprise series, DJI Smart Controller, and Mavic Mini use the Mavic-series version; the Phantom 4 family uses its own; the original DJI Goggles and the Digital FPV System use theirs. Download the version DJI&rsquo;s table names for your exact model.</p>
+    <p>If a firmware update fails, DJI&rsquo;s support page routes to its &ldquo;Aircraft Firmware Update Failure&rdquo; article &mdash; that article, not improvisation, is the documented next step.</p>
+    <p><strong>What is not here, on purpose:</strong> DJI documents no user firmware dump, save, edit, or rollback procedure for these aircraft &mdash; the two update routes above are the whole documented user firmware surface, and nothing beyond them is printed.</p>
+    <p><strong>Sources:</strong> both routes, the per-model Assistant 2 table, and the failure routing are DJI Support&rsquo;s <a href="https://support.dji.com/help/content?customId=en-us03400006835&amp;spaceId=34&amp;re=US&amp;lang=en">&ldquo;Updating Your Drone Firmware&rdquo;</a>; the battery minimums and update-behaviour notes are from the aircrafts&rsquo; own user manuals (Mini 4 Pro; Avata 2), each attributed in place.</p>
     <h3>Hardware-state checklist</h3>
     <ul>
-      <li><strong>Target voltage:</strong> not yet documented for this device.</li>
-      <li><strong>Write-protect state:</strong> not yet documented for this device.</li>
-      <li><strong>Expected-signature stop condition:</strong> not yet documented for this device. Until it is, any tool output that does not match what a procedure on this page describes is a stop, not a suggestion.</li>
+      <li><strong>Target voltage:</strong> no external programmer appears in either documented route, so no target voltage arises &mdash; the aircraft writes its own firmware from its own battery, which is why the manuals&rsquo; battery minimums above are a precondition, not a nicety.</li>
+      <li><strong>Write-protect state:</strong> neither documented procedure contains a write-protect step; the write is performed by DJI&rsquo;s app or DJI Assistant 2, exactly as DJI prints them.</li>
+      <li><strong>Expected-signature stop condition:</strong> a completed progress bar followed by the aircraft&rsquo;s automatic restart is the documented success signal on both routes. The documented stops are DJI&rsquo;s own: never power off or exit the app mid-update, and never unplug the USB-C cable mid-update; a failed update routes to DJI&rsquo;s firmware-update-failure article, not to a retry invented here.</li>
     </ul>
     <h3>Silicon reality check</h3>
-    <p>Whether this device&rsquo;s silicon is fused, encrypted, or read-protected is not yet documented on this page. No claim is made either way.</p>
+    <p>DJI&rsquo;s update documentation claims nothing about these aircrafts&rsquo; silicon locks, and neither does this page: both routes above are the manufacturer&rsquo;s own, printed as the manufacturer printed them. No user-accessible firmware dump or read-back exists in DJI&rsquo;s documentation, and this page prints none.</p>
     <h2 id="listen">Listen &mdash; troubleshooting &amp; objections</h2>
     <p>Troubleshooting on this page lives with the faults: <a href="#faults">Faults &mdash; which part fails, and how you know</a> pairs the failure with how you know. A separate symptom &rarr; cause &rarr; fix table for this device is not yet documented.</p>
     <p><strong>Stuck?</strong> Write to <a href="mailto:contact@bareboard.org">contact@bareboard.org</a> with what the device does, word for word. The exact symptom is the diagnosis half the time.</p>
@@ -402,8 +422,6 @@
     <p>Preserved documents and background live with this page&rsquo;s <a href="#reading">Further Reading</a> and in <a href="/library.html">the Library</a>.</p>
     <h3 id="doesnt-cover">What this page doesn&rsquo;t cover</h3>
     <ul>
-      <li>No verified copy-paste commands (the bash box above is honestly empty).</li>
-      <li>No verified firmware dump / reflash procedure.</li>
       <li>No component pages linked from this page yet.</li>
       <li>No step-by-step reassembly and post-repair verification procedure.</li>
     </ul>
@@ -411,12 +429,12 @@
     <!-- bb-vrecord-v1 -->
     <h3>Page record</h3>
     <ul>
-    <li><strong>Firmware commands:</strong> none verified yet — the bash box above says so, in the open.</li>
+    <li><strong>Firmware commands:</strong> none — these devices&rsquo; documented firmware procedures are DJI&rsquo;s app update and its DJI Assistant 2 update; there are no typed commands to copy, and the bash box above says why.</li>
     <li><strong>Exploded view:</strong> on this page, with its components linked.</li>
     <li><strong>Component pages linked:</strong> 0</li>
-    <li><strong>Outbound source links:</strong> 6</li>
-    <li><strong>Evidence grade:</strong> no Verified commands yet &mdash; claims are Documented from the sources cited in place, or marked Unknown (not yet documented) where they stand.</li>
-    <li><strong>Sources cited:</strong> fccid.io; Rotor Magazine’s Covered List explainer &mdash; each cited in place beside the claim it supports.</li>
+    <li><strong>Outbound source links:</strong> 7</li>
+    <li><strong>Evidence grade:</strong> Documented &mdash; this page&rsquo;s procedures are printed from the manufacturer&rsquo;s own documents, cited in place; what is not documented is marked where it stands.</li>
+    <li><strong>Sources cited:</strong> fccid.io; Rotor Magazine’s Covered List explainer; DJI Support &mdash; Updating Your Drone Firmware; DJI Mini 4 Pro User Manual; DJI Avata 2 User Manual &mdash; each cited in place beside the claim it supports.</li>
     </ul>
     <p>Claims on this page are graded under the site&rsquo;s one evidence scheme &mdash; <a href="/evidence.html">how BareBoard grades evidence</a>. Anything not yet settled is marked in place, on this page, where it stands.</p>
     </div>
