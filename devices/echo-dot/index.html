@@ -287,6 +287,7 @@ $ screen /dev/ttyUSB0 115200
 $ screen /dev/cu.usbserial-1410 115200
 # (boot log appears here if the header carries a console)</code></pre>
 <p><strong>Windows:</strong> Windows has no built-in serial terminal, so this path uses PuTTY, a free terminal program. Step by step: (1) plug in the adapter; (2) press the Windows key, type <em>Device Manager</em>, and open it; (3) expand <strong>Ports (COM &amp; LPT)</strong> and note the adapter&rsquo;s COM number, e.g. COM3; (4) open PuTTY, set <strong>Connection type</strong> to <strong>Serial</strong>, set <strong>Serial line</strong> to that COM number and <strong>Speed</strong> to 115200; (5) under Connection &rarr; Serial, set data bits 8, stop bits 1, parity None, flow control None; (6) click <strong>Open</strong>, then power-cycle the Dot and watch for boot text.</p>
+<p>If Windows shows no COM port for the adapter, the adapter&rsquo;s USB-serial chip needs its maker&rsquo;s driver before the port exists: <a href="https://www.silabs.com/developers/usb-to-uart-bridge-vcp-drivers">Silicon Labs publishes the CP210x VCP driver</a> and <a href="https://ftdichip.com/drivers/vcp-drivers/">FTDI publishes its VCP drivers</a> &mdash; install the one for your adapter&rsquo;s chip, then repeat the Device Manager step.</p>
 <p class="src">Terminal steps checked against vendor documentation: <a href="https://docs.espressif.com/projects/esp-idf/en/latest/esp32/get-started/establish-serial-connection.html">Espressif ESP-IDF serial-connection guide</a> (macOS <span class="mono">ls /dev/cu.*</span> and <span class="mono">screen</span>), <a href="https://docs.netgate.com/tnsr/en/latest/platforms/sg-5100/connect-to-console.html">Netgate console documentation</a> (Windows Device Manager COM-port lookup and PuTTY serial settings), and <a href="https://support.microsoft.com/en-us/windows/experience/open-device-manager">Microsoft Support &mdash; Open Device Manager</a>.</p>
     <p><em>Pin functions on this header are not officially documented, and a working console on it is unverified. Ground and power get identified with a meter before a single wire lands &mdash; that order is the whole game. This is normal reverse-engineering practice on hardware you own.</em></p>
     </div>
@@ -362,7 +363,7 @@ $ screen /dev/cu.usbserial-1410 115200
     <h3>Page record</h3>
     <ul>
     <li><strong>Firmware commands:</strong> none verified yet &mdash; the page&rsquo;s only terminal block sits inside the labeled unverified-lead block, and says so there.</li>
-    <li><strong>Exploded view:</strong> not yet — this page&rsquo;s gap list below says so.</li>
+    <li><strong>Exploded view:</strong> not yet — this page&rsquo;s gap list above says so.</li>
     <li><strong>Component pages linked:</strong> 0</li>
     <li><strong>Outbound source links:</strong> 21</li>
     <li><strong>Evidence grade:</strong> no Verified commands yet &mdash; claims are Documented from the sources cited in place, or marked Unknown (not yet documented) where they stand.</li>
