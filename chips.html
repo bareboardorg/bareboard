@@ -327,7 +327,7 @@
 <p>You don&rsquo;t need to open anything to start identifying chips. Whatever computer you have &mdash; Windows, macOS, or Linux &mdash; the system will tell you what&rsquo;s inside, no screwdriver required. Same objective on each: name the processor, the network hardware, and the USB devices.</p>
 <p><strong>Windows:</strong> (1) Press the Windows key, type <em>Device Manager</em>, and open it &mdash; it lists all the hardware installed on the PC, grouped by type. (2) Expand <strong>Processors</strong> to read the processor&rsquo;s name. (3) Expand <strong>Network adapters</strong> to read the Wi-Fi and Ethernet hardware, and <strong>Bluetooth</strong> for the Bluetooth hardware. (4) Expand <strong>Universal Serial Bus controllers</strong> to see the USB hardware. The names shown are the ones to look up in the table above.</p>
 <p><strong>macOS:</strong> (1) Hold the Option key and choose Apple menu &rarr; <strong>System Information</strong> &mdash; the report lists the hardware installed on or connected to the Mac. (2) Select <strong>Hardware</strong> in the sidebar to read the chip or processor name. (3) Select <strong>USB</strong> under Hardware to list connected USB devices. (4) Select <strong>Wi-Fi</strong> under Network to read the wireless hardware. The names shown are the ones to look up in the table above.</p>
-<p><strong>Linux</strong> (or a Raspberry Pi):</p>
+<p><strong>Linux:</strong></p>
 <pre class="term"><code><span class="p">$</span> lspci | grep -i network
 03:00.0 Network controller: Intel Corporation Wi-Fi 6 AX200
 <span class="p">$</span> lsusb
@@ -336,6 +336,7 @@ Bus 001 Device 003: ID 8087:0029 Intel Corp. AX200 Bluetooth
 model name	: Intel(R) Core(TM) i5-8250U CPU @ 1.60GHz</code></pre>
 
 <p><span class="mono">lspci</span> lists everything on the PCI bus (Wi-Fi cards, graphics). <span class="mono">lsusb</span> lists USB devices. <span class="mono">/proc/cpuinfo</span> describes the processor. The names you see here are the same ones in the table above.</p>
+<p>On a Raspberry Pi, <span class="mono">lsusb</span> and <span class="mono">/proc/cpuinfo</span> work the same way, but the Pi&rsquo;s built-in Wi-Fi is not a PCI device, so <span class="mono">lspci</span> will not name it the way it does on a PC.</p>
 
 <p class="src">Windows and macOS steps checked against vendor documentation: <a href="https://support.microsoft.com/en-us/windows/experience/open-device-manager">Microsoft Support &mdash; Open Device Manager</a> and <a href="https://support.apple.com/guide/mac-help/get-system-information-about-your-mac-syspr35536/mac">Apple Support &mdash; Get system information about your Mac</a>.</p>
 <p>One caution about IDs: the AX200 is a standalone PCIe Wi-Fi card, and its Bluetooth half shows up under USB as 8087:0029. The similar AX201 is a CNVi module whose Bluetooth half is 8087:0026 — a different ID for a different card, so do not mix the two when reading a session like the one above.</p>
