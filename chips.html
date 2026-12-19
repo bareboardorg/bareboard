@@ -197,7 +197,7 @@
 <p class="lede">Every chip we can name, mapped to the device it ships in &mdash; 69 chips across 47 devices, sourced from public teardowns. No invented entries: chips without a source are excluded.</p>
 
 <div class="method">
-<p><strong>Evidence labels:</strong> <span class="badge b-confirmed">confirmed</span> = identified in a public teardown <em>and</em> a public datasheet exists in the archive. <span class="badge b-likely">likely</span> = identified in a public teardown or reputable community reference, but no public datasheet (common for Qualcomm, Apple, and Samsung custom silicon).</p>
+<p><strong>Evidence labels:</strong> <span class="badge b-confirmed">confirmed</span> = identified in a public teardown <em>and</em> a public datasheet exists in the archive. <span class="badge b-likely">likely</span> = identified in a public teardown or reputable community reference, but no public datasheet (common for Qualcomm, Apple, and Samsung custom silicon). A &ldquo;reputable community reference&rdquo; here means a public, checkable source that names the chip and shows its evidence &mdash; a teardown with board photos, a repair wiki entry, or a community database record you can open and inspect yourself &mdash; not a rumor, a forum guess, or a listing with no evidence behind it.</p>
 </div>
 
 <figure>
@@ -324,7 +324,10 @@
   <figcaption>Intel 80486DX2, up close. Every chip in the table is a little city like this one. Photo: Matt Gibbs (die prepared by Matt Britt), <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>, via <a href="https://commons.wikimedia.org/wiki/File:80486dx2-v2.jpg">Wikimedia Commons</a>. Changes: this version was brightened and dust-cleaned in GIMP, per the file record.</figcaption>
 </figure>
 
-<p>You don&rsquo;t need to open anything to start identifying chips. If you have a Linux computer or a Raspberry Pi, the system will tell you what&rsquo;s inside &mdash; no screwdriver required:</p>
+<p>You don&rsquo;t need to open anything to start identifying chips. Whatever computer you have &mdash; Windows, macOS, or Linux &mdash; the system will tell you what&rsquo;s inside, no screwdriver required. Same objective on each: name the processor, the network hardware, and the USB devices.</p>
+<p><strong>Windows:</strong> (1) Press the Windows key, type <em>Device Manager</em>, and open it &mdash; it lists all the hardware installed on the PC, grouped by type. (2) Expand <strong>Processors</strong> to read the processor&rsquo;s name. (3) Expand <strong>Network adapters</strong> to read the Wi-Fi and Ethernet hardware, and <strong>Bluetooth</strong> for the Bluetooth hardware. (4) Expand <strong>Universal Serial Bus controllers</strong> to see the USB hardware. The names shown are the ones to look up in the table above.</p>
+<p><strong>macOS:</strong> (1) Hold the Option key and choose Apple menu &rarr; <strong>System Information</strong> &mdash; the report lists the hardware installed on or connected to the Mac. (2) Select <strong>Hardware</strong> in the sidebar to read the chip or processor name. (3) Select <strong>USB</strong> under Hardware to list connected USB devices. (4) Select <strong>Wi-Fi</strong> under Network to read the wireless hardware. The names shown are the ones to look up in the table above.</p>
+<p><strong>Linux</strong> (or a Raspberry Pi):</p>
 <pre class="term"><code><span class="p">$</span> lspci | grep -i network
 03:00.0 Network controller: Intel Corporation Wi-Fi 6 AX200
 <span class="p">$</span> lsusb
@@ -334,12 +337,13 @@ model name	: Intel(R) Core(TM) i5-8250U CPU @ 1.60GHz</code></pre>
 
 <p><span class="mono">lspci</span> lists everything on the PCI bus (Wi-Fi cards, graphics). <span class="mono">lsusb</span> lists USB devices. <span class="mono">/proc/cpuinfo</span> describes the processor. The names you see here are the same ones in the table above.</p>
 
+<p class="src">Windows and macOS steps checked against vendor documentation: <a href="https://support.microsoft.com/en-us/windows/experience/open-device-manager">Microsoft Support &mdash; Open Device Manager</a> and <a href="https://support.apple.com/guide/mac-help/get-system-information-about-your-mac-syspr35536/mac">Apple Support &mdash; Get system information about your Mac</a>.</p>
 <p>One caution about IDs: the AX200 is a standalone PCIe Wi-Fi card, and its Bluetooth half shows up under USB as 8087:0029. The similar AX201 is a CNVi module whose Bluetooth half is 8087:0026 — a different ID for a different card, so do not mix the two when reading a session like the one above.</p>
 </section>
 <section>
 <h2>IoT spotlight: the ESP32</h2>
 
-<p>The most common chip in cheap smart-home gear is the <strong>ESP32</strong> (or its little brother, the ESP8266), made by Espressif. Unlike phone chips, Espressif publishes full documentation &mdash; datasheets, register maps, everything. That&rsquo;s why a $5 smart plug can run open-source firmware like Tasmota or ESPHome instead of the vendor&rsquo;s cloud app, and why ESP chips show up all over the table above. See <a href="/protocols.html">Protocol Reverse Engineering</a> to learn how to take control of one.</p>
+<p>A chip you will meet again and again in smart-home gear is the <strong>ESP32</strong> (or its little brother, the ESP8266), made by Espressif. Unlike phone chips, Espressif publishes full documentation &mdash; datasheets, register maps, everything. That&rsquo;s why a cheap smart plug can run open-source firmware like Tasmota or ESPHome instead of the vendor&rsquo;s cloud app, and why ESP chips show up all over the table above. See <a href="/protocols.html">Protocol Reverse Engineering</a> to learn how to take control of one.</p>
 </section>
 
   <blockquote class="bb-quote"><p>&ldquo;OAuth is the best that the wrong way of doing things can provide.&rdquo;</p><p class="bb-quote-by">&mdash; Mike Stay</p></blockquote>
