@@ -344,19 +344,43 @@ own lights, and bring it back from a forgotten password.</p>
     <h2 id="probe">Probe &mdash; what&rsquo;s yours doing?</h2>
     <p>The fault-by-fault material already on this page &mdash; &ldquo;When it will not start&rdquo; &mdash; is this page&rsquo;s Probe step: match what yours is doing to the fault list before any tool comes out. A symptom checklist written for this exact device is not yet documented; the fault list is what the record supports today.</p>
     <h2 id="present">Present &mdash; the work itself</h2>
-    <p>A step-by-step procedure for this device is not yet documented on this page. Nothing is presented here because nothing verified exists to present &mdash; an invented procedure is worse than an honest gap.</p>
+    <p>The step-by-step procedure for this device is the firmware work below &mdash; <a href="#firmware">Firmware</a> &mdash; this page&rsquo;s Present step: the board&rsquo;s two documented BIOS update routes, in order, with their sources stated in place.</p>
     <h3 id="bash-box">Bash box</h3>
-    <p>No verified copy-paste commands exist for this device yet. This box stays empty on purpose: a command that has not been verified against this hardware does not get printed here, however plausible it looks.</p>
+    <p>This board&rsquo;s firmware work has no typed commands to copy: one documented route runs inside the board&rsquo;s own BIOS setup, the other on a button on the board with the system shut down. Both are printed in full under Firmware below. This box stays without a terminal block on purpose &mdash; inventing commands for a menu and a button would be inventing a procedure.</p>
     <h2 id="firmware">Firmware</h2>
-    <p>No firmware dump, save, edit, or reflash procedure is documented for this device yet. The checklist below is the honest state of the record.</p>
+    <p>ASUS documents two ways to write this board&rsquo;s BIOS, and both are printed here in full. The first runs inside the BIOS setup, on a board that still starts. The second runs on standby power with the system shut down &mdash; the route that still works when the first one cannot be reached. Operating systems: only the file preparation touches one, and it is called out where it happens; the board-side steps need no operating system at all.</p>
+    <h3>Route 1 &mdash; ASUS EZ Flash 2, from inside the BIOS setup</h3>
+    <p>The manual&rsquo;s §3.10.2: EZ Flash 2 updates the BIOS without a bootable floppy disk or an OS-based utility.</p>
+    <ol>
+      <li><strong>Get the file.</strong> Download the latest BIOS file for this board from the ASUS website, and put it on a USB flash disk. The utility&rsquo;s own limit, printed under the procedure: it supports a USB flash disk with FAT32/16 format and a single partition only.</li>
+      <li><strong>Insert the USB flash disk</strong> that contains the BIOS file into a USB port.</li>
+      <li><strong>Enter the Advanced Mode</strong> of the BIOS setup program (press &lt;Del&gt; during the power-on self-test, then switch to Advanced Mode). Go to the <strong>Tool</strong> menu, select <strong>ASUS EZ Flash Utility</strong>, and press &lt;Enter&gt; to enable it.</li>
+      <li>Press &lt;Tab&gt; to switch to the <strong>Drive</strong> field.</li>
+      <li>Press the Up/Down arrow keys to find the USB flash disk that contains the BIOS file, and press &lt;Enter&gt;.</li>
+      <li>Press &lt;Tab&gt; to switch to the <strong>Folder Info</strong> field.</li>
+      <li>Press the Up/Down arrow keys to find the BIOS file, and press &lt;Enter&gt; to perform the BIOS update process.</li>
+      <li><strong>Reboot the system</strong> when the update process is done. The manual&rsquo;s warning, in its capitals: DO NOT shut down or reset the system while updating the BIOS, to prevent system boot failure.</li>
+    </ol>
+    <h3>Route 2 &mdash; USB BIOS Flashback, with the system shut down</h3>
+    <p>The manual&rsquo;s §2.3.10: plug in USB storage, push the dedicated button, and the BIOS is flashed using standby power &mdash; no entering the BIOS, no operating system. This is also the recovery route for a board that will not start.</p>
+    <ol>
+      <li><strong>Prepare the file.</strong> Download the latest BIOS file for this board from the ASUS Download Center and extract the archive. Run the BIOS Renamer tool that ASUS ships with the board&rsquo;s BIOS downloads (double-click &ldquo;BIOSRenamer&rdquo;): it renames the .CAP file automatically &mdash; do not rename it by hand, and do not guess the name; the wrong name is one of the two documented causes of a failed Flashback below. Copy the renamed file to the root directory of a USB flash drive. ASUS&rsquo;s FlashBack requirements: a drive of 1 GB or more, single-partition, FAT16/32, MBR format. The Renamer is a Windows utility; that preparation step is the only Windows-bound step on this page.</li>
+      <li><strong>Shut the system down, but do not remove the power.</strong> Flashback runs on standby power; the power supply stays connected.</li>
+      <li><strong>Plug the USB flash drive into the bottom port of the LAN1_USB3_12 connector</strong> in the back I/O panel. The manual&rsquo;s rear-panel note says it outright: the bottom USB port supports USB BIOS Flashback. The other ports will not do.</li>
+      <li><strong>Press the USB BIOS Flashback button for 3 seconds.</strong> The light begins to flash on the third second; the Flashback function is enabled once the light starts to flash.</li>
+      <li><strong>Wait.</strong> The flashing rate of the light accelerates along with the updating speed. Do not unplug the portable disk, do not unplug the power, and do not press the CLR_CMOS button while the update is ongoing &mdash; the update will be interrupted, and an interrupted update is redone from the start.</li>
+      <li><strong>Done when the light goes out.</strong> The BIOS update is complete once the light signal goes out. Boot the machine and check the BIOS version on the setup Main page against the file you used.</li>
+      <li><strong>If the light flashes for five seconds and then stays solid:</strong> Flashback is not operating properly. The manual&rsquo;s two causes: improper installation of the portable disk, or an error in the file name or file format. Restart the system to turn the light off, fix the drive or the file, and run the route again. If a damaged BIOS leaves the system unable to reboot at all, the manual&rsquo;s answer is the local ASUS service station.</li>
+    </ol>
+    <p><strong>Sources:</strong> the Flashback port, button, light behaviour, and failure signal are from this board&rsquo;s own <a href="https://dlcdnets.asus.com/pub/ASUS/mb/LGA1155/P8Z77-V/E7074_P8Z77-V.pdf">User&rsquo;s Manual (E7074)</a>, §2.3.10 and the rear-panel notes in §2.3.11; the EZ Flash 2 steps and its FAT32/16 single-partition limit are §3.10.2 of the same manual; the file-preparation flow (extract, BIOS Renamer, copy to the root) and the drive requirements are ASUS Support&rsquo;s <a href="https://www.asus.com/support/faq/1038568/">USB BIOS FlashBack guide</a>.</p>
     <h3>Hardware-state checklist</h3>
     <ul>
-      <li><strong>Target voltage:</strong> not yet documented for this device.</li>
-      <li><strong>Write-protect state:</strong> not yet documented for this device.</li>
-      <li><strong>Expected-signature stop condition:</strong> not yet documented for this device. Until it is, any tool output that does not match what a procedure on this page describes is a stop, not a suggestion.</li>
+      <li><strong>Target voltage:</strong> no external programmer appears in either documented route, so no target voltage arises &mdash; the board writes its own BIOS, from its own power in EZ Flash 2 and from standby power in Flashback.</li>
+      <li><strong>Write-protect state:</strong> neither documented procedure contains a write-protect step, jumper, or pin &mdash; the write is done by the board&rsquo;s own firmware (EZ Flash 2) or its standby-power hardware path (Flashback), exactly as the manual prints them.</li>
+      <li><strong>Expected-signature stop condition:</strong> the Flashback light. Flashing, accelerating, then out is a completed update; five seconds of flashing followed by a solid light is the documented stop &mdash; fix the disk or the file name/format before trying again. In EZ Flash 2, the stop rule is the manual&rsquo;s: never shut down or reset mid-update.</li>
     </ul>
     <h3>Silicon reality check</h3>
-    <p>Whether this device&rsquo;s silicon is fused, encrypted, or read-protected is not yet documented on this page. No claim is made either way.</p>
+    <p>The manual&rsquo;s update procedures claim nothing about additional locks on this board&rsquo;s firmware, and neither does this page: both routes above are the manufacturer&rsquo;s own, printed as the manufacturer printed them, and nothing here goes beyond them.</p>
     <h2 id="listen">Listen &mdash; troubleshooting &amp; objections</h2>
     <p>Troubleshooting on this page lives with the faults: &ldquo;When it will not start&rdquo; pairs the failure with how you know. A separate symptom &rarr; cause &rarr; fix table for this device is not yet documented.</p>
     <p><strong>Stuck?</strong> Write to <a href="mailto:contact@bareboard.org">contact@bareboard.org</a> with what the device does, word for word. The exact symptom is the diagnosis half the time.</p>
@@ -365,8 +389,6 @@ own lights, and bring it back from a forgotten password.</p>
     <p>Preserved documents and background live with this page&rsquo;s &ldquo;The paperwork&rdquo; and in <a href="/library.html">the Library</a>.</p>
     <h3 id="doesnt-cover">What this page doesn&rsquo;t cover</h3>
     <ul>
-      <li>No verified copy-paste commands (the bash box above is honestly empty).</li>
-      <li>No verified firmware dump / reflash procedure.</li>
       <li>No exploded view.</li>
       <li>No component pages linked from this page yet.</li>
       <li>No step-by-step reassembly and post-repair verification procedure.</li>
@@ -375,12 +397,12 @@ own lights, and bring it back from a forgotten password.</p>
     <!-- bb-vrecord-v1 -->
     <h3>Page record</h3>
     <ul>
-    <li><strong>Firmware commands:</strong> none verified yet — the bash box above says so, in the open.</li>
+    <li><strong>Firmware commands:</strong> none — this board&rsquo;s documented firmware procedures run in its own BIOS setup and on its Flashback button; there are no typed commands to copy, and the bash box above says why.</li>
     <li><strong>Exploded view:</strong> not yet — this page&rsquo;s gap list below says so.</li>
     <li><strong>Component pages linked:</strong> 0</li>
-    <li><strong>Outbound source links:</strong> 2</li>
-    <li><strong>Evidence grade:</strong> no Verified commands yet &mdash; claims are Documented from the sources cited in place, or marked Unknown (not yet documented) where they stand.</li>
-    <li><strong>Sources cited:</strong> User’s Manual; the board’s own support page &mdash; each cited in place beside the claim it supports.</li>
+    <li><strong>Outbound source links:</strong> 4</li>
+    <li><strong>Evidence grade:</strong> Documented &mdash; this page&rsquo;s procedures are printed from the manufacturer&rsquo;s own documents, cited in place; what is not documented is marked where it stands.</li>
+    <li><strong>Sources cited:</strong> User&rsquo;s Manual (E7074), §2.3.10, §2.3.11, and §3.10.2; ASUS Support &mdash; USB BIOS FlashBack guide; the board&rsquo;s own support page &mdash; each cited in place beside the claim it supports.</li>
     </ul>
     <p>Claims on this page are graded under the site&rsquo;s one evidence scheme &mdash; <a href="/evidence.html">how BareBoard grades evidence</a>. Anything not yet settled is marked in place, on this page, where it stands.</p>
     </div>

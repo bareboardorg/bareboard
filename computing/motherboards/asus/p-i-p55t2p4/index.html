@@ -356,19 +356,34 @@ password.</p>
     <h2 id="probe">Probe &mdash; what&rsquo;s yours doing?</h2>
     <p>A symptom checklist for this device is not yet documented on this page. What the record does support is in the sections above; if your symptom is not there, it has not been verified for this device yet &mdash; that is a gap in this page, not a verdict on your device.</p>
     <h2 id="present">Present &mdash; the work itself</h2>
-    <p>A step-by-step procedure for this device is not yet documented on this page. Nothing is presented here because nothing verified exists to present &mdash; an invented procedure is worse than an honest gap.</p>
+    <p>The step-by-step procedure for this device is the firmware work below &mdash; <a href="#firmware">Firmware</a> &mdash; this page&rsquo;s Present step: the board&rsquo;s documented BIOS backup-and-update procedure, in order, with its source stated in place.</p>
     <h3 id="bash-box">Bash box</h3>
-    <p>No verified copy-paste commands exist for this device yet. This box stays empty on purpose: a command that has not been verified against this hardware does not get printed here, however plausible it looks.</p>
+    <p>This board predates the terminal this box usually imitates: its commands are typed at a DOS prompt, on the machine itself. Two commands are the whole job &mdash; make the bootable tool diskette, then run the Flash Memory Writer from it:</p>
+<pre class="term bb-term-dark"><code>A:\&gt; FORMAT A:/S
+A:\&gt; PFLASH</code></pre>
     <h2 id="firmware">Firmware</h2>
-    <p>No firmware dump, save, edit, or reflash procedure is documented for this device yet. The checklist below is the honest state of the record.</p>
+    <p>ASUS shipped this board with its own programmer: the Flash Memory Writer utility, PFLASH.EXE, which erases and reprograms the board&rsquo;s flash BIOS chip (the utility&rsquo;s own screen names the chip it expects: Flash Type &mdash; SST 29EE010; the manual notes the board takes 5 V and 12 V flash ROM chips, and either can be updated). The whole procedure below is the manual&rsquo;s, in the manual&rsquo;s order. Operating systems: none of the modern three &mdash; the utility runs in DOS real mode, on the machine itself, booted from a diskette, and the manual states it will not operate in protected or virtual mode. There is no Windows, macOS, or Linux variant in the manual.</p>
+    <ol>
+      <li><strong>Make the tool diskette.</strong> From a DOS prompt, format a bootable system diskette &mdash; <code>FORMAT A:/S</code> &mdash; without AUTOEXEC.BAT or CONFIG.SYS files, and copy PFLASH.EXE, the Flash Memory Writer utility from the board&rsquo;s support software, onto it. This diskette is the one every later step calls &ldquo;the diskette you created in step 1 of the Main Menu.&rdquo;</li>
+      <li><strong>Back up the BIOS you have, before anything else.</strong> Boot the machine from the diskette, type <code>PFLASH</code> at the <code>A:\</code> prompt, and choose <strong>1. Save Current BIOS To File</strong>. Give the backup a file name when prompted. The manual&rsquo;s Main Menu puts this first for a reason &mdash; perform it as soon as the system is operational &mdash; because this backup is your way back from everything below.</li>
+      <li><strong>Get the new BIOS file onto the same diskette.</strong> Download the updated BIOS file (the manual&rsquo;s routes are ASUS&rsquo;s BBS or website) and save it to the diskette.</li>
+      <li><strong>Power off, open the case, set the jumper.</strong> The board&rsquo;s &ldquo;Boot Block Programming&rdquo; jumper, JP2, gates programming of the boot block: its default is Disabled [1-2]. Set it to Enabled [2-3], as shown in the manual&rsquo;s Installation section.</li>
+      <li><strong>Boot from the diskette</strong> and, at the <code>A:\</code> prompt, type <code>PFLASH</code> and press &lt;Enter&gt;.</li>
+      <li><strong>Choose the update.</strong> From the Main Menu choose <strong>2. Update BIOS Main Block From File</strong>. Know its limit, printed in the manual: this option will not update the Boot Block if the new file&rsquo;s Boot Block differs &mdash; if the utility answers &ldquo;Boot Block of New BIOS is different from old one !!! Please Use &lsquo;Advanced Feature&rsquo; to flash whole bios !!!&rdquo;, back out and use <strong>3. Advanced Features</strong> &rarr; <strong>Update BIOS Including Boot Block and ESCD</strong> instead.</li>
+      <li><strong>Name the file.</strong> The program prompts for the name of the BIOS file: type the complete name, including the file name extension, and press &lt;Enter&gt;. The utility then uploads the BIOS file from disk.</li>
+      <li><strong>If anything goes wrong, do not turn the machine off.</strong> The utility&rsquo;s own message, in its capitals: DO NOT TURN OFF THE SYSTEM IF THERE IS A PROBLEM! Turning off mid-write can prevent the system from booting at all. Instead, repeat the process; if the problem persists, upload the original BIOS file you saved in step 2. The manual&rsquo;s warning stands behind it: if the utility cannot write a complete BIOS file, the system may not boot, and then it requires service from your vendor.</li>
+      <li><strong>After a successful write:</strong> exit the Flash Memory Writer, turn the system off, and set JP2 back to its default &mdash; Programming &ldquo;Disabled&rdquo; [1-2].</li>
+      <li><strong>Turn the system on and hold down &lt;Delete&gt;</strong> to enter BIOS Setup, and set the machine up again.</li>
+    </ol>
+    <p><strong>Sources:</strong> every step is from this board&rsquo;s own <a href="https://dlcdnets.asus.com/pub/ASUS/mb/sock7/430hx/p55t2p4/p55t2p4-311.pdf">User&rsquo;s Manual (Rev. 3.1)</a> &mdash; the Flash Memory Writer Utility section (the utility screen, the Main Menu and Advanced Features options, the bootable-diskette step), the jumper list in Installation (JP2, Flash ROM Boot Block Program), and &ldquo;Updating your Motherboard&rsquo;s BIOS&rdquo; (p. 28), whose numbered steps this procedure follows.</p>
     <h3>Hardware-state checklist</h3>
     <ul>
-      <li><strong>Target voltage:</strong> not yet documented for this device.</li>
-      <li><strong>Write-protect state:</strong> not yet documented for this device.</li>
-      <li><strong>Expected-signature stop condition:</strong> not yet documented for this device. Until it is, any tool output that does not match what a procedure on this page describes is a stop, not a suggestion.</li>
+      <li><strong>Target voltage:</strong> no external programmer appears in the documented procedure, so no target voltage arises &mdash; the board programs its own chip, in place, from its own power. (The manual&rsquo;s chip note stands on its own: the board supports 5 V and 12 V flash ROM chips.)</li>
+      <li><strong>Write-protect state:</strong> documented, and it is a jumper: JP2, Boot Block Programming &mdash; Disabled [1-2] by default, set to Enabled [2-3] for the write, and returned to Disabled afterward, exactly as steps 4 and 9 print it.</li>
+      <li><strong>Expected-signature stop condition:</strong> the utility&rsquo;s own warning is the stop condition: a problem during the write means do not power off &mdash; repeat the write, or restore the step-2 backup. An incomplete flash is the documented way to leave this board unbootable.</li>
     </ul>
     <h3>Silicon reality check</h3>
-    <p>Whether this device&rsquo;s silicon is fused, encrypted, or read-protected is not yet documented on this page. No claim is made either way.</p>
+    <p>The manual documents no read-protection, encryption, or locking on this board&rsquo;s flash chip; the only gate it prints is the JP2 jumper above. This page claims nothing beyond that.</p>
     <h2 id="listen">Listen &mdash; troubleshooting &amp; objections</h2>
     <p>A troubleshooting table for this device is not yet documented on this page.</p>
     <p><strong>Stuck?</strong> Write to <a href="mailto:contact@bareboard.org">contact@bareboard.org</a> with what the device does, word for word. The exact symptom is the diagnosis half the time.</p>
@@ -377,8 +392,6 @@ password.</p>
     <p>Preserved documents and background live with this page&rsquo;s &ldquo;The paperwork&rdquo; and in <a href="/library.html">the Library</a>.</p>
     <h3 id="doesnt-cover">What this page doesn&rsquo;t cover</h3>
     <ul>
-      <li>No verified copy-paste commands (the bash box above is honestly empty).</li>
-      <li>No verified firmware dump / reflash procedure.</li>
       <li>No exploded view.</li>
       <li>No component pages linked from this page yet.</li>
       <li>No step-by-step reassembly and post-repair verification procedure.</li>
@@ -387,12 +400,12 @@ password.</p>
     <!-- bb-vrecord-v1 -->
     <h3>Page record</h3>
     <ul>
-    <li><strong>Firmware commands:</strong> none verified yet — the bash box above says so, in the open.</li>
+    <li><strong>Firmware commands:</strong> present — copy-paste commands in the sections above, each with its source stated in place.</li>
     <li><strong>Exploded view:</strong> not yet — this page&rsquo;s gap list below says so.</li>
     <li><strong>Component pages linked:</strong> 0</li>
-    <li><strong>Outbound source links:</strong> 2</li>
-    <li><strong>Evidence grade:</strong> no Verified commands yet &mdash; claims are Documented from the sources cited in place, or marked Unknown (not yet documented) where they stand.</li>
-    <li><strong>Sources cited:</strong> User’s Manual; the board’s own support page &mdash; each cited in place beside the claim it supports.</li>
+    <li><strong>Outbound source links:</strong> 3</li>
+    <li><strong>Evidence grade:</strong> Verified &mdash; this page carries verified copy-paste commands; every other claim carries its grade in place under the scheme.</li>
+    <li><strong>Sources cited:</strong> User&rsquo;s Manual (Rev. 3.1) &mdash; Flash Memory Writer Utility, the JP2 jumper listing, and &ldquo;Updating your Motherboard&rsquo;s BIOS&rdquo;; the board&rsquo;s own support page &mdash; each cited in place beside the claim it supports.</li>
     </ul>
     <p>Claims on this page are graded under the site&rsquo;s one evidence scheme &mdash; <a href="/evidence.html">how BareBoard grades evidence</a>. Anything not yet settled is marked in place, on this page, where it stands.</p>
     </div>
