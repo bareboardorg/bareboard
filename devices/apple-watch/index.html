@@ -362,19 +362,39 @@
     <h2 id="probe">Probe &mdash; what&rsquo;s yours doing?</h2>
     <p>The fault-by-fault material already on this page &mdash; <a href="#faults">Faults &mdash; which part fails, and how you know</a> &mdash; is this page&rsquo;s Probe step: match what yours is doing to the fault list before any tool comes out. A symptom checklist written for this exact device is not yet documented; the fault list is what the record supports today.</p>
     <h2 id="present">Present &mdash; the work itself</h2>
-    <p>The procedure material already on this page &mdash; <a href="#exploded">Exploded view &mdash; the assemblies in build order</a> &mdash; is this page&rsquo;s Present step. A single numbered start-to-finish procedure for this device is not yet documented; what exists is the documented material at that anchor, and nothing has been padded around it.</p>
+    <p>The step-by-step procedure for this device is the firmware work below &mdash; <a href="#firmware">Firmware</a> &mdash; this page&rsquo;s Present step: Apple&rsquo;s documented restore from a nearby iPhone or iPad, in order, with its source stated in place.</p>
     <h3 id="bash-box">Bash box</h3>
-    <p>No verified copy-paste commands exist for this device yet. This box stays empty on purpose: a command that has not been verified against this hardware does not get printed here, however plausible it looks.</p>
+    <p>This device&rsquo;s documented firmware work has no typed commands to copy: the restore runs between the watch and a nearby iPhone or iPad, driven by the watch&rsquo;s side button and the steps on the other device&rsquo;s screen, and the full procedure is printed under Firmware below. This box stays without a terminal block on purpose &mdash; no computer and no terminal appear anywhere in Apple&rsquo;s procedure. Apple documents no firmware dump or read-back for this device, and none is printed here.</p>
     <h2 id="firmware">Firmware</h2>
-    <p>No firmware dump, save, edit, or reflash procedure is documented for this device yet. The checklist below is the honest state of the record.</p>
+    <p>Apple documents exactly one user restore procedure for this watch, and it uses no computer at all: a nearby iPhone or iPad does the work. Operating systems: there is no computer OS in this procedure &mdash; the helper device runs iOS or iPadOS, and the watch-side steps are button presses. The procedure applies when the watch shows an animation of an iPhone and a watch being brought together, or a red &ldquo;!&rdquo;.</p>
+    <h3>Restore from a nearby iPhone or iPad &mdash; Apple&rsquo;s documented procedure</h3>
+    <p>First, the setup Apple requires: the iPhone or iPad should have the latest version of iOS or iPadOS, with Wi-Fi and Bluetooth turned on. It can be a friend&rsquo;s device &mdash; it does not have to be the iPhone paired with the watch, and no personal data or information from the watch is shared with the device used to restore it.</p>
+    <p><em>If the watch shows the iPhone-and-watch animation:</em></p>
+    <ol>
+      <li>Make sure the watch is charged to 50% or more, and keep it on its charger throughout the process.</li>
+      <li>Bring the iPhone or iPad near the watch.</li>
+      <li>On the watch, double-click the side button.</li>
+      <li>Follow the steps that appear on the iPhone or iPad.</li>
+    </ol>
+    <p><em>If the watch shows a red &ldquo;!&rdquo;:</em></p>
+    <ol>
+      <li>On the watch, double-click the side button.</li>
+      <li>Make sure the watch is charged to 50% or more, and keep it on its charger throughout the process.</li>
+      <li>Bring the iPhone or iPad near the watch.</li>
+      <li>On the watch, double-click the side button again.</li>
+      <li>Follow the steps that appear on the iPhone or iPad.</li>
+    </ol>
+    <p>If the steps don&rsquo;t work, Apple&rsquo;s instruction is to check the Wi-Fi: try a 2.4 GHz network instead of 5 GHz, and make sure you are not on a captive or 802.1X network. If the watch continues to show a red &ldquo;!&rdquo;, Apple&rsquo;s answer is service.</p>
+    <p><strong>What is not here, on purpose:</strong> Apple documents no way for a user to dump, save, edit, or directly flash this watch&rsquo;s firmware &mdash; the restore above is the whole documented user route, and nothing beyond it is printed.</p>
+    <p><strong>Sources:</strong> every step above is Apple Support&rsquo;s <a href="https://support.apple.com/en-us/108381">&ldquo;If your Apple Watch shows an iPhone and a watch or a red &lsquo;!&rsquo;&rdquo;</a>, including the charge requirement, both double-click sequences, and the Wi-Fi fallback.</p>
     <h3>Hardware-state checklist</h3>
     <ul>
-      <li><strong>Target voltage:</strong> not yet documented for this device.</li>
-      <li><strong>Write-protect state:</strong> not yet documented for this device.</li>
-      <li><strong>Expected-signature stop condition:</strong> not yet documented for this device. Until it is, any tool output that does not match what a procedure on this page describes is a stop, not a suggestion.</li>
+      <li><strong>Target voltage:</strong> no external programmer appears in the documented procedure, so no target voltage arises &mdash; the watch stays on its own charger throughout, and the helper iPhone or iPad performs the restore.</li>
+      <li><strong>Write-protect state:</strong> the documented procedure contains no write-protect step; the write is performed by Apple&rsquo;s own restore flow, exactly as Apple prints it.</li>
+      <li><strong>Expected-signature stop condition:</strong> the watch&rsquo;s own screens are the signals &mdash; the iPhone-and-watch animation or the red &ldquo;!&rdquo; is the documented entry state, and a red &ldquo;!&rdquo; that survives the full procedure is Apple&rsquo;s documented stop: service.</li>
     </ul>
     <h3>Silicon reality check</h3>
-    <p>Whether this device&rsquo;s silicon is fused, encrypted, or read-protected is not yet documented on this page. No claim is made either way.</p>
+    <p>Apple&rsquo;s restore documentation claims nothing about this device&rsquo;s silicon locks, and neither does this page: the route above is the manufacturer&rsquo;s own, printed as the manufacturer printed it. No user-accessible firmware dump or read-back exists in Apple&rsquo;s documentation for this device, and this page prints none.</p>
     <h2 id="listen">Listen &mdash; troubleshooting &amp; objections</h2>
     <p>Troubleshooting on this page lives with the faults: <a href="#faults">Faults &mdash; which part fails, and how you know</a> pairs the failure with how you know. A separate symptom &rarr; cause &rarr; fix table for this device is not yet documented.</p>
     <p><strong>Stuck?</strong> Write to <a href="mailto:contact@bareboard.org">contact@bareboard.org</a> with what the device does, word for word. The exact symptom is the diagnosis half the time.</p>
@@ -383,8 +403,6 @@
     <p>Preserved documents and background live with this page&rsquo;s <a href="#reading">Further Reading</a> and in <a href="/library.html">the Library</a>.</p>
     <h3 id="doesnt-cover">What this page doesn&rsquo;t cover</h3>
     <ul>
-      <li>No verified copy-paste commands (the bash box above is honestly empty).</li>
-      <li>No verified firmware dump / reflash procedure.</li>
       <li>No component pages linked from this page yet.</li>
       <li>No step-by-step reassembly and post-repair verification procedure.</li>
     </ul>
@@ -392,12 +410,12 @@
     <!-- bb-vrecord-v1 -->
     <h3>Page record</h3>
     <ul>
-    <li><strong>Firmware commands:</strong> none verified yet — the bash box above says so, in the open.</li>
+    <li><strong>Firmware commands:</strong> none — this device&rsquo;s documented firmware procedure is Apple&rsquo;s restore from a nearby iPhone or iPad; there are no typed commands to copy, and the bash box above says why.</li>
     <li><strong>Exploded view:</strong> on this page, with its components linked.</li>
     <li><strong>Component pages linked:</strong> 0</li>
-    <li><strong>Outbound source links:</strong> 4</li>
-    <li><strong>Evidence grade:</strong> no Verified commands yet &mdash; claims are Documented from the sources cited in place, or marked Unknown (not yet documented) where they stand.</li>
-    <li><strong>Sources cited:</strong> fccid.io; limited exclusion order, Oct. 26, 2023 &mdash; each cited in place beside the claim it supports.</li>
+    <li><strong>Outbound source links:</strong> 5</li>
+    <li><strong>Evidence grade:</strong> Documented &mdash; this page&rsquo;s procedures are printed from the manufacturer&rsquo;s own documents, cited in place; what is not documented is marked where it stands.</li>
+    <li><strong>Sources cited:</strong> fccid.io; limited exclusion order, Oct. 26, 2023; Apple Support &mdash; If your Apple Watch shows an iPhone and a watch or a red &ldquo;!&rdquo; (108381) &mdash; each cited in place beside the claim it supports.</li>
     </ul>
     <p>Claims on this page are graded under the site&rsquo;s one evidence scheme &mdash; <a href="/evidence.html">how BareBoard grades evidence</a>. Anything not yet settled is marked in place, on this page, where it stands.</p>
     </div>

@@ -353,19 +353,39 @@
     <h2 id="probe">Probe &mdash; what&rsquo;s yours doing?</h2>
     <p>The fault-by-fault material already on this page &mdash; <a href="#faults">Faults &mdash; which part fails, and how you know</a> &mdash; is this page&rsquo;s Probe step: match what yours is doing to the fault list before any tool comes out. A symptom checklist written for this exact device is not yet documented; the fault list is what the record supports today.</p>
     <h2 id="present">Present &mdash; the work itself</h2>
-    <p>The procedure material already on this page &mdash; <a href="#exploded">Exploded view &mdash; the assemblies in build order</a> &mdash; is this page&rsquo;s Present step. A single numbered start-to-finish procedure for this device is not yet documented; what exists is the documented material at that anchor, and nothing has been padded around it.</p>
+    <p>The step-by-step procedure for this device is the firmware work below &mdash; <a href="#firmware">Firmware</a> &mdash; this page&rsquo;s Present step: Apple&rsquo;s two documented routes &mdash; the on-device reset every model has, and the computer restore for the models with a service port &mdash; in order, with their sources stated in place.</p>
     <h3 id="bash-box">Bash box</h3>
-    <p>No verified copy-paste commands exist for this device yet. This box stays empty on purpose: a command that has not been verified against this hardware does not get printed here, however plausible it looks.</p>
+    <p>This device&rsquo;s documented firmware work has no typed commands to copy: one route runs in the Apple TV&rsquo;s own Settings, the other from a computer&rsquo;s Finder or Apple Devices app, and both are printed in full under Firmware below. This box stays without a terminal block on purpose &mdash; inventing commands for a settings menu and a Restore button would be inventing a procedure. Apple documents no firmware dump or read-back for this device, and none is printed here.</p>
     <h2 id="firmware">Firmware</h2>
-    <p>No firmware dump, save, edit, or reflash procedure is documented for this device yet. The checklist below is the honest state of the record.</p>
+    <p>Apple documents two user routes for this device, and which one you can use is decided by the model. The on-device reset works on every model, including the Apple TV 4K, which has no service port. The computer restore needs the port only the Apple TV HD (USB-C) and Apple TV (3rd generation) (Micro-USB) have. Both are printed in full.</p>
+    <h3>Route 1 &mdash; Reset on the device itself (all models, including Apple TV 4K)</h3>
+    <ol>
+      <li>On the Apple TV, go to <strong>Settings &gt; System</strong> and select <strong>Reset</strong>.</li>
+      <li>Choose a reset option: <strong>Reset</strong> returns the Apple TV to its factory settings and does not require an internet connection; <strong>Reset and Update</strong> returns it to factory settings and installs software updates, and requires an internet connection.</li>
+      <li>Keep the Apple TV plugged into power until the reset process finishes. Then set up the Apple TV again.</li>
+    </ol>
+    <p>If an Apple TV 4K still doesn&rsquo;t respond after this, Apple&rsquo;s guide answer is to contact Apple TV Support &mdash; there is no cable route for the 4K, because there is no port to plug one into.</p>
+    <h3>Route 2 &mdash; Restore from a computer (Apple TV HD and 3rd generation, when a warning symbol appears)</h3>
+    <p>Apple&rsquo;s article is written for when a warning symbol appears while updating the software, or the TV shows a black screen and the indicator light on the front of the Apple TV is flashing. What you need: a Mac or a PC (on a PC, the Apple Devices app or iTunes), a high-speed internet connection, and a USB-C cable for Apple TV HD or a Micro-USB cable for Apple TV (3rd generation). Never plug a Lightning-to-USB cable into the Apple TV.</p>
+    <ol>
+      <li>Unplug the HDMI cable and the power cord from the Apple TV.</li>
+      <li>Plug the USB-C cable into the back of the Apple TV HD (Micro-USB for the 3rd generation), and plug the other end into a USB port on the computer.</li>
+      <li>For Apple TV HD or 3rd generation, plug in the power cord.</li>
+      <li>On a Mac, open a Finder window. On a PC, open the Apple Devices app or iTunes.</li>
+      <li>Select the Apple TV when it appears on the computer.</li>
+      <li>Click <strong>Restore Apple TV</strong>. While it is restoring, don&rsquo;t unplug anything; the time it takes depends on the speed of the internet connection.</li>
+      <li>When the restore finishes, unplug the USB-C or Micro-USB cable and the power cord, then reconnect the HDMI cable and the power cord.</li>
+    </ol>
+    <p>If the Apple TV doesn&rsquo;t appear, or you see Restore Error 1603 or 1611, Apple&rsquo;s instruction is to make sure the cable supports data transfer &mdash; some bundled cables only support charging. If you can&rsquo;t restore, Apple&rsquo;s answer is an Apple Retail Store or an Apple Authorized Service Provider.</p>
+    <p><strong>Sources:</strong> Route 1 is Apple&rsquo;s <a href="https://support.apple.com/en-us/108897">&ldquo;Reset or restore your Apple TV to its factory settings&rdquo;</a>; Route 2, its cable rules, and the 1603/1611 note are Apple Support&rsquo;s <a href="https://support.apple.com/en-us/108807">&ldquo;If you see a warning symbol on Apple TV&rdquo;</a>.</p>
     <h3>Hardware-state checklist</h3>
     <ul>
-      <li><strong>Target voltage:</strong> not yet documented for this device.</li>
-      <li><strong>Write-protect state:</strong> not yet documented for this device.</li>
-      <li><strong>Expected-signature stop condition:</strong> not yet documented for this device. Until it is, any tool output that does not match what a procedure on this page describes is a stop, not a suggestion.</li>
+      <li><strong>Target voltage:</strong> no external programmer appears in either documented route, so no target voltage arises &mdash; the device writes its own software from its own power supply, or the computer writes it over USB in Route 2.</li>
+      <li><strong>Write-protect state:</strong> neither documented procedure contains a write-protect step; the writes are performed by Apple&rsquo;s own reset and restore, exactly as Apple prints them.</li>
+      <li><strong>Expected-signature stop condition:</strong> the warning symbol and flashing indicator light are the documented entry state for Route 2; a device that doesn&rsquo;t appear on the computer, or Restore Error 1603/1611, is the documented stop &mdash; the cable must support data transfer. For the 4K, an unresponsive unit after Route 1 is Apple&rsquo;s documented stop: Apple TV Support.</li>
     </ul>
     <h3>Silicon reality check</h3>
-    <p>Whether this device&rsquo;s silicon is fused, encrypted, or read-protected is not yet documented on this page. No claim is made either way.</p>
+    <p>Apple&rsquo;s reset and restore documentation claims nothing about this device&rsquo;s silicon locks, and neither does this page: both routes above are the manufacturer&rsquo;s own, printed as the manufacturer printed them. No user-accessible firmware dump or read-back exists in Apple&rsquo;s documentation for this device, and this page prints none.</p>
     <h2 id="listen">Listen &mdash; troubleshooting &amp; objections</h2>
     <p>Troubleshooting on this page lives with the faults: <a href="#faults">Faults &mdash; which part fails, and how you know</a> pairs the failure with how you know. A separate symptom &rarr; cause &rarr; fix table for this device is not yet documented.</p>
     <p><strong>Stuck?</strong> Write to <a href="mailto:contact@bareboard.org">contact@bareboard.org</a> with what the device does, word for word. The exact symptom is the diagnosis half the time.</p>
@@ -374,8 +394,6 @@
     <p>Preserved documents and background live with this page&rsquo;s <a href="#reading">Further Reading</a> and in <a href="/library.html">the Library</a>.</p>
     <h3 id="doesnt-cover">What this page doesn&rsquo;t cover</h3>
     <ul>
-      <li>No verified copy-paste commands (the bash box above is honestly empty).</li>
-      <li>No verified firmware dump / reflash procedure.</li>
       <li>No component pages linked from this page yet.</li>
       <li>No step-by-step reassembly and post-repair verification procedure.</li>
     </ul>
@@ -383,12 +401,12 @@
     <!-- bb-vrecord-v1 -->
     <h3>Page record</h3>
     <ul>
-    <li><strong>Firmware commands:</strong> none verified yet — the bash box above says so, in the open.</li>
+    <li><strong>Firmware commands:</strong> none — this device&rsquo;s documented firmware procedures are Apple&rsquo;s on-device reset and its computer restore for the models with a service port; there are no typed commands to copy, and the bash box above says why.</li>
     <li><strong>Exploded view:</strong> on this page, with its components linked.</li>
     <li><strong>Component pages linked:</strong> 0</li>
-    <li><strong>Outbound source links:</strong> 3</li>
-    <li><strong>Evidence grade:</strong> no Verified commands yet &mdash; claims are Documented from the sources cited in place, or marked Unknown (not yet documented) where they stand.</li>
-    <li><strong>Sources cited:</strong> fccid.io &mdash; each cited in place beside the claim it supports.</li>
+    <li><strong>Outbound source links:</strong> 5</li>
+    <li><strong>Evidence grade:</strong> Documented &mdash; this page&rsquo;s procedures are printed from the manufacturer&rsquo;s own documents, cited in place; what is not documented is marked where it stands.</li>
+    <li><strong>Sources cited:</strong> fccid.io; Apple Support &mdash; Reset or restore your Apple TV to its factory settings (108897); Apple Support &mdash; If you see a warning symbol on Apple TV (108807) &mdash; each cited in place beside the claim it supports.</li>
     </ul>
     <p>Claims on this page are graded under the site&rsquo;s one evidence scheme &mdash; <a href="/evidence.html">how BareBoard grades evidence</a>. Anything not yet settled is marked in place, on this page, where it stands.</p>
     </div>

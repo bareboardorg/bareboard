@@ -392,19 +392,33 @@
     <h2 id="probe">Probe &mdash; what&rsquo;s yours doing?</h2>
     <p>The fault-by-fault material already on this page &mdash; <a href="#diagnosis">Diagnosis &amp; faults</a> &mdash; is this page&rsquo;s Probe step: match what yours is doing to the fault list before any tool comes out. A symptom checklist written for this exact device is not yet documented; the fault list is what the record supports today.</p>
     <h2 id="present">Present &mdash; the work itself</h2>
-    <p>The procedure material already on this page &mdash; <a href="#exploded">Exploded view</a> &mdash; is this page&rsquo;s Present step. A single numbered start-to-finish procedure for this device is not yet documented; what exists is the documented material at that anchor, and nothing has been padded around it.</p>
+    <p>The step-by-step procedure for this device is the firmware work below &mdash; <a href="#firmware">Firmware</a> &mdash; this page&rsquo;s Present step: Apple&rsquo;s documented recovery-mode restore, in order, with its source stated in place.</p>
     <h3 id="bash-box">Bash box</h3>
-    <p>No verified copy-paste commands exist for this device yet. This box stays empty on purpose: a command that has not been verified against this hardware does not get printed here, however plausible it looks.</p>
+    <p>This device&rsquo;s documented firmware work has no typed commands to copy: the restore is driven by the phone&rsquo;s buttons and by the Finder or Apple Devices app on the computer, and the full procedure is printed under Firmware below. This box stays without a terminal block on purpose &mdash; inventing commands for a button sequence and a dialog would be inventing a procedure. Apple documents no user DFU procedure and no firmware dump or read-back for this device, and none is printed here.</p>
     <h2 id="firmware">Firmware</h2>
-    <p>No firmware dump, save, edit, or reflash procedure is documented for this device yet. The checklist below is the honest state of the record.</p>
+    <p>Apple documents exactly one user firmware procedure for this device: the recovery-mode restore, printed here in full. It downloads Apple&rsquo;s own software for the device and reinstalls it, and it erases the device. Operating systems: the computer side is a Mac (Finder) or a Windows PC (the Apple Devices app) &mdash; Apple documents both, and the steps say which is which where it matters; the phone-side button sequence is the same either way. Apple documents no Linux route, and none is printed.</p>
+    <h3>Recovery-mode restore &mdash; Apple&rsquo;s documented procedure</h3>
+    <p>Apple&rsquo;s article is written for these cases: the screen shows the Apple logo for several minutes with no progress bar; the computer doesn&rsquo;t recognize the device or says it&rsquo;s in recovery mode; the screen shows an image of a computer and a cable; or the device repeatedly starts up to a Recovery Assistant that can&rsquo;t recover it.</p>
+    <ol>
+      <li><strong>Prepare the computer.</strong> On a Mac, update the Mac software to the latest version. On a PC, get the latest Apple Devices app.</li>
+      <li><strong>Connect the iPhone to the computer</strong> with a USB cable.</li>
+      <li><strong>Put the phone into recovery mode.</strong> For iPhone 8 or later, including iPhone SE (2nd generation and later) &mdash; the button pattern for every model in this page&rsquo;s table: press and quickly release the Volume Up button; press and quickly release the Volume Down button; then press and hold the Side button, and keep holding it past the Apple logo until an image of a computer and a cable appears, then let go. (Apple&rsquo;s article also covers older phones outside this page&rsquo;s table: iPhone 7 and 7 Plus &mdash; hold the top (or side) and Volume Down buttons together, past the logo, until the same image appears; iPhone 6s or earlier, including iPhone SE (1st generation) &mdash; hold the Home and top (or side) buttons together the same way.)</li>
+      <li><strong>Locate the device</strong> in the Finder (Mac) or the Apple Devices app (PC). Keep the phone connected; a message appears saying the device needs to be updated or restored.</li>
+      <li><strong>Choose Restore</strong> when you see the option to Restore or Update. The computer downloads software for the device and begins the restore process.</li>
+      <li><strong>The 15-minute rule.</strong> If the download takes more than 15 minutes and the phone exits the recovery mode screen, let the download finish, then turn the phone off and start again from step 2.</li>
+      <li><strong>Finish.</strong> Wait for the process to finish; the Hello screen appears on the phone. Disconnect the phone from the computer and follow the onscreen setup instructions.</li>
+    </ol>
+    <p>If the phone won&rsquo;t enter recovery mode, Apple&rsquo;s instruction is to try a different USB cable, port, or computer. If recovery mode doesn&rsquo;t update or restore the device, Apple&rsquo;s answer is service.</p>
+    <p><strong>What is not here, on purpose:</strong> Apple does not document a DFU-mode procedure for users, and documents no way to dump, save, or edit this device&rsquo;s firmware &mdash; so none is printed. The checkm8/checkra1n family of procedures covers A7&ndash;A11 chips only; every model in this page&rsquo;s table is A14 or later, so nothing from that family applies to the phones this page covers, and none of it is borrowed in.</p>
+    <p><strong>Sources:</strong> every step above is Apple Support&rsquo;s <a href="https://support.apple.com/en-us/118106">&ldquo;If you can&rsquo;t update or restore your iPhone or iPod touch&rdquo;</a>, including its per-model button sequences, the Restore choice, and the 15-minute rule.</p>
     <h3>Hardware-state checklist</h3>
     <ul>
-      <li><strong>Target voltage:</strong> not yet documented for this device.</li>
-      <li><strong>Write-protect state:</strong> not yet documented for this device.</li>
-      <li><strong>Expected-signature stop condition:</strong> not yet documented for this device. Until it is, any tool output that does not match what a procedure on this page describes is a stop, not a suggestion.</li>
+      <li><strong>Target voltage:</strong> no external programmer appears in the documented procedure, so no target voltage arises &mdash; the computer writes Apple&rsquo;s software to the phone over USB, on the phone&rsquo;s own power.</li>
+      <li><strong>Write-protect state:</strong> the documented procedure contains no write-protect step; the write is performed by Apple&rsquo;s own restore, exactly as Apple prints it.</li>
+      <li><strong>Expected-signature stop condition:</strong> the recovery screen itself &mdash; the image of a computer and a cable is the documented &ldquo;right state&rdquo; signal. The documented stops are the 15-minute rule (the phone exits the recovery screen mid-download: let the download finish, power off, start again) and a phone that will not enter recovery mode at all (different cable, port, or computer first).</li>
     </ul>
     <h3>Silicon reality check</h3>
-    <p>Whether this device&rsquo;s silicon is fused, encrypted, or read-protected is not yet documented on this page. No claim is made either way.</p>
+    <p>Apple&rsquo;s restore documentation claims nothing about this device&rsquo;s silicon locks, and neither does this page: the route above is the manufacturer&rsquo;s own, printed as the manufacturer printed it. No user-accessible firmware dump or read-back exists in Apple&rsquo;s documentation for this device, and this page prints none.</p>
     <h2 id="listen">Listen &mdash; troubleshooting &amp; objections</h2>
     <p>Troubleshooting on this page lives with the faults: <a href="#diagnosis">Diagnosis &amp; faults</a> pairs the failure with how you know. A separate symptom &rarr; cause &rarr; fix table for this device is not yet documented.</p>
     <p><strong>Stuck?</strong> Write to <a href="mailto:contact@bareboard.org">contact@bareboard.org</a> with what the device does, word for word. The exact symptom is the diagnosis half the time.</p>
@@ -413,8 +427,6 @@
     <p>Preserved documents and background live with this page&rsquo;s <a href="#reading">Further Reading</a> and in <a href="/library.html">the Library</a>.</p>
     <h3 id="doesnt-cover">What this page doesn&rsquo;t cover</h3>
     <ul>
-      <li>No verified copy-paste commands (the bash box above is honestly empty).</li>
-      <li>No verified firmware dump / reflash procedure.</li>
       <li>No component pages linked from this page yet.</li>
       <li>No device-specific safety section beyond the hazards list above.</li>
       <li>No step-by-step reassembly and post-repair verification procedure.</li>
@@ -423,12 +435,12 @@
     <!-- bb-vrecord-v1 -->
     <h3>Page record</h3>
     <ul>
-    <li><strong>Firmware commands:</strong> none verified yet — the bash box above says so, in the open.</li>
+    <li><strong>Firmware commands:</strong> none — this device&rsquo;s documented firmware procedure is Apple&rsquo;s recovery-mode restore, run from a computer&rsquo;s Finder or Apple Devices app; there are no typed commands to copy, and the bash box above says why.</li>
     <li><strong>Exploded view:</strong> on this page, with its components linked.</li>
     <li><strong>Component pages linked:</strong> 0</li>
-    <li><strong>Outbound source links:</strong> 43</li>
-    <li><strong>Evidence grade:</strong> no Verified commands yet &mdash; claims are Documented from the sources cited in place, or marked Unknown (not yet documented) where they stand.</li>
-    <li><strong>Sources cited:</strong> fccid.io; FCC ID BCG-E4030A; Apple Repair Manual 073-00333-A (archived full text); iPhone repair manuals — Apple Support; the manual itself; Apple manual 073-00333-A, Orderable Parts and Display procedure; Apple Support — Repair Assistant (back glass listed as a finishable repair); Apple manual 073-00333-A, Battery procedure; Apple manual 073-00333-A, Taptic Engine procedure; FCC filing’s internal photos (BCG-E4030A); Apple manual 073-00333-A; Apple manual 073-00333-A, Camera procedure; and 29 more &mdash; each cited in place beside the claim it supports.</li>
+    <li><strong>Outbound source links:</strong> 44</li>
+    <li><strong>Evidence grade:</strong> Documented &mdash; this page&rsquo;s procedures are printed from the manufacturer&rsquo;s own documents, cited in place; what is not documented is marked where it stands.</li>
+    <li><strong>Sources cited:</strong> fccid.io; FCC ID BCG-E4030A; Apple Repair Manual 073-00333-A (archived full text); iPhone repair manuals — Apple Support; the manual itself; Apple manual 073-00333-A, Orderable Parts and Display procedure; Apple Support — Repair Assistant (back glass listed as a finishable repair); Apple manual 073-00333-A, Battery procedure; Apple manual 073-00333-A, Taptic Engine procedure; FCC filing’s internal photos (BCG-E4030A); Apple manual 073-00333-A; Apple manual 073-00333-A, Camera procedure; Apple Support &mdash; If you can&rsquo;t update or restore your iPhone or iPod touch (118106); and 29 more &mdash; each cited in place beside the claim it supports.</li>
     </ul>
     <p>Claims on this page are graded under the site&rsquo;s one evidence scheme &mdash; <a href="/evidence.html">how BareBoard grades evidence</a>. Anything not yet settled is marked in place, on this page, where it stands.</p>
     </div>

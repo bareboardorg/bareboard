@@ -387,19 +387,38 @@
     <h2 id="probe">Probe &mdash; what&rsquo;s yours doing?</h2>
     <p>The fault-by-fault material already on this page &mdash; <a href="#faults">Faults &mdash; which part fails, and how you know</a> &mdash; is this page&rsquo;s Probe step: match what yours is doing to the fault list before any tool comes out. A symptom checklist written for this exact device is not yet documented; the fault list is what the record supports today.</p>
     <h2 id="present">Present &mdash; the work itself</h2>
-    <p>The procedure material already on this page &mdash; <a href="#exploded">Exploded view &mdash; the assemblies in build order</a> &mdash; is this page&rsquo;s Present step. A single numbered start-to-finish procedure for this device is not yet documented; what exists is the documented material at that anchor, and nothing has been padded around it.</p>
+    <p>The step-by-step procedure for this device is the firmware work below &mdash; <a href="#firmware">Firmware</a> &mdash; this page&rsquo;s Present step: Apple&rsquo;s documented recovery-mode restore, in order, with its source stated in place.</p>
     <h3 id="bash-box">Bash box</h3>
-    <p>No verified copy-paste commands exist for this device yet. This box stays empty on purpose: a command that has not been verified against this hardware does not get printed here, however plausible it looks.</p>
+    <p>This device&rsquo;s documented firmware work has no typed commands to copy: the restore is driven by the iPad&rsquo;s buttons and by the Finder or Apple Devices app on the computer, and the full procedure is printed under Firmware below. This box stays without a terminal block on purpose &mdash; inventing commands for a button sequence and a dialog would be inventing a procedure. Apple documents no firmware dump or read-back for this device, and none is printed here.</p>
     <h2 id="firmware">Firmware</h2>
-    <p>No firmware dump, save, edit, or reflash procedure is documented for this device yet. The checklist below is the honest state of the record.</p>
+    <p>Apple documents exactly one user firmware procedure for this device: the recovery-mode restore, printed here in full. Restore reinstalls iPadOS and erases all of the device&rsquo;s data. Operating systems: the computer side is a Mac (Finder) or a Windows PC (the Apple Devices app or iTunes) &mdash; Apple documents both, and the steps say which is which where it matters; the iPad-side button sequence is the same either way. Apple documents no Linux route, and none is printed.</p>
+    <h3>Recovery-mode restore &mdash; Apple&rsquo;s documented procedure</h3>
+    <p>Apple&rsquo;s article is written for these cases: the computer doesn&rsquo;t recognize the iPad or says it&rsquo;s in recovery mode; the screen shows the Apple logo for several minutes with no progress bar; the recovery mode screen is showing; or the device repeatedly starts up to a Recovery Assistant that isn&rsquo;t able to recover it.</p>
+    <ol>
+      <li><strong>Prepare the computer.</strong> Make sure the Mac is up to date. On a PC, make sure you have the latest version of the Apple Devices app or iTunes.</li>
+      <li><strong>Connect the iPad to the computer</strong> using a USB cable.</li>
+      <li><strong>Open the Finder</strong> on a Mac, or the <strong>Apple Devices app</strong> on a PC.</li>
+      <li><strong>Keep the iPad connected and wait until the recovery mode screen appears:</strong>
+        <ul>
+          <li><em>iPad without a Home button:</em> press and quickly release the volume button closest to the top button; press and quickly release the volume button farthest from the top button; then press and hold the top button, and hold it until you see the recovery mode screen.</li>
+          <li><em>iPad with a Home button:</em> press and hold both the Home and the top button at the same time; when the iPad turns off, release the top button but keep holding the Home button until you see the recovery mode screen.</li>
+        </ul>
+      </li>
+      <li><strong>Locate the iPad on the computer, and choose Restore</strong> when you see the option to Restore or Update. Apple&rsquo;s own note on the choice: Restore reinstalls iPadOS and erases all of your data; if you are troubleshooting an issue and haven&rsquo;t tried updating yet, try Update first.</li>
+      <li><strong>The 15-minute rule.</strong> If the download takes more than 15 minutes and the iPad exits the recovery mode screen, let the download finish, then repeat the connection and button steps (steps 2&ndash;4).</li>
+      <li><strong>Finish.</strong> After the Restore process completes, set up the iPad.</li>
+    </ol>
+    <p>If you can&rsquo;t use recovery mode because of broken buttons, Apple&rsquo;s answer is service.</p>
+    <p><strong>What is not here, on purpose:</strong> Apple documents no way to dump, save, or edit this device&rsquo;s firmware for users, and no user DFU procedure &mdash; so none is printed.</p>
+    <p><strong>Sources:</strong> every step above is Apple Support&rsquo;s <a href="https://support.apple.com/en-us/108925">&ldquo;If you can&rsquo;t update or restore your iPad&rdquo;</a>, including its two button sequences, the Restore/Update choice, and the 15-minute rule.</p>
     <h3>Hardware-state checklist</h3>
     <ul>
-      <li><strong>Target voltage:</strong> not yet documented for this device.</li>
-      <li><strong>Write-protect state:</strong> not yet documented for this device.</li>
-      <li><strong>Expected-signature stop condition:</strong> not yet documented for this device. Until it is, any tool output that does not match what a procedure on this page describes is a stop, not a suggestion.</li>
+      <li><strong>Target voltage:</strong> no external programmer appears in the documented procedure, so no target voltage arises &mdash; the computer writes Apple&rsquo;s software to the iPad over USB, on the iPad&rsquo;s own power.</li>
+      <li><strong>Write-protect state:</strong> the documented procedure contains no write-protect step; the write is performed by Apple&rsquo;s own restore, exactly as Apple prints it.</li>
+      <li><strong>Expected-signature stop condition:</strong> the recovery mode screen itself is the documented &ldquo;right state&rdquo; signal. The documented stop is the 15-minute rule (the iPad exits the recovery screen mid-download: let the download finish, then repeat the connection and button steps); broken buttons that prevent recovery mode are Apple&rsquo;s documented route to service.</li>
     </ul>
     <h3>Silicon reality check</h3>
-    <p>Whether this device&rsquo;s silicon is fused, encrypted, or read-protected is not yet documented on this page. No claim is made either way.</p>
+    <p>Apple&rsquo;s restore documentation claims nothing about this device&rsquo;s silicon locks, and neither does this page: the route above is the manufacturer&rsquo;s own, printed as the manufacturer printed it. No user-accessible firmware dump or read-back exists in Apple&rsquo;s documentation for this device, and this page prints none.</p>
     <h2 id="listen">Listen &mdash; troubleshooting &amp; objections</h2>
     <p>Troubleshooting on this page lives with the faults: <a href="#faults">Faults &mdash; which part fails, and how you know</a> pairs the failure with how you know. A separate symptom &rarr; cause &rarr; fix table for this device is not yet documented.</p>
     <p><strong>Stuck?</strong> Write to <a href="mailto:contact@bareboard.org">contact@bareboard.org</a> with what the device does, word for word. The exact symptom is the diagnosis half the time.</p>
@@ -408,8 +427,6 @@
     <p>Preserved documents and background live with this page&rsquo;s <a href="#reading">Further Reading</a> and in <a href="/library.html">the Library</a>.</p>
     <h3 id="doesnt-cover">What this page doesn&rsquo;t cover</h3>
     <ul>
-      <li>No verified copy-paste commands (the bash box above is honestly empty).</li>
-      <li>No verified firmware dump / reflash procedure.</li>
       <li>No component pages linked from this page yet.</li>
       <li>No step-by-step reassembly and post-repair verification procedure.</li>
     </ul>
@@ -417,12 +434,12 @@
     <!-- bb-vrecord-v1 -->
     <h3>Page record</h3>
     <ul>
-    <li><strong>Firmware commands:</strong> none verified yet — the bash box above says so, in the open.</li>
+    <li><strong>Firmware commands:</strong> none — this device&rsquo;s documented firmware procedure is Apple&rsquo;s recovery-mode restore, run from a computer&rsquo;s Finder or Apple Devices app; there are no typed commands to copy, and the bash box above says why.</li>
     <li><strong>Exploded view:</strong> on this page, with its components linked.</li>
     <li><strong>Component pages linked:</strong> 0</li>
-    <li><strong>Outbound source links:</strong> 5</li>
-    <li><strong>Evidence grade:</strong> no Verified commands yet &mdash; claims are Documented from the sources cited in place, or marked Unknown (not yet documented) where they stand.</li>
-    <li><strong>Sources cited:</strong> fccid.io; TechCrunch, May 28, 2025; MacRumors, May 28, 2025 &mdash; each cited in place beside the claim it supports.</li>
+    <li><strong>Outbound source links:</strong> 6</li>
+    <li><strong>Evidence grade:</strong> Documented &mdash; this page&rsquo;s procedures are printed from the manufacturer&rsquo;s own documents, cited in place; what is not documented is marked where it stands.</li>
+    <li><strong>Sources cited:</strong> fccid.io; TechCrunch, May 28, 2025; MacRumors, May 28, 2025; Apple Support &mdash; If you can&rsquo;t update or restore your iPad (108925) &mdash; each cited in place beside the claim it supports.</li>
     </ul>
     <p>Claims on this page are graded under the site&rsquo;s one evidence scheme &mdash; <a href="/evidence.html">how BareBoard grades evidence</a>. Anything not yet settled is marked in place, on this page, where it stands.</p>
     </div>
