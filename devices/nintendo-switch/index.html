@@ -328,19 +328,29 @@
     <h2 id="probe">Probe &mdash; what&rsquo;s yours doing?</h2>
     <p>A symptom checklist for this device is not yet documented on this page. What the record does support is in the sections above; if your symptom is not there, it has not been verified for this device yet &mdash; that is a gap in this page, not a verdict on your device.</p>
     <h2 id="present">Present &mdash; the work itself</h2>
-    <p>A step-by-step procedure for this device is not yet documented on this page. Nothing is presented here because nothing verified exists to present &mdash; an invented procedure is worse than an honest gap.</p>
+    <p>The step-by-step procedure for this family is the firmware work below &mdash; <a href="#firmware">Firmware</a> &mdash; this page&rsquo;s Present step: Nintendo&rsquo;s documented Maintenance Mode initialization that keeps your save data, in order, with its source stated in place.</p>
     <h3 id="bash-box">Bash box</h3>
-    <p>No verified copy-paste commands exist for this device yet. This box stays empty on purpose: a command that has not been verified against this hardware does not get printed here, however plausible it looks.</p>
+    <p>This family&rsquo;s documented firmware work has no typed commands to copy and no computer anywhere in it: the whole procedure is the console&rsquo;s own buttons and its Maintenance Mode menu, printed in full under Firmware below. This box stays without a terminal block on purpose &mdash; inventing commands for a button sequence and a menu would be inventing a procedure. Nintendo documents no firmware dump, save, edit, or flash for this family, and none is printed here.</p>
     <h2 id="firmware">Firmware</h2>
-    <p>No firmware dump, save, edit, or reflash procedure is documented for this device yet. The checklist below is the honest state of the record.</p>
+    <p>Nintendo documents one user recovery procedure for this family: initializing the console in Maintenance Mode without deleting save data. It applies to the Nintendo Switch, the Switch Lite, and the Switch &mdash; OLED Model (the models this page covers). Operating systems: none &mdash; no computer is involved at any step; the procedure runs entirely on the console.</p>
+    <h3>Initialize without deleting save data &mdash; Nintendo&rsquo;s documented procedure</h3>
+    <p>Nintendo&rsquo;s notes, printed before the steps because they decide whether this is the right procedure: save data, screenshots, and user information will <em>not</em> be deleted; however, all software saved on the microSD card (except for screenshots) will be unusable afterwards. And this method should only be used if you are planning to keep the system &mdash; if the console is being sold or given away, Nintendo&rsquo;s instruction is the full initialization process instead, which removes all save data and user information.</p>
+    <ol>
+      <li><strong>Ensure the console is powered off.</strong> If the console does not respond, hold down the POWER button for twelve seconds to force it to shut down.</li>
+      <li><strong>Enter Maintenance Mode.</strong> With the console powered off, press and hold down the volume up (+) and volume down (&minus;) buttons, then press the POWER button to turn the system on. Keep holding down the volume buttons until the menu for Maintenance Mode appears.</li>
+      <li><strong>Select &ldquo;Initialize Console Without Deleting Save Data&rdquo;.</strong> If a Parental Control PIN has been set for the system, you will be prompted to enter it to proceed.</li>
+      <li><strong>Confirm.</strong> Read through the information, then select <strong>Next</strong> &gt; <strong>Initialize Console Without Deleting Save Data</strong>.</li>
+    </ol>
+    <p><strong>What is not here, on purpose:</strong> Nintendo documents no user firmware dump, save, edit, or flash procedure for this family, and no user procedure for replacing the system software outside Nintendo&rsquo;s own update and initialization routes &mdash; so none is printed, and nothing is borrowed from any other console&rsquo;s procedure.</p>
+    <p><strong>Sources:</strong> every step and note above is Nintendo Support&rsquo;s <a href="https://en-americas-support.nintendo.com/app/answers/detail/a_id/22347">&ldquo;How to Initialize Nintendo Switch Without Deleting Save Data&rdquo;</a>, including the twelve-second forced shutdown, the Maintenance Mode button sequence, the PIN prompt, and the microSD consequence.</p>
     <h3>Hardware-state checklist</h3>
     <ul>
-      <li><strong>Target voltage:</strong> not yet documented for this device.</li>
-      <li><strong>Write-protect state:</strong> not yet documented for this device.</li>
-      <li><strong>Expected-signature stop condition:</strong> not yet documented for this device. Until it is, any tool output that does not match what a procedure on this page describes is a stop, not a suggestion.</li>
+      <li><strong>Target voltage:</strong> no external programmer appears in the documented procedure, so no target voltage arises &mdash; the console initializes itself, on its own power, from its own menu.</li>
+      <li><strong>Write-protect state:</strong> the documented procedure contains no write-protect step; the initialization is performed by the console&rsquo;s own Maintenance Mode, exactly as Nintendo prints it.</li>
+      <li><strong>Expected-signature stop condition:</strong> the Maintenance Mode menu appearing is the documented signal that the button sequence worked. If it does not appear, Nintendo&rsquo;s documented route back is the twelve-second forced shutdown, then the sequence again; a set Parental Control PIN is the documented gate at the selection step.</li>
     </ul>
     <h3>Silicon reality check</h3>
-    <p>This page&rsquo;s record mentions secure boot &mdash; see the sections above for the sourced detail. Whether the silicon is fused, encrypted, or read-protected beyond what those sections state is not claimed here.</p>
+    <p>This page&rsquo;s record mentions secure boot &mdash; see the sections above for the sourced detail. Whether the silicon is fused, encrypted, or read-protected beyond what those sections state is not claimed here. Nintendo&rsquo;s documented procedure above sits inside that boundary: it initializes the console through Nintendo&rsquo;s own maintenance menu and claims nothing about the silicon beyond what the sections above state. No user-accessible firmware dump or read-back exists in Nintendo&rsquo;s documentation, and this page prints none.</p>
     <h2 id="listen">Listen &mdash; troubleshooting &amp; objections</h2>
     <p>A troubleshooting table for this device is not yet documented on this page.</p>
     <p><strong>Stuck?</strong> Write to <a href="mailto:contact@bareboard.org">contact@bareboard.org</a> with what the device does, word for word. The exact symptom is the diagnosis half the time.</p>
@@ -349,8 +359,6 @@
     <p>Preserved documents and background live with this page&rsquo;s <a href="#reading">Further Reading</a> and in <a href="/library.html">the Library</a>.</p>
     <h3 id="doesnt-cover">What this page doesn&rsquo;t cover</h3>
     <ul>
-      <li>No verified copy-paste commands (the bash box above is honestly empty).</li>
-      <li>No verified firmware dump / reflash procedure.</li>
       <li>No exploded view.</li>
       <li>No component pages linked from this page yet.</li>
       <li>No device-specific safety section beyond the hazards list above.</li>
@@ -360,12 +368,12 @@
     <!-- bb-vrecord-v1 -->
     <h3>Page record</h3>
     <ul>
-    <li><strong>Firmware commands:</strong> none verified yet — the bash box above says so, in the open.</li>
+    <li><strong>Firmware commands:</strong> none — this family&rsquo;s documented firmware procedure is Nintendo&rsquo;s Maintenance Mode initialization without deleting save data; there are no typed commands to copy, and the bash box above says why.</li>
     <li><strong>Exploded view:</strong> not yet — this page&rsquo;s gap list below says so.</li>
     <li><strong>Component pages linked:</strong> 0</li>
-    <li><strong>Outbound source links:</strong> 19</li>
-    <li><strong>Evidence grade:</strong> no Verified commands yet &mdash; claims are Documented from the sources cited in place, or marked Unknown (not yet documented) where they stand.</li>
-    <li><strong>Sources cited:</strong> BKEHAC001; fccid.io; ReadWrite; Tech Xplore (AFP); Nintendo Everything; Cisco advisory — CVE-2018-6242; Nintendo Life — dismissal; Which? — lab tests; GeekWire — sentencing; Wikipedia — case record; Engadget — DGCCRF fine; Thurrott — Nintendo earnings report; and 6 more &mdash; each cited in place beside the claim it supports.</li>
+    <li><strong>Outbound source links:</strong> 20</li>
+    <li><strong>Evidence grade:</strong> Documented &mdash; this page&rsquo;s procedures are printed from the manufacturer&rsquo;s own documents, cited in place; what is not documented is marked where it stands.</li>
+    <li><strong>Sources cited:</strong> BKEHAC001; fccid.io; ReadWrite; Tech Xplore (AFP); Nintendo Everything; Cisco advisory — CVE-2018-6242; Nintendo Life — dismissal; Which? — lab tests; GeekWire — sentencing; Wikipedia — case record; Engadget — DGCCRF fine; Thurrott — Nintendo earnings report; Nintendo Support &mdash; How to Initialize Nintendo Switch Without Deleting Save Data; and 6 more &mdash; each cited in place beside the claim it supports.</li>
     </ul>
     <p>Claims on this page are graded under the site&rsquo;s one evidence scheme &mdash; <a href="/evidence.html">how BareBoard grades evidence</a>. Anything not yet settled is marked in place, on this page, where it stands.</p>
     </div>

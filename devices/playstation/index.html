@@ -332,19 +332,54 @@
     <h2 id="probe">Probe &mdash; what&rsquo;s yours doing?</h2>
     <p>A symptom checklist for this device is not yet documented on this page. What the record does support is in the sections above; if your symptom is not there, it has not been verified for this device yet &mdash; that is a gap in this page, not a verdict on your device.</p>
     <h2 id="present">Present &mdash; the work itself</h2>
-    <p>A step-by-step procedure for this device is not yet documented on this page. Nothing is presented here because nothing verified exists to present &mdash; an invented procedure is worse than an honest gap.</p>
+    <p>The step-by-step procedure for this family is the firmware work below &mdash; <a href="#firmware">Firmware</a> &mdash; this page&rsquo;s Present step: Sony&rsquo;s documented Safe Mode system-software update and reinstall for the PS5 and PS4, in order, with their sources stated in place. Sony documents no user procedure for the PS3, PS2, or PS1 in the support record used for this fill, and none is printed for them.</p>
     <h3 id="bash-box">Bash box</h3>
-    <p>No verified copy-paste commands exist for this device yet. This box stays empty on purpose: a command that has not been verified against this hardware does not get printed here, however plausible it looks.</p>
+    <p>This family&rsquo;s documented firmware work has no typed commands to copy: the computer side is making two folders and saving one file with an exact name, and the console side is a Safe Mode menu driven by a USB-connected controller. Both are printed in full under Firmware below. This box stays without a terminal block on purpose &mdash; inventing commands for folder names and a menu would be inventing a procedure. Sony documents no firmware dump or read-back for these consoles, and none is printed here.</p>
     <h2 id="firmware">Firmware</h2>
-    <p>No firmware dump, save, edit, or reflash procedure is documented for this device yet. The checklist below is the honest state of the record.</p>
+    <p>Sony documents the user system-software procedures for the PS5 and PS4 in full: an offline update from a USB drive in Safe Mode, and a full reinstall from the same menu. Both consoles use the same shape &mdash; a folder named for the console, an UPDATE folder inside it, and one .PUP file with an exact name &mdash; and both are printed here exactly as Sony prints them. Operating systems: the file preparation is identical on a PC or a Mac (Sony&rsquo;s stated requirement is &ldquo;a PC or Mac computer connected to the Internet&rdquo;); everything after that happens on the console. You also need the console&rsquo;s controller and a USB cable &mdash; Safe Mode is driven with the controller plugged in &mdash; and a USB drive formatted FAT32 or exFAT.</p>
+    <h3>Entering Safe Mode (both consoles)</h3>
+    <ol>
+      <li>Turn the console off. On the PS4, Sony&rsquo;s instruction is to press and hold the power button for at least 7 seconds, until the console beeps twice.</li>
+      <li>Press and hold the power button, releasing after the second beep. The console starts in Safe Mode.</li>
+      <li>Connect the controller with a USB cable and use it to work the Safe Mode menu.</li>
+    </ol>
+    <h3>PS5 &mdash; update system software from USB</h3>
+    <ol>
+      <li>Turn off the PS5 console.</li>
+      <li>Using a PC or Mac, create a folder named <strong>PS5</strong> on a USB drive formatted as FAT32 or exFAT. Inside that folder, create another folder named <strong>UPDATE</strong>.</li>
+      <li>Download the PS5 console update file from Sony&rsquo;s PS5 system software page and save it in the UPDATE folder, as <strong>PS5UPDATE.PUP</strong>. Sony&rsquo;s stated space requirement: approximately 1.1 GB of free space.</li>
+      <li>Plug the USB drive containing the file into the PS5 console.</li>
+      <li>Start the console in Safe Mode (above).</li>
+      <li>Select <strong>Update System Software</strong>.</li>
+      <li>Select <strong>Update from USB Storage Device</strong> &gt; <strong>OK</strong>.</li>
+    </ol>
+    <p>If the console does not recognize the file, Sony&rsquo;s check is the folder names and the file name: enter them in single-byte characters, in uppercase letters.</p>
+    <h3>PS5 &mdash; reinstall system software (deletes everything)</h3>
+    <p>Sony&rsquo;s warning first: reinstalling the system software deletes all of the data on the console &mdash; the process is a factory reset. Steps 1&ndash;5 are the update route above with one difference: download the <em>reinstallation</em> file from the same Sony page (approximately 1.2 GB of free space), saved in the same PS5 &gt; UPDATE folders as PS5UPDATE.PUP. Then, in Safe Mode, select <strong>Reset PS5 (Reinstall System Software)</strong> instead of Update System Software.</p>
+    <h3>PS4 &mdash; update system software from USB</h3>
+    <ol>
+      <li>Turn off the PS4 console (hold the power button at least 7 seconds, until it beeps twice).</li>
+      <li>Using a PC or Mac, create a folder named <strong>PS4</strong> on a USB drive formatted as FAT32 or exFAT. Inside that folder, create another folder named <strong>UPDATE</strong>.</li>
+      <li>Download the update file from Sony&rsquo;s PS4 system software page and save it in the UPDATE folder, as <strong>PS4UPDATE.PUP</strong>.</li>
+      <li>Plug the USB drive containing the file into the PS4 console.</li>
+      <li>Start the console in Safe Mode (above).</li>
+      <li>Select <strong>Update System Software</strong>.</li>
+      <li>Select <strong>Update from USB Storage Device</strong> &gt; <strong>OK</strong>.</li>
+    </ol>
+    <p>The unrecognized-file check is the same: folder and file names in uppercase, single-byte characters. If the console still reaches its home screen but an online update has failed, Sony&rsquo;s documented restart of the download is: on PS4, select Notifications, highlight the update file, press OPTIONS &gt; Delete, then select Settings &gt; System Software Update; on PS5, Settings &gt; System &gt; System Software &gt; System Software Update.</p>
+    <h3>PS4 &mdash; reinstall system software (deletes everything)</h3>
+    <p>Sony&rsquo;s warning first: reinstalling deletes all of the data on the console. Prepare the drive exactly as in the PS4 update route, but download the <em>reinstallation</em> file from Sony&rsquo;s PS4 page, saved as PS4UPDATE.PUP in PS4 &gt; UPDATE. Plug the drive in, start Safe Mode, and select <strong>Initialize PS4 (Reinstall System Software)</strong>.</p>
+    <p><strong>Sony&rsquo;s notices, printed with the procedures:</strong> don&rsquo;t download or install the update using data other than the official update file provided online by Sony Interactive Entertainment, and don&rsquo;t install by methods other than those described in the console documentation or on Sony&rsquo;s site; don&rsquo;t install system software directly before or after a power outage; don&rsquo;t turn off the console during the installation &mdash; interrupting it can damage the console.</p>
+    <p><strong>What is not here, on purpose:</strong> Sony documents no user firmware dump, save, or edit for any PlayStation, and no user system-software procedure for the PS3, PS2, or PS1 appears in the Sony support record used for this fill &mdash; so nothing is printed for them, and nothing from the PS5/PS4 routes is borrowed backwards onto them.</p>
+    <p><strong>Sources:</strong> the Safe Mode entry, the manual-update requirements, and the shared failure checks are Sony&rsquo;s <a href="https://www.playstation.com/en-us/support/hardware/update-playstation-system-software-safe-mode">&ldquo;How to update PS5 console and PS4 console system software in safe mode&rdquo;</a>; the PS5 update and reinstall steps, file sizes, and notices are Sony&rsquo;s <a href="https://www.playstation.com/en-us/support/hardware/ps5/system-software">PS5 system software page</a>; the PS4 update and reinstall steps and notices are Sony&rsquo;s <a href="https://www.playstation.com/en-us/support/hardware/ps4/system-software/">PS4 system software page</a>.</p>
     <h3>Hardware-state checklist</h3>
     <ul>
-      <li><strong>Target voltage:</strong> not yet documented for this device.</li>
-      <li><strong>Write-protect state:</strong> not yet documented for this device.</li>
-      <li><strong>Expected-signature stop condition:</strong> not yet documented for this device. Until it is, any tool output that does not match what a procedure on this page describes is a stop, not a suggestion.</li>
+      <li><strong>Target voltage:</strong> no external programmer appears in any documented route, so no target voltage arises &mdash; each console writes its own system software from its own power supply, off a USB drive.</li>
+      <li><strong>Write-protect state:</strong> no documented procedure contains a write-protect step; the write is performed by the console&rsquo;s own Safe Mode, exactly as Sony prints it.</li>
+      <li><strong>Expected-signature stop condition:</strong> the second beep is the documented signal that Safe Mode has been entered. The documented failure is a file the console does not recognize &mdash; the stop-and-check is Sony&rsquo;s: FAT32 or exFAT drive, folder and file names in uppercase single-byte characters, the file inside UPDATE. And Sony&rsquo;s standing stop: never turn the console off during an installation.</li>
     </ul>
     <h3>Silicon reality check</h3>
-    <p>Whether this device&rsquo;s silicon is fused, encrypted, or read-protected is not yet documented on this page. No claim is made either way.</p>
+    <p>Sony&rsquo;s own notices settle the one silicon-adjacent claim this page makes: Sony states that a console altered or modified in any way might not operate properly and might not be able to install the official update data. The routes above are Sony&rsquo;s, for unmodified consoles running Sony&rsquo;s official file, printed as Sony printed them. No user-accessible firmware dump or read-back exists in Sony&rsquo;s documentation, and this page prints none.</p>
     <h2 id="listen">Listen &mdash; troubleshooting &amp; objections</h2>
     <p>A troubleshooting table for this device is not yet documented on this page.</p>
     <p><strong>Stuck?</strong> Write to <a href="mailto:contact@bareboard.org">contact@bareboard.org</a> with what the device does, word for word. The exact symptom is the diagnosis half the time.</p>
@@ -353,8 +388,6 @@
     <p>Preserved documents and background live with this page&rsquo;s <a href="#reading">Further Reading</a> and in <a href="/library.html">the Library</a>.</p>
     <h3 id="doesnt-cover">What this page doesn&rsquo;t cover</h3>
     <ul>
-      <li>No verified copy-paste commands (the bash box above is honestly empty).</li>
-      <li>No verified firmware dump / reflash procedure.</li>
       <li>No exploded view.</li>
       <li>No component pages linked from this page yet.</li>
       <li>No device-specific safety section beyond the hazards list above.</li>
@@ -364,12 +397,12 @@
     <!-- bb-vrecord-v1 -->
     <h3>Page record</h3>
     <ul>
-    <li><strong>Firmware commands:</strong> none verified yet — the bash box above says so, in the open.</li>
+    <li><strong>Firmware commands:</strong> none — this family&rsquo;s documented firmware procedures are Sony&rsquo;s Safe Mode USB update and reinstall for the PS5 and PS4; there are no typed commands to copy, and the bash box above says why.</li>
     <li><strong>Exploded view:</strong> not yet — this page&rsquo;s gap list below says so.</li>
     <li><strong>Component pages linked:</strong> 0</li>
-    <li><strong>Outbound source links:</strong> 23</li>
-    <li><strong>Evidence grade:</strong> no Verified commands yet &mdash; claims are Documented from the sources cited in place, or marked Unknown (not yet documented) where they stand.</li>
-    <li><strong>Sources cited:</strong> fccid.io; Wikipedia; Silicon UK; GamesIndustry.biz; Court order — final approval (PDF); PlayStation Blog — joint statement; Wikipedia — 2011 PSN outage; Computerworld — ICO fine; Polygon — $15M settlement; GameSpot — firmware 9.00 fix; Top Class Actions — dismissal; Tom’s Guide — outage coverage; and 8 more &mdash; each cited in place beside the claim it supports.</li>
+    <li><strong>Outbound source links:</strong> 26</li>
+    <li><strong>Evidence grade:</strong> Documented &mdash; this page&rsquo;s procedures are printed from the manufacturer&rsquo;s own documents, cited in place; what is not documented is marked where it stands.</li>
+    <li><strong>Sources cited:</strong> fccid.io; Wikipedia; Silicon UK; GamesIndustry.biz; Court order — final approval (PDF); PlayStation Blog — joint statement; Wikipedia — 2011 PSN outage; Computerworld — ICO fine; Polygon — $15M settlement; GameSpot — firmware 9.00 fix; Top Class Actions — dismissal; Tom’s Guide — outage coverage; PlayStation Support &mdash; safe mode system software update; PlayStation &mdash; PS5 system software; PlayStation &mdash; PS4 system software; and 8 more &mdash; each cited in place beside the claim it supports.</li>
     </ul>
     <p>Claims on this page are graded under the site&rsquo;s one evidence scheme &mdash; <a href="/evidence.html">how BareBoard grades evidence</a>. Anything not yet settled is marked in place, on this page, where it stands.</p>
     </div>
