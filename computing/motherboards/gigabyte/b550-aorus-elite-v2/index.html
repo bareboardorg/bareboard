@@ -335,19 +335,39 @@ clear its settings, and rescue its BIOS.</p>
     <h2 id="probe">Probe &mdash; what&rsquo;s yours doing?</h2>
     <p>The fault-by-fault material already on this page &mdash; &ldquo;When it will not start&rdquo; &mdash; is this page&rsquo;s Probe step: match what yours is doing to the fault list before any tool comes out. A symptom checklist written for this exact device is not yet documented; the fault list is what the record supports today.</p>
     <h2 id="present">Present &mdash; the work itself</h2>
-    <p>A step-by-step procedure for this device is not yet documented on this page. Nothing is presented here because nothing verified exists to present &mdash; an invented procedure is worse than an honest gap.</p>
+    <p>The step-by-step procedure for this device is the firmware work below &mdash; <a href="#firmware">Firmware</a> &mdash; this page&rsquo;s Present step: the board&rsquo;s two documented BIOS update routes, in order, with their sources stated in place.</p>
     <h3 id="bash-box">Bash box</h3>
-    <p>No verified copy-paste commands exist for this device yet. This box stays empty on purpose: a command that has not been verified against this hardware does not get printed here, however plausible it looks.</p>
+    <p>This board&rsquo;s firmware work has no typed commands to copy: one documented route runs inside the board&rsquo;s own BIOS setup utility, the other on a button on the board with the system switched off. Both are printed in full under Firmware below. This box stays without a terminal block on purpose &mdash; inventing commands for a menu and a button would be inventing a procedure.</p>
     <h2 id="firmware">Firmware</h2>
-    <p>No firmware dump, save, edit, or reflash procedure is documented for this device yet. The checklist below is the honest state of the record.</p>
+    <p>Gigabyte documents two ways to write this board&rsquo;s BIOS, and both are printed here in full. Q-Flash runs inside the BIOS, on a board that still starts, and it is also the documented way to save the BIOS you have. Q-Flash Plus runs with the system off &mdash; the rescue route, and the one this page&rsquo;s own Q-Flash Plus section above already introduces. Operating systems: only the file preparation touches one, and it is the same on Windows, macOS, and Linux &mdash; download, extract, and (for Q-Flash Plus) rename one file. Everything after that happens on the board.</p>
+    <p>Before either route: check the board&rsquo;s revision &mdash; the &ldquo;REV: X.X&rdquo; stamped on the board, as &ldquo;Is this your board?&rdquo; above insists &mdash; and download the BIOS file that matches this exact model. Gigabyte&rsquo;s Q-Flash guide prints the caution plainly: BIOS flashing is potentially risky, and an inadequate flash may result in system malfunction.</p>
+    <h3>Route 1 &mdash; Q-Flash, from inside the BIOS (and the way to save your current BIOS)</h3>
+    <ol>
+      <li><strong>Get the file.</strong> From Gigabyte&rsquo;s website, download the latest compressed BIOS update file that matches your motherboard model. Extract it and save the BIOS file to a USB flash drive (or hard drive). The drive must use the FAT32/16/12 file system &mdash; Q-Flash supports nothing else.</li>
+      <li><strong>Save what you have, first.</strong> Q-Flash&rsquo;s main menu carries <strong>Save BIOS to Drive</strong> beside the update option: it writes the board&rsquo;s current BIOS to a drive. Run it before you update, so the BIOS the board shipped with survives whatever happens next.</li>
+      <li><strong>Enter Q-Flash.</strong> Restart the system and, during the POST, press the &lt;End&gt; key. (You can also press &lt;F8&gt; inside BIOS Setup &mdash; but if the BIOS file is saved to a hard drive in RAID/AHCI mode, or on a drive attached to an independent IDE/SATA controller, Gigabyte&rsquo;s guide says to use &lt;End&gt; at POST.)</li>
+      <li><strong>Choose the update.</strong> In the Q-Flash main menu, select <strong>Update BIOS from Drive</strong> and press &lt;Enter&gt;. Select the drive that holds the BIOS file, then select the BIOS update file itself and press &lt;Enter&gt;. The guide&rsquo;s check, in its own words: make sure the BIOS update file matches your motherboard model.</li>
+      <li><strong>Confirm and let it run.</strong> At &ldquo;Are you sure to update BIOS?&rdquo; press &lt;Enter&gt;. The monitor displays the update process. Do not turn off or restart the system while it is reading or updating the BIOS, and do not remove the USB flash drive or hard drive while it updates.</li>
+      <li><strong>Completion.</strong> The utility reports &ldquo;Copy BIOS completed - Pass&rdquo;; press any key to return to the main menu, then press &lt;Esc&gt; and &lt;Enter&gt; to exit Q-Flash and reboot. The new BIOS version shows on the POST screen as the system boots.</li>
+      <li><strong>Reload the defaults.</strong> During POST, press &lt;Delete&gt; to enter BIOS Setup, select <strong>Load Optimized Defaults</strong>, and press &lt;Enter&gt;; then select <strong>Save &amp; Exit Setup</strong> and confirm. Gigabyte&rsquo;s guide recommends reloading the defaults after a BIOS update because the system re-detects all peripheral devices.</li>
+    </ol>
+    <h3>Route 2 &mdash; Q-Flash Plus, with the system off</h3>
+    <ol>
+      <li><strong>Prepare the file.</strong> From Gigabyte&rsquo;s website, download the latest compressed BIOS file that matches this motherboard model. Uncompress it, save the BIOS file to a USB flash drive, and rename it to <strong>GIGABYTE.bin</strong>. The USB flash drive must use the FAT32 file system (Gigabyte&rsquo;s Q-Flash Plus guide allows FAT32/16, and calls for a USB 2.0 flash drive).</li>
+      <li><strong>Connect the power, and nothing else is required.</strong> Connect the power cables to the 12V CPU power connector (this board&rsquo;s is the 8-pin connector; connect either one if a board has two) and the 24-pin main power connector. The system stays off, in its S5 shutdown state &mdash; no CPU, memory, or graphics card needs to be installed for this route.</li>
+      <li><strong>Power supply on first, then the drive.</strong> Turn on the power supply before connecting the USB flash drive to the dedicated Q-Flash Plus port on the back panel &mdash; the order is Gigabyte&rsquo;s, printed in its guide.</li>
+      <li><strong>Press the Q-Flash Plus button.</strong> The system automatically searches for and matches the BIOS file on the drive. The QFLED and the Q-Flash Plus button flash during the BIOS matching and flashing process.</li>
+      <li><strong>Wait for the light to stop.</strong> Gigabyte&rsquo;s guide gives 6&ndash;8 minutes; the LEDs stop flashing when the BIOS flashing is complete. This page&rsquo;s board manual says the same thing in shorter form: the QFLED flashes while the board matches and writes the BIOS, and stops flashing when the flashing is complete.</li>
+    </ol>
+    <p><strong>Sources:</strong> the Q-Flash steps, the FAT32/16/12 limit, the &lt;End&gt;/&lt;F8&gt; entry, the Save BIOS to Drive option, and the Load Optimized Defaults finish are from Gigabyte&rsquo;s own <a href="https://www.gigabyte.com/fileupload/tw/microsite/121/flashbios_qflash.pdf">Q-Flash guide</a>; the Q-Flash Plus preparation, the GIGABYTE.bin rename, the power-cable and power-supply order, the button, and the LED behaviour are from Gigabyte&rsquo;s <a href="https://download.gigabyte.com/FileList/Manual/mb_manual_b560-features.pdf">Unique Features documentation, &ldquo;Using Q-Flash Plus&rdquo;</a>, and the board facts (the rear-panel Q-Flash Plus button, the 24-pin and 8-pin connectors, no CPU/memory/graphics needed) are from Gigabyte&rsquo;s <a href="https://www.gigabyte.com/Motherboard/B550-AORUS-ELITE-V2-rev-10">product page for this board</a> and its User&rsquo;s Manual, cited in The paperwork above.</p>
     <h3>Hardware-state checklist</h3>
     <ul>
-      <li><strong>Target voltage:</strong> not yet documented for this device.</li>
-      <li><strong>Write-protect state:</strong> not yet documented for this device.</li>
-      <li><strong>Expected-signature stop condition:</strong> not yet documented for this device. Until it is, any tool output that does not match what a procedure on this page describes is a stop, not a suggestion.</li>
+      <li><strong>Target voltage:</strong> no external programmer appears in either documented route, so no target voltage arises &mdash; the board writes its own BIOS, from its own power in Q-Flash and from standby power in Q-Flash Plus.</li>
+      <li><strong>Write-protect state:</strong> neither documented procedure contains a write-protect step or jumper. Q-Flash Plus is documented to run with the system in S5 by design; that is the state the procedure wants, not an obstacle to it.</li>
+      <li><strong>Expected-signature stop condition:</strong> in Q-Flash Plus, the QFLED: flashing means matching/writing, stopped means complete &mdash; a light that never starts points back at the file (name, format, drive) and the dedicated port. In Q-Flash, the stops are the guide&rsquo;s: a file that does not match the motherboard model, and any urge to power off or pull the drive mid-update.</li>
     </ul>
     <h3>Silicon reality check</h3>
-    <p>Whether this device&rsquo;s silicon is fused, encrypted, or read-protected is not yet documented on this page. No claim is made either way.</p>
+    <p>Gigabyte&rsquo;s documents for this board describe the two update routes above and claim nothing about additional locks on the BIOS chip, and neither does this page: both routes are the manufacturer&rsquo;s own, printed as the manufacturer printed them.</p>
     <h2 id="listen">Listen &mdash; troubleshooting &amp; objections</h2>
     <p>Troubleshooting on this page lives with the faults: &ldquo;When it will not start&rdquo; pairs the failure with how you know. A separate symptom &rarr; cause &rarr; fix table for this device is not yet documented.</p>
     <p><strong>Stuck?</strong> Write to <a href="mailto:contact@bareboard.org">contact@bareboard.org</a> with what the device does, word for word. The exact symptom is the diagnosis half the time.</p>
@@ -356,8 +376,6 @@ clear its settings, and rescue its BIOS.</p>
     <p>Preserved documents and background live with this page&rsquo;s &ldquo;The paperwork&rdquo; and in <a href="/library.html">the Library</a>.</p>
     <h3 id="doesnt-cover">What this page doesn&rsquo;t cover</h3>
     <ul>
-      <li>No verified copy-paste commands (the bash box above is honestly empty).</li>
-      <li>No verified firmware dump / reflash procedure.</li>
       <li>No exploded view.</li>
       <li>No component pages linked from this page yet.</li>
       <li>No step-by-step reassembly and post-repair verification procedure.</li>
@@ -366,12 +384,12 @@ clear its settings, and rescue its BIOS.</p>
     <!-- bb-vrecord-v1 -->
     <h3>Page record</h3>
     <ul>
-    <li><strong>Firmware commands:</strong> none verified yet — the bash box above says so, in the open.</li>
+    <li><strong>Firmware commands:</strong> none — this board&rsquo;s documented firmware procedures run in its own BIOS setup utility and on its Q-Flash Plus button; there are no typed commands to copy, and the bash box above says why.</li>
     <li><strong>Exploded view:</strong> not yet — this page&rsquo;s gap list below says so.</li>
     <li><strong>Component pages linked:</strong> 0</li>
-    <li><strong>Outbound source links:</strong> 1</li>
-    <li><strong>Evidence grade:</strong> no Verified commands yet &mdash; claims are Documented from the sources cited in place, or marked Unknown (not yet documented) where they stand.</li>
-    <li><strong>Sources cited:</strong> User’s Manual &mdash; each cited in place beside the claim it supports.</li>
+    <li><strong>Outbound source links:</strong> 4</li>
+    <li><strong>Evidence grade:</strong> Documented &mdash; this page&rsquo;s procedures are printed from the manufacturer&rsquo;s own documents, cited in place; what is not documented is marked where it stands.</li>
+    <li><strong>Sources cited:</strong> User&rsquo;s Manual; Gigabyte Q-Flash guide; Gigabyte Unique Features documentation (&ldquo;Using Q-Flash Plus&rdquo;); the board&rsquo;s product page at Gigabyte &mdash; each cited in place beside the claim it supports.</li>
     </ul>
     <p>Claims on this page are graded under the site&rsquo;s one evidence scheme &mdash; <a href="/evidence.html">how BareBoard grades evidence</a>. Anything not yet settled is marked in place, on this page, where it stands.</p>
     </div>
