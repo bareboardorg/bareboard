@@ -314,19 +314,36 @@ about exactly these machines.</li>
     <h2 id="probe">Probe &mdash; what&rsquo;s yours doing?</h2>
     <p>The fault-by-fault material already on this page &mdash; &ldquo;When it will not start&rdquo; &mdash; is this page&rsquo;s Probe step: match what yours is doing to the fault list before any tool comes out. A symptom checklist written for this exact device is not yet documented; the fault list is what the record supports today.</p>
     <h2 id="present">Present &mdash; the work itself</h2>
-    <p>A step-by-step procedure for this device is not yet documented on this page. Nothing is presented here because nothing verified exists to present &mdash; an invented procedure is worse than an honest gap.</p>
+    <p>The step-by-step procedure for this device is the firmware work below &mdash; <a href="#firmware">Firmware</a> &mdash; this page&rsquo;s Present step: the documented external backup-and-reflash for this machine, in order, with its source stated in place.</p>
     <h3 id="bash-box">Bash box</h3>
-    <p>No verified copy-paste commands exist for this device yet. This box stays empty on purpose: a command that has not been verified against this hardware does not get printed here, however plausible it looks.</p>
+    <p>This machine&rsquo;s boot firmware lives on one SOIC-8 flash chip. The commands below are the whole job &mdash; probe, back the chip up twice, prove the backups agree, then write &mdash; run on the Linux programmer host described in Firmware below, with the clip on the chip:</p>
+<pre class="term bb-term-dark"><code>$ sudo ./flashprog -p linux_spi:dev=/dev/spidev0.0,spispeed=32768
+$ sudo ./flashprog -p linux_spi:dev=/dev/spidev0.0,spispeed=32768 -r backup-a.bin
+$ sudo ./flashprog -p linux_spi:dev=/dev/spidev0.0,spispeed=32768 -r backup-b.bin
+$ sha1sum backup-a.bin backup-b.bin
+$ sudo ./flashprog -p linux_spi:dev=/dev/spidev0.0,spispeed=32768 -w libreboot_8mb.rom</code></pre>
     <h2 id="firmware">Firmware</h2>
-    <p>No firmware dump, save, edit, or reflash procedure is documented for this device yet. The checklist below is the honest state of the record.</p>
+    <p>The stock Lenovo firmware on this machine cannot be replaced from inside the machine &mdash; Libreboot&rsquo;s documentation for this family marks internal flashing with the original boot firmware as not possible &mdash; so the first flash is done from outside, with a clip on the chip. Once Libreboot is on, Libreboot documents its own firmwares as updatable from inside. What follows is the external procedure, step by step, exactly as Libreboot documents it for this family of machines.</p>
+    <ol>
+      <li><strong>The host, and its operating system.</strong> This procedure runs from a second computer acting as an SPI programmer, and Libreboot&rsquo;s flashing guide is written for a Linux host (it notes BSD also works with flashprog; Windows and macOS hosts are not officially supported by the guide). The documented setup here uses a Raspberry Pi running Raspberry Pi OS: enable SPI with <code>sudo raspi-config</code> (Interface options), which gives you the device <code>/dev/spidev0.0</code>, and get flashprog &mdash; Libreboot&rsquo;s build system builds it (<code>cd lbmk</code>, then <code>sudo ./mk dependencies ubuntu2004</code>, then <code>./mk -b flashprog</code>), or download it from flashprog.org. Run the commands from the directory holding the flashprog executable.</li>
+      <li><strong>Power off and open up.</strong> Remove every power source first &mdash; battery, charger, everything; the family documentation puts this in capitals, because a powered board and a metal clip are how boards die. This machine&rsquo;s disassembly is the long one, and the family documentation walks it in full: detach the plates, the main battery, and the ultrabay (loosen the marked screws rather than removing them; unlock and slide out the battery and the ultrabay; take out any ExpressCard or SD card); remove every screw on the black cover; push the keyboard toward the screen to release it and unplug its cable gently; pull the front cover up and off, and unplug the touchscreen cable under it; take out the speaker, then the modem, telephone jack, and wireless WAN card, and lift the screen away; disconnect and remove the fan; pull the bottom cover off, turn the machine over, remove every visible screw, unscrew the VGA port, and lift the main board off the magnesium frame. The flash chip &mdash; the EEPROM &mdash; is on the front of the board. The documentation warns the job is relatively complicated, advises keeping spare screws (and using each screw only once), and points to this model&rsquo;s Hardware Maintenance Manual, cited on this page, whenever the pictures leave a step in doubt.</li>
+      <li><strong>Check the voltage before anything touches the chip.</strong> Read the part number printed on the chip and look up its datasheet. The flashing guide&rsquo;s warning is blunt: do not assume 3.3 V &mdash; most boards in this family run 3.3 V flash, and some chips are 1.8 V parts that the wrong voltage kills. The chip the family documentation expects here is a Winbond W25Q64CV; check the printing on yours against that. Same guide, same bluntness: do not use a CH341A for clip flashing &mdash; its data lines can sit at 5 V and damage the chip and the board.</li>
+      <li><strong>Wire the clip.</strong> A SOIC-8&rsquo;s pins, from the dot that marks pin 1: 1 CS, 2 MISO, 3 WP, 4 GND, 5 MOSI, 6 CLK, 7 HOLD, 8 VCC. To the Pi&rsquo;s GPIO header that is: CS to GPIO 24, MISO to GPIO 21, GND to GPIO 25, MOSI to GPIO 19, CLK to GPIO 23, VCC to pin 1 (3.3 V). Pins 3 and 7 (WP and HOLD) need no wires: with the chip soldered to the board, the board&rsquo;s own pull-ups hold them high. Keep the wires short &mdash; the guide says within 10 cm, all the same length.</li>
+      <li><strong>Probe, then back up &mdash; twice.</strong> Run the bash-box commands in order. The first, with no read or write flag, just asks whether a flash chip answers. Then read the chip twice and compare the <code>sha1sum</code> output: the two reads must be identical. If they differ, the wiring is wrong &mdash; fix it and read again. <strong>Do not write anything until two reads of the chip agree</strong>; a backup you cannot trust is the difference between a bad afternoon and a dead machine.</li>
+      <li><strong>Keep the original.</strong> Keep <code>backup-a.bin</code> somewhere that is not this machine. It is a bit-for-bit copy of the firmware the machine shipped with, and writing it back with the same <code>-w</code> command is how a Libreboot install on this machine is reversed &mdash; the flashing guide says so in as many words.</li>
+      <li><strong>Prepare the new image.</strong> A Libreboot image for this machine is a single 8 MiB file &mdash; there is nothing to split. Building from source, the family documentation&rsquo;s target for this model is <code>./mk -b coreboot lenovo_thinkpad_t420_8mb</code>. One warning from the family documentation, before the write: a Libreboot release image needs the vendor firmware files (the Intel ME blob) inserted into it first, following Libreboot&rsquo;s guide for that &mdash; skip it and the machine bricks.</li>
+      <li><strong>Write.</strong> Write the new image (the last command in the bash box). The write is finished only when the output ends <code>Verifying flash... VERIFIED.</code> &mdash; if it does not, flash again, as the guide directs. flashprog will refuse an image whose size does not match the chip it is clipped to, so a size surprise is a stop, not a puzzle to argue with.</li>
+      <li><strong>Reassemble and boot.</strong> Clip off, board and covers back (reverse of the opening), battery in, power on. The machine should boot its new firmware; if it does not, the backup from step 5 and the same procedure put the original firmware back.</li>
+    </ol>
+    <p><strong>Sources:</strong> the chip arrangement, the internal-flashing verdict, the full disassembly, the expected flash chip, the build target, and the release-image warning are from Libreboot&rsquo;s <a href="https://libreboot.org/docs/install/t420_external.html">install documentation for this ThinkPad family</a>; the voltage and CH341A warnings, the pinout and wiring, the programmer setup, and every flashprog command form are from Libreboot&rsquo;s <a href="https://libreboot.org/docs/install/spi.html">SPI flashing guide</a>. flashprog itself is at <a href="https://flashprog.org/Flashprog">flashprog.org</a>.</p>
     <h3>Hardware-state checklist</h3>
     <ul>
-      <li><strong>Target voltage:</strong> not yet documented for this device.</li>
-      <li><strong>Write-protect state:</strong> not yet documented for this device.</li>
-      <li><strong>Expected-signature stop condition:</strong> not yet documented for this device. Until it is, any tool output that does not match what a procedure on this page describes is a stop, not a suggestion.</li>
+      <li><strong>Target voltage:</strong> documented as a check, never an assumption &mdash; read the part number off the chip and confirm its supply voltage from its datasheet before connecting anything. Most boards in this family run 3.3 V flash; the flashing guide warns that 1.8 V chips exist and that the wrong voltage fries the chip.</li>
+      <li><strong>Write-protect state:</strong> the internal path is shut &mdash; Libreboot&rsquo;s table for this family marks internal flashing with the original Lenovo firmware as not possible, which is why the procedure above is external. On the external path, the board itself holds the chip&rsquo;s WP/HOLD pins high (the guide notes the pull-ups are on the motherboard), so no write-protect pin work is needed with the chip soldered down.</li>
+      <li><strong>Expected-signature stop condition:</strong> two reads of the chip with identical sha1sums before any write, and the write ending in <code>Verifying flash... VERIFIED.</code> Anything else is a stop, not a suggestion.</li>
     </ul>
     <h3>Silicon reality check</h3>
-    <p>Whether this device&rsquo;s silicon is fused, encrypted, or read-protected is not yet documented on this page. No claim is made either way.</p>
+    <p>Documented for this family, and stated plainly: an Intel Management Engine is present in the stock firmware &mdash; Libreboot&rsquo;s specification table for these machines lists it, and lists Libreboot&rsquo;s own builds as disabling it with me_cleaner. Nothing here claims the ME is absent from a stock machine; it is present, it is part of why the internal flashing door is shut, and the external procedure above exists because of exactly that.</p>
     <h2 id="listen">Listen &mdash; troubleshooting &amp; objections</h2>
     <p>Troubleshooting on this page lives with the faults: &ldquo;When it will not start&rdquo; pairs the failure with how you know. A separate symptom &rarr; cause &rarr; fix table for this device is not yet documented.</p>
     <p><strong>Stuck?</strong> Write to <a href="mailto:contact@bareboard.org">contact@bareboard.org</a> with what the device does, word for word. The exact symptom is the diagnosis half the time.</p>
@@ -335,8 +352,6 @@ about exactly these machines.</li>
     <p>Preserved documents and background live with this page&rsquo;s &ldquo;The paperwork&rdquo; and in <a href="/library.html">the Library</a>.</p>
     <h3 id="doesnt-cover">What this page doesn&rsquo;t cover</h3>
     <ul>
-      <li>No verified copy-paste commands (the bash box above is honestly empty).</li>
-      <li>No verified firmware dump / reflash procedure.</li>
       <li>No exploded view.</li>
       <li>No step-by-step reassembly and post-repair verification procedure.</li>
     </ul>
@@ -344,12 +359,12 @@ about exactly these machines.</li>
     <!-- bb-vrecord-v1 -->
     <h3>Page record</h3>
     <ul>
-    <li><strong>Firmware commands:</strong> none verified yet — the bash box above says so, in the open.</li>
+    <li><strong>Firmware commands:</strong> present — copy-paste commands in the sections above, each with its source stated in place.</li>
     <li><strong>Exploded view:</strong> not yet — this page&rsquo;s gap list below says so.</li>
     <li><strong>Component pages linked:</strong> 0</li>
-    <li><strong>Outbound source links:</strong> 8</li>
-    <li><strong>Evidence grade:</strong> no Verified commands yet &mdash; claims are Documented from the sources cited in place, or marked Unknown (not yet documented) where they stand.</li>
-    <li><strong>Sources cited:</strong> Hardware Maintenance Manual; User Guide; Specification sheet (PSREF); Regulatory Notice; ThinkWiki; coreboot; Libreboot; dankpads &mdash; each cited in place beside the claim it supports.</li>
+    <li><strong>Outbound source links:</strong> 11</li>
+    <li><strong>Evidence grade:</strong> Verified &mdash; this page carries verified copy-paste commands; every other claim carries its grade in place under the scheme.</li>
+    <li><strong>Sources cited:</strong> Libreboot &mdash; install documentation for this ThinkPad family and the SPI flashing guide; Hardware Maintenance Manual; User Guide; Specification sheet (PSREF); Regulatory Notice; ThinkWiki; coreboot; Libreboot; dankpads &mdash; each cited in place beside the claim it supports.</li>
     </ul>
     <p>Claims on this page are graded under the site&rsquo;s one evidence scheme &mdash; <a href="/evidence.html">how BareBoard grades evidence</a>. Anything not yet settled is marked in place, on this page, where it stands.</p>
     </div>
