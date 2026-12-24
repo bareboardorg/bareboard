@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-11-20",
+  "updated": "2026-12-24",
   "about": "The Most Wanted board as data. This JSON is the registry of record for the board; most-wanted.html renders its board from this file client-side (most-wanted.js); the static list in the page is the no-JS fallback. most-wanted-tracker.csv is generated from it by tools/build-tracker.mjs. Community entries arrive as submissions (see submission.schema.json and README.md in this folder) and are merged here on acceptance.",
   "formula": {
     "weights": {
@@ -229,6 +229,226 @@
       "category": "handheld",
       "soughtFor": "Valve handheld with some existing coverage.",
       "whyItMatters": "the HDR OLED panel supply chain and revised board layout deserve a complete record.",
+      "priority": "STANDARD",
+      "scores": {
+        "rarity": null,
+        "darkness": null,
+        "reach": null
+      },
+      "status": "wanted",
+      "claim": null,
+      "links": {
+        "device": null,
+        "autopsy": null,
+        "fcc": null
+      },
+      "source": "board",
+      "history": []
+    },
+    {
+      "id": "apple-kong-gorilla-swd-probes",
+      "name": "Apple \"Kong\" / \"Gorilla\" SWD Debug Probes",
+      "category": "other",
+      "soughtFor": "Apple's internal SWD/JTAG debug probes for iDevices. The Apple Wiki's USB product ID list records Kong (0x100a), KongSWD (0x1611), and GorillaSWD (0x160f); its SWD probe list classifies KongSWD as a Lightning probe and GorillaSWD as a 30-pin probe — the documented USB-C probe is Chimp. The Lightning-era Kanzi and its retail twin Nova (the Serial Number Reader cable) have been publicly reverse-engineered down to their firmware, but no public board-level documentation of a genuine Kong or Gorilla probe exists. Wanted: high-resolution board scans or an X-ray of an authentic unit, and documentation of its accessory authentication handshake.",
+      "whyItMatters": "the last undocumented members of the debug-probe family that guards hardware-level access to Apple's silicon.",
+      "priority": "HIGH PRIORITY",
+      "scores": {
+        "rarity": null,
+        "darkness": null,
+        "reach": null
+      },
+      "status": "wanted",
+      "claim": null,
+      "links": {
+        "device": null,
+        "autopsy": null,
+        "fcc": null
+      },
+      "source": "board",
+      "history": []
+    },
+    {
+      "id": "dynamic-controls-linx-access-key",
+      "name": "Dynamic Controls LiNX Access Key",
+      "category": "mobility",
+      "soughtFor": "The LiNX Access Key (LAK) is the only way to configure a Dynamic Controls LiNX power-wheelchair system: it plugs into the remote's charging port and links Dynamic Controls' PC and iOS tools to the chair over Bluetooth, and Invacare's manuals state a LiNX system cannot be configured without one. Keys are issued at two levels — Distributor (DLX-HKEY01-A) and Manufacturer (DLX-HKEY02-A) — and only OEMs, dealers, providers, and clinicians can get them; the legacy DX/DX2 controllers are programmed through the Wizard tool instead. No public board-level documentation of the key exists. Wanted: board scans of both key levels, and documentation of the key-to-chair authentication and the LiNX CAN bus.",
+      "whyItMatters": "the tool that tunes a person's wheelchair is sold only to dealers and clinicians, never to the person sitting in it.",
+      "priority": "ELEVATED",
+      "scores": {
+        "rarity": null,
+        "darkness": null,
+        "reach": null
+      },
+      "status": "wanted",
+      "claim": null,
+      "links": {
+        "device": null,
+        "autopsy": null,
+        "fcc": null
+      },
+      "source": "board",
+      "history": []
+    },
+    {
+      "id": "john-deere-starfire-receivers",
+      "name": "John Deere StarFire iTC / 3000 Receivers",
+      "category": "other",
+      "soughtFor": "John Deere's roof-mounted StarFire GNSS receivers. Capability is sold as activations bound to each receiver's serial number — SF2 Ready and RTK are one-time activations and SF2 is a time-limited subscription — managed through Deere's dealer and StellarSupport licensing system; Deere ended new SF2 subscription sales for the 3000 in November 2026. Tens of thousands of receivers are in field use, but no public board-level teardown of either model was found as of December 2026. Wanted: a full teardown of the RF front end, debug pad pinouts, and a flash map of the bootloader.",
+      "whyItMatters": "precision agriculture steers by a receiver nobody outside Deere has documented at board level.",
+      "priority": "ELEVATED",
+      "scores": {
+        "rarity": null,
+        "darkness": null,
+        "reach": null
+      },
+      "status": "wanted",
+      "claim": null,
+      "links": {
+        "device": null,
+        "autopsy": null,
+        "fcc": null
+      },
+      "source": "board",
+      "history": []
+    },
+    {
+      "id": "taylor-c602-uvc4-control-board",
+      "name": "Taylor C602 UVC4 Control Board",
+      "category": "other",
+      "soughtFor": "The C602 is Taylor's combination shake / soft-serve freezer, deployed across fast-food kitchens, and the UVC4 is its Universal Control board — Taylor began replacing the UVC3 with it in January 2011, and the board is sold openly as a service part (X69068-SER). Taylor's own C602 service manual — 131 pages, hosted on iFixit — already documents the UVC4's connectors and pin tables; what does not exist publicly is any board-level or firmware analysis. Wanted: board scans, the fault-log memory layout, and documentation of the control's processor bus.",
+      "whyItMatters": "a control board thousands of kitchens depend on has never had a public board-level autopsy.",
+      "priority": "ELEVATED",
+      "scores": {
+        "rarity": null,
+        "darkness": null,
+        "reach": null
+      },
+      "status": "wanted",
+      "claim": null,
+      "links": {
+        "device": null,
+        "autopsy": null,
+        "fcc": null
+      },
+      "source": "board",
+      "history": []
+    },
+    {
+      "id": "mta-metrocard-vending-machine",
+      "name": "MTA / Cubic MetroCard Vending Machine",
+      "category": "other",
+      "soughtFor": "The MetroCard Vending Machines were manufactured by Cubic Transportation Systems and sold and refilled MetroCards across New York City for three decades. During the OMNY changeover the MTA removed over 1,000 legacy MetroCard machines and planned to remove all MVMs by the end of 2025; the last roughly 60 machines were auctioned in non-operational condition with their electronic and payment-processing components removed. No public documentation of the machine's internal controller or magnetic-stripe encoder hardware was found. Wanted: board scans of the supervisory controller, encoder/writer driver pinouts, and firmware images from any surviving intact machine.",
+      "whyItMatters": "the hardware that ran New York's fare system for 30 years is being scrapped faster than anyone is documenting it.",
+      "priority": "HIGH PRIORITY",
+      "scores": {
+        "rarity": null,
+        "darkness": null,
+        "reach": null
+      },
+      "status": "wanted",
+      "claim": null,
+      "links": {
+        "device": null,
+        "autopsy": null,
+        "fcc": null
+      },
+      "source": "board",
+      "history": []
+    },
+    {
+      "id": "sgi-project-reality-development-platform",
+      "name": "SGI Project Reality Dev Platform (Onyx / Indy)",
+      "category": "console",
+      "soughtFor": "Before the Nintendo 64's RCP silicon existed, developers prototyped on SGI's Project Reality platform: an Onyx supercomputer (US$100,000–250,000) fitted with RealityEngine2 graphics boards and four 150 MHz R4400 CPUs, running SGI's emulation APIs against the expected console performance. When the chipset was finalized, that platform was replaced in July 1995 by a console simulation board hosted in a low-end SGI Indy workstation. Neither the Onyx configuration nor the Indy simulation board has public board-level documentation. Wanted: scans and chip markings from the Indy simulation board, and any surviving host-side driver or microcode notes.",
+      "whyItMatters": "the N64 was designed on this hardware; the retail console is documented everywhere and its birth machine almost nowhere.",
+      "priority": "HIGH PRIORITY",
+      "scores": {
+        "rarity": null,
+        "darkness": null,
+        "reach": null
+      },
+      "status": "wanted",
+      "claim": null,
+      "links": {
+        "device": null,
+        "autopsy": null,
+        "fcc": null
+      },
+      "source": "board",
+      "history": []
+    },
+    {
+      "id": "lucent-5ess-line-processor-cards",
+      "name": "Lucent / AT&T 5ESS Line & Processor Cards",
+      "category": "other",
+      "soughtFor": "The 5ESS is the Bell System's Class 5 digital switch, developed by Western Electric and AT&T Bell Laboratories and in service since 1982; Lucent's own system description documents its Administrative Module on the 3B20D and later 3B21D duplex processors, and the 3B21D remains in service in Nokia's inherited 4ESS/5ESS fleet. Switches are now being removed as copper PSTN networks shut down — a removal for preservation was documented in June 2023. Wanted: macro scans of the line and processor cards, pinouts of the line-card subscriber-line interface (SLIC) hybrids, and firmware notes on the 3B20D/3B21D modules.",
+      "whyItMatters": "the switch that carried North America's voice network for four decades is being ripped out undocumented.",
+      "priority": "ELEVATED",
+      "scores": {
+        "rarity": null,
+        "darkness": null,
+        "reach": null
+      },
+      "status": "wanted",
+      "claim": null,
+      "links": {
+        "device": null,
+        "autopsy": null,
+        "fcc": null
+      },
+      "source": "board",
+      "history": []
+    },
+    {
+      "id": "broadcom-bcm3390-reference-board",
+      "name": "Broadcom BCM3390 Reference Board",
+      "category": "chip",
+      "soughtFor": "The BCM3390 is Broadcom's DOCSIS 3.1 gateway SoC, and it is the silicon inside retail modems such as the ARRIS SURFboard SB8200 and NETGEAR CM1000 — not the Xfinity XB3, whose autopsy on this site documents an Intel Puma 6 (DHCE2652). Broadcom's engineering reference boards for the chip expose the debug headers and unencrypted boot console that retail designs strip or lock, and no public documentation of one was found; the engineering-board population is unknown — dated 2026-12-24. Wanted: the reference board's EJTAG header pinout, clean UART boot logs, and board scans showing the debug circuitry retail units omit.",
+      "whyItMatters": "the reference board is the one place the retail gateways' locked silicon can be studied in the open.",
+      "priority": "ELEVATED",
+      "scores": {
+        "rarity": null,
+        "darkness": null,
+        "reach": null
+      },
+      "status": "wanted",
+      "claim": null,
+      "links": {
+        "device": null,
+        "autopsy": null,
+        "fcc": null
+      },
+      "source": "board",
+      "history": []
+    },
+    {
+      "id": "otis-dover-elevator-controllers",
+      "name": "Otis / Dover Elevator Controller & Service Tool",
+      "category": "other",
+      "soughtFor": "1990s Otis and Dover (later ThyssenDover) microprocessor elevator controllers and the handheld service tools that talk to them. Otis's lock-in is documented: a 2016 South Carolina procurement record shows Otis and its parts arm Unitec would sell the proprietary service tool for one of its controllers only as a job-specific tool to the elevator owner, and Otis's GAA21750AK3 Blue Test Tool works only with its own controller families over a serial test port. The controllers' processor architectures and floor-call bus wiring were not established from public sources — unknown, dated 2026-12-24. Wanted: controller board scans, EPROM memory maps, service-tool handshake captures, and pin-to-pin maps of the call bus.",
+      "whyItMatters": "buildings run for decades on controllers only the manufacturer can interrogate; the record should not die with the service contract.",
+      "priority": "STANDARD",
+      "scores": {
+        "rarity": null,
+        "darkness": null,
+        "reach": null
+      },
+      "status": "wanted",
+      "claim": null,
+      "links": {
+        "device": null,
+        "autopsy": null,
+        "fcc": null
+      },
+      "source": "board",
+      "history": []
+    },
+    {
+      "id": "diebold-accuvote-tsx",
+      "name": "Diebold AccuVote-TSX",
+      "category": "other",
+      "soughtFor": "Diebold's touchscreen DRE voting terminal, retired from county warehouses across the US. The public record is stronger than its reputation: Princeton's 2006 study (Feldman, Halderman, and Felten) published a full hardware and software analysis of the AccuVote-TS, including a labeled motherboard photograph — a Hitachi SH7709A design with a socketed EPROM and a SecureTech smart-card reader — and the TSX runs Windows CE 4.1 on a 32-bit Intel XScale processor with PC Card slots (Verified Voting's equipment database). What is still missing: un-redacted high-resolution top and bottom PCB scans of specific TSX board revisions, and a JTAG test-point map. Wanted: exactly those, per revision.",
+      "whyItMatters": "the most scrutinized voting machine in history still lacks a complete public board record; finishing it closes the file properly.",
       "priority": "STANDARD",
       "scores": {
         "rarity": null,

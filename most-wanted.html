@@ -273,6 +273,66 @@ When a device is acquired, it graduates off the board and the next one moves up.
     <p><strong>Why it matters:</strong> the HDR OLED panel supply chain and revised board layout deserve a complete record.</p>
     <p><strong>Priority:</strong> STANDARD</p>
   </li>
+    <li>
+    <h3>Apple &ldquo;Kong&rdquo; / &ldquo;Gorilla&rdquo; SWD Debug Probes</h3>
+    <p><strong>Sought for:</strong> Apple&rsquo;s internal SWD/JTAG debug probes for iDevices. The Apple Wiki&rsquo;s USB product ID list records Kong (0x100a), KongSWD (0x1611), and GorillaSWD (0x160f); its SWD probe list classifies KongSWD as a Lightning probe and GorillaSWD as a 30-pin probe &mdash; the documented USB-C probe is Chimp. The Lightning-era Kanzi and its retail twin Nova (the Serial Number Reader cable) have been publicly reverse-engineered down to their firmware, but no public board-level documentation of a genuine Kong or Gorilla probe exists. Wanted: high-resolution board scans or an X-ray of an authentic unit, and documentation of its accessory authentication handshake.</p>
+    <p><strong>Why it matters:</strong> the last undocumented members of the debug-probe family that guards hardware-level access to Apple&rsquo;s silicon.</p>
+    <p><strong>Priority:</strong> HIGH PRIORITY</p>
+  </li>
+    <li>
+    <h3>Dynamic Controls LiNX Access Key</h3>
+    <p><strong>Sought for:</strong> The LiNX Access Key (LAK) is the only way to configure a Dynamic Controls LiNX power-wheelchair system: it plugs into the remote&rsquo;s charging port and links Dynamic Controls&rsquo; PC and iOS tools to the chair over Bluetooth, and Invacare&rsquo;s manuals state a LiNX system cannot be configured without one. Keys are issued at two levels &mdash; Distributor (DLX-HKEY01-A) and Manufacturer (DLX-HKEY02-A) &mdash; and only OEMs, dealers, providers, and clinicians can get them; the legacy DX/DX2 controllers are programmed through the Wizard tool instead. No public board-level documentation of the key exists. Wanted: board scans of both key levels, and documentation of the key-to-chair authentication and the LiNX CAN bus.</p>
+    <p><strong>Why it matters:</strong> the tool that tunes a person&rsquo;s wheelchair is sold only to dealers and clinicians, never to the person sitting in it.</p>
+    <p><strong>Priority:</strong> ELEVATED</p>
+  </li>
+    <li>
+    <h3>John Deere StarFire iTC / 3000 Receivers</h3>
+    <p><strong>Sought for:</strong> John Deere&rsquo;s roof-mounted StarFire GNSS receivers. Capability is sold as activations bound to each receiver&rsquo;s serial number &mdash; SF2 Ready and RTK are one-time activations and SF2 is a time-limited subscription &mdash; managed through Deere&rsquo;s dealer and StellarSupport licensing system; Deere ended new SF2 subscription sales for the 3000 in November 2026. Tens of thousands of receivers are in field use, but no public board-level teardown of either model was found as of December 2026. Wanted: a full teardown of the RF front end, debug pad pinouts, and a flash map of the bootloader.</p>
+    <p><strong>Why it matters:</strong> precision agriculture steers by a receiver nobody outside Deere has documented at board level.</p>
+    <p><strong>Priority:</strong> ELEVATED</p>
+  </li>
+    <li>
+    <h3>Taylor C602 UVC4 Control Board</h3>
+    <p><strong>Sought for:</strong> The C602 is Taylor&rsquo;s combination shake / soft-serve freezer, deployed across fast-food kitchens, and the UVC4 is its Universal Control board &mdash; Taylor began replacing the UVC3 with it in January 2011, and the board is sold openly as a service part (X69068-SER). Taylor&rsquo;s own C602 service manual &mdash; 131 pages, hosted on iFixit &mdash; already documents the UVC4&rsquo;s connectors and pin tables; what does not exist publicly is any board-level or firmware analysis. Wanted: board scans, the fault-log memory layout, and documentation of the control&rsquo;s processor bus.</p>
+    <p><strong>Why it matters:</strong> a control board thousands of kitchens depend on has never had a public board-level autopsy.</p>
+    <p><strong>Priority:</strong> ELEVATED</p>
+  </li>
+    <li>
+    <h3>MTA / Cubic MetroCard Vending Machine</h3>
+    <p><strong>Sought for:</strong> The MetroCard Vending Machines were manufactured by Cubic Transportation Systems and sold and refilled MetroCards across New York City for three decades. During the OMNY changeover the MTA removed over 1,000 legacy MetroCard machines and planned to remove all MVMs by the end of 2025; the last roughly 60 machines were auctioned in non-operational condition with their electronic and payment-processing components removed. No public documentation of the machine&rsquo;s internal controller or magnetic-stripe encoder hardware was found. Wanted: board scans of the supervisory controller, encoder/writer driver pinouts, and firmware images from any surviving intact machine.</p>
+    <p><strong>Why it matters:</strong> the hardware that ran New York&rsquo;s fare system for 30 years is being scrapped faster than anyone is documenting it.</p>
+    <p><strong>Priority:</strong> HIGH PRIORITY</p>
+  </li>
+    <li>
+    <h3>SGI Project Reality Dev Platform (Onyx / Indy)</h3>
+    <p><strong>Sought for:</strong> Before the Nintendo 64&rsquo;s RCP silicon existed, developers prototyped on SGI&rsquo;s Project Reality platform: an Onyx supercomputer (US$100,000&ndash;250,000) fitted with RealityEngine2 graphics boards and four 150 MHz R4400 CPUs, running SGI&rsquo;s emulation APIs against the expected console performance. When the chipset was finalized, that platform was replaced in July 1995 by a console simulation board hosted in a low-end SGI Indy workstation. Neither the Onyx configuration nor the Indy simulation board has public board-level documentation. Wanted: scans and chip markings from the Indy simulation board, and any surviving host-side driver or microcode notes.</p>
+    <p><strong>Why it matters:</strong> the N64 was designed on this hardware; the retail console is documented everywhere and its birth machine almost nowhere.</p>
+    <p><strong>Priority:</strong> HIGH PRIORITY</p>
+  </li>
+    <li>
+    <h3>Lucent / AT&amp;T 5ESS Line &amp; Processor Cards</h3>
+    <p><strong>Sought for:</strong> The 5ESS is the Bell System&rsquo;s Class 5 digital switch, developed by Western Electric and AT&amp;T Bell Laboratories and in service since 1982; Lucent&rsquo;s own system description documents its Administrative Module on the 3B20D and later 3B21D duplex processors, and the 3B21D remains in service in Nokia&rsquo;s inherited 4ESS/5ESS fleet. Switches are now being removed as copper PSTN networks shut down &mdash; a removal for preservation was documented in June 2023. Wanted: macro scans of the line and processor cards, pinouts of the line-card subscriber-line interface (SLIC) hybrids, and firmware notes on the 3B20D/3B21D modules.</p>
+    <p><strong>Why it matters:</strong> the switch that carried North America&rsquo;s voice network for four decades is being ripped out undocumented.</p>
+    <p><strong>Priority:</strong> ELEVATED</p>
+  </li>
+    <li>
+    <h3>Broadcom BCM3390 Reference Board</h3>
+    <p><strong>Sought for:</strong> The BCM3390 is Broadcom&rsquo;s DOCSIS 3.1 gateway SoC, and it is the silicon inside retail modems such as the ARRIS SURFboard SB8200 and NETGEAR CM1000 &mdash; not the Xfinity XB3, whose autopsy on this site documents an Intel Puma 6 (DHCE2652). Broadcom&rsquo;s engineering reference boards for the chip expose the debug headers and unencrypted boot console that retail designs strip or lock, and no public documentation of one was found; the engineering-board population is unknown &mdash; dated 2026-12-24. Wanted: the reference board&rsquo;s EJTAG header pinout, clean UART boot logs, and board scans showing the debug circuitry retail units omit.</p>
+    <p><strong>Why it matters:</strong> the reference board is the one place the retail gateways&rsquo; locked silicon can be studied in the open.</p>
+    <p><strong>Priority:</strong> ELEVATED</p>
+  </li>
+    <li>
+    <h3>Otis / Dover Elevator Controller &amp; Service Tool</h3>
+    <p><strong>Sought for:</strong> 1990s Otis and Dover (later ThyssenDover) microprocessor elevator controllers and the handheld service tools that talk to them. Otis&rsquo;s lock-in is documented: a 2016 South Carolina procurement record shows Otis and its parts arm Unitec would sell the proprietary service tool for one of its controllers only as a job-specific tool to the elevator owner, and Otis&rsquo;s GAA21750AK3 Blue Test Tool works only with its own controller families over a serial test port. The controllers&rsquo; processor architectures and floor-call bus wiring were not established from public sources &mdash; unknown, dated 2026-12-24. Wanted: controller board scans, EPROM memory maps, service-tool handshake captures, and pin-to-pin maps of the call bus.</p>
+    <p><strong>Why it matters:</strong> buildings run for decades on controllers only the manufacturer can interrogate; the record should not die with the service contract.</p>
+    <p><strong>Priority:</strong> STANDARD</p>
+  </li>
+    <li>
+    <h3>Diebold AccuVote-TSX</h3>
+    <p><strong>Sought for:</strong> Diebold&rsquo;s touchscreen DRE voting terminal, retired from county warehouses across the US. The public record is stronger than its reputation: Princeton&rsquo;s 2006 study (Feldman, Halderman, and Felten) published a full hardware and software analysis of the AccuVote-TS, including a labeled motherboard photograph &mdash; a Hitachi SH7709A design with a socketed EPROM and a SecureTech smart-card reader &mdash; and the TSX runs Windows CE 4.1 on a 32-bit Intel XScale processor with PC Card slots (Verified Voting&rsquo;s equipment database). What is still missing: un-redacted high-resolution top and bottom PCB scans of specific TSX board revisions, and a JTAG test-point map. Wanted: exactly those, per revision.</p>
+    <p><strong>Why it matters:</strong> the most scrutinized voting machine in history still lacks a complete public board record; finishing it closes the file properly.</p>
+    <p><strong>Priority:</strong> STANDARD</p>
+  </li>
 </ol>
 <p class="lede">Have one of these on a shelf? <a href="mailto:contact@bareboard.org">Contact BareBoard to suggest a device or offer hardware</a> &mdash; every bounty claimed is documented and the board updates.</p>
 </section>
