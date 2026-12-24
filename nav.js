@@ -155,8 +155,9 @@
   /* ----- shared shell ----- */
 
   var BAR_SELECTOR = ".site-nav nav > ul > li.has-children";
-  var OPEN_HOVER_MS = 120;  // pause before a hover opens a panel
-  var BROWSE_HOVER_MS = 70; // hover intent pause inside the card
+  var OPEN_HOVER_MS = 0;    // hover opens at once — least effort (James's rule)
+  var CLOSE_HOVER_MS = 300; // grace before a panel closes, so travel never slams it shut
+  var BROWSE_HOVER_MS = 0;  // columns cascade at once on hover, Finder-style
   var RESIZE_MS = 150;
 
   function media(query) {
@@ -555,7 +556,7 @@
 
     function scheduleClose() {
       clearTimer();
-      timer = setTimeout(function () { closeOne(item); }, OPEN_HOVER_MS);
+      timer = setTimeout(function () { closeOne(item); }, CLOSE_HOVER_MS);
     }
 
     if (hasFinePointer) {
