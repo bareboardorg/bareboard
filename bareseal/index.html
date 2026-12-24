@@ -206,13 +206,6 @@
   </section>
 
   <section>
-    <figure class="frank-meme" id="bb-figure-slot">
-      <img src="/img/frank-clean.jpg" width="600" height="365" alt="Frank White (Christopher Walken) in King of New York (1990)." loading="lazy">
-      <figcaption><strong>Fig. 1.</strong> &ldquo;From now on, nothing ships unless I&rsquo;ve opened it. No locked bootloaders, no glued-in batteries, no nothing. A chip gets fabbed, I want to know what&rsquo;s on it. You guys got fat selling devices people can&rsquo;t repair. Now it&rsquo;s the people&rsquo;s turn.&rdquo; &mdash; our own line, written in the voice of Frank White (Christopher Walken), <em>King of New York</em> (1990); the film contains no such line.</figcaption>
-    </figure>
-  </section>
-
-  <section>
     <h2 id="the-seal">The seal itself</h2>
     <p>The manifest lives at <a href="/site.bareseal">/site.bareseal</a>. It is a plain text file &mdash; open it in any editor and read it. Its first lines say which site it seals, the exact moment it was sealed (in UTC), and which key signed it. Then comes one line per file: the file&rsquo;s path, its size in bytes, and its SHA-256 fingerprint. The whole list is tied together by a single root fingerprint, and the file ends with an Ed25519 signature covering every byte above it. Change one byte of one listed file, or one character of the list, and the seal no longer holds &mdash; and the checker below tells you exactly which file failed.</p>
     <p>Three small files are the whole system:</p>
@@ -276,6 +269,5 @@
 <script src="/search.js" defer></script>
 <script src="/i18n.js" defer></script>
 <script src="/quotes.js" defer></script>
-<script src="/figures.js" defer></script>
 </body>
 </html>
