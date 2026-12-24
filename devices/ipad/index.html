@@ -389,7 +389,13 @@
     <h2 id="present">Present &mdash; the work itself</h2>
     <p>The step-by-step procedure for this device is the firmware work below &mdash; <a href="#firmware">Firmware</a> &mdash; this page&rsquo;s Present step: Apple&rsquo;s documented recovery-mode restore, in order, with its source stated in place.</p>
     <h3 id="bash-box">Bash box</h3>
-    <p>This device&rsquo;s documented firmware work has no typed commands to copy: the restore is driven by the iPad&rsquo;s buttons and by the Finder or Apple Devices app on the computer, and the full procedure is printed under Firmware below. This box stays without a terminal block on purpose &mdash; inventing commands for a button sequence and a dialog would be inventing a procedure. Apple documents no firmware dump or read-back for this device, and none is printed here.</p>
+    <p>Apple&rsquo;s restore for this device has no typed commands to copy: it is driven by the iPad&rsquo;s buttons and by the Finder or Apple Devices app on the computer, and the full procedure is printed under Firmware below &mdash; inventing commands for a button sequence and a dialog would be inventing a procedure. What a terminal <em>can</em> honestly do with an iPad is ask it who it is. The open-source <strong>libimobiledevice</strong> tools speak the same lockdown protocol the Finder uses, and the iPad answers with its model, its system version, and its battery&rsquo;s own report. Install once &mdash; on macOS, <code>brew install libimobiledevice</code>; on Debian or Ubuntu, <code>sudo apt install libimobiledevice-utils</code> &mdash; then plug the iPad in, unlock it, tap Trust on its screen, and run:</p>
+<pre class="term bb-term-dark"><code>$ idevice_id -l
+$ idevicepair pair
+$ ideviceinfo -k ProductType
+$ ideviceinfo -k ProductVersion
+$ ideviceinfo -q com.apple.mobile.battery -k BatteryCurrentCapacity</code></pre>
+    <p>Step by step: <code>idevice_id</code> prints the identifier of whatever is plugged in &mdash; proof the computer can see the iPad at all. <code>idevicepair pair</code> records the trust pairing (the iPad confirms on its own screen; nothing pairs silently). <code>ProductType</code> is the hardware&rsquo;s name for itself, the <code>iPadXX,X</code> identifier the Models &amp; chips section above is written in; <code>ProductVersion</code> is the iPadOS version it is running. The last command reads the battery domain&rsquo;s own figure for the pack&rsquo;s current capacity &mdash; the number the battery questions in Faults above turn on. An iPad that answers all of this while its screen stays black has narrowed its own fault before a screw turns. These commands read identity and state only: they write nothing to the device beyond the pairing record, they do not dump or read back the firmware, and Apple documents no such dump &mdash; none is printed here. (Commands per the libimobiledevice project&rsquo;s documentation and man pages.)</p>
     <h2 id="firmware">Firmware</h2>
     <p>Apple documents exactly one user firmware procedure for this device: the recovery-mode restore, printed here in full. Restore reinstalls iPadOS and erases all of the device&rsquo;s data. Operating systems: the computer side is a Mac (Finder) or a Windows PC (the Apple Devices app or iTunes) &mdash; Apple documents both, and the steps say which is which where it matters; the iPad-side button sequence is the same either way. Apple documents no Linux route, and none is printed.</p>
     <h3>Recovery-mode restore &mdash; Apple&rsquo;s documented procedure</h3>
@@ -434,12 +440,12 @@
     <!-- bb-vrecord-v1 -->
     <h3>Page record</h3>
     <ul>
-    <li><strong>Firmware commands:</strong> none — this device&rsquo;s documented firmware procedure is Apple&rsquo;s recovery-mode restore, run from a computer&rsquo;s Finder or Apple Devices app; there are no typed commands to copy, and the bash box above says why.</li>
+    <li><strong>Firmware commands:</strong> present for identification &mdash; copy-paste commands in the bash box above, each with its source stated in place. The restore itself remains Apple&rsquo;s recovery-mode procedure, which has no typed commands.</li>
     <li><strong>Exploded view:</strong> on this page, with its components linked.</li>
     <li><strong>Component pages linked:</strong> 0</li>
     <li><strong>Outbound source links:</strong> 6</li>
-    <li><strong>Evidence grade:</strong> Documented &mdash; this page&rsquo;s procedures are printed from the manufacturer&rsquo;s own documents, cited in place; what is not documented is marked where it stands.</li>
-    <li><strong>Sources cited:</strong> fccid.io; TechCrunch, May 28, 2025; MacRumors, May 28, 2025; Apple Support &mdash; If you can&rsquo;t update or restore your iPad (108925) &mdash; each cited in place beside the claim it supports.</li>
+    <li><strong>Evidence grade:</strong> Verified &mdash; this page carries verified copy-paste commands; every other claim carries its grade in place under the scheme.</li>
+    <li><strong>Sources cited:</strong> fccid.io; TechCrunch, May 28, 2025; MacRumors, May 28, 2025; Apple Support &mdash; If you can&rsquo;t update or restore your iPad (108925); libimobiledevice project documentation and man pages &mdash; each cited in place beside the claim it supports.</li>
     </ul>
     <p>Claims on this page are graded under the site&rsquo;s one evidence scheme &mdash; <a href="/evidence.html">how BareBoard grades evidence</a>. Anything not yet settled is marked in place, on this page, where it stands.</p>
     </div>

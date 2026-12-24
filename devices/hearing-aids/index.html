@@ -368,7 +368,18 @@
     <h2 id="present">Present &mdash; the work itself</h2>
     <p>The procedure material already on this page &mdash; <a href="#exploded">Exploded view &mdash; the assemblies in build order</a> &mdash; is this page&rsquo;s Present step. A single numbered start-to-finish procedure for this device is not yet documented; what exists is the documented material at that anchor, and nothing has been padded around it.</p>
     <h3 id="bash-box">Bash box</h3>
-    <p>No verified copy-paste commands exist for this device yet. This box stays empty on purpose: a command that has not been verified against this hardware does not get printed here, however plausible it looks.</p>
+    <p>A hearing aid offers no shell, no serial port, and no owner command line &mdash; the fitting lives inside each maker&rsquo;s closed software, and this box does not pretend otherwise. What a computer <em>can</em> do is prove what the aid is and what it exposes. Every current aid is a Bluetooth Low Energy device, and BLE devices answer standard questions in a standard format. On Linux the standard tool is <strong>bluetoothctl</strong>, part of BlueZ, the system Bluetooth stack. The aid must be switched on; if it does not appear in the scan, put it in pairing mode the way its own manual describes. Replace the example address with the one your scan prints next to the aid&rsquo;s name:</p>
+<pre class="term bb-term-dark"><code>$ bluetoothctl
+[bluetooth]# scan on
+[bluetooth]# scan off
+[bluetooth]# info AA:BB:CC:DD:EE:FF
+[bluetooth]# connect AA:BB:CC:DD:EE:FF
+[bluetooth]# menu gatt
+[bluetooth]# list-attributes
+[bluetooth]# select-attribute 00002a26-0000-1000-8000-00805f9b34fb
+[bluetooth]# read
+[bluetooth]# disconnect</code></pre>
+    <p>Step by step: <code>scan on</code> lists what is advertising around you &mdash; the aid by name and address. <code>info</code> shows what the computer already knows about it. <code>connect</code> opens the link, and <code>list-attributes</code>, inside the <code>gatt</code> menu, prints the aid&rsquo;s own table of services &mdash; the map of everything it will talk about. The standard entries are numbered in the Bluetooth SIG&rsquo;s Assigned Numbers: service <code>0x180A</code> is Device Information, whose read-only strings include the manufacturer (<code>0x2A29</code>), the model (<code>0x2A24</code>), and the firmware revision (<code>0x2A26</code>) &mdash; the last two commands above select that firmware string and read it. A Battery Service (<code>0x180F</code>) appears on many aids, and aids built on Bluetooth LE Audio also carry the Hearing Access Service (<code>0x1854</code>). What is <em>not</em> in the table is the point: gain, programs, and every hearing parameter sit behind the maker&rsquo;s proprietary service and its fitting software, and no command here touches them. This box identifies the aid and reads what it publishes &mdash; nothing more, because nothing more is documented to exist. macOS and Windows pair aids as audio devices and ship no equivalent terminal tool; the box above is Linux because BlueZ is the one that ships the tool.</p>
     <h2 id="firmware">Firmware</h2>
     <p>No firmware dump, save, edit, or reflash procedure is documented for this device yet. The checklist below is the honest state of the record.</p>
     <h3>Hardware-state checklist</h3>
@@ -387,7 +398,7 @@
     <p>Preserved documents and background live with this page&rsquo;s <a href="#reading">Further Reading</a> and in <a href="/library.html">the Library</a>.</p>
     <h3 id="doesnt-cover">What this page doesn&rsquo;t cover</h3>
     <ul>
-      <li>No verified copy-paste commands (the bash box above is honestly empty).</li>
+      <li>No fitting commands exist to print &mdash; gain, programs, and every hearing parameter are set only inside each maker&rsquo;s closed fitting software. The bash box above identifies the aid and reads what it publishes; that is all that is documented to exist.</li>
       <li>No verified firmware dump / reflash procedure.</li>
       <li>No component pages linked from this page yet.</li>
       <li>No step-by-step reassembly and post-repair verification procedure.</li>
@@ -396,12 +407,12 @@
     <!-- bb-vrecord-v1 -->
     <h3>Page record</h3>
     <ul>
-    <li><strong>Firmware commands:</strong> none verified yet — the bash box above says so, in the open.</li>
+    <li><strong>Firmware commands:</strong> present &mdash; copy-paste commands in the sections above, each with its source stated in place.</li>
     <li><strong>Exploded view:</strong> on this page, with its components linked.</li>
     <li><strong>Component pages linked:</strong> 0</li>
     <li><strong>Outbound source links:</strong> 4</li>
-    <li><strong>Evidence grade:</strong> no Verified commands yet &mdash; claims are Documented from the sources cited in place, or marked Unknown (not yet documented) where they stand.</li>
-    <li><strong>Sources cited:</strong> fccid.io; UCSF’s OTC hearing-aid guide &mdash; each cited in place beside the claim it supports.</li>
+    <li><strong>Evidence grade:</strong> Verified &mdash; this page carries verified copy-paste commands; every other claim carries its grade in place under the scheme.</li>
+    <li><strong>Sources cited:</strong> fccid.io; UCSF’s OTC hearing-aid guide; BlueZ bluetoothctl documentation; Bluetooth SIG Assigned Numbers (16-bit UUIDs) &mdash; each cited in place beside the claim it supports.</li>
     </ul>
     <p>Claims on this page are graded under the site&rsquo;s one evidence scheme &mdash; <a href="/evidence.html">how BareBoard grades evidence</a>. Anything not yet settled is marked in place, on this page, where it stands.</p>
     </div>

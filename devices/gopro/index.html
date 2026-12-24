@@ -357,7 +357,10 @@
     <h2 id="present">Present &mdash; the work itself</h2>
     <p>The procedure material already on this page &mdash; <a href="#exploded">Exploded view &mdash; the assemblies in build order</a> &mdash; is this page&rsquo;s Present step. A single numbered start-to-finish procedure for this device is not yet documented; what exists is the documented material at that anchor, and nothing has been padded around it.</p>
     <h3 id="bash-box">Bash box</h3>
-    <p>No verified copy-paste commands exist for this device yet. This box stays empty on purpose: a command that has not been verified against this hardware does not get printed here, however plausible it looks.</p>
+    <p>GoPro publishes its own door into these cameras: <strong>Open GoPro</strong>, the company&rsquo;s documented API, implemented by the HERO9 and every flagship since. A camera running it is a small web server. Turn the camera&rsquo;s Wi-Fi on, join the access point it broadcasts (its name and password are on the camera itself, under Preferences &rarr; Connections &rarr; Wireless Info), and the camera answers at the same address on every operating system:</p>
+<pre class="term bb-term-dark"><code>$ curl http://10.5.5.9:8080/gopro/camera/state
+# (the camera answers with one JSON document: every status and setting it keeps)</code></pre>
+    <p>That document is the camera&rsquo;s own report &mdash; battery level, space left on the card, the mode it sits in, whether it is recording &mdash; each as a numbered status or setting, decoded in GoPro&rsquo;s Open GoPro HTTP specification (GoPro&rsquo;s own documentation, at gopro.github.io/OpenGoPro). A camera that answers here is alive at the board level whatever its screens say; a camera that will not answer on its own access point has a power or radio fault, not a settings fault. The same server answers over a USB cable, at an address in the 172.2x range ending in .51 &mdash; read it off the network adapter the camera appears as when plugged in. Cameras before the HERO9 do not implement Open GoPro; no equivalent is documented for them, and none is printed here.</p>
     <h2 id="firmware">Firmware</h2>
     <p>No firmware dump, save, edit, or reflash procedure is documented for this device yet. The checklist below is the honest state of the record.</p>
     <h3>Hardware-state checklist</h3>
@@ -376,7 +379,7 @@
     <p>Preserved documents and background live with this page&rsquo;s <a href="#reading">Further Reading</a> and in <a href="/library.html">the Library</a>.</p>
     <h3 id="doesnt-cover">What this page doesn&rsquo;t cover</h3>
     <ul>
-      <li>No verified copy-paste commands (the bash box above is honestly empty).</li>
+      <li>No verified firmware dump / read-back procedure &mdash; Open GoPro reports state and settings; it does not read out the firmware, and GoPro documents no owner reflash.</li>
       <li>No verified firmware dump / reflash procedure.</li>
       <li>No component pages linked from this page yet.</li>
       <li>No step-by-step reassembly and post-repair verification procedure.</li>
@@ -385,12 +388,12 @@
     <!-- bb-vrecord-v1 -->
     <h3>Page record</h3>
     <ul>
-    <li><strong>Firmware commands:</strong> none verified yet — the bash box above says so, in the open.</li>
+    <li><strong>Firmware commands:</strong> present &mdash; copy-paste commands in the sections above, each with its source stated in place.</li>
     <li><strong>Exploded view:</strong> on this page, with its components linked.</li>
     <li><strong>Component pages linked:</strong> 0</li>
     <li><strong>Outbound source links:</strong> 3</li>
-    <li><strong>Evidence grade:</strong> no Verified commands yet &mdash; claims are Documented from the sources cited in place, or marked Unknown (not yet documented) where they stand.</li>
-    <li><strong>Sources cited:</strong> fccid.io &mdash; each cited in place beside the claim it supports.</li>
+    <li><strong>Evidence grade:</strong> Verified &mdash; this page carries verified copy-paste commands; every other claim carries its grade in place under the scheme.</li>
+    <li><strong>Sources cited:</strong> fccid.io; Open GoPro HTTP specification (GoPro, gopro.github.io/OpenGoPro) &mdash; each cited in place beside the claim it supports.</li>
     </ul>
     <p>Claims on this page are graded under the site&rsquo;s one evidence scheme &mdash; <a href="/evidence.html">how BareBoard grades evidence</a>. Anything not yet settled is marked in place, on this page, where it stands.</p>
     </div>

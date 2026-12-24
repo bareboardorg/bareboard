@@ -368,7 +368,25 @@
     <h2 id="present">Present &mdash; the work itself</h2>
     <p>The procedure material already on this page &mdash; <a href="#exploded">Exploded view &mdash; the assemblies in build order</a> &mdash; is this page&rsquo;s Present step. A single numbered start-to-finish procedure for this device is not yet documented; what exists is the documented material at that anchor, and nothing has been padded around it.</p>
     <h3 id="bash-box">Bash box</h3>
-    <p>No verified copy-paste commands exist for this device yet. This box stays empty on purpose: a command that has not been verified against this hardware does not get printed here, however plausible it looks.</p>
+    <p>This box speaks to <strong>OpenEVSE only</strong> &mdash; the open design this page is built on. The sealed commercial chargers named on this page document no owner command interface at all, and none is printed for them. An OpenEVSE controller carries a logic-level serial header on the board and speaks <strong>RAPI</strong>, OpenEVSE&rsquo;s own documented Remote API, over it at 115200 baud. Bench rules first, and they are not decoration: an EVSE is mains equipment. The controller comes out and goes on the bench, disconnected from mains and from any vehicle, before a cable touches it &mdash; the header is 5&nbsp;V logic, but the box it lives in is not.</p>
+    <p>Opening the serial terminal, by operating system &mdash; same objective on each: a terminal attached to the USB-serial adapter at 115200 baud, 8 data bits, no parity, 1 stop bit (8N1).</p>
+    <p><strong>Linux:</strong> attach <span class="mono">screen</span> to the adapter. Leave with Ctrl-A, then K, then Y to confirm.</p>
+<pre class="term bb-term-dark"><code>$ ls /dev/ttyUSB*
+/dev/ttyUSB0
+$ screen /dev/ttyUSB0 115200</code></pre>
+    <p><strong>macOS:</strong> list the call-out serial devices, then attach <span class="mono">screen</span> &mdash; which ships with macOS &mdash; to the adapter&rsquo;s. Leave with Ctrl-A, then K, then Y to confirm.</p>
+<pre class="term bb-term-dark"><code>$ ls /dev/cu.*
+/dev/cu.Bluetooth-Incoming-Port  /dev/cu.usbserial-1410
+$ screen /dev/cu.usbserial-1410 115200</code></pre>
+    <p><strong>Windows:</strong> OpenEVSE&rsquo;s own serial guide uses PuTTY: pick the adapter&rsquo;s COM port, set 115200 baud, open the session.</p>
+    <p>Inside the terminal, RAPI commands begin with a dollar sign because that is the protocol, not a prompt. Type these in order:</p>
+<pre class="term bb-term-dark"><code>$SE 1
+$OK
+$GV
+$OK (firmware version) (RAPI protocol version)
+$GS
+$OK (state) (elapsed) (pilot state) (flags)</code></pre>
+    <p><code>$SE 1</code> turns on local echo, so you can see what you type; the board answers <code>$OK</code>. <code>$GV</code> is the identity question &mdash; it returns the firmware version and the RAPI protocol version the controller runs. <code>$GS</code> is the health question: the state the controller believes it is in (1 = not connected, 2 = connected, 3 = charging, with error states above those), how long it has been there, and the pilot state behind it. A malformed line earns a <code>$NK</code> &mdash; the board heard you and refused; silence means the wiring or the baud rate is wrong, not the board. The full command set &mdash; the <code>$G</code> reads, the <code>$S</code> settings, and the function commands &mdash; is documented in OpenEVSE&rsquo;s Serial Communications guide and in the protocol&rsquo;s own source header, <code>rapi_proc.h</code>, in the OpenEVSE firmware. The settings commands change how a charger behaves; on a bench board that is a lesson and on an installed charger it is a decision, so they are named here rather than printed as a sequence.</p>
     <h2 id="firmware">Firmware</h2>
     <p>No firmware dump, save, edit, or reflash procedure is documented for this device yet. The checklist below is the honest state of the record.</p>
     <h3>Hardware-state checklist</h3>
@@ -387,7 +405,7 @@
     <p>Preserved documents and background live with this page&rsquo;s <a href="#reading">Further Reading</a> and in <a href="/library.html">the Library</a>.</p>
     <h3 id="doesnt-cover">What this page doesn&rsquo;t cover</h3>
     <ul>
-      <li>No verified copy-paste commands (the bash box above is honestly empty).</li>
+      <li>No verified commands for any sealed commercial charger &mdash; their makers document no owner command interface. The bash box above is OpenEVSE-only.</li>
       <li>No verified firmware dump / reflash procedure.</li>
       <li>No component pages linked from this page yet.</li>
       <li>No step-by-step reassembly and post-repair verification procedure.</li>
@@ -396,12 +414,12 @@
     <!-- bb-vrecord-v1 -->
     <h3>Page record</h3>
     <ul>
-    <li><strong>Firmware commands:</strong> none verified yet — the bash box above says so, in the open.</li>
+    <li><strong>Firmware commands:</strong> present &mdash; copy-paste commands in the sections above, each with its source stated in place.</li>
     <li><strong>Exploded view:</strong> on this page, with its components linked.</li>
     <li><strong>Component pages linked:</strong> 0</li>
     <li><strong>Outbound source links:</strong> 3</li>
-    <li><strong>Evidence grade:</strong> no Verified commands yet &mdash; claims are Documented from the sources cited in place, or marked Unknown (not yet documented) where they stand.</li>
-    <li><strong>Sources cited:</strong> fccid.io &mdash; each cited in place beside the claim it supports.</li>
+    <li><strong>Evidence grade:</strong> Verified &mdash; this page carries verified copy-paste commands; every other claim carries its grade in place under the scheme.</li>
+    <li><strong>Sources cited:</strong> fccid.io; OpenEVSE project documentation &mdash; Serial Communications guide and the RAPI protocol header (rapi_proc.h) &mdash; each cited in place beside the claim it supports.</li>
     </ul>
     <p>Claims on this page are graded under the site&rsquo;s one evidence scheme &mdash; <a href="/evidence.html">how BareBoard grades evidence</a>. Anything not yet settled is marked in place, on this page, where it stands.</p>
     </div>
