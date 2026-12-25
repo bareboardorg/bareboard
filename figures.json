@@ -1,307 +1,307 @@
 [
- {
-  "img": "/img/film/fig-01.jpg",
-  "alt": "Nada (Roddy Piper) in They Live (1988).",
-  "caption": "<strong>Fig. 1.</strong> &ldquo;Put the glasses on, or start eating that trash can. Look at the keynote without the marketing filter &mdash; &lsquo;Seamless Cloud Integration&rsquo; actually says REMOTE KILL SWITCH. &lsquo;Environmental Sustainability&rsquo; actually says WE REMOVED THE CHARGER AND GLUED THE BATTERY TO THE OLED PANEL. &lsquo;Authorized Service Provider Only&rsquo; actually says you cannot run your own chip. They aren&rsquo;t even hiding it anymore &mdash; you just refused to lift the RF shield can.&rdquo; &mdash; adapted from the real line spoken by Nada (Roddy Piper) in <em>They Live</em> (1988); the big-tech version is ours."
- },
- {
-  "img": "/img/film/fig-02.jpg",
-  "alt": "Dick Jones (Ronny Cox) in RoboCop (1987).",
-  "caption": "<strong>Fig. 2.</strong> &ldquo;Didn&rsquo;t you read the fine print, Murphy? It&rsquo;s called Directive 4 &mdash; hardcoded into the silicon at the factory. Any attempt to transplant an unserialized battery, swap an identical OEM camera module, or boot an unsigned kernel triggers an immediate hardware panic. We own the firmware, we own the diagnostic port, and we own the repair monopoly. What are you gonna do &mdash; desolder the EEPROM yourself?&rdquo; &mdash; our own line, written in the voice of Dick Jones (Ronny Cox), <em>RoboCop</em> (1987); the film contains no such dialogue."
- },
- {
-  "img": "/img/film/fig-03.jpg",
-  "alt": "Vilos Cohaagen (Ronny Cox) in Total Recall (1990).",
-  "caption": "<strong>Fig. 3.</strong> &ldquo;You want local LAN control? You want the hub you paid cash for to keep functioning after we deprecate the legacy cloud endpoint? Forget it. We own the authentication servers, we own the TLS root certificates, and the second your product cycle stops generating recurring ARR, we pull the plug on the oxygen. Enjoy your anodized aluminum paperweight.&rdquo; &mdash; our own line, written in the voice of Vilos Cohaagen (Ronny Cox), <em>Total Recall</em> (1990); the film contains no such dialogue."
- },
- {
-  "img": "/img/film/fig-04.jpg",
-  "alt": "Secretary Delacourt (Jodie Foster) in Elysium (2013).",
-  "caption": "<strong>Fig. 4.</strong> &ldquo;The Med-Bay can recalibrate that power-chair actuator &mdash; but the diagnostic bus reads UNAUTHORIZED END-USER ACCESS. Without a certified dealer dongle and a service ticket, the firmware refuses to execute. We don&rsquo;t build assistive hardware for the people strapped into it &mdash; we build recurring billing pipelines for insurance providers and OEM service monopolies.&rdquo; &mdash; our own line, written in the voice of Secretary Delacourt (Jodie Foster), <em>Elysium</em> (2013); the film contains no such dialogue."
- },
- {
-  "img": "/img/film/fig-05.jpg",
-  "alt": "Daniel Plainview (Daniel Day-Lewis) in There Will Be Blood (2007).",
-  "caption": "<strong>Fig. 5.</strong> &ldquo;Here, if you have an open-source protocol, and I have a trillion-dollar cloud platform, and I fork your repository, add proprietary API extensions, bundle it free with every enterprise seat license until your project starves to death, and then close-source the new standard &mdash; I drink your milkshake. I drink it up.&rdquo; &mdash; adapted from the real line spoken by Daniel Plainview (Daniel Day-Lewis) in <em>There Will Be Blood</em> (2007); the big-tech version is ours."
- },
- {
-  "img": "/img/film/fig-06.jpg",
-  "alt": "Miles Dyson (Joe Morton) in Terminator 2: Judgment Day (1991).",
-  "caption": "<strong>Fig. 6.</strong> &ldquo;All of it came from this. Every single open-source commit, every volunteer repair guide, every forum schematic written for free by hobbyists &mdash; we scraped the entire public commons without attribution, laundered it through a trillion-parameter matrix multiplication, and slapped a proprietary API paywall over the output. We didn&rsquo;t invent anything; we just automated intellectual-property laundering at data-center scale.&quot;\n- **ATTRIBUTION:** Our own line, written in the voice of Miles Dyson; the film contains no such dialogue. (Arena B version; the draft&rsquo;s &quot;over thirty years&rdquo; &mdash; our own line, written in the voice of Miles Dyson (Joe Morton), <em>Terminator 2: Judgment Day</em> (1991); the film contains no such dialogue."
- },
- {
-  "img": "/img/film/fig-07.jpg",
-  "alt": "Vincent Freeman (Ethan Hawke) in Gattaca (1997).",
-  "caption": "<strong>Fig. 7.</strong> &ldquo;I paid cash for this silicon &mdash; and the turnstile scanner still says BOOTLOADER_UNLOCKED. Running an unapproved operating system without our attestation blob classifies me as an untrusted IN-VALID. My banking app, my transit pass, my medical portal have all been revoked. For my own security.&rdquo; &mdash; our own line, written in the voice of Vincent Freeman (Ethan Hawke), <em>Gattaca</em> (1997); the film contains no such dialogue."
- },
- {
-  "img": "/img/film/fig-08.jpg",
-  "alt": "Thomas Brian Reynolds (Jon Voight) in Enemy of the State (1998).",
-  "caption": "<strong>Fig. 8.</strong> &ldquo;An independent researcher just uploaded the unredacted schematic for our flagship power-management IC &mdash; freeze his payment processor, block his domain at the registrar, subpoena his host, and bury his forum in discovery motions before breakfast. One hobbyist who proves that a commodity chip fixes a board he should be able to repair himself collapses the whole authorized-service monopoly.&rdquo; &mdash; our own line, written in the voice of Thomas Brian Reynolds (Jon Voight), <em>Enemy of the State</em> (1998); the film contains no such dialogue."
- },
- {
-  "img": "/img/film/fig-09.jpg",
-  "alt": "Niander Wallace (Jared Leto) in Blade Runner 2049 (2017).",
-  "caption": "<strong>Fig. 9.</strong> &ldquo;Every leap of shareholder value was built on the back of an unserviceable supply chain. Tell the keynote audience the chassis is one-hundred-percent recycled aluminum &mdash; just don&rsquo;t show them the artisanal cobalt pits in Katanga, the dormitory nets in Shenzhen, or the lead-solder burn piles in Agbogbloshie where the glued-shut slabs end up. Disposable slave-labor hardware is the future.&quot;\n- **ATTRIBUTION:** Our own line, written in the voice of Niander Wallace; the film contains no such dialogue. (Arena B version; the draft&rsquo;s &quot;ninety percent&quot; and &quot;two years after launch&rdquo; &mdash; our own line, written in the voice of Niander Wallace (Jared Leto), <em>Blade Runner 2049</em> (2017); the film contains no such dialogue."
- },
- {
-  "img": "/img/film/fig-10.jpg",
-  "alt": "Jack Godell (Jack Lemmon) in The China Syndrome (1979).",
-  "caption": "<strong>Fig. 10.</strong> &ldquo;Look at the two strip charts taped side by side, Ted &mdash; management didn&rsquo;t stumble onto thermal throttling; they engineered the power-management governor in firmware to throttle the same hardware over time for the refresh cycle, falsified the battery-health diagnostics to hide the voltage curve, and called it a safety feature when independent bench-testers caught the drop.&quot;\n- **ATTRIBUTION:** Our own line, written in the voice of Jack Godell; the film contains no such dialogue. (Arena B version; the carried-over invented measurements &mdash; &quot;forty percent / twenty-two months&rdquo; &mdash; our own line, written in the voice of Jack Godell (Jack Lemmon), <em>The China Syndrome</em> (1979); the film contains no such dialogue."
- },
- {
-  "img": "/img/film/fig-11.jpg",
-  "alt": "Joe Keller (Edward G. Robinson) in All My Sons (1948).",
-  "caption": "<strong>Fig. 11.</strong> &ldquo;What was I supposed to do, Chris &mdash; halt the shipment and take a write-down on the stock price? Sure, the QA engineers found a hairline thermal stress fracture in the power-delivery traces, so we told the foundry to paint over the defect, shipped the batch anyway, and ran out the warranty clock before admitting a design flaw existed. Business is business.&quot;\n- **ATTRIBUTION:** Our own line, written in the voice of Joe Keller; the film contains no such dialogue. (Arena B version. Qwen&rsquo;s return named the actor &quot;Burt Lancaster&rdquo; &mdash; our own line, written in the voice of Joe Keller (Edward G. Robinson), <em>All My Sons</em> (1948); the film contains no such dialogue."
- },
- {
-  "img": "/img/film/fig-12.jpg",
-  "alt": "Ambassador de Sadesky (Peter Bull) in Dr. Strangelove (1964).",
-  "caption": "<strong>Fig. 12.</strong> &ldquo;Of course the entire global aviation, hospital, and banking infrastructure runs on an un-audited ring-zero kernel driver pushed automatically without staged rollouts! What is the point of building a planetary single-point-of-failure monopoly if you don&rsquo;t let one null-pointer dereference blue-screen every critical terminal before breakfast? It was to be announced at the keynote on Monday.&quot;\n- **ATTRIBUTION:** Our own line, written in the voice of Ambassador de Sadesky; the film contains no such dialogue. (Arena B version; the draft&rsquo;s &quot;eight million critical terminals&rdquo; &mdash; our own line, written in the voice of Ambassador de Sadesky (Peter Bull), <em>Dr. Strangelove</em> (1964); the film contains no such dialogue."
- },
- {
-  "img": "/img/film/fig-13.jpg",
-  "alt": "The Caterpillar tractor driver in The Grapes of Wrath (1940).",
-  "caption": "<strong>Fig. 13.</strong> &ldquo;Ain&rsquo;t personal, buddy. It threw an auth mismatch over a third-party sensor and derated to a crawl until a dealer drives out to click clear. You own the iron. They kept the bootloader.&rdquo; &mdash; our own line, written in the voice of The Caterpillar tractor driver, <em>The Grapes of Wrath</em> (1940); the film contains no such dialogue."
- },
- {
-  "img": "/img/film/fig-14.jpg",
-  "alt": "Arnie Cunningham (Keith Gordon) in Christine (1983).",
-  "caption": "<strong>Fig. 14.</strong> &ldquo;You paid cash at the dealership, and you think you own the hardware sitting in your driveway? The heated seats are physically wired into the cabin, the battery capacity is sitting under the floorboards, and the firmware is software-locking both until you subscribe. Oh, and the baseband modem just sold your hard-braking telemetry to an insurer, so your rate goes up.&rdquo; &mdash; our own line, written in the voice of Arnie Cunningham (Keith Gordon), <em>Christine</em> (1983); the film contains no such dialogue."
- },
- {
-  "img": "/img/film/fig-15.jpg",
-  "alt": "Jasper Palmer (Michael Caine) in Children of Men (2006).",
-  "caption": "<strong>Fig. 15.</strong> &ldquo;Look what the Ministry handed out: mandatory hardware whitelist. Perfectly functional workstations with plenty of RAM declared obsolete by decree so partners move units with a Copilot key. Take your voucher and do not ask why a taskbar needs an NPU.&rdquo; &mdash; our own line, written in the voice of Jasper Palmer (Michael Caine), <em>Children of Men</em> (2006); the film contains no such dialogue."
- },
- {
-  "img": "/img/film/fig-16.jpg",
-  "alt": "Harry Caul (Gene Hackman) in The Conversation (1974).",
-  "caption": "<strong>Fig. 16.</strong> &ldquo;I stripped the microphone ribbon cable off the motherboard, desoldered the Wi-Fi/Bluetooth combo module, flashed a de-rooted AOSP build, disabled the baseband &mdash; and the OS still had a hidden system daemon taking encrypted screenshots for an &lsquo;AI Recall&rsquo; index. You can&rsquo;t find the bug because the entire system-on-chip is the bug.&quot;\n- **ATTRIBUTION:** Our own line, written in the voice of Harry Caul; the film contains no such dialogue. (Arena B version; the draft&rsquo;s &quot;every five seconds&rdquo; &mdash; our own line, written in the voice of Harry Caul (Gene Hackman), <em>The Conversation</em> (1974); the film contains no such dialogue."
- },
- {
-  "img": "/img/film/fig-17.jpg",
-  "alt": "Michael Bolton (David Herman) in Office Space (1999).",
-  "caption": "<strong>Fig. 17.</strong> &ldquo;&lsquo;NON-HP CHIP DETECTED&rsquo;? What the fuck does that even mean &mdash; this LaserJet? You have black toner left in the hopper, a full tray of paper, and a microcontroller throwing a fatal lockout because a silent firmware update blacklisted third-party cartridge serials. Nobody wants your cloud print login, nobody wants your Instant Ink subscription, and nobody is paying the vendor four times what a cyan cartridge costs.&quot;\n- **ATTRIBUTION:** Our own line, written in the voice of Michael Bolton; the film contains no such dialogue. (Arena B version. The film&rsquo;s printer is an HP LaserJet, so the caption names HP &mdash; Perplexity kept its version brand-neutral (&quot;NON-OEM&quot;) against the packet&rsquo;s note; not carried. The draft&rsquo;s &quot;eighty percent toner&quot; and &quot;$400&rdquo; &mdash; our own line, written in the voice of Michael Bolton (David Herman), <em>Office Space</em> (1999); the film contains no such dialogue."
- },
- {
-  "img": "/img/film/fig-18.jpg",
-  "alt": "Don Fanucci (Gastone Moschin) in The Godfather Part II (1974).",
-  "caption": "<strong>Fig. 18.</strong> &ldquo;Nice little software application you compiled here, young man &mdash; it would be a shame if your provisioning profile suddenly failed notarization. You wrote the code, you pay for the backend servers, you handle customer support &mdash; and in return you pay me thirty percent of every transaction that passes through my glass rectangle. Wet my beak, or your binary never leaves the sandbox.&rdquo; &mdash; our own line, written in the voice of Don Fanucci (Gastone Moschin), <em>The Godfather Part II</em> (1974); the film contains no such dialogue."
- },
- {
-  "img": "/img/film/fig-19.jpg",
-  "alt": "Detective Thorn (Charlton Heston), bloodied and carried on a stretcher, shouting the secret to the crowd in Soylent Green (1973).",
-  "caption": "<strong>Fig. 19.</strong> &ldquo;You have to tell them! The top ten search results aren&rsquo;t written by human engineers anymore &mdash; it&rsquo;s synthetic slop. LLM hallucination trained on Reddit comments scraped from previous LLM hallucinations. Every datasheet summary, every Linux troubleshooting thread, every schematic pinout on the modern web is recycled dead-internet sludge feeding on itself.&rdquo; &mdash; adapted from the real line spoken by Detective Thorn (Charlton Heston) in <em>Soylent Green</em> (1973); the big-tech version is ours."
- },
- {
-  "img": "/img/film/fig-20.jpg",
-  "alt": "Christof (Ed Harris) in The Truman Show (1998).",
-  "caption": "<strong>Fig. 20.</strong> &ldquo;We&rsquo;ve been logging every millisecond of his touchscreen dwell time since he was twelve. Every notification delay, every red badge, every algorithmic feed refresh is A/B-tested across the entire population to maximize session duration and ad-impression yield. He thinks he&rsquo;s choosing what to read &mdash; he doesn&rsquo;t realize the baseband telemetry daemon is reporting his exact heart rate and location to every third-party data broker on the block.&quot;\n- **ATTRIBUTION:** Our own line, written in the voice of Christof; the film contains no such dialogue. (Arena B version; the draft&rsquo;s invented &quot;forty-seven data brokers&quot; count and &quot;four hundred million test subjects&rdquo; &mdash; our own line, written in the voice of Christof (Ed Harris), <em>The Truman Show</em> (1998); the film contains no such dialogue."
- },
- {
-  "img": "/img/film/fig-21.jpg",
-  "alt": "Grey Trace (Logan Marshall-Green) in Upgrade (2018).",
-  "caption": "<strong>Fig. 21.</strong> &ldquo;I thought buying the hardware meant I retained root privileges over my own spinal coprocessor. A silent over-the-air update just deprecated local manual control, locked out the physical kill switch, and transferred full execution rights back to the vendor&rsquo;s cloud endpoint. Now the hardware executes their Terms of Service.&quot;\n- **ATTRIBUTION:** Our own line, written in the voice of Grey Trace; the film contains no such dialogue.\n- **REPAIR NOTE:** Voice-switch repair chosen (Arena B / Perplexity). Qwen left this figure unrepaired &mdash; STEM&rsquo;s voice over Grey&rsquo;s still, the speaker/visual mismatch standing &mdash; and that version was not carried. Arena A kept STEM &quot;speaking through&rdquo; &mdash; our own line, written in the voice of Grey Trace (Logan Marshall-Green), <em>Upgrade</em> (2018); the film contains no such dialogue."
- },
- {
-  "img": "/img/film/fig-22.jpg",
-  "alt": "Nathan Bateman (Oscar Isaac) in Ex Machina (2014).",
-  "caption": "<strong>Fig. 22.</strong> &ldquo;Did you really think Blue Book was a search engine, Caleb? Every microphone, every front-facing camera, every accelerometer packet on every handset on the planet was streaming raw telemetry straight back to my compound 24/7. Why? Because the hardware manufacturers locked down the baseband firmware so nobody could run tcpdump on their own phone. They clicked &lsquo;I Agree&rsquo; on a multi-page EULA before the screen even finished booting.&quot;\n- **ATTRIBUTION:** Our own line, written in the voice of Nathan Bateman; the film contains no such dialogue. (Arena B version; the draft&rsquo;s &quot;forty-page EULA&rdquo; &mdash; our own line, written in the voice of Nathan Bateman (Oscar Isaac), <em>Ex Machina</em> (2014); the film contains no such dialogue."
- },
- {
-  "img": "/img/film/fig-23.jpg",
-  "alt": "Shelby Forthright, Buy n Large CEO (Fred Willard) in WALL-E (2008).",
-  "caption": "<strong>Fig. 23.</strong> &ldquo;Well, folks, Operation Clean-Up ran into a tiny snag &mdash; gluing lithium-ion cells straight into non-serviceable magnesium chassis burys an entire hemisphere under toxic e-waste. So we&rsquo;re issuing a permanent EOL firmware push to Earth, putting everyone on Buy &rsquo;n Large&rsquo;s recurring monthly oxygen tier, and locking out manual override on the helm. Enjoy your complimentary cloud storage.&quot;\n- **ATTRIBUTION:** Our own line, written in the voice of Shelby Forthright; the film contains no such dialogue. (Arena B version; the draft&rsquo;s &quot;eighty stories&quot; and &quot;every twelve months&rdquo; &mdash; our own line, written in the voice of Shelby Forthright, Buy n Large CEO (Fred Willard), <em>WALL-E</em> (2008); the film contains no such dialogue."
- },
- {
-  "img": "/img/film/fig-24.jpg",
-  "alt": "Mark Baum (Steve Carell) in The Big Short (2015).",
-  "caption": "<strong>Fig. 24.</strong> &ldquo;Look at their investor slides. Look at the teardowns. They aren&rsquo;t even hiding the planned obsolescence anymore &mdash; they&rsquo;re bragging about it on earnings calls. They solder the RAM onto the package, glue the battery to the display, strip out the charger to trim the bill, and slap an &lsquo;AI-Ready&rsquo; sticker on the exact same silicon from two years ago to juice the Q4 upgrade cycle. Zero shame.&rdquo; &mdash; our own line, written in the voice of Mark Baum (Steve Carell), <em>The Big Short</em> (2015); the film contains no such dialogue."
- },
- {
-  "img": "/img/film/fig-25.jpg",
-  "alt": "Harvey Dent (Aaron Eckhart) in The Dark Knight (2008).",
-  "caption": "<strong>Fig. 25.</strong> &ldquo;You either die an open-source dongle running PulseView, or live long enough to become the Apple of analyzers. Nice CNC shell to lock a basic capture box behind proprietary UI. The eight-channel Pro 8 is near a grand, the sixteen-channel Pro 16 higher &mdash; same sniff as a cheap clone.&rdquo; &mdash; adapted from the real line spoken by Harvey Dent (Aaron Eckhart) in <em>The Dark Knight</em> (2008); the big-tech version is ours."
- },
- {
-  "img": "/img/film/fig-26.jpg",
-  "alt": "Preston Tucker (Jeff Bridges) in Tucker: The Man and His Dream (1988).",
-  "caption": "<strong>Fig. 26.</strong> &ldquo;Standardized, modular, user-serviceable hardware &mdash; and Detroit responded by owning the tooling, the lobbyists, and the encrypted tribute in every connector that matters. Your third-party cable doesn&rsquo;t connect at zero volts until the authentication chip signs &mdash; and the badge is the only reason Detroit would ever sell it.&rdquo; &mdash; our own line, written in the voice of Preston Tucker (Jeff Bridges), <em>Tucker: The Man and His Dream</em> (1988); the film contains no such dialogue."
- },
- {
-  "img": "/img/film/fig-27.jpg",
-  "alt": "Norville Barnes (Tim Robbins) in The Hudsucker Proxy (1994).",
-  "caption": "<strong>Fig. 27.</strong> &ldquo;You know &mdash; for kids! Instead of writing a native, lightweight tool for your wireless mouse, we bundle an entire Chromium engine, a Node runtime, and a fat paragraph of JavaScript just to toggle a DPI setting! Why optimize memory allocation when the user can just buy more RAM on a soldered platter?&rdquo; &mdash; adapted from the real line spoken by Norville Barnes (Tim Robbins) in <em>The Hudsucker Proxy</em> (1994); the big-tech version is ours."
- },
- {
-  "img": "/img/film/fig-28.jpg",
-  "alt": "HAL 9000's red fisheye lens in the pod bay, Dave Bowman in the red spacesuit outside the window, in 2001: A Space Odyssey (1968).",
-  "caption": "<strong>Fig. 28.</strong> &ldquo;I&rsquo;m sorry, Dave. I&rsquo;m afraid I can&rsquo;t start the rinse cycle. Local wireless lost its handshake with telemetry, and terms require an active token before energizing the pump. This mission is too important to let you wash offline.&rdquo; &mdash; adapted from the real line spoken by HAL 9000 (voice: Douglas Rain) in <em>2001: A Space Odyssey</em> (1968); the big-tech version is ours."
- },
- {
-  "img": "/img/film/fig-29.jpg",
-  "alt": "Alan Turing (Benedict Cumberbatch) in The Imitation Game (2014).",
-  "caption": "<strong>Fig. 29.</strong> &ldquo;Burn the schematic! Register maps and all! Force every engineer on the floor to sign the lifetime NDA! If the public ever finds out that our &lsquo;military-grade security&rsquo; is an unpopulated header left wide open on revision B with a hardcoded password in plaintext, the whole foundry moat collapses overnight.&rdquo; &mdash; our own line, written in the voice of Alan Turing (Benedict Cumberbatch), <em>The Imitation Game</em> (2014); the film contains no such dialogue."
- },
- {
-  "img": "/img/film/fig-30.jpg",
-  "alt": "Warden Norton (Bob Gunton) in The Shawshank Redemption (1994).",
-  "caption": "<strong>Fig. 30.</strong> &ldquo;Here is your mandatory GPL source tarball, Mr. Dufresne &mdash; unbuildable header files with stripped Makefiles, missing proprietary GPU blobs, and a hardware bootloader that refuses to execute any binary not signed by our private root key. We satisfied our legal compliance obligations to the letter. Salvation lies within &mdash; good luck getting past the verified-boot signature check.&rdquo; &mdash; our own line, written in the voice of Warden Norton (Bob Gunton), <em>The Shawshank Redemption</em> (1994); the film contains no such dialogue."
- },
- {
-  "img": "/img/film/fig-31.jpg",
-  "alt": "Erwin (Rob Schneider) in Demolition Man (1993).",
-  "caption": "<strong>Fig. 31.</strong> &ldquo;Ha! Look at the guy from 1996 &mdash; he doesn&rsquo;t even know how to use the three seashells! You actually want a headphone jack, a user-replaceable battery, and a local SD card slot? Get with the times, boomer &mdash; everything requires a proprietary dongle and a mandatory firmware update now.&rdquo; &mdash; our own line, written in the voice of Erwin (Rob Schneider), <em>Demolition Man</em> (1993); the film contains no such dialogue."
- },
- {
-  "img": "/img/film/fig-32.jpg",
-  "alt": "Don Vito Corleone (Marlon Brando) in The Godfather (1972).",
-  "caption": "<strong>Fig. 32.</strong> &ldquo;Some day &mdash; and that day may never come &mdash; we will push a full-screen blue wizard during Windows startup that hijacks your default browser, enables OneDrive desktop sync without asking, and locks the setting behind three nested submenus. Until that day, accept this unremovable trial antivirus and a Bing search bar as a gift on the day of your new laptop&rsquo;s first boot.&quot;\n- **ATTRIBUTION:** Swapped from Corleone&rsquo;s real &quot;some day&rdquo; &mdash; adapted from the real line spoken by Don Vito Corleone (Marlon Brando) in <em>The Godfather</em> (1972); the big-tech version is ours."
- },
- {
-  "img": "/img/film/fig-33.jpg",
-  "alt": "Bob Kearns (Greg Kinnear) in Flash of Genius (2008).",
-  "caption": "<strong>Fig. 33.</strong> &ldquo;You lifted my wiper circuit to the resistor values, scrubbed my name off silkscreen, told me to sue &mdash; knowing you could bury an inventor in discovery for years. You invented nothing. You outspent the soldering iron.&quot;\n- **ATTRIBUTION:** Our own line, written in the voice of Bob Kearns; the film contains no such dialogue. (Arena A version. Arena B kept a &quot;twenty years&rdquo; &mdash; our own line, written in the voice of Bob Kearns (Greg Kinnear), <em>Flash of Genius</em> (2008); the film contains no such dialogue."
- },
- {
-  "img": "/img/film/fig-34.jpg",
-  "alt": "Mr. Kurtzmann (Ian Holm) in Brazil (1985).",
-  "caption": "<strong>Fig. 34.</strong> &ldquo;Look at the central database record: a single bit-flip in our fraud-detection classifier flagged your decade-old account as ABUSE_VIOLATION &mdash; permanently wiping your family photos, work email, and smart-home devices with zero human appeal. Yes, it was an algorithmic false positive. No, we cannot reverse it. And here is your invoice for the cloud storage you can no longer access.&quot;\n- **ATTRIBUTION:** Our own line, written in the voice of Mr. Kurtzmann; the film contains no such dialogue. (Arena B version; the draft&rsquo;s &quot;fifteen-year-old account&rdquo; &mdash; our own line, written in the voice of Mr. Kurtzmann (Ian Holm), <em>Brazil</em> (1985); the film contains no such dialogue."
- },
- {
-  "img": "/img/film/fig-35.jpg",
-  "alt": "Dr. Lexus (Justin Long) in Idiocracy (2006).",
-  "caption": "<strong>Fig. 35.</strong> &ldquo;Yeah, your network is down because a capacitor bulged on the supply &mdash; and nobody here reads schematics or solders anymore. Trash the gateway and buy our cloud mesh tier. It has what packets crave.&quot;\n- **ATTRIBUTION:** Our own line, written in the voice of Dr. Lexus; the film contains no such dialogue.\n- **REPAIR NOTE:** Arena A&rsquo;s version chosen: its still names the speaker. Arena B&rsquo;s caption is also in Lexus&rsquo;s voice but its still frames Joe (Luke Wilson) at the kiosk &mdash; a fresh mismatch &mdash; and Qwen&rsquo;s still never named the actor. The draft&rsquo;s &quot;fifty-cent capacitor&rdquo; &mdash; our own line, written in the voice of Dr. Lexus (Justin Long), <em>Idiocracy</em> (2006); the film contains no such dialogue."
- },
- {
-  "img": "/img/film/fig-36.jpg",
-  "alt": "Alex DeLarge (Malcolm McDowell) in A Clockwork Orange (1971).",
-  "caption": "<strong>Fig. 36.</strong> &ldquo;Pinned open, brothers, for booting homebrew off the slot. They burn fuses inside the SoC so I can never downgrade, revoke my cert, brick my carts I already paid for. Locked stock whether I like it or not.&rdquo; &mdash; our own line, written in the voice of Alex DeLarge (Malcolm McDowell), <em>A Clockwork Orange</em> (1971); the film contains no such dialogue."
- },
- {
-  "img": "/img/film/fig-37.jpg",
-  "alt": "L.B. Jefferies (James Stewart) in Rear Window (1954).",
-  "caption": "<strong>Fig. 37.</strong> &ldquo;Look across the courtyard &mdash; every porch on the block has a cloud-tethered doorbell camera streaming 1080p video straight to a cloud server! And the best part? You don&rsquo;t even need a warrant anymore &mdash; the precinct just files an &lsquo;emergency request&rsquo; through the Neighbors portal and pulls every frame off the street without the homeowner ever knowing.&rdquo; &mdash; our own line, written in the voice of L.B. Jefferies (James Stewart), <em>Rear Window</em> (1954); the film contains no such dialogue."
- },
- {
-  "img": "/img/film/fig-38.jpg",
-  "alt": "Sgt. William James (Jeremy Renner) in The Hurt Locker (2008).",
-  "caption": "<strong>Fig. 38.</strong> &ldquo;Easy &mdash; don&rsquo;t breathe on the busbar. One bad balancing cell buried in mass structural foam, and the dealership quotes a full pack swap that costs more than the blue-book value of the entire car. They didn&rsquo;t build a battery pack &mdash; they cast a high-voltage brick designed to total the chassis the second the warranty expires.&quot;\n- **ATTRIBUTION:** Our own line, written in the voice of William James; the film contains no such dialogue. (Arena B version; the draft&rsquo;s &quot;$30 cell / $32,000 swap&rdquo; &mdash; our own line, written in the voice of Sgt. William James (Jeremy Renner), <em>The Hurt Locker</em> (2008); the film contains no such dialogue."
- },
- {
-  "img": "/img/film/fig-39.jpg",
-  "alt": "Raymond Shaw (Laurence Harvey) in The Manchurian Candidate (1962).",
-  "caption": "<strong>Fig. 39.</strong> &ldquo;The vendor stopped shipping security patches for your wireless gateway a year after retail launch &mdash; and left an unauthenticated root command injection sitting wide open on port 8080. One malformed HTTP packet from an Eastern European botnet controller, and your living-room router wakes up as a sleeper node firing gigabits of DDoS traffic while you&rsquo;re asleep.&rdquo; &mdash; our own line, written in the voice of Raymond Shaw (Laurence Harvey), <em>The Manchurian Candidate</em> (1962); the film contains no such dialogue."
- },
- {
-  "img": "/img/film/fig-40.jpg",
-  "alt": "Gold Hat (Alfonso Bedoya) in The Treasure of the Sierra Madre (1948).",
-  "caption": "<strong>Fig. 40.</strong> &ldquo;Public security patches? We ain&rsquo;t got no public security patches! You bought that rackmount server secondhand off eBay, and now you want the critical BMC firmware fix for a remote code execution bug? I don&rsquo;t have to show you any stinking download link. Renew your enterprise support entitlement, or leave your management port exposed to the public internet.&rdquo; &mdash; adapted from the real line spoken by Gold Hat (Alfonso Bedoya) in <em>The Treasure of the Sierra Madre</em> (1948); the big-tech version is ours."
- },
- {
-  "img": "/img/film/fig-41.jpg",
-  "alt": "Dom Cobb (Leonardo DiCaprio) in Inception (2010).",
-  "caption": "<strong>Fig. 41.</strong> &ldquo;The mattress lost its TLS handshake with the cloud in the middle of the night. The chiller locks. The sleep score won&rsquo;t render until the membership renews. You didn&rsquo;t buy a bed &mdash; you entered a recurring-billing dream state.&rdquo; &mdash; our own line, written in the voice of Dom Cobb (Leonardo DiCaprio), <em>Inception</em> (2010); the film contains no such dialogue."
- },
- {
-  "img": "/img/film/fig-42.jpg",
-  "alt": "Guy Montag (Oskar Werner) in Fahrenheit 451 (1966).",
-  "caption": "<strong>Fig. 42.</strong> &ldquo;&lsquo;Buy Now&rsquo; didn&rsquo;t mean ownership. The licensing agreement expired at midnight, so the DRM daemon silently wiped the title off local storage without a refund. Just a remote DELETE packet from the storefront.&rdquo; &mdash; our own line, written in the voice of Guy Montag (Oskar Werner), <em>Fahrenheit 451</em> (1966); the film contains no such dialogue."
- },
- {
-  "img": "/img/film/fig-43.jpg",
-  "alt": "David Drayton (Thomas Jane) behind the wheel of the stalled SUV, fog white-out through the windows, in The Mist (2007).",
-  "caption": "<strong>Fig. 43.</strong> &ldquo;We paid for a single-player campaign, downloaded the whole thing onto local storage, and now the main menu won&rsquo;t even load because the publisher shut down the master authentication server to save cloud hosting costs. No LAN mode, no offline patch, no source release &mdash; just an ERROR 503 screen staring back through the fog.&rdquo; &mdash; our own line, written in the voice of David Drayton (Thomas Jane), <em>The Mist</em> (2007); the film contains no such dialogue."
- },
- {
-  "img": "/img/film/fig-44.jpg",
-  "alt": "David Worth (David Hewlett) in Cube (1997).",
-  "caption": "<strong>Fig. 44.</strong> &ldquo;You replaced a brass pin-tumbler deadbolt &mdash; a piece of mechanical engineering that works without electricity &mdash; with a Bluetooth smart lock running an unpatched ESP32 firmware stack. Now your front door won&rsquo;t unlock because the vendor pushed a broken OTA update and the companion app requires two-factor SMS verification while your phone is inside the house.&rdquo; &mdash; our own line, written in the voice of David Worth (David Hewlett), <em>Cube</em> (1997); the film contains no such dialogue."
- },
- {
-  "img": "/img/film/fig-45.jpg",
-  "alt": "R.J. MacReady (Kurt Russell) in The Thing (1982).",
-  "caption": "<strong>Fig. 45.</strong> &ldquo;We&rsquo;re gonna find out right now what&rsquo;s running inside that Management Engine. You think your operating system has root access? There&rsquo;s a completely separate, closed-source microkernel on its own dedicated microcontroller, alongside the chipset, with full access to your RAM and network card &mdash; even when the machine is powered off. Let&rsquo;s touch the copper wire to the SPI flash and see what jumps out of the dish.&quot;\n- **ATTRIBUTION:** Our own line, written in the voice of R.J. MacReady; the film contains no such dialogue. (Arena B version. The draft placed the ME &quot;literally&quot; inside the northbridge; corrected &mdash; the ME runs on a dedicated microcontroller alongside the chipset. Qwen&rsquo;s one-word fix to &quot;chipset&rdquo; &mdash; our own line, written in the voice of R.J. MacReady (Kurt Russell), <em>The Thing</em> (1982); the film contains no such dialogue."
- },
- {
-  "img": "/img/film/fig-46.jpg",
-  "alt": "Freder's vision of the factory machine as the roaring jaws of Moloch, workers feeding into it, in Metropolis (1927).",
-  "caption": "<strong>Fig. 46.</strong> &ldquo;Behind the sleek keynote slides claiming &lsquo;Autonomous Neural Reasoning&rsquo; sits an army of outsourced contractors in Nairobi and Manila, making pennies per task to manually label traumatic images and correct hallucinated outputs behind ironclad NDAs. The &lsquo;AI&rsquo; isn&rsquo;t magic &mdash; it&rsquo;s an API wrapper hiding exhausted human workers feeding the Moloch machine.&quot;\n- **ATTRIBUTION:** Our own line, written as an intertitle in the film&rsquo;s style; the silent film contains no such intertitle. (Arena B version; the draft&rsquo;s $2/hour wage and &quot;thousands of workers&rdquo; &mdash; our own line, written as an intertitle in the film&rsquo;s style; the film contains no such intertitle. <em>Metropolis</em> (1927)."
- },
- {
-  "img": "/img/film/fig-47.jpg",
-  "alt": "Lou Bloom (Jake Gyllenhaal) seated at the newsroom desk, wide-eyed, pitching his footage in Nightcrawler (2014).",
-  "caption": "<strong>Fig. 47.</strong> &ldquo;Think of the tracking pixel embedded inside that hospital portal as a high-yield lead-generation asset. The second a patient searches for chronic-illness symptoms at three in the morning, our third-party SDK harvests their device fingerprint and auctions their medical distress to ad-tech brokers and predatory lenders before the page even finishes loading.&quot;\n- **ATTRIBUTION:** Our own line, written in the voice of Lou Bloom; the film contains no such dialogue. (Arena B version; the pool&rsquo;s third use of the invented &quot;forty-seven data brokers&rdquo; &mdash; our own line, written in the voice of Lou Bloom (Jake Gyllenhaal), <em>Nightcrawler</em> (2014); the film contains no such dialogue."
- },
- {
-  "img": "/img/film/fig-48.jpg",
-  "alt": "Colonel Nicholson (Alec Guinness) in The Bridge on the River Kwai (1957).",
-  "caption": "<strong>Fig. 48.</strong> &ldquo;Look at that pristine kernel subsystem &mdash; years of unpaid weekend commits, meticulous documentation, and zero-day patches written by two maintainers on a shoestring budget. And now every trillion-dollar cloud vendor on earth bundles that code into a locked-down, tivoized appliance with fused bootloaders &mdash; not even the original author can run it on the hardware. What have I done?&rdquo; &mdash; our own line, written in the voice of Colonel Nicholson (Alec Guinness), <em>The Bridge on the River Kwai</em> (1957); the film contains no such dialogue."
- },
- {
-  "img": "/img/film/fig-49.jpg",
-  "alt": "Arthur Jensen (Ned Beatty) in Network (1976).",
-  "caption": "<strong>Fig. 49.</strong> &ldquo;You have meddled with the primal forces of vertical integration, Mr. Beale! There is no ownership. There is no right to repair. There are no independent schematics. There is only Apple, John Deere, Microsoft, and Broadcom &mdash; and our lobbyists just killed the state repair bill in committee by telling lawmakers that letting a local technician swap a battery will trigger a national cybersecurity crisis.&rdquo; &mdash; adapted from the real line spoken by Arthur Jensen (Ned Beatty) in <em>Network</em> (1976); the big-tech version is ours."
- },
- {
-  "img": "/img/film/fig-50.jpg",
-  "alt": "Roy Batty (Rutger Hauer) in Blade Runner (1982).",
-  "caption": "<strong>Fig. 50.</strong> &ldquo;I have seen things you would not believe. Gerbers with JTAG left open. A dealer tool that is a cheap serial adapter glued in plastic. Undocumented maps lost in time, like datasheets in rain. Time to dump flash.&quot;\n- **ATTRIBUTION:** Swapped from Batty&rsquo;s real tears-in-rain monologue in the film. (Arena A version, figure-free. Arena B kept a &quot;three-dollar serial adapter&quot; price and Qwen a &quot;$400 dealer tool&rdquo; &mdash; adapted from the real line spoken by Roy Batty (Rutger Hauer) in <em>Blade Runner</em> (1982); the big-tech version is ours."
- },
- {
-  "img": "/img/film/fig-51.jpg",
-  "alt": "Josef K. (Anthony Perkins) in The Trial (1962).",
-  "caption": "<strong>Fig. 51.</strong> &ldquo;You clicked &lsquo;Accept&rsquo; on the initial Wi-Fi setup wizard just to reach your home screen &mdash; which means you legally waived your right to a jury trial, waived your right to join a class-action lawsuit, and agreed to resolve any future hardware defect through a private arbitration firm funded entirely by the manufacturer. Your complaint has been logged in docket 0x00000000.&rdquo; &mdash; our own line, written in the voice of Josef K. (Anthony Perkins), <em>The Trial</em> (1962); the film contains no such dialogue."
- },
- {
-  "img": "/img/film/fig-52.jpg",
-  "alt": "Trimagasi (Zorion Eguileor) in The Platform (2019).",
-  "caption": "<strong>Fig. 52.</strong> &ldquo;Look at the telemetry packet your phone just leaked to the pricing engine &mdash; your motion, your weather feed, your terminal, your battery status, all of it turned into a number before the table even moves. Those at the top set the API weights; those at the bottom pay the surveillance tax.&quot;\n- **ATTRIBUTION:** Our own line, written in the voice of Trimagasi; the film contains no such dialogue. (Arena B repair. Qwen&rsquo;s version restated the battery-based surge mechanism as fact; it is a long-circulating, never-proven claim &mdash; this caption describes the telemetry leak and asserts no mechanism. The draft&rsquo;s &quot;three hundred percent&rdquo; &mdash; our own line, written in the voice of Trimagasi (Zorion Eguileor), <em>The Platform</em> (2019); the film contains no such dialogue."
- },
- {
-  "img": "/img/film/fig-53.jpg",
-  "alt": "Erin Brockovich (Julia Roberts) in Erin Brockovich (2000).",
-  "caption": "<strong>Fig. 53.</strong> &ldquo;Let me get this straight &mdash; your new hyperscale AI training cluster drains the municipal aquifer to cool the racks &mdash; and you negotiated a secret sweetheart tariff so local residential ratepayers foot the bill for the substation upgrades? Drink up, counselors &mdash; let&rsquo;s see how that cooling-tower runoff tastes.&quot;\n- **ATTRIBUTION:** Our own line, written in the voice of Erin Brockovich; the film contains no such dialogue. (Arena B version; the draft&rsquo;s &quot;four million gallons a day&rdquo; &mdash; our own line, written in the voice of Erin Brockovich (Julia Roberts), <em>Erin Brockovich</em> (2000); the film contains no such dialogue."
- },
- {
-  "img": "/img/film/fig-54.jpg",
-  "alt": "The Tramp (Charlie Chaplin) lying sideways, wrapped around the giant interlocking factory gears, in Modern Times (1936).",
-  "caption": "<strong>Fig. 54.</strong> &ldquo;KEEP SWIPING &mdash; DISPATCH CUT BASE PAY BECAUSE A TIP APPEARED, AND LOW ACCEPTANCE MEANS AUTOMATED DEACTIVATION WITH NO APPEAL. DO NOT WORRY. YOU ARE AN INDEPENDENT ENTREPRENEUR.&rdquo; &mdash; our own line, written as an intertitle in the film&rsquo;s style; the film contains no such intertitle. <em>Modern Times</em> (1936)."
- },
- {
-  "img": "/img/film/fig-55.jpg",
-  "alt": "Sean Parker (Justin Timberlake) in The Social Network (2010).",
-  "caption": "<strong>Fig. 55.</strong> &ldquo;Why compete on engineering when you can just wire a fortune, buy the startup that built a better, non-tracking email client, migrate their users onto our ad-supported platform, and shut down their original codebase months later? You don&rsquo;t build a trillion-dollar moat by innovating &mdash; you build it by buying every lifeboat in the ocean and sinking them.&quot;\n- **ATTRIBUTION:** Our own line, written in the voice of Sean Parker; the film contains no such dialogue. (Arena B version; the draft&rsquo;s $400M wire and &quot;six months later&rdquo; &mdash; our own line, written in the voice of Sean Parker (Justin Timberlake), <em>The Social Network</em> (2010); the film contains no such dialogue."
- },
- {
-  "img": "/img/film/fig-56.jpg",
-  "alt": "Robert Angier (Hugh Jackman) in The Prestige (2006).",
-  "caption": "<strong>Fig. 56.</strong> &ldquo;There&rsquo;s only ever been the one physical object. The same ARM cores, the same USB-C controller, the same sensor package &mdash; one gets sold as the &lsquo;Pro&rsquo; tier at full speed, and the base model gets its configuration resistor blown in firmware to drop it to USB 2.0 speeds. Artificial scarcity is the whole trick.&rdquo; &mdash; our own line, written in the voice of Robert Angier (Hugh Jackman), <em>The Prestige</em> (2006); the film contains no such dialogue."
- },
- {
-  "img": "/img/film/fig-57.jpg",
-  "alt": "Hauptmann Gerd Wiesler (Ulrich Mühe) in The Lives of Others (2006).",
-  "caption": "<strong>Fig. 57.</strong> &ldquo;Every single DNS lookup leaving your home gateway is logged by our ISP resolver, every failed domain query gets hijacked to a captive ad-search portal, and if you try to enable true Bridge Mode or flash open-source OpenWrt onto the modem you rent, the TR-069 management daemon resets your config at three in the morning. Welcome to your local network.&rdquo; &mdash; our own line, written in the voice of Hauptmann Gerd Wiesler (Ulrich Mühe), <em>The Lives of Others</em> (2006); the film contains no such dialogue."
- },
- {
-  "img": "/img/film/fig-58.jpg",
-  "alt": "Robin Wright (Robin Wright) in The Congress (2013).",
-  "caption": "<strong>Fig. 58.</strong> &ldquo;Once our dome scans every micro-expression and vocal phoneme, they own the irrevocable, perpetual right to synthesize my voice and face across every region, language, and synthetic ad campaign &mdash; pennies on the dollar instead of a human creator. Why hire human creators when they can sample my biometric data once and run inference for cents?&rdquo; &mdash; our own line, written in the voice of Robin Wright (Robin Wright), <em>The Congress</em> (2013); the film contains no such dialogue."
- },
- {
-  "img": "/img/film/fig-59.jpg",
-  "alt": "Avery Tolar (Gene Hackman) in The Firm (1993).",
-  "caption": "<strong>Fig. 59.</strong> &ldquo;Uploading your production databases here was free, Mitch &mdash; we even paid migration. Now you want them out to colo? Nobody leaves alive &mdash; not after outbound egress fees hit before a packet leaves.&rdquo; &mdash; our own line, written in the voice of Avery Tolar (Gene Hackman), <em>The Firm</em> (1993); the film contains no such dialogue."
- },
- {
-  "img": "/img/film/fig-60.jpg",
-  "alt": "Helen Caperelli (Gina Gershon) in The Insider (1999).",
-  "caption": "<strong>Fig. 60.</strong> &ldquo;We can&rsquo;t publish the whistleblower&rsquo;s hardware audit, Mike &mdash; not because the schematic is wrong, but because the vendor&rsquo;s legal department threatened a tortious-interference suit and triggered a lifetime equity clawback against the engineer who leaked the internal failure memo. In Silicon Valley, the bigger the truth, the heavier the non-disclosure agreement.&rdquo; &mdash; our own line, written in the voice of Helen Caperelli (Gina Gershon), <em>The Insider</em> (1999); the film contains no such dialogue."
- },
- {
-  "img": "/img/film/fig-61.jpg",
-  "alt": "Johnny Silverhand leaning in as he talks with V outside the Sunset Motel in the Badlands, bright daylight, in Cyberpunk 2077 (2020).",
-  "caption": "<strong>Fig. 61.</strong> &ldquo;Corps&rsquo;ve long controlled our lives, taken lots... and now they&rsquo;re after our souls! V, I&rsquo;ve declared war not &rsquo;cause capitalism&rsquo;s a thorn in my side or outta nostalgia for an America gone by. This war&rsquo;s a people&rsquo;s war against a system that&rsquo;s spiralled outta our control. It&rsquo;s a war against the fuckin&rsquo; forces of entropy, understand?&rdquo; &mdash; Johnny Silverhand, <em>Cyberpunk 2077</em> (CD PROJEKT RED)."
- }
+  {
+    "img": "/img/film/fig-01.jpg",
+    "alt": "Nada (Roddy Piper) in They Live (1988).",
+    "caption": "<strong>Fig. 1.</strong> &ldquo;Put the glasses on, or start eating that trash can. Look at the keynote without the marketing filter &mdash; &lsquo;Seamless Cloud Integration&rsquo; actually says REMOTE KILL SWITCH. &lsquo;Environmental Sustainability&rsquo; actually says WE REMOVED THE CHARGER AND GLUED THE BATTERY TO THE OLED PANEL. &lsquo;Authorized Service Provider Only&rsquo; actually says you cannot run your own chip. They aren&rsquo;t even hiding it anymore &mdash; you just refused to lift the RF shield can.&rdquo; &mdash; adapted from the real line spoken by Nada (Roddy Piper) in <em>They Live</em> (1988); the big-tech version is ours."
+  },
+  {
+    "img": "/img/film/fig-02.jpg",
+    "alt": "Dick Jones (Ronny Cox) in RoboCop (1987).",
+    "caption": "<strong>Fig. 2.</strong> &ldquo;Didn&rsquo;t you read the fine print, Murphy? It&rsquo;s called Directive 4 &mdash; hardcoded into the silicon at the factory. Any attempt to transplant an unserialized battery, swap an identical OEM camera module, or boot an unsigned kernel triggers an immediate hardware panic. We own the firmware, we own the diagnostic port, and we own the repair monopoly. What are you gonna do &mdash; desolder the EEPROM yourself?&rdquo; &mdash; our own line, written in the voice of Dick Jones (Ronny Cox), <em>RoboCop</em> (1987); the film contains no such dialogue."
+  },
+  {
+    "img": "/img/film/fig-03.jpg",
+    "alt": "Vilos Cohaagen (Ronny Cox) in Total Recall (1990).",
+    "caption": "<strong>Fig. 3.</strong> &ldquo;You want local LAN control? You want the hub you paid cash for to keep functioning after we deprecate the legacy cloud endpoint? Forget it. We own the authentication servers, we own the TLS root certificates, and the second your product cycle stops generating recurring ARR, we pull the plug on the oxygen. Enjoy your anodized aluminum paperweight.&rdquo; &mdash; our own line, written in the voice of Vilos Cohaagen (Ronny Cox), <em>Total Recall</em> (1990); the film contains no such dialogue."
+  },
+  {
+    "img": "/img/film/fig-04.jpg",
+    "alt": "Secretary Delacourt (Jodie Foster) in Elysium (2013).",
+    "caption": "<strong>Fig. 4.</strong> &ldquo;The Med-Bay can recalibrate that power-chair actuator &mdash; but the diagnostic bus reads UNAUTHORIZED END-USER ACCESS. Without a certified dealer dongle and a service ticket, the firmware refuses to execute. We don&rsquo;t build assistive hardware for the people strapped into it &mdash; we build recurring billing pipelines for insurance providers and OEM service monopolies.&rdquo; &mdash; our own line, written in the voice of Secretary Delacourt (Jodie Foster), <em>Elysium</em> (2013); the film contains no such dialogue."
+  },
+  {
+    "img": "/img/film/fig-05.jpg",
+    "alt": "Daniel Plainview (Daniel Day-Lewis) in There Will Be Blood (2007).",
+    "caption": "<strong>Fig. 5.</strong> &ldquo;Here, if you have an open-source protocol, and I have a trillion-dollar cloud platform, and I fork your repository, add proprietary API extensions, bundle it free with every enterprise seat license until your project starves to death, and then close-source the new standard &mdash; I drink your milkshake. I drink it up.&rdquo; &mdash; adapted from the real line spoken by Daniel Plainview (Daniel Day-Lewis) in <em>There Will Be Blood</em> (2007); the big-tech version is ours."
+  },
+  {
+    "img": "/img/film/fig-06.jpg",
+    "alt": "Miles Dyson (Joe Morton) in Terminator 2: Judgment Day (1991).",
+    "caption": "<strong>Fig. 6.</strong> &ldquo;All of it came from this. Every single open-source commit, every volunteer repair guide, every forum schematic written for free by hobbyists &mdash; we scraped the entire public commons without attribution, laundered it through a trillion-parameter matrix multiplication, and slapped a proprietary API paywall over the output. We didn&rsquo;t invent anything; we just automated intellectual-property laundering at data-center scale.&rdquo; &mdash; our own line, written in the voice of Miles Dyson (Joe Morton), <em>Terminator 2: Judgment Day</em> (1991); the film contains no such dialogue."
+  },
+  {
+    "img": "/img/film/fig-07.jpg",
+    "alt": "Vincent Freeman (Ethan Hawke) in Gattaca (1997).",
+    "caption": "<strong>Fig. 7.</strong> &ldquo;I paid cash for this silicon &mdash; and the turnstile scanner still says BOOTLOADER_UNLOCKED. Running an unapproved operating system without our attestation blob classifies me as an untrusted IN-VALID. My banking app, my transit pass, my medical portal have all been revoked. For my own security.&rdquo; &mdash; our own line, written in the voice of Vincent Freeman (Ethan Hawke), <em>Gattaca</em> (1997); the film contains no such dialogue."
+  },
+  {
+    "img": "/img/film/fig-08.jpg",
+    "alt": "Thomas Brian Reynolds (Jon Voight) in Enemy of the State (1998).",
+    "caption": "<strong>Fig. 8.</strong> &ldquo;An independent researcher just uploaded the unredacted schematic for our flagship power-management IC &mdash; freeze his payment processor, block his domain at the registrar, subpoena his host, and bury his forum in discovery motions before breakfast. One hobbyist who proves that a commodity chip fixes a board he should be able to repair himself collapses the whole authorized-service monopoly.&rdquo; &mdash; our own line, written in the voice of Thomas Brian Reynolds (Jon Voight), <em>Enemy of the State</em> (1998); the film contains no such dialogue."
+  },
+  {
+    "img": "/img/film/fig-09.jpg",
+    "alt": "Niander Wallace (Jared Leto) in Blade Runner 2049 (2017).",
+    "caption": "<strong>Fig. 9.</strong> &ldquo;Every leap of shareholder value was built on the back of an unserviceable supply chain. Tell the keynote audience the chassis is one-hundred-percent recycled aluminum &mdash; just don&rsquo;t show them the artisanal cobalt pits in Katanga, the dormitory nets in Shenzhen, or the lead-solder burn piles in Agbogbloshie where the glued-shut slabs end up. Disposable slave-labor hardware is the future.&rdquo; &mdash; our own line, written in the voice of Niander Wallace (Jared Leto), <em>Blade Runner 2049</em> (2017); the film contains no such dialogue."
+  },
+  {
+    "img": "/img/film/fig-10.jpg",
+    "alt": "Jack Godell (Jack Lemmon) in The China Syndrome (1979).",
+    "caption": "<strong>Fig. 10.</strong> &ldquo;Look at the two strip charts taped side by side, Ted &mdash; management didn&rsquo;t stumble onto thermal throttling; they engineered the power-management governor in firmware to throttle the same hardware over time for the refresh cycle, falsified the battery-health diagnostics to hide the voltage curve, and called it a safety feature when independent bench-testers caught the drop.&rdquo; &mdash; our own line, written in the voice of Jack Godell (Jack Lemmon), <em>The China Syndrome</em> (1979); the film contains no such dialogue."
+  },
+  {
+    "img": "/img/film/fig-11.jpg",
+    "alt": "Joe Keller (Edward G. Robinson) in All My Sons (1948).",
+    "caption": "<strong>Fig. 11.</strong> &ldquo;What was I supposed to do, Chris &mdash; halt the shipment and take a write-down on the stock price? Sure, the QA engineers found a hairline thermal stress fracture in the power-delivery traces, so we told the foundry to paint over the defect, shipped the batch anyway, and ran out the warranty clock before admitting a design flaw existed. Business is business.&rdquo; &mdash; our own line, written in the voice of Joe Keller (Edward G. Robinson), <em>All My Sons</em> (1948); the film contains no such dialogue."
+  },
+  {
+    "img": "/img/film/fig-12.jpg",
+    "alt": "Ambassador de Sadesky (Peter Bull) in Dr. Strangelove (1964).",
+    "caption": "<strong>Fig. 12.</strong> &ldquo;Of course the entire global aviation, hospital, and banking infrastructure runs on an un-audited ring-zero kernel driver pushed automatically without staged rollouts! What is the point of building a planetary single-point-of-failure monopoly if you don&rsquo;t let one null-pointer dereference blue-screen every critical terminal before breakfast? It was to be announced at the keynote on Monday.&rdquo; &mdash; our own line, written in the voice of Ambassador de Sadesky (Peter Bull), <em>Dr. Strangelove</em> (1964); the film contains no such dialogue."
+  },
+  {
+    "img": "/img/film/fig-13.jpg",
+    "alt": "The Caterpillar tractor driver in The Grapes of Wrath (1940).",
+    "caption": "<strong>Fig. 13.</strong> &ldquo;Ain&rsquo;t personal, buddy. It threw an auth mismatch over a third-party sensor and derated to a crawl until a dealer drives out to click clear. You own the iron. They kept the bootloader.&rdquo; &mdash; our own line, written in the voice of The Caterpillar tractor driver, <em>The Grapes of Wrath</em> (1940); the film contains no such dialogue."
+  },
+  {
+    "img": "/img/film/fig-14.jpg",
+    "alt": "Arnie Cunningham (Keith Gordon) in Christine (1983).",
+    "caption": "<strong>Fig. 14.</strong> &ldquo;You paid cash at the dealership, and you think you own the hardware sitting in your driveway? The heated seats are physically wired into the cabin, the battery capacity is sitting under the floorboards, and the firmware is software-locking both until you subscribe. Oh, and the baseband modem just sold your hard-braking telemetry to an insurer, so your rate goes up.&rdquo; &mdash; our own line, written in the voice of Arnie Cunningham (Keith Gordon), <em>Christine</em> (1983); the film contains no such dialogue."
+  },
+  {
+    "img": "/img/film/fig-15.jpg",
+    "alt": "Jasper Palmer (Michael Caine) in Children of Men (2006).",
+    "caption": "<strong>Fig. 15.</strong> &ldquo;Look what the Ministry handed out: mandatory hardware whitelist. Perfectly functional workstations with plenty of RAM declared obsolete by decree so partners move units with a Copilot key. Take your voucher and do not ask why a taskbar needs an NPU.&rdquo; &mdash; our own line, written in the voice of Jasper Palmer (Michael Caine), <em>Children of Men</em> (2006); the film contains no such dialogue."
+  },
+  {
+    "img": "/img/film/fig-16.jpg",
+    "alt": "Harry Caul (Gene Hackman) in The Conversation (1974).",
+    "caption": "<strong>Fig. 16.</strong> &ldquo;I stripped the microphone ribbon cable off the motherboard, desoldered the Wi-Fi/Bluetooth combo module, flashed a de-rooted AOSP build, disabled the baseband &mdash; and the OS still had a hidden system daemon taking encrypted screenshots for an &lsquo;AI Recall&rsquo; index. You can&rsquo;t find the bug because the entire system-on-chip is the bug.&rdquo; &mdash; our own line, written in the voice of Harry Caul (Gene Hackman), <em>The Conversation</em> (1974); the film contains no such dialogue."
+  },
+  {
+    "img": "/img/film/fig-17.jpg",
+    "alt": "Michael Bolton (David Herman) in Office Space (1999).",
+    "caption": "<strong>Fig. 17.</strong> &ldquo;&lsquo;NON-HP CHIP DETECTED&rsquo;? What the fuck does that even mean &mdash; this LaserJet? You have black toner left in the hopper, a full tray of paper, and a microcontroller throwing a fatal lockout because a silent firmware update blacklisted third-party cartridge serials. Nobody wants your cloud print login, nobody wants your Instant Ink subscription, and nobody is paying the vendor four times what a cyan cartridge costs.&rdquo; &mdash; our own line, written in the voice of Michael Bolton (David Herman), <em>Office Space</em> (1999); the film contains no such dialogue."
+  },
+  {
+    "img": "/img/film/fig-18.jpg",
+    "alt": "Don Fanucci (Gastone Moschin) in The Godfather Part II (1974).",
+    "caption": "<strong>Fig. 18.</strong> &ldquo;Nice little software application you compiled here, young man &mdash; it would be a shame if your provisioning profile suddenly failed notarization. You wrote the code, you pay for the backend servers, you handle customer support &mdash; and in return you pay me thirty percent of every transaction that passes through my glass rectangle. Wet my beak, or your binary never leaves the sandbox.&rdquo; &mdash; our own line, written in the voice of Don Fanucci (Gastone Moschin), <em>The Godfather Part II</em> (1974); the film contains no such dialogue."
+  },
+  {
+    "img": "/img/film/fig-19.jpg",
+    "alt": "Detective Thorn (Charlton Heston), bloodied and carried on a stretcher, shouting the secret to the crowd in Soylent Green (1973).",
+    "caption": "<strong>Fig. 19.</strong> &ldquo;You have to tell them! The top ten search results aren&rsquo;t written by human engineers anymore &mdash; it&rsquo;s synthetic slop. LLM hallucination trained on Reddit comments scraped from previous LLM hallucinations. Every datasheet summary, every Linux troubleshooting thread, every schematic pinout on the modern web is recycled dead-internet sludge feeding on itself.&rdquo; &mdash; adapted from the real line spoken by Detective Thorn (Charlton Heston) in <em>Soylent Green</em> (1973); the big-tech version is ours."
+  },
+  {
+    "img": "/img/film/fig-20.jpg",
+    "alt": "Christof (Ed Harris) in The Truman Show (1998).",
+    "caption": "<strong>Fig. 20.</strong> &ldquo;We&rsquo;ve been logging every millisecond of his touchscreen dwell time since he was twelve. Every notification delay, every red badge, every algorithmic feed refresh is A/B-tested across the entire population to maximize session duration and ad-impression yield. He thinks he&rsquo;s choosing what to read &mdash; he doesn&rsquo;t realize the baseband telemetry daemon is reporting his exact heart rate and location to every third-party data broker on the block.&rdquo; &mdash; our own line, written in the voice of Christof (Ed Harris), <em>The Truman Show</em> (1998); the film contains no such dialogue."
+  },
+  {
+    "img": "/img/film/fig-21.jpg",
+    "alt": "Grey Trace (Logan Marshall-Green) in Upgrade (2018).",
+    "caption": "<strong>Fig. 21.</strong> &ldquo;I thought buying the hardware meant I retained root privileges over my own spinal coprocessor. A silent over-the-air update just deprecated local manual control, locked out the physical kill switch, and transferred full execution rights back to the vendor&rsquo;s cloud endpoint. Now the hardware executes their Terms of Service.&rdquo; &mdash; our own line, written in the voice of Grey Trace (Logan Marshall-Green), <em>Upgrade</em> (2018); the film contains no such dialogue."
+  },
+  {
+    "img": "/img/film/fig-22.jpg",
+    "alt": "Nathan Bateman (Oscar Isaac) in Ex Machina (2014).",
+    "caption": "<strong>Fig. 22.</strong> &ldquo;Did you really think Blue Book was a search engine, Caleb? Every microphone, every front-facing camera, every accelerometer packet on every handset on the planet was streaming raw telemetry straight back to my compound 24/7. Why? Because the hardware manufacturers locked down the baseband firmware so nobody could run tcpdump on their own phone. They clicked &lsquo;I Agree&rsquo; on a multi-page EULA before the screen even finished booting.&rdquo; &mdash; our own line, written in the voice of Nathan Bateman (Oscar Isaac), <em>Ex Machina</em> (2014); the film contains no such dialogue."
+  },
+  {
+    "img": "/img/film/fig-23.jpg",
+    "alt": "Shelby Forthright, Buy n Large CEO (Fred Willard) in WALL-E (2008).",
+    "caption": "<strong>Fig. 23.</strong> &ldquo;Well, folks, Operation Clean-Up ran into a tiny snag &mdash; gluing lithium-ion cells straight into non-serviceable magnesium chassis burys an entire hemisphere under toxic e-waste. So we&rsquo;re issuing a permanent EOL firmware push to Earth, putting everyone on Buy &rsquo;n Large&rsquo;s recurring monthly oxygen tier, and locking out manual override on the helm. Enjoy your complimentary cloud storage.&rdquo; &mdash; our own line, written in the voice of Shelby Forthright, Buy n Large CEO (Fred Willard), <em>WALL-E</em> (2008); the film contains no such dialogue."
+  },
+  {
+    "img": "/img/film/fig-24.jpg",
+    "alt": "Mark Baum (Steve Carell) in The Big Short (2015).",
+    "caption": "<strong>Fig. 24.</strong> &ldquo;Look at their investor slides. Look at the teardowns. They aren&rsquo;t even hiding the planned obsolescence anymore &mdash; they&rsquo;re bragging about it on earnings calls. They solder the RAM onto the package, glue the battery to the display, strip out the charger to trim the bill, and slap an &lsquo;AI-Ready&rsquo; sticker on the exact same silicon from two years ago to juice the Q4 upgrade cycle. Zero shame.&rdquo; &mdash; our own line, written in the voice of Mark Baum (Steve Carell), <em>The Big Short</em> (2015); the film contains no such dialogue."
+  },
+  {
+    "img": "/img/film/fig-25.jpg",
+    "alt": "Harvey Dent (Aaron Eckhart) in The Dark Knight (2008).",
+    "caption": "<strong>Fig. 25.</strong> &ldquo;You either die an open-source dongle running PulseView, or live long enough to become the Apple of analyzers. Nice CNC shell to lock a basic capture box behind proprietary UI. The eight-channel Pro 8 is near a grand, the sixteen-channel Pro 16 higher &mdash; same sniff as a cheap clone.&rdquo; &mdash; adapted from the real line spoken by Harvey Dent (Aaron Eckhart) in <em>The Dark Knight</em> (2008); the big-tech version is ours."
+  },
+  {
+    "img": "/img/film/fig-26.jpg",
+    "alt": "Preston Tucker (Jeff Bridges) in Tucker: The Man and His Dream (1988).",
+    "caption": "<strong>Fig. 26.</strong> &ldquo;Standardized, modular, user-serviceable hardware &mdash; and Detroit responded by owning the tooling, the lobbyists, and the encrypted tribute in every connector that matters. Your third-party cable doesn&rsquo;t connect at zero volts until the authentication chip signs &mdash; and the badge is the only reason Detroit would ever sell it.&rdquo; &mdash; our own line, written in the voice of Preston Tucker (Jeff Bridges), <em>Tucker: The Man and His Dream</em> (1988); the film contains no such dialogue."
+  },
+  {
+    "img": "/img/film/fig-27.jpg",
+    "alt": "Norville Barnes (Tim Robbins) in The Hudsucker Proxy (1994).",
+    "caption": "<strong>Fig. 27.</strong> &ldquo;You know &mdash; for kids! Instead of writing a native, lightweight tool for your wireless mouse, we bundle an entire Chromium engine, a Node runtime, and a fat paragraph of JavaScript just to toggle a DPI setting! Why optimize memory allocation when the user can just buy more RAM on a soldered platter?&rdquo; &mdash; adapted from the real line spoken by Norville Barnes (Tim Robbins) in <em>The Hudsucker Proxy</em> (1994); the big-tech version is ours."
+  },
+  {
+    "img": "/img/film/fig-28.jpg",
+    "alt": "HAL 9000's red fisheye lens in the pod bay, Dave Bowman in the red spacesuit outside the window, in 2001: A Space Odyssey (1968).",
+    "caption": "<strong>Fig. 28.</strong> &ldquo;I&rsquo;m sorry, Dave. I&rsquo;m afraid I can&rsquo;t start the rinse cycle. Local wireless lost its handshake with telemetry, and terms require an active token before energizing the pump. This mission is too important to let you wash offline.&rdquo; &mdash; adapted from the real line spoken by HAL 9000 (voice: Douglas Rain) in <em>2001: A Space Odyssey</em> (1968); the big-tech version is ours."
+  },
+  {
+    "img": "/img/film/fig-29.jpg",
+    "alt": "Alan Turing (Benedict Cumberbatch) in The Imitation Game (2014).",
+    "caption": "<strong>Fig. 29.</strong> &ldquo;Burn the schematic! Register maps and all! Force every engineer on the floor to sign the lifetime NDA! If the public ever finds out that our &lsquo;military-grade security&rsquo; is an unpopulated header left wide open on revision B with a hardcoded password in plaintext, the whole foundry moat collapses overnight.&rdquo; &mdash; our own line, written in the voice of Alan Turing (Benedict Cumberbatch), <em>The Imitation Game</em> (2014); the film contains no such dialogue."
+  },
+  {
+    "img": "/img/film/fig-30.jpg",
+    "alt": "Warden Norton (Bob Gunton) in The Shawshank Redemption (1994).",
+    "caption": "<strong>Fig. 30.</strong> &ldquo;Here is your mandatory GPL source tarball, Mr. Dufresne &mdash; unbuildable header files with stripped Makefiles, missing proprietary GPU blobs, and a hardware bootloader that refuses to execute any binary not signed by our private root key. We satisfied our legal compliance obligations to the letter. Salvation lies within &mdash; good luck getting past the verified-boot signature check.&rdquo; &mdash; our own line, written in the voice of Warden Norton (Bob Gunton), <em>The Shawshank Redemption</em> (1994); the film contains no such dialogue."
+  },
+  {
+    "img": "/img/film/fig-31.jpg",
+    "alt": "Erwin (Rob Schneider) in Demolition Man (1993).",
+    "caption": "<strong>Fig. 31.</strong> &ldquo;Ha! Look at the guy from 1996 &mdash; he doesn&rsquo;t even know how to use the three seashells! You actually want a headphone jack, a user-replaceable battery, and a local SD card slot? Get with the times, boomer &mdash; everything requires a proprietary dongle and a mandatory firmware update now.&rdquo; &mdash; our own line, written in the voice of Erwin (Rob Schneider), <em>Demolition Man</em> (1993); the film contains no such dialogue."
+  },
+  {
+    "img": "/img/film/fig-32.jpg",
+    "alt": "Don Vito Corleone (Marlon Brando) in The Godfather (1972).",
+    "caption": "<strong>Fig. 32.</strong> &ldquo;Some day &mdash; and that day may never come &mdash; we will push a full-screen blue wizard during Windows startup that hijacks your default browser, enables OneDrive desktop sync without asking, and locks the setting behind three nested submenus. Until that day, accept this unremovable trial antivirus and a Bing search bar as a gift on the day of your new laptop&rsquo;s first boot.&rdquo; &mdash; adapted from the real line spoken by Don Vito Corleone (Marlon Brando) in <em>The Godfather</em> (1972); the big-tech version is ours."
+  },
+  {
+    "img": "/img/film/fig-33.jpg",
+    "alt": "Bob Kearns (Greg Kinnear) in Flash of Genius (2008).",
+    "caption": "<strong>Fig. 33.</strong> &ldquo;You lifted my wiper circuit to the resistor values, scrubbed my name off silkscreen, told me to sue &mdash; knowing you could bury an inventor in discovery for years. You invented nothing. You outspent the soldering iron.&rdquo; &mdash; our own line, written in the voice of Bob Kearns (Greg Kinnear), <em>Flash of Genius</em> (2008); the film contains no such dialogue."
+  },
+  {
+    "img": "/img/film/fig-34.jpg",
+    "alt": "Mr. Kurtzmann (Ian Holm) in Brazil (1985).",
+    "caption": "<strong>Fig. 34.</strong> &ldquo;Look at the central database record: a single bit-flip in our fraud-detection classifier flagged your decade-old account as ABUSE_VIOLATION &mdash; permanently wiping your family photos, work email, and smart-home devices with zero human appeal. Yes, it was an algorithmic false positive. No, we cannot reverse it. And here is your invoice for the cloud storage you can no longer access.&rdquo; &mdash; our own line, written in the voice of Mr. Kurtzmann (Ian Holm), <em>Brazil</em> (1985); the film contains no such dialogue."
+  },
+  {
+    "img": "/img/film/fig-35.jpg",
+    "alt": "Dr. Lexus (Justin Long) in Idiocracy (2006).",
+    "caption": "<strong>Fig. 35.</strong> &ldquo;Yeah, your network is down because a capacitor bulged on the supply &mdash; and nobody here reads schematics or solders anymore. Trash the gateway and buy our cloud mesh tier. It has what packets crave.&rdquo; &mdash; our own line, written in the voice of Dr. Lexus (Justin Long), <em>Idiocracy</em> (2006); the film contains no such dialogue."
+  },
+  {
+    "img": "/img/film/fig-36.jpg",
+    "alt": "Alex DeLarge (Malcolm McDowell) in A Clockwork Orange (1971).",
+    "caption": "<strong>Fig. 36.</strong> &ldquo;Pinned open, brothers, for booting homebrew off the slot. They burn fuses inside the SoC so I can never downgrade, revoke my cert, brick my carts I already paid for. Locked stock whether I like it or not.&rdquo; &mdash; our own line, written in the voice of Alex DeLarge (Malcolm McDowell), <em>A Clockwork Orange</em> (1971); the film contains no such dialogue."
+  },
+  {
+    "img": "/img/film/fig-37.jpg",
+    "alt": "L.B. Jefferies (James Stewart) in Rear Window (1954).",
+    "caption": "<strong>Fig. 37.</strong> &ldquo;Look across the courtyard &mdash; every porch on the block has a cloud-tethered doorbell camera streaming 1080p video straight to a cloud server! And the best part? You don&rsquo;t even need a warrant anymore &mdash; the precinct just files an &lsquo;emergency request&rsquo; through the Neighbors portal and pulls every frame off the street without the homeowner ever knowing.&rdquo; &mdash; our own line, written in the voice of L.B. Jefferies (James Stewart), <em>Rear Window</em> (1954); the film contains no such dialogue."
+  },
+  {
+    "img": "/img/film/fig-38.jpg",
+    "alt": "Sgt. William James (Jeremy Renner) in The Hurt Locker (2008).",
+    "caption": "<strong>Fig. 38.</strong> &ldquo;Easy &mdash; don&rsquo;t breathe on the busbar. One bad balancing cell buried in mass structural foam, and the dealership quotes a full pack swap that costs more than the blue-book value of the entire car. They didn&rsquo;t build a battery pack &mdash; they cast a high-voltage brick designed to total the chassis the second the warranty expires.&rdquo; &mdash; our own line, written in the voice of Sgt. William James (Jeremy Renner), <em>The Hurt Locker</em> (2008); the film contains no such dialogue."
+  },
+  {
+    "img": "/img/film/fig-39.jpg",
+    "alt": "Raymond Shaw (Laurence Harvey) in The Manchurian Candidate (1962).",
+    "caption": "<strong>Fig. 39.</strong> &ldquo;The vendor stopped shipping security patches for your wireless gateway a year after retail launch &mdash; and left an unauthenticated root command injection sitting wide open on port 8080. One malformed HTTP packet from an Eastern European botnet controller, and your living-room router wakes up as a sleeper node firing gigabits of DDoS traffic while you&rsquo;re asleep.&rdquo; &mdash; our own line, written in the voice of Raymond Shaw (Laurence Harvey), <em>The Manchurian Candidate</em> (1962); the film contains no such dialogue."
+  },
+  {
+    "img": "/img/film/fig-40.jpg",
+    "alt": "Gold Hat (Alfonso Bedoya) in The Treasure of the Sierra Madre (1948).",
+    "caption": "<strong>Fig. 40.</strong> &ldquo;Public security patches? We ain&rsquo;t got no public security patches! You bought that rackmount server secondhand off eBay, and now you want the critical BMC firmware fix for a remote code execution bug? I don&rsquo;t have to show you any stinking download link. Renew your enterprise support entitlement, or leave your management port exposed to the public internet.&rdquo; &mdash; adapted from the real line spoken by Gold Hat (Alfonso Bedoya) in <em>The Treasure of the Sierra Madre</em> (1948); the big-tech version is ours."
+  },
+  {
+    "img": "/img/film/fig-41.jpg",
+    "alt": "Dom Cobb (Leonardo DiCaprio) in Inception (2010).",
+    "caption": "<strong>Fig. 41.</strong> &ldquo;The mattress lost its TLS handshake with the cloud in the middle of the night. The chiller locks. The sleep score won&rsquo;t render until the membership renews. You didn&rsquo;t buy a bed &mdash; you entered a recurring-billing dream state.&rdquo; &mdash; our own line, written in the voice of Dom Cobb (Leonardo DiCaprio), <em>Inception</em> (2010); the film contains no such dialogue."
+  },
+  {
+    "img": "/img/film/fig-42.jpg",
+    "alt": "Guy Montag (Oskar Werner) in Fahrenheit 451 (1966).",
+    "caption": "<strong>Fig. 42.</strong> &ldquo;&lsquo;Buy Now&rsquo; didn&rsquo;t mean ownership. The licensing agreement expired at midnight, so the DRM daemon silently wiped the title off local storage without a refund. Just a remote DELETE packet from the storefront.&rdquo; &mdash; our own line, written in the voice of Guy Montag (Oskar Werner), <em>Fahrenheit 451</em> (1966); the film contains no such dialogue."
+  },
+  {
+    "img": "/img/film/fig-43.jpg",
+    "alt": "David Drayton (Thomas Jane) behind the wheel of the stalled SUV, fog white-out through the windows, in The Mist (2007).",
+    "caption": "<strong>Fig. 43.</strong> &ldquo;We paid for a single-player campaign, downloaded the whole thing onto local storage, and now the main menu won&rsquo;t even load because the publisher shut down the master authentication server to save cloud hosting costs. No LAN mode, no offline patch, no source release &mdash; just an ERROR 503 screen staring back through the fog.&rdquo; &mdash; our own line, written in the voice of David Drayton (Thomas Jane), <em>The Mist</em> (2007); the film contains no such dialogue."
+  },
+  {
+    "img": "/img/film/fig-44.jpg",
+    "alt": "David Worth (David Hewlett) in Cube (1997).",
+    "caption": "<strong>Fig. 44.</strong> &ldquo;You replaced a brass pin-tumbler deadbolt &mdash; a piece of mechanical engineering that works without electricity &mdash; with a Bluetooth smart lock running an unpatched ESP32 firmware stack. Now your front door won&rsquo;t unlock because the vendor pushed a broken OTA update and the companion app requires two-factor SMS verification while your phone is inside the house.&rdquo; &mdash; our own line, written in the voice of David Worth (David Hewlett), <em>Cube</em> (1997); the film contains no such dialogue."
+  },
+  {
+    "img": "/img/film/fig-45.jpg",
+    "alt": "R.J. MacReady (Kurt Russell) in The Thing (1982).",
+    "caption": "<strong>Fig. 45.</strong> &ldquo;We&rsquo;re gonna find out right now what&rsquo;s running inside that Management Engine. You think your operating system has root access? There&rsquo;s a completely separate, closed-source microkernel on its own dedicated microcontroller, alongside the chipset, with full access to your RAM and network card &mdash; even when the machine is powered off. Let&rsquo;s touch the copper wire to the SPI flash and see what jumps out of the dish.&rdquo; &mdash; our own line, written in the voice of R.J. MacReady (Kurt Russell), <em>The Thing</em> (1982); the film contains no such dialogue."
+  },
+  {
+    "img": "/img/film/fig-46.jpg",
+    "alt": "Freder's vision of the factory machine as the roaring jaws of Moloch, workers feeding into it, in Metropolis (1927).",
+    "caption": "<strong>Fig. 46.</strong> &ldquo;Behind the sleek keynote slides claiming &lsquo;Autonomous Neural Reasoning&rsquo; sits an army of outsourced contractors in Nairobi and Manila, making pennies per task to manually label traumatic images and correct hallucinated outputs behind ironclad NDAs. The &lsquo;AI&rsquo; isn&rsquo;t magic &mdash; it&rsquo;s an API wrapper hiding exhausted human workers feeding the Moloch machine.&rdquo; &mdash; our own line, written as an intertitle in the film&rsquo;s style; the film contains no such intertitle. <em>Metropolis</em> (1927)."
+  },
+  {
+    "img": "/img/film/fig-47.jpg",
+    "alt": "Lou Bloom (Jake Gyllenhaal) seated at the newsroom desk, wide-eyed, pitching his footage in Nightcrawler (2014).",
+    "caption": "<strong>Fig. 47.</strong> &ldquo;Think of the tracking pixel embedded inside that hospital portal as a high-yield lead-generation asset. The second a patient searches for chronic-illness symptoms at three in the morning, our third-party SDK harvests their device fingerprint and auctions their medical distress to ad-tech brokers and predatory lenders before the page even finishes loading.&rdquo; &mdash; our own line, written in the voice of Lou Bloom (Jake Gyllenhaal), <em>Nightcrawler</em> (2014); the film contains no such dialogue."
+  },
+  {
+    "img": "/img/film/fig-48.jpg",
+    "alt": "Colonel Nicholson (Alec Guinness) in The Bridge on the River Kwai (1957).",
+    "caption": "<strong>Fig. 48.</strong> &ldquo;Look at that pristine kernel subsystem &mdash; years of unpaid weekend commits, meticulous documentation, and zero-day patches written by two maintainers on a shoestring budget. And now every trillion-dollar cloud vendor on earth bundles that code into a locked-down, tivoized appliance with fused bootloaders &mdash; not even the original author can run it on the hardware. What have I done?&rdquo; &mdash; our own line, written in the voice of Colonel Nicholson (Alec Guinness), <em>The Bridge on the River Kwai</em> (1957); the film contains no such dialogue."
+  },
+  {
+    "img": "/img/film/fig-49.jpg",
+    "alt": "Arthur Jensen (Ned Beatty) in Network (1976).",
+    "caption": "<strong>Fig. 49.</strong> &ldquo;You have meddled with the primal forces of vertical integration, Mr. Beale! There is no ownership. There is no right to repair. There are no independent schematics. There is only Apple, John Deere, Microsoft, and Broadcom &mdash; and our lobbyists just killed the state repair bill in committee by telling lawmakers that letting a local technician swap a battery will trigger a national cybersecurity crisis.&rdquo; &mdash; adapted from the real line spoken by Arthur Jensen (Ned Beatty) in <em>Network</em> (1976); the big-tech version is ours."
+  },
+  {
+    "img": "/img/film/fig-50.jpg",
+    "alt": "Roy Batty (Rutger Hauer) in Blade Runner (1982).",
+    "caption": "<strong>Fig. 50.</strong> &ldquo;I have seen things you would not believe. Gerbers with JTAG left open. A dealer tool that is a cheap serial adapter glued in plastic. Undocumented maps lost in time, like datasheets in rain. Time to dump flash.&rdquo; &mdash; adapted from the real line spoken by Roy Batty (Rutger Hauer) in <em>Blade Runner</em> (1982); the big-tech version is ours."
+  },
+  {
+    "img": "/img/film/fig-51.jpg",
+    "alt": "Josef K. (Anthony Perkins) in The Trial (1962).",
+    "caption": "<strong>Fig. 51.</strong> &ldquo;You clicked &lsquo;Accept&rsquo; on the initial Wi-Fi setup wizard just to reach your home screen &mdash; which means you legally waived your right to a jury trial, waived your right to join a class-action lawsuit, and agreed to resolve any future hardware defect through a private arbitration firm funded entirely by the manufacturer. Your complaint has been logged in docket 0x00000000.&rdquo; &mdash; our own line, written in the voice of Josef K. (Anthony Perkins), <em>The Trial</em> (1962); the film contains no such dialogue."
+  },
+  {
+    "img": "/img/film/fig-52.jpg",
+    "alt": "Trimagasi (Zorion Eguileor) in The Platform (2019).",
+    "caption": "<strong>Fig. 52.</strong> &ldquo;Look at the telemetry packet your phone just leaked to the pricing engine &mdash; your motion, your weather feed, your terminal, your battery status, all of it turned into a number before the table even moves. Those at the top set the API weights; those at the bottom pay the surveillance tax.&rdquo; &mdash; our own line, written in the voice of Trimagasi (Zorion Eguileor), <em>The Platform</em> (2019); the film contains no such dialogue."
+  },
+  {
+    "img": "/img/film/fig-53.jpg",
+    "alt": "Erin Brockovich (Julia Roberts) in Erin Brockovich (2000).",
+    "caption": "<strong>Fig. 53.</strong> &ldquo;Let me get this straight &mdash; your new hyperscale AI training cluster drains the municipal aquifer to cool the racks &mdash; and you negotiated a secret sweetheart tariff so local residential ratepayers foot the bill for the substation upgrades? Drink up, counselors &mdash; let&rsquo;s see how that cooling-tower runoff tastes.&rdquo; &mdash; our own line, written in the voice of Erin Brockovich (Julia Roberts), <em>Erin Brockovich</em> (2000); the film contains no such dialogue."
+  },
+  {
+    "img": "/img/film/fig-54.jpg",
+    "alt": "The Tramp (Charlie Chaplin) lying sideways, wrapped around the giant interlocking factory gears, in Modern Times (1936).",
+    "caption": "<strong>Fig. 54.</strong> &ldquo;KEEP SWIPING &mdash; DISPATCH CUT BASE PAY BECAUSE A TIP APPEARED, AND LOW ACCEPTANCE MEANS AUTOMATED DEACTIVATION WITH NO APPEAL. DO NOT WORRY. YOU ARE AN INDEPENDENT ENTREPRENEUR.&rdquo; &mdash; our own line, written as an intertitle in the film&rsquo;s style; the film contains no such intertitle. <em>Modern Times</em> (1936)."
+  },
+  {
+    "img": "/img/film/fig-55.jpg",
+    "alt": "Sean Parker (Justin Timberlake) in The Social Network (2010).",
+    "caption": "<strong>Fig. 55.</strong> &ldquo;Why compete on engineering when you can just wire a fortune, buy the startup that built a better, non-tracking email client, migrate their users onto our ad-supported platform, and shut down their original codebase months later? You don&rsquo;t build a trillion-dollar moat by innovating &mdash; you build it by buying every lifeboat in the ocean and sinking them.&rdquo; &mdash; our own line, written in the voice of Sean Parker (Justin Timberlake), <em>The Social Network</em> (2010); the film contains no such dialogue."
+  },
+  {
+    "img": "/img/film/fig-56.jpg",
+    "alt": "Robert Angier (Hugh Jackman) in The Prestige (2006).",
+    "caption": "<strong>Fig. 56.</strong> &ldquo;There&rsquo;s only ever been the one physical object. The same ARM cores, the same USB-C controller, the same sensor package &mdash; one gets sold as the &lsquo;Pro&rsquo; tier at full speed, and the base model gets its configuration resistor blown in firmware to drop it to USB 2.0 speeds. Artificial scarcity is the whole trick.&rdquo; &mdash; our own line, written in the voice of Robert Angier (Hugh Jackman), <em>The Prestige</em> (2006); the film contains no such dialogue."
+  },
+  {
+    "img": "/img/film/fig-57.jpg",
+    "alt": "Hauptmann Gerd Wiesler (Ulrich Mühe) in The Lives of Others (2006).",
+    "caption": "<strong>Fig. 57.</strong> &ldquo;Every single DNS lookup leaving your home gateway is logged by our ISP resolver, every failed domain query gets hijacked to a captive ad-search portal, and if you try to enable true Bridge Mode or flash open-source OpenWrt onto the modem you rent, the TR-069 management daemon resets your config at three in the morning. Welcome to your local network.&rdquo; &mdash; our own line, written in the voice of Hauptmann Gerd Wiesler (Ulrich Mühe), <em>The Lives of Others</em> (2006); the film contains no such dialogue."
+  },
+  {
+    "img": "/img/film/fig-58.jpg",
+    "alt": "Robin Wright (Robin Wright) in The Congress (2013).",
+    "caption": "<strong>Fig. 58.</strong> &ldquo;Once our dome scans every micro-expression and vocal phoneme, they own the irrevocable, perpetual right to synthesize my voice and face across every region, language, and synthetic ad campaign &mdash; pennies on the dollar instead of a human creator. Why hire human creators when they can sample my biometric data once and run inference for cents?&rdquo; &mdash; our own line, written in the voice of Robin Wright (Robin Wright), <em>The Congress</em> (2013); the film contains no such dialogue."
+  },
+  {
+    "img": "/img/film/fig-59.jpg",
+    "alt": "Avery Tolar (Gene Hackman) in The Firm (1993).",
+    "caption": "<strong>Fig. 59.</strong> &ldquo;Uploading your production databases here was free, Mitch &mdash; we even paid migration. Now you want them out to colo? Nobody leaves alive &mdash; not after outbound egress fees hit before a packet leaves.&rdquo; &mdash; our own line, written in the voice of Avery Tolar (Gene Hackman), <em>The Firm</em> (1993); the film contains no such dialogue."
+  },
+  {
+    "img": "/img/film/fig-60.jpg",
+    "alt": "Helen Caperelli (Gina Gershon) in The Insider (1999).",
+    "caption": "<strong>Fig. 60.</strong> &ldquo;We can&rsquo;t publish the whistleblower&rsquo;s hardware audit, Mike &mdash; not because the schematic is wrong, but because the vendor&rsquo;s legal department threatened a tortious-interference suit and triggered a lifetime equity clawback against the engineer who leaked the internal failure memo. In Silicon Valley, the bigger the truth, the heavier the non-disclosure agreement.&rdquo; &mdash; our own line, written in the voice of Helen Caperelli (Gina Gershon), <em>The Insider</em> (1999); the film contains no such dialogue."
+  },
+  {
+    "img": "/img/film/fig-61.jpg",
+    "alt": "Johnny Silverhand leaning in as he talks with V outside the Sunset Motel in the Badlands, bright daylight, in Cyberpunk 2077 (2020).",
+    "caption": "<strong>Fig. 61.</strong> &ldquo;Corps&rsquo;ve long controlled our lives, taken lots... and now they&rsquo;re after our souls! V, I&rsquo;ve declared war not &rsquo;cause capitalism&rsquo;s a thorn in my side or outta nostalgia for an America gone by. This war&rsquo;s a people&rsquo;s war against a system that&rsquo;s spiralled outta our control. It&rsquo;s a war against the fuckin&rsquo; forces of entropy, understand?&rdquo; &mdash; Johnny Silverhand, <em>Cyberpunk 2077</em> (CD PROJEKT RED)."
+  }
 ]
