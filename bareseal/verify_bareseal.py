@@ -18,9 +18,9 @@ the tree matches the signed manifest. Anything else is BROKEN, and the
 report says exactly which file or check failed.
 """
 
-# =====================================================================
-# BareSeal module: sha256
-# =====================================================================
+
+
+
 
 """SHA-256, implemented from scratch from FIPS 180-4.
 
@@ -152,9 +152,9 @@ def sha256(data=b""):
 def sha256_hex(data=b""):
     return SHA256(data).hexdigest()
 
-# =====================================================================
-# BareSeal module: sha512
-# =====================================================================
+
+
+
 
 """SHA-512, implemented from scratch from FIPS 180-4.
 
@@ -290,9 +290,9 @@ def sha512(data=b""):
 def sha512_hex(data=b""):
     return SHA512(data).hexdigest()
 
-# =====================================================================
-# BareSeal module: ed25519
-# =====================================================================
+
+
+
 
 """Ed25519 signatures, implemented from RFC 8032 section 5.1.
 
@@ -321,7 +321,7 @@ def _inv(x):
 
 
 D = (-121665 * _inv(121666)) % Q
-I = pow(2, (Q - 1) // 4, Q)  # sqrt(-1) mod q
+I = pow(2, (Q - 1) // 4, Q)
 
 
 def _xrecover(y):
@@ -339,7 +339,7 @@ def _xrecover(y):
 
 _BY = (4 * _inv(5)) % Q
 _BX = _xrecover(_BY)
-B = (_BX, _BY)          # the base point
+B = (_BX, _BY)
 _IDENTITY = (0, 1)
 
 
@@ -446,9 +446,9 @@ def verify(public, message, signature):
     right = _point_add(r_point, _scalarmult(a_point, k))
     return left == right
 
-# =====================================================================
-# BareSeal module: manifest
-# =====================================================================
+
+
+
 
 """The BareSeal manifest language: building, canonical form, strict parsing.
 
@@ -709,9 +709,9 @@ def parse_manifest(data):
     return Manifest(site, sealed_at, fingerprint, entries, root_hex,
                     bytes.fromhex(sig_hex), data[:signed_len])
 
-# =====================================================================
-# BareSeal module: verify
-# =====================================================================
+
+
+
 
 """BareSeal verification: re-hash a tree and check it against a manifest.
 
@@ -731,17 +731,17 @@ from multiprocessing import Pool
 
 CHUNK = 1024 * 1024
 
-# Files that carry the seal itself when a manifest lives inside the tree
-# it seals. They are never artifacts; both sealer and verifier skip
-# exactly these two root-level names (SPEC.md, "Self-exclusion").
+
+
+
 UNSEALED_NAMES = ("site.bareseal", "bareseal.pub")
 
-# Paths the host never serves, so no copy of the *served* site can ever
-# contain them: everything under .github/ is repository machinery (CI
-# workflows), and GitHub Pages returns 404 for the whole prefix. Sealer
-# and verifier skip exactly this prefix (SPEC.md, "Host exclusion").
-# The rule is deliberately narrow: dot-paths the host does serve
-# (.nojekyll, .well-known/) stay sealed like any other file.
+
+
+
+
+
+
 UNSEALED_PREFIXES = (".github/",)
 
 
@@ -883,14 +883,14 @@ def verify_tree(tree, manifest_data, public_key, jobs=1):
                          % path)
     lines.append("VERDICT: %s" % ("SEALED" if ok else "BROKEN"))
     return ok, lines
-# ---------------------------------------------------------------------
-# Standalone command line. Everything above this line in this file is
-# the BareSeal implementation itself (hashes, signatures, the manifest
-# language, the verifier), assembled verbatim from the BareSeal package
-# by build_verifier.py. Nothing above imports anything beyond the
-# Python standard library, and nothing in the cryptographic core
-# imports hashlib or any other crypto library.
-# ---------------------------------------------------------------------
+
+
+
+
+
+
+
+
 
 def _read_bytes(path):
     with open(path, "rb") as fh:

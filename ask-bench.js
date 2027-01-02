@@ -1,9 +1,9 @@
-/* Ask the Bench — progressive enhancement only.
- * The plain HTML forms already compose a mailto: with subject and body
- * fields and work with JavaScript disabled on any browser. This script
- * merely assembles a cleaner, fully encoded message from every field
- * (including the credit choice) when JavaScript happens to exist.
- * Nothing depends on it. ES5 on purpose: the floor is ancient browsers. */
+ 
+
+
+
+
+
 (function () {
   "use strict";
   var forms = document.querySelectorAll("form.bench-form");

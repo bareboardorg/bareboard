@@ -1,16 +1,16 @@
-/* BareBoard computing search — written from scratch for bareboard.org.
- *
- * A forgiving finder for the computing shelves. The visitor should
- * never need the exact official name of anything: this matches whole
- * words, half-remembered fragments, sticker numbers, board numbers
- * with a digit missing, and spellings that are merely close. It reads
- * one small index file from this same site and suggests pages as the
- * visitor types. Picking a suggestion goes straight to the page.
- *
- * No cookies, no storage, no network calls beyond the site's own
- * computing-search.json. Suggestion text is set with textContent,
- * never markup.
- */
+ 
+
+
+
+
+
+
+
+
+
+
+
+
 (function () {
   "use strict";
 
@@ -32,9 +32,9 @@
     return String(s).toLowerCase().split(/[^a-z0-9]+/).filter(Boolean);
   }
 
-  /* Small edit distance, capped: enough to forgive a swapped or
-     missing letter in a model name, cheap enough to run per keystroke
-     over a small index. */
+   
+
+
   function near(a, b) {
     var la = a.length, lb = b.length, i, j, prev = [], cur = [], cost, best;
     if (Math.abs(la - lb) > 2) { return 99; }
@@ -63,7 +63,7 @@
       if (tt.indexOf(qtok[i]) === -1) { all = false; break; }
     }
     if (all && qtok.length > 1) { return 58; }
-    /* near-miss spelling on single words long enough to mean it */
+     
     if (qn.length >= 4) {
       var d = near(qn, tn);
       if (d === 1) { return 46; }
@@ -173,5 +173,5 @@
   fetch(indexUrl(), { credentials: "same-origin" })
     .then(function (r) { return r.ok ? r.json() : null; })
     .then(function (data) { if (data && data.entries) { init(data.entries); } })
-    .catch(function () { /* the shelf still works without suggestions */ });
+    .catch(function () {   });
 }());

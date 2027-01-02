@@ -1,5 +1,5 @@
-/* Chip Database — table view over chip-database.json with live search
-   and manufacturer / function / evidence filters. */
+ 
+
 (function () {
   "use strict";
 
@@ -12,7 +12,7 @@
   var entries = [];
   var chipDevices = {};
 
-  /* Fill a <select> with the sorted distinct values of one field. */
+   
   function populateOptions(select, values) {
     var distinct = values.filter(function (value, index, self) {
       return value && self.indexOf(value) === index;
@@ -38,10 +38,10 @@
     return true;
   }
 
-  /* chip -> devices it ships in, in entry order. Derived from the same
-     entries the table renders, so a chip in >= 2 devices can name the
-     others on each of its rows ("Also in: ..."), exactly as the static
-     HTML carries it with scripts off. */
+   
+
+
+
   function buildChipDevices(list) {
     var map = {};
     list.forEach(function (e) {
@@ -91,9 +91,9 @@
       render();
     },
     function (err) {
-      /* The full table is rendered into the static HTML, so a failed load
-         loses only the live filters — never the table itself. Leave the
-         static rows standing and say so in the count line. */
+       
+
+
       var total = rowsEl.getElementsByTagName("tr").length;
       countEl.textContent = "Showing " + total + " of " + total +
         " chips (live filters unavailable).";

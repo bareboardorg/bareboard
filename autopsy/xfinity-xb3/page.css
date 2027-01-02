@@ -1,7 +1,7 @@
-/* Standalone autopsy page — self-contained styles for the Xfinity XB3
-   full autopsy. This page does not load the site stylesheet, so it
-   carries everything it needs: type, tables, figures, and the page
-   furniture. */
+ 
+
+
+
 
 :root {
   color-scheme: light;
@@ -11,8 +11,8 @@
   box-sizing: border-box;
 }
 
-/* System font stack: OS font names the browser must resolve — external
-   interface names, kept as-is. */
+ 
+
 body {
   margin: 0;
   padding: 0;
@@ -28,7 +28,7 @@ main {
   padding: 48px 24px 96px;
 }
 
-/* Type scale and rhythm. */
+ 
 h1 {
   margin: 0.4em 0 0.15em;
   font-size: 2.4rem;
@@ -95,7 +95,7 @@ code {
   font-size: 0.88em;
 }
 
-/* Tables and figures. */
+ 
 table {
   width: 100%;
   margin: 1.2em 0 1.6em;
@@ -135,9 +135,9 @@ figcaption {
   color: #555;
 }
 
-/* "On this page" box. These elements used to carry inline style
-   attributes; the page's CSP blocks style attributes, so their rules
-   live here instead. */
+ 
+
+
 nav[aria-label="On this page"] {
   margin: 1.5em 0;
   padding: 1.2em 1.5em;
@@ -158,8 +158,8 @@ nav[aria-label="On this page"] ol {
   font-size: 0.92rem;
 }
 
-/* The same CSP fix for this page's remaining inline styles that had no
-   rule yet (the nav styles above were already moved here). */
+ 
+
 .bb-pre-diagram {
   padding: 1.2em;
   overflow-x: auto;
@@ -184,7 +184,7 @@ nav[aria-label="On this page"] ol {
   opacity: 0.5;
 }
 
-/* Pull quote. */
+ 
 .bb-quote {
   margin: 2.2em 0 1.2em;
   padding: 0.2em 0 0.2em 1em;
@@ -203,7 +203,7 @@ nav[aria-label="On this page"] ol {
   color: #888;
 }
 
-/* Honeypot: invisible to humans, visible to scrapers. Points at /tarpit/. */
+ 
 .hp-link {
   position: absolute !important;
   width: 1px !important;
