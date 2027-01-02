@@ -1,32 +1,32 @@
-/* The Device Explorer — page script.
-   Loads the generated index (/data/device-explorer.json) and, on demand,
-   the rows (/data/device-explorer-rows.json), both built by
-   tools/build-explorer-data.py from the site's own pages. No data is
-   invented here: every row shown comes from a table on a source page.
-   Original code, written for this page. No frameworks, no dependencies
-   beyond the shared loader window.BB (bb-util.js). */
+ 
+
+
+
+
+
+
 
 (function () {
   "use strict";
 
   var esc = window.BB.esc;
 
-  /* BB.loadJson is callback-style (url, onData, onError) — the site's one
-     loader. Wrap it once so the rest of this script can use promises. */
+   
+
   function loadJson(url) {
     return new Promise(function (resolve, reject) {
       window.BB.loadJson(url, resolve, reject);
     });
   }
-  var index = null;      // device-explorer.json
-  var rows = null;       // device-explorer-rows.json (lazy)
+  var index = null;       
+  var rows = null;        
   var rowsLoading = null;
   var state = { domain: "all", device: null, assembly: null, row: null };
 
   var $ = function (id) { return document.getElementById(id); };
   var els = {};
 
-  /* ---------- data loading ---------- */
+   
 
   function loadRows() {
     if (rows) return Promise.resolve(rows);
@@ -45,7 +45,7 @@
     if (els.status) els.status.textContent = text || "";
   }
 
-  /* ---------- coverage labels ---------- */
+   
 
   var COVERAGE = {
     "full": "Exploded view — full",
@@ -59,7 +59,7 @@
 
   function coverageLabel(c) { return COVERAGE[c] || c || "Guide only"; }
 
-  /* ---------- device list ---------- */
+   
 
   function deviceCounts(d) {
     var asm = d.assemblies.length;
@@ -133,7 +133,7 @@
     });
   }
 
-  /* ---------- device view ---------- */
+   
 
   function findDevice(id) {
     return index.devices.find(function (d) { return d.id === id; }) || null;
@@ -268,7 +268,7 @@
     });
   }
 
-  /* ---------- detail panel ---------- */
+   
 
   function showDetail(d, assemblyId, rowIdx) {
     var panel = els.detail;
@@ -299,7 +299,7 @@
     panel.scrollIntoView({ block: "nearest" });
   }
 
-  /* ---------- search ---------- */
+   
 
   function searchAll(q) {
     var query = (q || "").trim().toLowerCase();
@@ -317,7 +317,7 @@
       return tokens.every(function (tok) { return t.indexOf(tok) !== -1; });
     };
     var hits = [];
-    // Devices and models come from the index — no rows load needed.
+     
     index.devices.forEach(function (d) {
       if (match(d.name + " " + (d.maker || ""))) {
         hits.push({ type: "Device", label: d.name, sub: coverageLabel(d.coverage), id: d.id });
@@ -343,7 +343,7 @@
         html + "</ul>";
     };
     render();
-    // Parts need the rows file; load it once, then append part matches.
+     
     loadRows().then(function () {
       var partHits = [];
       index.devices.forEach(function (d) {
@@ -377,10 +377,10 @@
       out.innerHTML = "<p>" + hits.length + " match" + (hits.length === 1 ? "" : "es") +
         (hits.length > 100 ? " (first 100 shown)" : "") + '.</p><ul class="de-hits">' +
         html + "</ul>";
-    }).catch(function () { /* part search unavailable; device/model hits stay */ });
+    }).catch(function () {   });
   }
 
-  /* ---------- panes and hash ---------- */
+   
 
   function showPane(which) {
     if (els.listPane) els.listPane.hidden = which !== "list";
@@ -414,7 +414,7 @@
     showPane("list");
   }
 
-  /* ---------- init ---------- */
+   
 
   function init() {
     els.status = $("de-status");

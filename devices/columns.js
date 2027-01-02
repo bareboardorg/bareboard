@@ -1,11 +1,11 @@
-/* Devices — the column browser on devices/index.html.
- *
- * Three columns: families, the devices in the picked family, and a
- * detail pane for the picked device. The family list is the ten
- * BareBoard device families; devices appear here as they come off the
- * bench. The device entries below are the site's documentary content —
- * titles, blurbs, and facts as published — kept exactly as written;
- * the browsing code around them is fresh. */
+ 
+
+
+
+
+
+
+
 (function () {
   "use strict";
 
@@ -595,9 +595,9 @@
     return made;
   }
 
-  /* One selectable row: a label plus a chevron, marked with whether it
-     is the current pick. Clicks are handled by delegation on the strip,
-     so rows carry which family/device they stand for. */
+   
+
+
   function rowButton(label, selected, kind, index) {
     var button = node("button", "col-row");
     button.type = "button";
@@ -674,8 +674,8 @@
     }
   }
 
-  /* One listener for the whole strip: a family pick resets the device
-     pick; a device pick only changes the detail pane. */
+   
+
   strip.addEventListener("click", function (event) {
     var button = event.target.closest ? event.target.closest("button.col-row") : null;
     if (!button || !strip.contains(button)) return;

@@ -1,8 +1,8 @@
-/* Language picker — frosted-glass panel with live search, styled to
-   match the site's glass nav. */
+ 
 
-/* The control itself: a pill button with a globe, a name, and a chevron
-   that turns over when the panel opens. */
+
+ 
+
 .bb-lang {
   align-items: center;
   display: flex;
@@ -58,7 +58,7 @@ html[dir="rtl"] .bb-lang {
   transform: rotate(180deg);
 }
 
-/* The dimming veil behind an open panel. */
+ 
 .bb-lang-veil {
   -webkit-backdrop-filter: blur(3px) saturate(140%);
   backdrop-filter: blur(3px) saturate(140%);
@@ -76,8 +76,8 @@ html[dir="rtl"] .bb-lang {
   pointer-events: auto;
 }
 
-/* The frosted panel: glass, blur, and a soft lift. Hidden until the
-   control opens; the visibility delay lets the close fade finish. */
+ 
+
 .bb-lang-panel {
   -webkit-backdrop-filter: blur(24px) saturate(180%);
   backdrop-filter: blur(24px) saturate(180%);
@@ -120,7 +120,7 @@ html[dir="rtl"] .bb-lang-panel {
   visibility: visible;
 }
 
-/* Search row at the top of the panel. */
+ 
 .bb-lang-search {
   align-items: center;
   background: rgba(120, 120, 128, 0.12);
@@ -158,7 +158,7 @@ html[dir="rtl"] .bb-lang-panel {
   color: var(--secondary, #6e6e73);
 }
 
-/* The scrolling language list. */
+ 
 .bb-lang-list {
   list-style: none;
   margin: 8px 0 2px;
@@ -239,7 +239,7 @@ html[dir="rtl"] .bb-lang-panel {
   text-align: center;
 }
 
-/* Opening cascade: rows rise in one by one, staggered by --i. */
+ 
 @keyframes bb-item-in {
   from {
     opacity: 0;
@@ -271,8 +271,8 @@ html[dir="rtl"] .bb-lang-panel {
   }
 }
 
-/* Footer placement: the language control sits in a quiet end bar at
-   the very bottom of the footer, as plain text. */
+ 
+
 .bb-footer-bar {
   align-items: center;
   border-top: 1px solid var(--line, #e8e8ea);
@@ -307,7 +307,7 @@ html[dir="rtl"] .bb-lang-panel {
   transform: none;
 }
 
-/* In the footer the panel opens upward. */
+ 
 .bb-lang.bb-foot .bb-lang-panel {
   bottom: calc(100% + 10px);
   top: auto;

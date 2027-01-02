@@ -1,8 +1,8 @@
-/* Devices — the column browser on devices/index.html.
-   No frameworks, no build step. */
+ 
 
-/* The frame: a rounded card that scrolls sideways when the columns
-   outgrow it. */
+
+ 
+
 .col-browser {
   -webkit-overflow-scrolling: touch;
   background: var(--surface);
@@ -18,8 +18,8 @@
   min-height: 22rem;
 }
 
-/* A column is only as wide as its longest word — no wrapping — between
-   a floor and a ceiling. */
+ 
+
 .browser-col {
   border-right: 1px solid var(--line);
   display: flex;
@@ -53,7 +53,7 @@
   padding: 0.35rem;
 }
 
-/* Rows: label left, chevron right, picked row tinted. */
+ 
 .col-row {
   align-items: center;
   background: transparent;
@@ -100,7 +100,7 @@
   white-space: nowrap;
 }
 
-/* Preview column — the detail pane for the selected device. */
+ 
 .col-preview {
   padding: 1.1rem 1.2rem;
 }

@@ -1,16 +1,16 @@
-/* BareBoard front-page figure — written from scratch for bareboard.org.
- *
- * Each category front page carries one of the site's ten film-still
- * figures as a static block, so the page is complete with no script
- * at all. When a script runs, this file deals one figure at random
- * from figures.json and swaps it into the slot: one pick per page
- * load, no rotation, no timer. If the figure file cannot be loaded
- * or does not parse, the static figure stays exactly as written.
- *
- * No cookies, no storage, no network calls beyond the site's own
- * figures.json. Captions are set with innerHTML because they are the
- * site's own markup, carried verbatim from the pages they live on.
- */
+ 
+
+
+
+
+
+
+
+
+
+
+
+
 (function () {
   "use strict";
 
@@ -31,7 +31,7 @@
     if (!entry || typeof entry.img !== "string" ||
         typeof entry.alt !== "string" ||
         typeof entry.caption !== "string") {
-      return; /* a malformed entry leaves the static figure alone */
+      return;  
     }
     img.src = entry.img;
     img.alt = entry.alt;
@@ -57,7 +57,7 @@
         }
       })
       .catch(function () {
-        /* The static figure simply stays. */
+         
       });
   }
 

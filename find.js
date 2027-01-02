@@ -1,11 +1,11 @@
-/* Find a device — progressive enhancement for /find.html only.
- *
- * The page is complete without this file: the form is a real GET form
- * and the full A–Z index is static HTML below the results region.
- * When a query arrives (?q=...), this script fetches the same-origin
- * search index, ranks it, and fills #find-results. The static index
- * is never removed or hidden.
- */
+ 
+
+
+
+
+
+
+
 (function () {
   "use strict";
 
@@ -16,22 +16,22 @@
   var query = (params.get("q") || "").trim();
   if (!query) return;
 
-  /* Put the query back in the page's own search box. */
+   
   var box = document.querySelector('.find-form input[name="q"]');
   if (box) box.value = query;
 
   var needle = query.toLowerCase();
 
-  /* A fault-code-shaped query gets a pointer at the fault-code index:
-     it mentions bars, flashes or codes alongside a digit, or it opens
-     with a bar count ("7 bars"). */
+   
+
+
   function looksLikeFaultCode(q) {
     if (/^\d+\s*bars?/i.test(q)) return true;
     return /\d/.test(q) && /(bar|flash|code)/i.test(q);
   }
 
-  /* Ranking tiers: exact title first, then title contains, then a
-     heading contains, then body text contains. Case-insensitive. */
+   
+
   function tier(entry) {
     var title = (entry.title || "").toLowerCase();
     if (title === needle) return 0;

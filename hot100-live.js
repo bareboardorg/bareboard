@@ -1,10 +1,10 @@
-/* Hot 100 — card grid for the curated hardware ranking, fed by
-   hot100-live.json (or the JSON named in the grid's data-json attribute).
-   Category pills plus a search box filter the grid; cards always sort by
-   rank. Each card carries its chart position and its movement versus the
-   previous preserved edition. v4.0 is the baseline edition (the first
-   whose data is preserved), so every entry honestly reads "baseline":
-   no movement exists to report yet, and none is invented. */
+ 
+
+
+
+
+
+
 (function () {
   "use strict";
 
@@ -20,9 +20,9 @@
   var chosenCategory = "all";
   var query = "";
 
-  /* Evidence pill. The colors come from style.css (.ev-* classes): the
-     page policy blocks style attributes, including ones set through
-     innerHTML, so the class has to carry the color. */
+   
+
+
   function evidencePill(level) {
     var styles = {
       confirmed: "ev-confirmed",
@@ -43,18 +43,18 @@
     }).join(" ");
   }
 
-  /* A repair guide only earns its button when it exists, is a real type,
-     and has been verified. Unverified or absent guides get no link. */
+   
+
   function verifiedGuideUrl(device) {
     var guide = device.repair_guide;
     if (!guide || guide.type === "none" || !guide.verified) return null;
     return guide.archive_url || guide.source_url || null;
   }
 
-  /* Chart movement versus the previous preserved edition. The data
-     carries previous_rank / movement per device; until a second edition
-     is preserved, movement is "baseline" for every entry and the card
-     says so instead of inventing arrows. */
+   
+
+
+
   function movementRow(device) {
     var since = device.charted_since || "v4.0";
     if (device.movement === "up" && device.previous_rank) {
@@ -192,8 +192,8 @@
       showMethodology(data);
     },
     function () {
-      /* Keep the static cards already in the grid: they are the full
-         chart, so a failed fetch must not erase them. */
+       
+
       if (updatedLine) {
         updatedLine.textContent = "Showing the static chart (live data could not be loaded).";
       }

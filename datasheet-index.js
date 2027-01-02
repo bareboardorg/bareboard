@@ -1,6 +1,6 @@
-/* Datasheet index — search box plus category pills over the
-   "Complete datasheet index" section (#all-datasheets) on datasheets.html.
-   Everything filtered here is already in the page; there is no fetch. */
+ 
+
+
 (function () {
   "use strict";
 
@@ -11,7 +11,7 @@
   var emptyNote = document.getElementById("ds-no-results");
   if (!root || !searchBox || !pillBar) return;
 
-  /* One category per direct child <section> that holds a datasheet table. */
+   
   var categories = Array.prototype.slice.call(root.querySelectorAll(":scope > section[id]"))
     .filter(function (section) {
       return section.querySelector("table.datasheet-table");
@@ -34,9 +34,9 @@
     return pill;
   }
 
-  /* The "all" pill intentionally carries no label: that is how the page
-     has always rendered it (an empty first pill), and the rewrite keeps
-     the page looking exactly the same. */
+   
+
+
   pillBar.appendChild(makePill("all", null, true));
   categories.forEach(function (section) {
     var heading = section.querySelector("h2");
@@ -78,7 +78,7 @@
         row.hidden = !show;
         if (show) shownHere++;
       });
-      /* A section with no visible rows hides itself entirely. */
+       
       section.hidden = shownHere === 0;
       var heading = section.querySelector("h2");
       if (heading) {
@@ -90,9 +90,9 @@
       shownTotal += shownHere;
     });
 
-    /* The prose-only "no public datasheet" note is not a category table:
-       it shows while browsing All (or its own id) when the query matches
-       its text, and it is never counted in the totals. */
+     
+
+
     var note = document.getElementById("no-public-datasheet");
     if (note) {
       var noteInCat = selectedCat === "all" || selectedCat === "no-public-datasheet";

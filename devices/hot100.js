@@ -1,5 +1,5 @@
-/* BareBoard Hot 100 — column browser. Column 1 is the ranked list,
-   column 2 is the preview pane. Data generated from hot100-overall.json. */
+ 
+
 (function () {
   "use strict";
 

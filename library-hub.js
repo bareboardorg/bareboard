@@ -1,7 +1,7 @@
-/* Library Hub — one searchable table over every collected document.
-   The data is /data/library-index.json, built by tools/build-library-index.mjs.
-   A search box, category pills, and a platform dropdown filter the table.
-   The fetch never leaves this origin. */
+ 
+
+
+
 (function () {
   "use strict";
 
@@ -40,8 +40,8 @@
     return (bytes / (1024 * 1024 * 1024)).toFixed(1) + " GB";
   }
 
-  /* Search text is normalized so dashes and underscores read as spaces,
-     matching how the query itself is normalized on input. */
+   
+
   function searchableText(doc) {
     return [doc.title, doc.maker, doc.model, doc.platform,
       LABELS[doc.category] || doc.category, doc.doc_type]

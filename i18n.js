@@ -1,19 +1,19 @@
-/* Multilingual switcher — runtime translation edition.
- *
- * No dictionary files ship with the site. When a visitor picks a
- * language, the page's own strings are translated live in their
- * browser — requests go to the public translate.googleapis.com
- * endpoint, allowed by the pages' CSP connect-src — and the results
- * are cached in their localStorage. New or edited content translates
- * itself; nothing on the server needs updating. If translation is
- * unreachable, the page stays in English.
- *
- * The picker is a frosted-glass panel with live search and keyboard
- * navigation, matching the site's own glass nav. Language is chosen by
- * the visitor (browser setting plus manual menu), never by IP or
- * location. Placed low and quiet: language choice lives in the footer,
- * in its own end bar, as a quiet text control — never in the top nav.
- */
+ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 (function () {
   "use strict";
 
@@ -274,11 +274,11 @@
   var SKIP_TAGS = { SCRIPT: 1, STYLE: 1, CODE: 1, PRE: 1, TEXTAREA: 1, NOSCRIPT: 1 };
   var ATTRIBUTE_TARGETS = ["alt", "title", "aria-label", "placeholder"];
 
-  /* The page's English, remembered node by node. Translations are
-     always computed from the remembered English, never from text that
-     is already translated — that is what makes switching languages
-     twice, or back to English, exact. */
-  var englishMemory = new WeakMap(); // node -> Map(attrName|null -> original text)
+   
+
+
+
+  var englishMemory = new WeakMap();  
   var currentLang = "en";
   var pageTitleEnglish = null;
   var picker = null;
@@ -304,15 +304,15 @@
   }
 
   function restoreEnglish() {
-    /* WeakMap contents cannot be enumerated, so the restorable set is
-       tracked separately as translation proceeds. */
+     
+
     for (var i = 0; i < memorized.length; i++) {
       var entry = memorized[i];
       if (entry.attr) entry.node.setAttribute(entry.attr, entry.text);
       else entry.node.nodeValue = entry.text;
     }
   }
-  var memorized = []; // {node, attr, text} — every node ever translated
+  var memorized = [];  
 
   function rememberForRestore(node, attr) {
     memorize(node, attr);
@@ -322,19 +322,19 @@
     memorized.push({ node: node, attr: attr, text: englishOf(node, attr) });
   }
 
-  /* ---- The translation engine ----
-     Strings are gathered from the live page (text nodes plus the four
-     translated attributes), deduplicated, served from the visitor's
-     localStorage cache when possible, and otherwise fetched in batches
-     from the translation endpoint. Results land as each batch returns
-     and are written back to the cache. */
-  /* External interface name: this endpoint host and path must stay
-     exactly as-is — translation requests go nowhere else. */
+   
+
+
+
+
+
+   
+
   var ENDPOINT = window.BB_TRANSLATE_ENDPOINT ||
     "https://translate.googleapis.com/translate_a/single";
-  var translationCache = {}; // squashed English -> translation, for cacheLang
+  var translationCache = {};  
   var cacheLang = null;
-  var runId = 0; // bumped on every setLang; stale batches check it
+  var runId = 0;  
   var savePending = null;
 
   function loadCache(code) {
@@ -343,7 +343,7 @@
     try {
       var raw = localStorage.getItem("bb-tcache-v1-" + code);
       if (raw) translationCache = JSON.parse(raw) || {};
-    } catch (e) { /* no stored cache: start empty */ }
+    } catch (e) {   }
   }
 
   function saveCacheSoon() {
@@ -355,7 +355,7 @@
         if (raw.length < 4500000) {
           localStorage.setItem("bb-tcache-v1-" + cacheLang, raw);
         }
-      } catch (e) { /* quota or privacy mode: the in-memory cache still works */ }
+      } catch (e) {   }
     }, 400);
   }
 
@@ -414,12 +414,12 @@
     }
   }
 
-  /* The endpoint answers in segments split at sentence and line
-     boundaries; the segment sources concatenate back into exactly the
-     text that was sent. Walking the segments and matching their sources
-     against each input line recovers every line's translation even when
-     a translation itself contains line breaks. A line that cannot be
-     matched is reported as failed and retried on its own. */
+   
+
+
+
+
+
   function matchSegments(segments, lines) {
     var matched = {};
     var line = 0;
@@ -439,9 +439,9 @@
           tr = "";
           line++;
         } else if (want.indexOf(src) === 0) {
-          keepGoing = false; // the line has not fully arrived yet
+          keepGoing = false;  
         } else {
-          diverged = true; // sources no longer line up: nothing more can match
+          diverged = true;  
           keepGoing = false;
         }
       }
@@ -451,39 +451,39 @@
     return { parts: matched, failed: failed };
   }
 
-  /* The endpoint refuses some client identities from some networks:
-     it answers a refusal either as HTTP 429 or as a 302 redirect to a
-     "sorry" page on a host the pages' CSP does not allow, and either
-     way the fetch fails and the page would stay English. Several
-     request shapes are therefore tried in order, all against the same
-     endpoint host and path and all answering in the same segment
-     format, so the parser below is unchanged:
-       1. a POST with the gtx identity — one request carries a whole
-          batch, so a working network makes the fewest requests and
-          trips the fewest rate limits;
-       2. a GET with dict-chrome-ex — the identity Chrome's own
-          dictionary translation uses, still answered on networks
-          where gtx is refused;
-       3. a GET with gtx — the original shape;
-       4. a GET with the at identity.
-     Whichever shape answers first is remembered and tried first for
-     the rest of the page view, so a working network still costs
-     exactly one request per batch; the later shapes are only ever
-     contacted when the ones before them have failed. */
+   
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
   var SHAPES = [
     { client: "gtx", post: true },
     { client: "dict-chrome-ex", post: false },
     { client: "gtx", post: false },
     { client: "at", post: false }
   ];
-  var workingShape = 0; // index into SHAPES that last answered
+  var workingShape = 0;  
 
   function requestBatch(lines, code) {
-    /* Query keys and values are the endpoint's required interface:
-       client, source/target languages, result type, query text. For
-       the POST shape the query text travels in the request body
-       instead of the URL, which is what lets one batch carry a whole
-       page section without running into URL length limits. */
+     
+
+
+
+
     function attempt(shapeIndex, tried) {
       var shape = SHAPES[shapeIndex];
       var url = ENDPOINT + "?client=" + shape.client +
@@ -505,7 +505,7 @@
         workingShape = shapeIndex;
         return data;
       }).catch(function (err) {
-        if (tried + 1 >= SHAPES.length) throw err; // every shape tried
+        if (tried + 1 >= SHAPES.length) throw err;  
         return attempt((shapeIndex + 1) % SHAPES.length, tried + 1);
       });
     }
@@ -527,7 +527,7 @@
         translationCache[key] = result.parts[0];
         saveCacheSoon();
       }
-    }).catch(function () { /* unreachable: the string stays English */ });
+    }).catch(function () {   });
   }
 
   function flushCached(waiting) {
@@ -539,10 +539,10 @@
   }
 
   function fetchMissing(keys, code, run, waiting) {
-    /* Batch size follows the shape that will carry the batch: a POST
-       batch holds at most 100 strings and about 12000 characters; a
-       GET batch stays small enough for a URL, at most 40 strings and
-       about 4000 characters. */
+     
+
+
+
     var postFirst = SHAPES[workingShape].post;
     var maxStrings = postFirst ? 100 : 40;
     var maxChars = postFirst ? 12000 : 4000;
@@ -578,8 +578,8 @@
           });
           return retries;
         }).catch(function () {
-          /* The whole batch failed: retry each string alone so one bad
-             string cannot sink the rest. */
+           
+
           var retries = Promise.resolve();
           lines.forEach(function (key) {
             retries = retries.then(function () {
@@ -918,12 +918,12 @@
     try { saved = localStorage.getItem("bb-lang"); } catch (e) {}
     var browserTag = (navigator.language || "en").toLowerCase();
     var primary = browserTag.split("-")[0];
-    /* Browsers may report a 3-letter tag (e.g. Filipino); the full tag
-       is checked first, then the primary part. */
+     
+
     var initial = saved ||
       (findLang(browserTag) ? browserTag : primary) || "en";
     setLang(findLang(initial) ? initial : "en", false);
-    /* Late-inserted content (nav/search scripts) gets a second pass. */
+     
     setTimeout(function () { retranslate(); }, 600);
   }
 
@@ -934,26 +934,26 @@
   }
 })();
 
-/* BareBoard — service worker registration.
- *
- * Placement at ship time: append verbatim to i18n.js, the one script
- * every authored page loads, and mirror the identical append into
- * ~/workspace/bareboard-runtime/i18n.js so the QC byte-identity check
- * between the two copies keeps passing.
- *
- * Every page loads this script, so every page registers the worker;
- * the worker still serves any page from cache once another page has
- * registered it.
- *
- * Registration is same-origin and the registering script is same-origin,
- * so the site CSP (script-src 'self') permits it on every page that
- * loads scripts at all. Feature-detected and fail-silent: a browser
- * without service workers, or a failed registration, changes nothing.
- */
+ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", function () {
     navigator.serviceWorker.register("/sw.js").catch(function () {
-      /* Fail silent by design. */
+       
     });
   });
 }
