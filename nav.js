@@ -1,35 +1,35 @@
-/* Site navigation — a frosted-glass bar whose dropdowns are column
- * navigators.
- *
- * Each top-level word opens a floating glass card. Column zero of the
- * card is the section's own link list, read out of the page's static
- * markup (which stays in place as the no-JavaScript fallback). Picking
- * an item that has children opens a new glass column directly to its
- * right holding those children; deeper picks cascade further right.
- * Every column scrolls on its own. Items without children are links.
- *
- * The child lists come from the site's real link graph: hub pages'
- * own outbound links (devices index to device hubs, autopsy index to
- * autopsies, foundry to the four curriculum levels to their lessons).
- * Nothing here invents a page.
- *
- * Desktop: hover a bar word to open; hover inside the card to browse
- * (hovering an item picks it); click a parent item to pin its column
- * open; click a leaf — or re-click a picked parent — to follow its
- * link. Keyboard: Enter/Space on a bar word opens; inside the card,
- * Up/Down move, Right expands, Left steps back a column, Enter follows
- * the link, Escape closes. Touch/small screens: the card shows one
- * column at a time and slides between levels, with a back chevron at
- * the top of each child column.
- *
- * Pages opt in with:
- *   <script src="/nav.js" defer></script>
- */
+ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 (function () {
   "use strict";
   document.documentElement.classList.add("js");
 
-  /* ----- the link graph (real pages only) ----- */
+   
 
   function link(label, href) {
     return { label: label, href: href };
@@ -84,7 +84,7 @@
     link("Level 3 — Systems", "/level-3-systems/")
   ];
 
-  /* Children keyed by the parent item's own href (hash/query stripped). */
+   
   var CHILDREN = {
     "/devices/": DEVICE_HUBS,
     "/autopsy/": AUTOPSY_PAGES,
@@ -116,8 +116,8 @@
     return (href || "").split("#")[0].split("?")[0];
   }
 
-  /* Paths compared as pages: /devices/iphone/, /devices/iphone/index.html
-     and /devices/iphone are the same page; / is the home page. */
+   
+
   function normalPath(path) {
     var p = bareHref(path || "");
     if (p.slice(-10) === "index.html") p = p.slice(0, -10);
@@ -129,8 +129,8 @@
     return normalPath(href) === normalPath(window.location.pathname);
   }
 
-  /* A item's children: the graph's list first, then any children parsed
-     out of the page's static markup, de-duplicated by href. */
+   
+
   function childrenOf(item) {
     var found = [];
     var seen = {};
@@ -152,12 +152,12 @@
     return found.length ? found : null;
   }
 
-  /* ----- shared shell ----- */
+   
 
   var BAR_SELECTOR = ".site-nav nav > ul > li.has-children";
-  var OPEN_HOVER_MS = 0;    // hover opens at once — least effort (James's rule)
-  var CLOSE_HOVER_MS = 300; // grace before a panel closes, so travel never slams it shut
-  var BROWSE_HOVER_MS = 0;  // columns cascade at once on hover, Finder-style
+  var OPEN_HOVER_MS = 0;     
+  var CLOSE_HOVER_MS = 300;  
+  var BROWSE_HOVER_MS = 0;   
   var RESIZE_MS = 150;
 
   function media(query) {
@@ -171,8 +171,8 @@
   function onSmallScreen() { return smallScreen.matches; }
   function wantsLowMotion() { return lowMotion.matches; }
 
-  /* Dimming curtain behind an open panel: the page dims softly.
-     Built here so no page markup is needed. */
+   
+
   var curtain = document.createElement("div");
   curtain.className = "nav-curtain";
   curtain.setAttribute("aria-hidden", "true");
@@ -191,7 +191,7 @@
     curtain.classList.toggle("on", somethingOpen());
   }
 
-  /* ----- panel open / close ----- */
+   
 
   function closeOne(item) {
     item.classList.remove("open");
@@ -204,8 +204,8 @@
     document.querySelectorAll(BAR_SELECTOR).forEach(function (item) {
       if (item !== except) closeOne(item);
     });
-    /* Search is a sibling concern; the search panel and a nav panel are
-       never shown at the same time. */
+     
+
     var searchPanel = document.getElementById("search-panel");
     if (searchPanel && searchPanel.classList.contains("open") && window.BareBoardSearch) {
       window.BareBoardSearch.close();
@@ -213,11 +213,11 @@
     refreshCurtain();
   }
 
-  /* Line the glass card up under its trigger word, clamped so it never
-     leaves the viewport. On small screens the stylesheet gives the card
-     fixed side margins instead, and its top is pinned just under the
-     sticky header (the card is position:fixed there, so it escapes the
-     scrolling nav row). */
+   
+
+
+
+
   function placeCard(item) {
     var anchor = triggerLink(item);
     var panel = cardOf(item);
@@ -237,7 +237,7 @@
       return;
     }
     var anchorBox = anchor.getBoundingClientRect();
-    var want = anchorBox.left - 10; /* card padding tucks the column under the word */
+    var want = anchorBox.left - 10;  
     var cardWidth = inner.offsetWidth;
     var farthest = window.innerWidth - cardWidth - 12;
     var left = Math.max(12, Math.min(want, farthest));
@@ -254,12 +254,12 @@
     refreshCurtain();
   }
 
-  /* ----- the column navigator ----- */
+   
 
-  /* Read a panel's static column (the no-JS fallback markup) into data,
-     then take over rendering. Two static shapes exist: .colnav-col
-     (with a .colnav-col-head) and .dropdown-col (a bare list, where an
-     li.dropdown-sub is a child of the item above it). */
+   
+
+
+
   function upgrade(item) {
     var panel = cardOf(item);
     if (!panel || panel._bbNav) return;
@@ -296,11 +296,11 @@
       head: heading,
       headHref: trigger ? (trigger.getAttribute("href") || "") : "",
       items: topItems,
-      path: [] /* picked item index per column depth */
+      path: []  
     };
     panel._bbNav = state;
 
-    /* Swap the static list for the live column strip. */
+     
     var navigator = document.createElement("div");
     navigator.className = "colnav";
     var strip = document.createElement("div");
@@ -314,7 +314,7 @@
     wireCard(panel, state);
   }
 
-  /* The items shown at a depth, following the picked path down. */
+   
   function columnItems(state, depth) {
     var items = state.items;
     for (var d = 0; d < depth; d++) {
@@ -385,8 +385,8 @@
     });
   }
 
-  /* Pick an item: its children appear in a fresh column to the right and
-     anything deeper is thrown away. */
+   
+
   function pick(state, depth, index) {
     var changed = state.path[depth] !== index || state.path.length !== depth + 1;
     state.path.length = depth;
@@ -416,9 +416,9 @@
     settleAfterBrowse(state);
   }
 
-  /* After any browse change: bring the newest column into view — slide
-     to it on small screens, scroll to it on desktop. The card grows with
-     each new column, so re-clamp it inside the viewport too. */
+   
+
+
   function settleAfterBrowse(state) {
     var owner = state.nav.closest("li.has-children");
     if (owner && !onSmallScreen()) placeCard(owner);
@@ -456,8 +456,8 @@
       };
     }
 
-    /* Hover browsing (fine pointers only): hovering an item picks it and
-       its children cascade in. */
+     
+
     if (hasFinePointer) {
       panel.addEventListener("mouseover", function (event) {
         var hit = locate(event);
@@ -485,18 +485,18 @@
       if (!hit) return;
       var items = columnItems(state, hit.depth);
       var entry = items ? items[hit.index] : null;
-      /* Clicks synthesized by the keyboard (detail 0) always follow the
-         link, as do clicks on items that no longer exist. */
+       
+
       if (event.detail === 0 || !entry) return;
       if (childrenOf(entry)) {
         if (state.path[hit.depth] === hit.index &&
           state.strip.children.length > hit.depth + 1) {
-          return; /* already expanded: follow the link natively */
+          return;  
         }
         event.preventDefault();
         pick(state, hit.depth, hit.index);
       }
-      /* Leaves follow their link natively. */
+       
     });
 
     panel.addEventListener("keydown", function (event) {
@@ -527,7 +527,7 @@
           focusCell(state, depth - 1, parentIndex);
         }
       } else if (event.key === " ") {
-        /* Space works like a click for links. */
+         
         event.preventDefault();
         var current = items[index];
         if (current && childrenOf(current) && state.path[depth] !== index) {
@@ -539,7 +539,7 @@
     });
   }
 
-  /* ----- bar wiring ----- */
+   
 
   document.querySelectorAll(BAR_SELECTOR).forEach(function (item) {
     var anchor = triggerLink(item);
@@ -563,23 +563,23 @@
       item.addEventListener("mouseenter", function () {
         clearTimer();
         if (somethingOpen()) {
-          /* A card is already showing: switch to this word at once. */
+           
           openOne(item);
         } else {
           timer = setTimeout(function () { openOne(item); }, OPEN_HOVER_MS);
         }
       });
-      /* A grace period lets the pointer travel down into the card. */
+       
       item.addEventListener("mouseleave", scheduleClose);
       panel.addEventListener("mouseenter", clearTimer);
       panel.addEventListener("mouseleave", scheduleClose);
     }
 
-    /* Click / tap toggles: the first tap opens, the second follows the
-       link. */
+     
+
     anchor.addEventListener("click", function (event) {
-      if (event.detail === 0) return; /* keyboard activation: see keydown */
-      if (panelOpen(item)) return; /* second tap/click: follow natively */
+      if (event.detail === 0) return;  
+      if (panelOpen(item)) return;  
       event.preventDefault();
       openOne(item);
     });
@@ -592,7 +592,7 @@
           var card = cardOf(item);
           if (card && card._bbNav) focusCell(card._bbNav, 0, 0);
         }
-        /* Already open: Enter/Space follow the link natively. */
+         
       } else if (event.key === "ArrowDown") {
         event.preventDefault();
         if (!panelOpen(item)) openOne(item);
@@ -606,7 +606,7 @@
     });
   });
 
-  /* Keep the card lined up if the viewport changes while one is open. */
+   
   var resizeTimer = null;
   window.addEventListener("resize", function () {
     if (resizeTimer) clearTimeout(resizeTimer);
@@ -619,8 +619,8 @@
     }, RESIZE_MS);
   });
 
-  /* On small screens the card is fixed under the sticky header, so
-     re-pin it while scrolling. */
+   
+
   var scrollQueued = false;
   window.addEventListener("scroll", function () {
     if (scrollQueued) return;
@@ -633,19 +633,19 @@
     });
   }, { passive: true });
 
-  /* Escape anywhere closes everything. */
+   
   document.addEventListener("keydown", function (event) {
     if (event.key === "Escape" || event.key === "Esc") closeEverything(null);
   });
 
-  /* Clicking outside the nav closes everything. */
+   
   document.addEventListener("click", function (event) {
     if (!event.target.closest(".site-nav")) closeEverything(null);
   });
 
-  /* Mark the current page's link in the static nav markup. Screen
-     readers announce it; the stylesheet gives it the same quiet
-     highlight as a selected item. */
+   
+
+
   document.querySelectorAll(".site-nav a").forEach(function (anchor) {
     if (isCurrent(anchor.getAttribute("href"))) {
       anchor.setAttribute("aria-current", "page");

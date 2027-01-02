@@ -1,41 +1,41 @@
-/* Chair Control — the BareBoard PMD owner tool, version 1.
- *
- * Written for bareboard.org from the site's own published research and
- * the manufacturers' public documentation. It is not a copy of any
- * dealer tool, and it contains no manufacturer code.
- *
- * Protocol and platform names in this file (R-net, VR2, LiNX, SLCAN,
- * CAN, Web Serial, WebUSB) are the external interfaces the code must
- * speak to reach the chair and the adapter — they stay as interface
- * names.
- *
- * Where each protocol fact comes from (cited inline as [PMD], [READ],
- * [FAULT], [SET]):
- *   [PMD]   /pmd.html — the bus is standard CAN with no encryption;
- *           the only authentication is R-net's XOR serial handshake;
- *           configuration moves as data objects, each checksummed.
- *   [READ]  /pmd-reading.html — captured dealer sessions ran at
- *           125 kbps; 16 configuration objects read off the bus; the
- *           write/restore path is NOT yet proven on a live power
- *           module; the isolated-adapter rule.
- *   [FAULT] /pmd-fault-codes.html — fault tables, compiled from PG
- *           Drives VR2 + R-net technical manuals (R-net Technical
- *           Manual SK77981-14; PP1A Guide SK73747) and Dynamic
- *           Controls LiNX manuals.
- *   [SET]   /pmd-settings.html — the parameter list and ranges from
- *           Curtiss-Wright R-net programming documentation (On-Board
- *           Programming manual SK78571/4 and the R-NET Technical
- *           Manual).
- *
- * HONEST LIMITS (mirroring [PMD]): reading is proven. The live WRITE
- * path is not yet proven on a bench power module, so in v1 writes are
- * enabled ONLY against the simulator. On real hardware transports this
- * build is read-only and says so in the UI.
- */
+ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 'use strict';
 
-/* Fault tables, transcribed from [FAULT]. Do not edit without
-   re-checking the page — and behind it, the manufacturers' manuals. */
+ 
+
 const FAULT_TABLES = {
   vr2: {
     label: 'Curtiss-Wright VR2 / VSI — flashing bars',
@@ -87,12 +87,12 @@ const FAULT_TABLES = {
   }
 };
 
-/* Parameters, from [SET] (R-net On-Board Programming SK78571/4 ranges).
-   `obj` is the configuration-object index in the project's decode model:
-   [READ] records 16 configuration objects read off the bus; v1 maps the
-   documented drive/seating parameters onto objects 0–13, object 14 holds
-   the chair serial (used by the XOR handshake [PMD]), object 15 is the
-   profile marker. The defaults below are the SIMULATOR's factory values. */
+ 
+
+
+
+
+
 const ACTUATOR_WARNING = 'Automatic endstop can only be used with actuator Acceleration and Deceleration values of 100%.';
 const ACTUATOR_WARNING_SOURCE = 'Curtiss-Wright R-NET Technical Manual, “Endstop Autodetect” — quoted on /pmd-settings.html';
 
@@ -128,27 +128,27 @@ const PARAMETERS = [
 ];
 const PARAM_BY_ID = Object.fromEntries(PARAMETERS.map(p => [p.id, p]));
 
-/* The frame model, v1.
-   What the site has PROVEN [PMD][READ]: the bus is standard CAN at
-   125 kbps with no encryption; configuration moves as data objects, each
-   protected by a checksum; module authentication is an XOR serial
-   handshake; trips are reported as (module, 4-digit code) per [FAULT].
-   What is NOT yet bench-confirmed: the exact on-wire frame IDs below.
-   They are the project's working decode model, chosen to carry exactly
-   the proven facts and nothing more. DESIGN.md records this split. The
-   simulator speaks this model; a real chair is only ever LISTENED to
-   in v1. */
+ 
+
+
+
+
+
+
+
+
+
 const BUS = {
-  BITRATE: 125000, // [READ]: captured dealer-tool sessions ran at 125 kbps
+  BITRATE: 125000,  
   ID: {
-    PRESENCE: 0x100, // + module index (0=PM, 1=JSM, 2=ISM): module alive
-    JOYSTICK: 0x180, // data[0]=X %, data[1]=Y % (signed)
-    BATTERY: 0x1A0,  // data[0..1]=volts x10 LE, data[2]=charge %
-    TRIP: 0x200,     // data[0]=module, data[1..2]=code BE, data[3]=1 active/0 cleared
-    CFG_READ: 0x300, // data[0]=object index
-    CFG_DATA: 0x380, // data[0]=index, data[1..n-2]=payload, data[n-1]=XOR checksum
-    CFG_WRITE: 0x3C0, // same layout as CFG_DATA. Simulator-only in v1.
-    AUTH: 0x3E0      // XOR serial handshake exchange [PMD]
+    PRESENCE: 0x100,  
+    JOYSTICK: 0x180,  
+    BATTERY: 0x1A0,   
+    TRIP: 0x200,      
+    CFG_READ: 0x300,  
+    CFG_DATA: 0x380,  
+    CFG_WRITE: 0x3C0,  
+    AUTH: 0x3E0       
   },
   MODULES: ['Power module (PM)', 'Joystick module (JSM)', 'Seating module (ISM)'],
   MODULE_SHORT: ['PM', 'JSM', 'ISM']
@@ -178,16 +178,16 @@ function signedByte(byte) {
   return byte > 127 ? byte - 256 : byte;
 }
 
-/* Transports — one interface each:
- *   { id, label, isSimulator, open(), close(), send(frame),
- *     onFrame(cb) }
- * A transport moves raw CAN frames; it knows nothing about chairs. */
+ 
 
-/* The simulator: a virtual R-net bus and a virtual chair. A software
-   chair that answers config reads and writes, streams presence,
-   joystick, and battery frames, and raises trips on request. It speaks
-   the frame model above, so the REAL R-net driver code path is the one
-   that gets exercised. */
+
+
+
+ 
+
+
+
+
 class SimulatorTransport {
   constructor() {
     this.id = 'simulator';
@@ -195,11 +195,11 @@ class SimulatorTransport {
     this.isSimulator = true;
     this._listeners = [];
     this._timers = [];
-    // The virtual chair's configuration objects (16 per [READ]).
+     
     this.objects = new Array(16).fill(0);
     for (const param of PARAMETERS) this.objects[param.obj] = param.def;
-    this.serial = 'SIM0001'; // object 14 in a real chair; handshake material [PMD]
-    this.faults = new Set(); // active R-net trip codes
+    this.serial = 'SIM0001';  
+    this.faults = new Set();  
     this.batteryVolts = 25.2;
     this.charge = 87;
   }
@@ -212,7 +212,7 @@ class SimulatorTransport {
 
   _announceTrip(code, active) {
     const value = parseInt(code, 16);
-    const module = (code === '1D05' || code === '2F00') ? 1 : 0; // JSM faults per [FAULT]
+    const module = (code === '1D05' || code === '2F00') ? 1 : 0;  
     this._emit({
       id: BUS.ID.TRIP,
       data: Uint8Array.of(module, (value >> 8) & 0xFF, value & 0xFF, active)
@@ -221,15 +221,15 @@ class SimulatorTransport {
 
   async open() {
     let module = 0;
-    this._timers.push(setInterval(() => { // presence, one module at a time
+    this._timers.push(setInterval(() => {  
       this._emit({ id: BUS.ID.PRESENCE + module, data: Uint8Array.of(1) });
       module = (module + 1) % 3;
     }, 900));
-    this._timers.push(setInterval(() => { // joystick resting near center
+    this._timers.push(setInterval(() => {  
       const x = Math.round(Math.sin(Date.now() / 4000) * 4);
       this._emit({ id: BUS.ID.JOYSTICK, data: Uint8Array.of(x & 0xFF, 0) });
     }, 1300));
-    this._timers.push(setInterval(() => { // battery slowly breathing
+    this._timers.push(setInterval(() => {  
       const drift = (Math.random() - 0.5) * 0.1;
       this.batteryVolts = Math.max(23.8, Math.min(25.6, this.batteryVolts + drift));
       const tenths = Math.round(this.batteryVolts * 10);
@@ -238,7 +238,7 @@ class SimulatorTransport {
         data: Uint8Array.of(tenths & 0xFF, (tenths >> 8) & 0xFF, this.charge)
       });
     }, 2000));
-    // Announce any pre-set faults shortly after connect.
+     
     setTimeout(() => {
       for (const code of this.faults) this._announceTrip(code, 1);
     }, 350);
@@ -271,16 +271,16 @@ class SimulatorTransport {
     } else if (frame.id === BUS.ID.CFG_WRITE) {
       const body = Array.from(frame.data.slice(0, -1));
       const sent = frame.data[frame.data.length - 1];
-      if (xorChecksum(body) !== sent) return; // bad checksum: the chair ignores it (that is the point of the checksum [PMD])
+      if (xorChecksum(body) !== sent) return;  
       const index = body[0];
       if (index < 14) this.objects[index] = body[1] | (body[2] << 8);
       const echo = Uint8Array.of(...body, sent);
       setTimeout(() => this._emit({ id: BUS.ID.CFG_DATA, data: echo }), 30);
     } else if (frame.id === BUS.ID.AUTH) {
-      // XOR serial handshake [PMD]: the module answers the challenge
-      // XORed with its serial bytes. Modelled, not quoted — the site
-      // documents the mechanism (a simple fixed XOR check), not a byte
-      // transcript.
+       
+       
+       
+       
       const answer = Array.from(frame.data)
         .map((byte, i) => byte ^ this.serial.charCodeAt(i % this.serial.length));
       setTimeout(() => this._emit({ id: BUS.ID.AUTH, data: Uint8Array.of(...answer) }), 30);
@@ -288,12 +288,12 @@ class SimulatorTransport {
   }
 }
 
-/* Web Serial + SLCAN (CANable-class adapters). A real implementation.
-   SLCAN is the Lawicel text protocol spoken by CANable and many USB-CAN
-   adapters: 'O' opens the channel, 'S4' selects 125 kbit/s, 't' frames
-   carry data. Chrome exposes the port via Web Serial (navigator.serial)
-   — no driver, no install. The adapter MUST be a galvanically isolated
-   model: see /pmd-reading.html and the help panel. */
+ 
+
+
+
+
+
 class WebSerialSlcanTransport {
   constructor() {
     this.id = 'serial';
@@ -317,12 +317,12 @@ class WebSerialSlcanTransport {
       throw new Error('This browser cannot use USB adapters (Web Serial is missing). Use Chrome on Android or a computer.');
     }
     this._port = await navigator.serial.requestPort();
-    await this._port.open({ baudRate: 115200 }); // SLCAN adapters' default USB-serial rate
+    await this._port.open({ baudRate: 115200 });  
     this._writer = this._port.writable.getWriter();
     this._reader = this._port.readable.getReader();
-    await this._command('C'); // close the channel if it was left open
-    await this._command('S4'); // S4 = 125 kbit/s, the chair bus speed [READ]
-    await this._command('O'); // open the CAN channel
+    await this._command('C');  
+    await this._command('S4');  
+    await this._command('O');  
     this._reading = true;
     this._readLoop();
   }
@@ -369,20 +369,20 @@ class WebSerialSlcanTransport {
 
   async close() {
     this._reading = false;
-    try { await this._command('C'); } catch (e) { /* already gone */ }
+    try { await this._command('C'); } catch (e) {   }
     try { if (this._reader) await this._reader.cancel(); } catch (e) {}
     try { if (this._writer) this._writer.releaseLock(); } catch (e) {}
     try { if (this._port) await this._port.close(); } catch (e) {}
   }
 }
 
-/* Bluetooth bridge transport: it keeps the full transport interface
-   and declines to connect in v1. BLE CAN bridges each expose their
-   own vendor GATT service; there is no standard profile to code
-   against, so v1 refuses cleanly rather than faking a pairing.
-   Frame listeners still register and release normally, so the driver
-   code path is the same for every transport.
-   (Roadmap: DESIGN.md.) */
+ 
+
+
+
+
+
+
 class BluetoothBridgeTransport {
   constructor() {
     this.id = 'bluetooth';
@@ -398,12 +398,12 @@ class BluetoothBridgeTransport {
   async send() { throw new Error('Not connected.'); }
 }
 
-/* WebUSB gs_usb transport: it keeps the full transport interface
-   and declines to connect in v1. gs_usb (candleLight/CANable
-   Pro family) is a binary USB protocol; a full in-browser driver is a
-   v2 project, so v1 refuses cleanly. Frame listeners still register
-   and release normally, so the driver code path is the same for
-   every transport. */
+ 
+
+
+
+
+
 class WebUsbGsUsbTransport {
   constructor() {
     this.id = 'usb';
@@ -419,33 +419,33 @@ class WebUsbGsUsbTransport {
   async send() { throw new Error('Not connected.'); }
 }
 
-/* Drivers — one per chair platform. Interface:
- *   { id, displayName, lookupOnly?,
- *     capabilities: { monitor, readFaults, readParams, writeParams },
- *     attach(transport), detach(),
- *     onDecoded(frame, decoded), onActiveFaults(faultArray),
- *     readFaults(), readParameters(), writeParameter(param, value) }
- * writeParams is settled at attach() time: it is true ONLY when the
- * transport is the simulator (see HONEST LIMITS at the top of this
- * file). */
+ 
+
+
+
+
+
+
+
+
 class RNetDriver {
   constructor() {
     this.id = 'rnet';
     this.displayName = 'Curtiss-Wright R-net';
     this.capabilities = { monitor: true, readFaults: true, readParams: true, writeParams: false };
     this.transport = null;
-    this.activeFaults = new Map(); // code -> module short name
-    this._awaiting = new Map(); // config object index -> resolver
+    this.activeFaults = new Map();  
+    this._awaiting = new Map();  
     this.onDecoded = null;
     this.onActiveFaults = null;
   }
 
   attach(transport) {
     this.transport = transport;
-    // THE v1 SAFETY LINE: writes exist only against the simulator. On
-    // any real transport the write path stays off — it has not been
-    // proven on a live power module [PMD, honest limits], and we never
-    // guess a write sequence to a mobility device.
+     
+     
+     
+     
     this.capabilities.writeParams = transport.isSimulator === true;
     transport.onFrame((frame) => this._onFrame(frame));
   }
@@ -533,9 +533,9 @@ class RNetDriver {
   }
 
   async readFaults() {
-    // Trips are announced by the chair when they happen, and re-announced
-    // on connect in this model; give the bus a moment, then report what
-    // is live.
+     
+     
+     
     await new Promise((resolve) => setTimeout(resolve, 500));
     return this._faultList();
   }
@@ -600,10 +600,10 @@ class RNetDriver {
   }
 }
 
-/* Lookup-only drivers: interfaces plus documented connection notes.
-   These are deliberately NOT fake connections. Each states what the
-   platform is, what v1 does (fault lookup from the published tables),
-   and what the driver needs before it can talk to hardware. */
+ 
+
+
+
 const LOOKUP_DRIVERS = {
   vr2: {
     id: 'vr2', displayName: 'Curtiss-Wright VR2 / VSI', lookupOnly: true, system: 'vr2',
@@ -622,7 +622,7 @@ const LOOKUP_DRIVERS = {
   }
 };
 
-/* App state and UI. */
+ 
 const $ = (id) => document.getElementById(id);
 const app = {
   platform: 'simulator',
@@ -712,7 +712,7 @@ function showSettingsMessage(text, isError) {
   box.className = 'pc-msg' + (isError ? ' pc-err' : '');
 }
 
-/* Tabs. */
+ 
 function showTab(name) {
   for (const tab of ['monitor', 'faults', 'settings', 'help']) {
     $('panel-' + tab).hidden = tab !== name;
@@ -720,7 +720,7 @@ function showTab(name) {
   }
 }
 
-/* Bus monitor. */
+ 
 function addBusRow(frame, decoded) {
   if (app.paused) return;
   const row = document.createElement('li');
@@ -743,7 +743,7 @@ function addBusRow(frame, decoded) {
   $('pcBusEmpty').hidden = true;
 }
 
-/* Faults. */
+ 
 function buildFaultCard(code, entry, moduleShort) {
   const card = document.createElement('div');
   card.className = 'pc-fault';
@@ -810,7 +810,7 @@ function manualLookup() {
   box.appendChild(buildFaultCard(key, entry, null));
 }
 
-/* Settings. */
+ 
 function renderParams() {
   const box = $('pcParamList');
   box.innerHTML = '';
@@ -909,13 +909,13 @@ function saveBackup(values) {
   };
   try {
     localStorage.setItem('bb-pmd-control-backup-v1', JSON.stringify(app.backup));
-  } catch (e) { /* private mode: the backup still lives in memory */ }
+  } catch (e) {   }
   $('pcBackupBar').hidden = false;
   $('pcBackupInfo').textContent = 'Backup saved: ' + app.backup.when +
     ' — every setting, as it was before any change.';
 }
 
-/* Connect / disconnect. */
+ 
 function buildTransport(kind) {
   if (kind === 'serial') return new WebSerialSlcanTransport();
   if (kind === 'bluetooth') return new BluetoothBridgeTransport();
@@ -1002,7 +1002,7 @@ async function doDisconnect() {
   setStatus('', 'Not connected', 'Pick your chair below to begin.');
 }
 
-/* Unlock / restore. */
+ 
 async function doUnlock() {
   if (!app.driver) return;
   if (!app.driver.capabilities.writeParams) {
@@ -1044,7 +1044,7 @@ async function doRestore() {
   }
 }
 
-/* Wiring. */
+ 
 function init() {
   document.querySelectorAll('input[name="pcPlatform"]')
     .forEach((radio) => radio.addEventListener('change', refreshConnectCard));
@@ -1109,7 +1109,7 @@ function init() {
         '). Connect and unlock to restore from it.';
       app.backup = stored;
     }
-  } catch (e) { /* no stored backup */ }
+  } catch (e) {   }
 }
 
 if (document.readyState === 'loading') {

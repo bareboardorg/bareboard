@@ -1,10 +1,10 @@
-/* Most Wanted board — fills #mw-board from /data/most-wanted.json.
- *
- * most-wanted.html already carries a static list for visitors without
- * JavaScript. When the JSON loads, this replaces that list with the live
- * registry. When anything fails, the static list simply stays put: the
- * board is never left blank by a failed request. The fetch never leaves
- * this origin. */
+ 
+
+
+
+
+
+
 (function () {
   "use strict";
 
@@ -30,5 +30,5 @@
       board.innerHTML = entries.map(renderEntry).join("");
       board.setAttribute("data-rendered-from", "data/most-wanted.json");
     },
-    function () { /* leave the static list in place */ });
+    function () {   });
 })();

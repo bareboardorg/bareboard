@@ -1,8 +1,8 @@
-/* Planned Obsolescence Archive — enhancement over the static cards in
-   #obs-cards, which are rendered into obsolescence.html from
-   obsolescence-archive.json (one card per case, same markup as card()
-   below). On a successful load this re-renders the identical cards;
-   on failure the static cards stay standing. */
+ 
+
+
+
+
 (function () {
   "use strict";
 
@@ -36,8 +36,8 @@
       container.innerHTML = entries.map(card).join("") || "<p>No cases found.</p>";
     },
     function (err) {
-      /* The full archive is rendered into the static HTML, so a failed
-         load loses nothing — never the cards themselves. Leave the
-         static cards standing. */
+       
+
+
     });
 })();

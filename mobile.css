@@ -1,8 +1,8 @@
-/* Mobile layer — loaded after style.css with
-   media="(max-width: 820px)" on every page. Desktop rendering is
-   untouched: nothing in this file applies above 820px.
-   The 8-item top menu is not redesigned — same words, same order,
-   same panels; it is only made to fit and to tap cleanly. */
+ 
+
+
+
+
 
 html {
   -webkit-text-size-adjust: 100%;
@@ -18,7 +18,7 @@ video {
   max-width: 100%;
 }
 
-/* Top bar: fit the row, keep it tappable. */
+ 
 .nav-inner {
   width: 100%;
   max-width: 100%;
@@ -27,8 +27,8 @@ video {
   gap: 0.5rem;
 }
 
-/* The fix for the 841px page on a 390px phone: the nav flex item must
-   be allowed to shrink below its content width. */
+ 
+
 .site-nav nav {
   flex: 1 1 auto;
   min-width: 0;
@@ -67,9 +67,9 @@ video {
   height: 44px;
 }
 
-/* Dropdown panels: the glass card spans the phone. Inside it the
-   navigator shows ONE column at a time and slides between levels, with
-   a back chevron at the top of each child column. */
+ 
+
+
 .site-nav .col-panel {
   position: fixed;
   left: 0;
@@ -115,7 +115,7 @@ video {
   display: block;
 }
 
-/* Search panel. */
+ 
 .search-inner {
   padding: 1rem 1rem 0.4rem;
 }
@@ -137,7 +137,7 @@ video {
   padding: 0.85rem 0.2rem;
 }
 
-/* Layout and type. */
+ 
 main {
   padding: 2.25rem 1.1rem 4rem;
 }
@@ -176,7 +176,7 @@ h2 {
   font-size: 0.9rem;
 }
 
-/* Long words, URLs, and hex strings wrap instead of stretching the page. */
+ 
 p,
 li,
 figcaption,
@@ -190,7 +190,7 @@ td code,
   overflow-wrap: anywhere;
 }
 
-/* Code blocks. */
+ 
 pre.term {
   padding: 1rem;
   overflow-x: auto;
@@ -204,7 +204,7 @@ pre {
   -webkit-overflow-scrolling: touch;
 }
 
-/* Tables scroll sideways; they never stretch the page. */
+ 
 .table-wrap {
   margin-left: -1.1rem;
   margin-right: -1.1rem;
@@ -228,7 +228,7 @@ table.hot100 td {
   white-space: normal;
 }
 
-/* Forms and filters. */
+ 
 .filters {
   flex-direction: column;
   gap: 0.8rem;
@@ -261,7 +261,7 @@ textarea {
   font-size: 16px;
 }
 
-/* Photos and figures. */
+ 
 figure {
   margin: 1.4rem 0;
 }
@@ -283,7 +283,7 @@ figure {
   font-size: 12px;
 }
 
-/* Device column browser. */
+ 
 .col-browser {
   border-radius: 10px;
 }
@@ -303,7 +303,7 @@ figure {
   padding: 0.55rem 0.6rem;
 }
 
-/* Glossary, footer. */
+ 
 .alpha-jump a {
   display: inline-block;
   padding: 0.5rem 0.55rem;
@@ -326,7 +326,7 @@ footer nav a {
   padding: 0.3rem 0;
 }
 
-/* XB3 autopsy page (own stylesheet). */
+ 
 nav[aria-label="On this page"] ol {
   columns: 1;
 }
