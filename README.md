@@ -41,7 +41,6 @@ Open an issue with the device name. For the site's own contribution page, see [b
 
 - Live site: https://www.bareboard.org
 - James Marcus Anderson: https://github.com/JamesMarcusAnderson
-- AutistAudit (hardware and firmware verification): https://autistaudit.com
 
 ## License
 
