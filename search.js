@@ -1,13 +1,13 @@
-/* Site search — a static index, searched in the browser, no backend.
- *
- * The magnifier in the navigation bar opens a full-width frosted panel.
- * The index (search-index.json) is fetched the first time the panel opens
- * and kept for the rest of the page. Everything stays same-origin.
- *
- * Keyboard: "/" or Cmd/Ctrl+K opens the panel and focuses the box;
- * Escape closes it. Pages opt in with:
- *   <script src="/search.js" defer></script>
- */
+ 
+
+
+
+
+
+
+
+
+
 (function () {
   "use strict";
   document.documentElement.classList.add("js");
@@ -39,8 +39,8 @@
   function showPanel() {
     foldNav();
     panel.hidden = false;
-    /* Touch a layout property so the fade transition runs even when the
-       panel was only just unhidden. */
+     
+
     void panel.offsetWidth;
     panel.classList.add("open");
     toggle.setAttribute("aria-expanded", "true");
@@ -60,7 +60,7 @@
     }, FADE_MS);
   }
 
-  /* The navigation script closes search when it opens a dropdown panel. */
+   
   window.BareBoardSearch = { open: showPanel, close: hidePanel, isOpen: panelOpen };
 
   function ensureIndex() {
@@ -87,8 +87,8 @@
       });
   }
 
-  /* Ranking: a title hit counts most, then a heading hit, then body text,
-     with a bonus when the title starts with the query. */
+   
+
   function rank(entry, query) {
     var title = (entry.title || "").toLowerCase();
     var headings = (entry.headings || []).join(" ").toLowerCase();

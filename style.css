@@ -1,9 +1,9 @@
-/* BareBoard — the site stylesheet, rewritten. Quiet, confident,
-   no frameworks, no build step. Rules stay in cascade order: the
-   order is part of the design. Inside each rule the declarations
-   are alphabetical; same-property fallbacks keep their order. */
+ 
 
-/* Design tokens — palette, type stacks, motion, glass. */
+
+
+
+ 
 :root {
   --accent: #0066cc;
   --accent-ink: #004a99;
@@ -21,7 +21,7 @@
   color-scheme: light;
 }
 
-/* Reset and base type. The whole site is quiet, confident, and framework-free. */
+ 
 * {
   box-sizing: border-box;
   margin: 0;
@@ -62,7 +62,7 @@ a:focus-visible {
   outline-offset: 3px;
 }
 
-/* Navigation bar — sticky frosted glass, top of every page. */
+ 
 .site-nav {
   -webkit-backdrop-filter: blur(20px) saturate(180%);
   backdrop-filter: blur(20px) saturate(180%);
@@ -130,13 +130,13 @@ a:focus-visible {
   color: var(--text);
 }
 
-/* The page you are on, marked in the bar and in dropdown columns. */
+ 
 .site-nav a[aria-current="page"] {
   background: rgba(0, 102, 204, 0.1);
   color: var(--text);
 }
 
-/* Search toggle in the bar. */
+ 
 .nav-search-item {
   margin-left: 0.5rem;
 }
@@ -166,7 +166,7 @@ a:focus-visible {
   color: var(--text);
 }
 
-/* Dropdown positioning layer: full-width and transparent. The glass lives on the card inside (.dropdown-inner), which floats under its trigger word, sized to its navigator columns. */
+ 
 .site-nav .col-panel {
   left: 0;
   pointer-events: none;
@@ -183,9 +183,9 @@ a:focus-visible {
   visibility: visible;
 }
 
-/* The glass card: translucent, backdrop-blurred, 20px radius. One rule
-   serves both panels that wear it — the nav dropdown and the search
-   panel — so the finish is defined in exactly one place. */
+ 
+
+
 .site-nav .dropdown-inner,
 .site-nav .search-panel {
   -webkit-backdrop-filter: blur(24px) saturate(180%);
@@ -215,7 +215,7 @@ a:focus-visible {
   transform: none;
 }
 
-/* No-JavaScript fallback: hover or focus reveals the card, with the static column inside. */
+ 
 html:not(.js) .site-nav .has-children:hover > .col-panel,
 html:not(.js) .site-nav .has-children:focus-within > .col-panel {
   transition-delay: 0s;
@@ -229,7 +229,7 @@ html:not(.js) .site-nav .has-children:focus-within .dropdown-inner {
   transform: none;
 }
 
-/* No-JavaScript fallback for the bare-list panel variant. */
+ 
 .site-nav .dropdown-col {
   list-style: none;
   margin: 0;
@@ -257,8 +257,8 @@ html:not(.js) .site-nav .has-children:focus-within .dropdown-inner {
   padding-left: 1.6rem;
 }
 
-/* Search panel: centered under the bar. The glass finish comes from
-   the shared rule above, next to the dropdown. */
+ 
+
 .site-nav .search-panel {
   left: 50%;
   opacity: 0;
@@ -281,7 +281,7 @@ html:not(.js) .site-nav .has-children:focus-within .dropdown-inner {
   visibility: visible;
 }
 
-/* Dimming curtain: while a dropdown is open, the page behind it blurs and dims. The panel itself is the glass — frosted, translucent, page showing through blurred. */
+ 
 .nav-curtain {
   background: rgba(255, 255, 255, 0.14);
   inset: 0;
@@ -302,7 +302,7 @@ html:not(.js) .site-nav .has-children:focus-within .dropdown-inner {
   visibility: visible;
 }
 
-/* Column navigator strip: the track holds one column per depth; each column scrolls on its own; picking an item cascades a new column in from the right. */
+ 
 .colnav {
   overflow-x: auto;
   overflow-y: hidden;
@@ -441,7 +441,7 @@ html:not(.js) .colnav ul ul a {
   font-size: 0.86rem;
 }
 
-/* Search panel contents. */
+ 
 .search-inner {
   align-items: center;
   display: flex;
@@ -559,7 +559,7 @@ html:not(.js) .colnav ul ul a {
   padding: 1rem 0.2rem;
 }
 
-/* Page layout. */
+ 
 main {
   margin: 0 auto;
   max-width: 46rem;
@@ -570,7 +570,7 @@ section + section {
   margin-top: 3.5rem;
 }
 
-/* Hero. */
+ 
 .hero {
   padding: 2rem 0 1rem;
 }
@@ -589,7 +589,7 @@ section + section {
   margin-top: 0.9rem;
 }
 
-/* Dictionary-entry boilerplate: the one canonical definition of BareBoard. */
+ 
 .bb-dict {
   font-size: 1.06rem;
   margin: 1.2rem 0;
@@ -630,7 +630,7 @@ footer .bb-dict-name {
   padding: 0.3rem 0.85rem;
 }
 
-/* Headings and prose. */
+ 
 h1 {
   font-size: 3rem;
   font-weight: 700;
@@ -685,7 +685,7 @@ strong {
   font-size: 0.92em;
 }
 
-/* Components — cards, methods, badges, calls to action. */
+ 
 .card {
   background: var(--surface);
   border: 1px solid var(--line);
@@ -751,7 +751,7 @@ strong {
   letter-spacing: -0.005em;
 }
 
-/* Hot 100 table. */
+ 
 .table-wrap {
   margin: 2rem -1.5rem 2.5rem;
   overflow-x: auto;
@@ -821,7 +821,7 @@ table.hot100 tbody tr:hover td {
   white-space: nowrap;
 }
 
-/* Wanted list. */
+ 
 ol.wanted {
   margin: 0 0 1.5rem 1.4rem;
   max-width: 40rem;
@@ -846,7 +846,7 @@ ol.wanted li {
   white-space: nowrap;
 }
 
-/* Footer. */
+ 
 footer {
   border-top: 1px solid var(--line);
   color: var(--secondary);
@@ -880,7 +880,7 @@ footer nav a:hover {
   text-decoration: none;
 }
 
-/* Page transitions. */
+ 
 @view-transition {
   navigation: auto;
 }
@@ -937,7 +937,7 @@ body {
 }
 
 
-/* Autopsy entries — figures and notes. */
+ 
 figure {
   margin: 1.75rem 0;
 }
@@ -970,7 +970,7 @@ p.note {
   padding-left: 0.9rem;
 }
 
-/* Annotated board diagram. */
+ 
 .diagram {
   background: #141416;
   border: 1px solid var(--line);
@@ -1034,7 +1034,7 @@ p.note {
   margin-top: 0.15rem;
 }
 
-/* Chip table. */
+ 
 .chips {
   border-collapse: collapse;
   font-size: 0.92rem;
@@ -1080,7 +1080,7 @@ p.note {
   color: #8a6100;
 }
 
-/* History timeline. */
+ 
 .timeline {
   border-left: 2px solid var(--line);
   display: grid;
@@ -1122,7 +1122,7 @@ p.note {
   font-size: 0.85rem;
 }
 
-/* Glossary. */
+ 
 .glossary {
   display: grid;
   gap: 0.55rem;
@@ -1143,7 +1143,7 @@ p.note {
   margin: 0;
 }
 
-/* Legal framework footer. */
+ 
 .legal-framework {
   border-top: 1px solid var(--border, #ddd);
   color: var(--secondary);
@@ -1166,7 +1166,7 @@ p.note {
   margin-top: 0.8rem;
 }
 
-/* Honeypot links: invisible to humans, visible to scrapers. These links point at /tarpit/. They are 1px, clipped, offscreen, removed from keyboard tab order (tabindex="-1") and hidden from assistive tech (aria-hidden="true"). No human will ever see or activate them. Scrapers that follow every href walk straight into the tarpit. */
+ 
 .hp-link {
   border: 0 !important;
   clip: rect(0, 0, 0, 0) !important;
@@ -1181,7 +1181,7 @@ p.note {
   width: 1px !important;
 }
 
-/* Frank meme. */
+ 
 .frank-meme {
   margin: 2rem auto;
   max-width: 720px;
@@ -1204,7 +1204,7 @@ p.note {
   text-align: left;
 }
 
-/* Data pages — score badges and filters. */
+ 
 .score-bad {
   background: #fbe4e4;
   color: #a02020;
@@ -1253,7 +1253,7 @@ p.note {
   margin: 1rem 0 0.4rem;
 }
 
-/* Terminal blocks. */
+ 
 pre.term {
   background: #1d1d1f;
   border-radius: 10px;
@@ -1281,7 +1281,7 @@ pre.term a {
   color: #8ab4f8;
 }
 
-/* Datasheet index — search, category filters, hero. */
+ 
 .ds-lede {
   max-width: 62ch;
 }
@@ -1376,7 +1376,7 @@ pre.term a {
   padding: 0.8rem 1rem;
 }
 
-/* Hot 100 card grid (v2.0). */
+ 
 #hot100-grid {
   display: block;
   margin: 1.2rem auto 2rem;
@@ -1495,7 +1495,7 @@ pre.term a {
   font-size: 0.9rem;
 }
 
-/* Tool examinations. */
+ 
 .tool-exam {
   background: #fff;
   border: 1px solid #e2e2e6;
@@ -1513,7 +1513,7 @@ pre.term a {
   margin: 0.75rem 0;
 }
 
-/* Most Wanted priority badges. */
+ 
 .priority {
   border-radius: 999px;
   display: inline-block;
@@ -1548,7 +1548,7 @@ pre.term a {
   margin-bottom: 1.1rem;
 }
 
-/* Watchmen quote — thematic anchor. */
+ 
 .watchmen-quote {
   background: #f8f9fa;
   border-left: 4px solid #0a2a5c;
@@ -1571,7 +1571,7 @@ pre.term a {
   line-height: 1.5;
 }
 
-/* The Amassed Bench (watchmen.html). */
+ 
 .small {
   color: var(--secondary);
   font-size: .9rem;
@@ -1615,7 +1615,7 @@ pre.term a {
   max-width: 100%;
 }
 
-/* Pull quote. */
+ 
 .bb-quote {
   border-left: 3px solid #ddd;
   color: #555;
@@ -1634,13 +1634,13 @@ pre.term a {
   font-style: normal;
 }
 
-/* Safety net: a bare content image can never be wider than the column it sits in, on any screen size. */
+ 
 main img {
   height: auto;
   max-width: 100%;
 }
 
-/* Moved inline styles (CSP fix). The classes below replace style="..." attributes, which each page's CSP (style-src 'self') silently blocks. Declaration values are copied verbatim from the attributes they replace. Compound selectors are used where an existing rule (e.g. p.lede, pre.term, p.kicker) would otherwise outrank a lone class and change the rendering the inline style produced. */
+ 
 .bb-notice-amber {
   background: #fff8e1;
   border: 1px solid #e6d690;
@@ -1813,34 +1813,34 @@ main img {
   color: #888;
 }
 
-/* ============================================================
- * Phase 4 additions (print, save-for-offline, skip link)
- * ============================================================ */
+ 
 
-/* --- A. Print (Phase 4, channel fix) -------------------------
- * A printed exploded view is a real use case: a tech with greasy
- * hands prints the page. Print gets black on white, no chrome,
- * no nav/search/footer/quotes/tarpit bait, figures and callout
- * tables unbroken where possible, and document links spelled
- * out so a paper reader can find the file again. */
-/* Surpass Wave S7: bench-sheet page box. @page sits outside the
- * print block by spec; it can only ever affect printed output. */
+
+
+ 
+
+
+
+
+
+ 
+
 @page { margin: 14mm 12mm; }
 @media print {
   .site-nav, .search-panel, .epigraph, .bb-quote, footer,
   .hp-link, .bb-offline-save, #hub-cat-filter, .pills {
     display: none !important;
   }
-  /* S7: the rest of the interactive/JS furniture. .bb-lang is the
-   * language switcher i18n.js builds (its panel, list, and veil —
-   * .bb-lang-veil is appended to <body>, outside the .bb-lang wrap);
-   * the switcher's footer home is inside <footer>, already hidden
-   * above. .bb-offline-save (the save-for-offline row) is already
-   * in the hide list above; confirmed, not duplicated here.
-   * .bb-deep is forward-looking: a depth-layering class a later
-   * wave adds to exemplar pages. Deep-record blocks are deliberately
-   * excluded from bench sheets, so the rule lands now, before the
-   * class exists in any page. */
+   
+
+
+
+
+
+
+
+
+
   .search-toggle, .skip-link, .bb-lang, .bb-lang-veil, .bb-deep {
     display: none !important;
   }
@@ -1852,14 +1852,14 @@ main img {
     content: " (bareboard.org" attr(href) ")";
     font-size: 9pt;
   }
-  /* S7: source links a paper reader can use, in the Further
-   * Reading / sources sections. Markup as verified in the tree:
-   * device pages carry <h2 id="reading"> followed by a sibling
-   * <ul>, and <h2 id="documents"> followed by sibling <p>/<ul>;
-   * other pages carry <section id="sources">, and one autopsy page
-   * carries <h2 id="sources"> followed by a sibling sources
-   * <table>. (ID specificity makes these win over the .pdf rule
-   * above where both match, spelling the full URL.) */
+   
+
+
+
+
+
+
+
   #sources a[href^="http"]::after,
   #sources ~ table a[href^="http"]::after,
   #reading ~ ul a[href^="http"]::after,
@@ -1868,8 +1868,8 @@ main img {
     content: " (" attr(href) ")";
     font-size: 9pt;
   }
-  /* S7: bash boxes print as text — wrapped, boxed, small, and
-   * kept whole where the engine supports break-inside. */
+   
+
   pre {
     white-space: pre-wrap;
     word-wrap: break-word;
@@ -1878,17 +1878,17 @@ main img {
     break-inside: avoid;
   }
   figure, table { break-inside: avoid; }
-  /* S7: fault tables read at 10pt across the full page width, and
-   * a long table repeats its header row on each printed page. */
+   
+
   table { font-size: 10pt; width: 100%; }
   thead { display: table-header-group; }
   h1, h2, h3 { break-after: avoid; }
   img { max-width: 100%; height: auto; }
-  /* .bb-last-verified is content, not chrome: no rule here hides
-   * it, deliberately — the verification line prints. */
+   
+
 }
 
-/* --- B. Save-for-offline button (Phase 4 addendum) ---------- */
+ 
 .bb-offline-save {
   align-items: center;
   display: flex;
@@ -1918,10 +1918,10 @@ main img {
   font-size: 15px;
 }
 
-/* Skip link (Phase 4, disability fix) — pairs with the chrome
- * insertion: <a class="skip-link" href="#main">Skip to content</a>
- * as the first element inside <body>, and id="main" on <main>,
- * both applied in the same fleet sweep as the manifest link. */
+ 
+
+
+
 .skip-link {
   background: var(--surface);
   border: 1px solid var(--line);
@@ -1936,9 +1936,9 @@ main img {
 .skip-link:focus-visible {
   top: 12px;
 }
-/* Design polish — apple.com-standard refinements, 2026-12-05.
-   Progressive enhancement only: no rule here moves layout, and
-   every one degrades silently on engines that do not know it. */
+ 
+
+
 html {
   -webkit-tap-highlight-color: transparent;
   scroll-padding-top: 72px;
@@ -1956,11 +1956,11 @@ table {
   font-variant-numeric: tabular-nums;
 }
 
-/* Wave 6 (Pass D) — display heroes, sticky in-page sub-nav, and the
-   image-led card grid. Purpose is routing, not showcase: a tech
-   mid-job, phone in one hand, should reach their device in seconds.
-   Apple chrome values above (blur nav, 980px pills, palette) are
-   untouched; these classes only add the missing presentation layer. */
+ 
+
+
+
+
 .bb-hero {
   padding: 1rem 0 0.5rem;
 }
@@ -2074,16 +2074,16 @@ table {
   padding: 0.6rem 0;
 }
 
-/* ============================================================
- * Wave 7 device template (2026-12-18): Approach quick block,
- * on-page jump nav, and the exploded view. Shared classes live
- * here because every page CSP is style-src 'self' — per-page
- * <style> blocks and style="" attributes are silently blocked.
- * Exploded view: parts sit assembled by default (the static,
- * no-hover/no-JS view is the correct assembled view); they
- * separate only while the figure is hovered or focus is inside
- * it. Reduced-motion users get the assembled view, labeled.
- * ============================================================ */
+ 
+
+
+
+
+
+
+
+
+
 .bb-jump {
   display: flex;
   flex-wrap: wrap;

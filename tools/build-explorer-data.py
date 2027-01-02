@@ -56,11 +56,11 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CENSUS = "/home/hatch/workspace/bareboard-pmd-census.json"
 TAXONOMY = "/home/hatch/workspace/bareboard-taxonomy.json"
 
-# ---------------------------------------------------------------- PMD chairs
-# page -> (device id, display name, census models)
-# Fault page follows the chair's controller platform (looked up in the census):
-#   Q-Logic -> qlogic page; R-net / VR2 / VSI / Pilot+ / LiNX / FLIGHT -> fault-codes;
-#   MK / Shark / DX -> fault-codes-2; unknown -> none.
+
+
+
+
+
 CHAIRS = [
     ("pmd-exploded-4front-2.html", "4front-2", "Quantum 4Front 2 / 4Front 2 HD",
      ["4Front 2", "4Front 2 HD"]),
@@ -117,11 +117,11 @@ CHAIRS = [
     ("pmd-q6-edge-3.html", "q6-edge-3", "Quantum Q6 Edge 3", ["Q6 Edge 3"]),
 ]
 
-# ---------------------------------------------------------------- device hubs
-# hub dir -> (device id, display name, maker, taxonomy domain)
-# Domains verified against ~/workspace/bareboard-taxonomy.json node topics
-# on 2026-11-25, except AirPods / GoPro / Pico W / Flipper Zero, which have
-# no taxonomy node naming them — mapped by family (noted here, not hidden).
+
+
+
+
+
 HUBS = [
     ("airpods", "hub-airpods", "Apple AirPods", "Apple", "mobile"),
     ("apple-tv", "hub-apple-tv", "Apple TV", "Apple", "media"),
@@ -159,8 +159,8 @@ HUBS = [
     ("e-readers", "hub-e-readers", "E-readers (Kindle & Kobo)", "Various", "mobile"),
 ]
 
-# Standalone harvested pages: (path, id, name, maker, domain, kind)
-# kind "parts" = has a component table; "guide" = page exists, no parts table.
+
+
 STANDALONE = [
     ("datasheets.html", "datasheet-index", "Datasheet Index", "Various",
      "components-silicon", "parts"),
@@ -176,7 +176,7 @@ STANDALONE = [
      "Siemens SIMATIC S7-300 CPU 315-2 DP", "Siemens", "industrial-ag", "guide"),
 ]
 
-# Taxonomy domains (from ~/workspace/bareboard-taxonomy.json, 20 domains).
+
 DOMAINS = [
     ("foundations", "Foundations & bench craft"),
     ("components-silicon", "Components & silicon"),
@@ -241,7 +241,7 @@ class PageParser(HTMLParser):
         super().__init__(convert_charrefs=True)
         self.assemblies = []
         self.sources = []
-        self.models = []          # {m, chip, notes} from model tables
+        self.models = []
         self._h2 = None
         self._h3 = None
         self._h3_id = None
@@ -255,7 +255,7 @@ class PageParser(HTMLParser):
         self._in_table = False
         self._in_thead = False
         self._headers = []
-        self._row = None          # list of (text, link)
+        self._row = None
         self._cell = None
         self._cell_link = None
         self._in_cell = False
@@ -306,9 +306,9 @@ class PageParser(HTMLParser):
                 elif self._in_cell and self._cell_link is None:
                     self._cell_link = href
         elif tag in ("footer", "nav"):
-            # The footer/nav follow the last section on every page; its
-            # links are site chrome, not sources. Never collect them, and
-            # never collect the tarpit honeypot link.
+
+
+
             self._in_sources = False
 
     def handle_data(self, data):
@@ -363,8 +363,8 @@ class PageParser(HTMLParser):
         elif tag == "a" and self._cur_link is not None:
             text = clean(self._cur_link["text"] or "")
             href = self._cur_link["href"]
-            # Site chrome is not a source: home, about, and the tarpit
-            # honeypot link are never document sources.
+
+
             if text and href and href not in ("/", "/about.html", "/index.html") \
                     and not href.startswith("/tarpit/"):
                 self.sources.append({"t": text, "u": href})
@@ -383,9 +383,9 @@ class PageParser(HTMLParser):
     def _finish_table(self):
         rows = self._table_rows
         heads = [h or "" for h in self._headers]
-        # Model tables are harvested separately (they describe models,
-        # not parts) — but a headerless table has no thead, so heads is
-        # empty here; model tables are handled by harvest_models().
+
+
+
         norm = self._classify(heads)
         if norm is None:
             return
@@ -416,8 +416,8 @@ class PageParser(HTMLParser):
         if "callout" in h or "pos" in h:
             return "callout"
         if h[0] == "item" and any("part no" in x for x in h):
-            # Newer boilerplate names the callout column "Item"
-            # (Jazzy EVO 614): Item | Part No. | Name | Qty | What it does.
+
+
             return "callout"
         if h[0].startswith("part"):
             return "parts-list"
@@ -446,9 +446,9 @@ class PageParser(HTMLParser):
                 return [get(0), None, None, get(1), get(2), None, link]
             return None
         if kind == "component":
-            # Component | Function  OR  Component | Manufacturer | Description
-            # OR other 3-column component tables (e.g. firmware projects:
-            # Component | Public firmware / docs | Interface).
+
+
+
             if len(texts) >= 3:
                 if heads[1].lower() == "manufacturer":
                     fn = get(2)
@@ -462,10 +462,10 @@ class PageParser(HTMLParser):
             if len(texts) == 2:
                 return [None, None, None, get(0), get(1), None, links[0]]
             return None
-        # parts-list shapes:
-        #  Part | What this part does
-        #  Part (maker's name) | Maker's part no. | What it is
-        #  Part | Vendor | Size | Interface | Datasheet
+
+
+
+
         h = [x.lower() for x in heads]
         if "datasheet" in h and "vendor" in h:
             fn = ". ".join(x for x in [get(1), get(2), get(3)] if x)
@@ -559,7 +559,7 @@ def build():
             row_map[aid] = a["rows"]
         return assemblies, row_map
 
-    # ---- PMD chairs ----
+
     for page, cid, name, models in CHAIRS:
         path = os.path.join(ROOT, page)
         if not os.path.exists(path):
@@ -586,7 +586,7 @@ def build():
             "fda_510k": fda,
         }, assemblies, row_map)
 
-    # ---- device hubs ----
+
     for hub, hid, name, maker, domain in HUBS:
         path = os.path.join(ROOT, "devices", hub, "index.html")
         if not os.path.exists(path):
@@ -603,7 +603,7 @@ def build():
             "models": harvest_models(path), "fda_510k": [],
         }, assemblies, row_map)
 
-    # ---- standalone pages ----
+
     for page, sid, name, maker, domain, kind in STANDALONE:
         path = os.path.join(ROOT, page)
         if not os.path.exists(path):
@@ -622,10 +622,10 @@ def build():
             "models": [], "fda_510k": [],
         }, assemblies, row_map)
 
-    # ---- chips: attach to hub devices, or make chip-only devices ----
+
     by_id = {d["id"]: d for d in devices}
     hub_keys = {hid: norm_name(hub) for hub, hid, _, _, _ in HUBS}
-    chip_rows = {}   # device id -> [rows]
+    chip_rows = {}
     unmatched = []
     for e in chips_db["entries"]:
         target = None
@@ -653,7 +653,7 @@ def build():
         total_rows += len(crows)
         if dev["coverage"] == "guide":
             dev["coverage"] = "chips"
-    # chip-only devices (no hub page on the site)
+
     seen = set()
     for e in unmatched:
         if e["device"] in seen:
@@ -684,7 +684,7 @@ def build():
              "rows": len(crows), "anchor": None}],
             {"a01": crows})
 
-    # ---- global model list: PMD census + hub models ----
+
     chair_by_model = {}
     for page, cid, name, models in CHAIRS:
         for m in models:

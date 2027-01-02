@@ -1,16 +1,16 @@
-/* Protocol Reverse Engineering notes — fills #proto-cards from
-   protocol-re-notes.json, one card per protocol.
- *
- * This script is included on many pages, but only protocols.html has the
- * container, so it quietly does nothing everywhere else. */
+ 
+
+
+
+
 (function () {
   "use strict";
 
   var container = document.getElementById("proto-cards");
   if (!container) return;
 
-  /* The cards are rendered into the static HTML; this script is
-     progressive enhancement only and never replaces them. */
+   
+
   if (container.querySelector("article")) return;
 
   function resourceList(items) {

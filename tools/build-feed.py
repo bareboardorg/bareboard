@@ -33,8 +33,8 @@ HOST = "https://bareboard.org"
 FEED_FILE = ROOT / "feed.xml"
 CAP = 50
 
-# Editorial additions: [page path, RFC-822 pubDate]. Add pages here when
-# they ship; never remove old entries (existing feed items are kept).
+
+
 FEED_PAGES = [
     ["pmd-q6-edge-3.html", "Wed, 11 Nov 2026 00:00:00 +0000"],
     ["gpu-repair.html", "Wed, 11 Nov 2026 00:00:00 +0000"],
@@ -65,7 +65,7 @@ SUFFIX_RE = re.compile(
     r"|\s+[—-]\s+Free Hardware Education$"
 )
 
-# Minimal entity decoding for the entities the site's titles actually use.
+
 ENTITIES = {
     "&amp;": "&", "&lt;": "<", "&gt;": ">", "&quot;": '"', "&apos;": "'",
     "&mdash;": "—", "&ndash;": "–", "&rsquo;": "’", "&lsquo;": "‘",
@@ -118,7 +118,7 @@ def link_to_rel(link):
 
 def main():
     check_only = "--check" in sys.argv
-    items = {}  # link -> item dict
+    items = {}
     if FEED_FILE.exists():
         previous = FEED_FILE.read_text(encoding="utf-8")
         for m in ITEM_RE.finditer(previous):
@@ -128,7 +128,7 @@ def main():
             }
     before = len(items)
 
-    # Refresh title/description from each item's own page (anti-stale).
+
     for link, item in items.items():
         rel = link_to_rel(link)
         if rel and (ROOT / rel).exists():
@@ -137,7 +137,7 @@ def main():
             if desc:
                 item["description"] = escape_xml(desc)
 
-    # Add listed pages not yet in the feed.
+
     for rel_path, pub_date in FEED_PAGES:
         link = page_url(rel_path)
         if link in items or not (ROOT / rel_path).exists():
@@ -148,9 +148,9 @@ def main():
             "description": escape_xml(desc), "pubDate": pub_date,
         }
 
-    # The Top 100 chart entry: dated from the chart data's own updated
-    # field; its description is the page's meta description, which leads
-    # with the chart's plain subtitle (brand-consensus open action 4).
+
+
+
     chart_json = ROOT / "hot100-live.json"
     chart_page = ROOT / "hot-100.html"
     if chart_json.exists() and chart_page.exists():

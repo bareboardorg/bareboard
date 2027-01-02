@@ -1,7 +1,7 @@
 #!/usr/bin/env node
-/* Validate data/most-wanted.json and rebuild most-wanted-tracker.csv.
-   Dependency-free. Usage: node tools/build-tracker.mjs [--check]
-   With --check the board is validated but the CSV is left untouched. */
+ 
+
+
 import { readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -76,8 +76,8 @@ if (problems.length > 0) {
   process.exit(1);
 }
 
-/* Weighted score: rarity counts most, then darkness, then reach. Any
-   missing component leaves the score blank rather than guessed. */
+ 
+
 function weightedScore(entry) {
   const s = entry.scores;
   if ([s.rarity, s.darkness, s.reach].some((v) => v === null)) return "";

@@ -1,28 +1,28 @@
 #!/usr/bin/env node
-/* Build data/library-index.json — the unified index behind library-hub.html.
-   Dependency-free. Usage: node tools/build-library-index.mjs [--check]
-   With --check the index is built and validated in memory only.
+ 
 
-   Four sources feed the index, merged in order (later sources win when
-   they speak about the same document):
-     1. Library files on disk: library/collected-public-docs/**,
-        library/original-docs/, library/trackers/, datasheets/.
-     2. The Datasheet Index tables in datasheets.html (mostly link-only).
-     3. The Rare Manuals entries in rare-manuals.html (link-only).
-     4. Collection manifests in ../bareboard-library-manifests/**.json,
-        dropped by the collection crews as material lands; their metadata
-        overrides filename inference and scanned rows.
 
-   Each output record carries {title, maker, model, platform, category,
-   doc_type, url, source_url, bytes, link_only, basis}. basis is the
-   rights-gate sentence for the record — why it may be published or
-   linked. Manifests and the KNOWN table carry real basis sentences;
-   rare-manual rows carry the link-only sentence (plus the ledger's
-   verified note when data/rare-manuals-ledger.json matches their public
-   source); anything else gets UNVERIFIED_BASIS. category is one of manual,
-   schematic, documentation, datasheet, lawsuit, fda, fcc, other. url is
-   the local path (leading slash) or null; link-only records carry
-   source_url instead. Same inputs always produce the same array. */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 import { existsSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { dirname, join, relative, sep } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -34,15 +34,15 @@ const manifestsDir = join(root, "..", "bareboard-library-manifests");
 const checkOnly = process.argv.includes("--check");
 const UNVERIFIED_BASIS = "UNVERIFIED \u2014 provenance not established";
 const LINK_ONLY_BASIS = "Link-only: not hosted; links to a publicly accessible copy of a manufacturer-published document.";
-/* Rare-manuals ledger: data/rare-manuals-ledger.json, a copy of the
-   collection worklist entries whose public source a crew verified present,
-   with that verification note. A source-3 record
-   whose source_url matches a ledger entry gets the verified note appended;
-   every other source-3 record with a Public source link gets the plain
-   link-only sentence above, which describes what the record is (the
-   rare-manuals page itself labels the link a public source) — never a
-   verification that did not happen. Records with no public source link
-   stay UNVERIFIED. */
+ 
+
+
+
+
+
+
+
+
 const RARE_LEDGER = new Map();
 function ledgerKey(url) {
   try { return decodeURIComponent(String(url)); } catch { return String(url); }
@@ -65,7 +65,7 @@ const CATEGORIES = ["manual", "schematic", "documentation", "datasheet",
   "lawsuit", "fda", "fcc", "other"];
 const CATEGORY_ORDER = new Map(CATEGORIES.map((name, i) => [name, i]));
 
-/* ---------- text helpers ---------- */
+ 
 
 function plainText(fragment) {
   const withoutTags = String(fragment).replace(/<[^>]*>/g, " ");
@@ -83,7 +83,7 @@ function compareText(a, b) {
   return left < right ? -1 : left > right ? 1 : 0;
 }
 
-/* ---------- category handling ---------- */
+ 
 
 const CATEGORY_SYNONYMS = [
   ["manual", ["manual", "manuals", "user-manual", "service-manual", "owner-manual",
@@ -126,9 +126,9 @@ function guessFromPath(relPath) {
   return { category, platform };
 }
 
-/* Curated metadata for documents already in the library — titles and
-   descriptions as published on library.html / datasheets.html. Manifest
-   records override these when collection crews land richer data. */
+ 
+
+
 const KNOWN = {
   "/library/collected-public-docs/buhren-blackhat2020-amd-psp.pdf": {
     title: "All You Ever Wanted to Know About the AMD Platform Security Processor and Were Afraid to Emulate — Black Hat USA 2020 (Buhren et al.)",
@@ -219,7 +219,7 @@ const TYPE_BY_EXTENSION = {
   ".txt": "Text", ".zip": "Archive",
 };
 
-/* ---------- the record store ---------- */
+ 
 
 const EMPTY_RECORD = {
   title: null, maker: null, model: null, platform: null,
@@ -227,7 +227,7 @@ const EMPTY_RECORD = {
   bytes: null, basis: UNVERIFIED_BASIS,
 };
 const MERGE_FIELDS = Object.keys(EMPTY_RECORD);
-const records = new Map(); // dedupe key -> record
+const records = new Map();  
 
 function dedupeKey(record) {
   if (record.url) return "u:" + record.url;
@@ -240,9 +240,9 @@ function hasValue(value) {
   return value !== null && value !== undefined;
 }
 
-/* Normalize one incoming record, then either store it or merge it into the
-   record already held under its key. Merging fills gaps; when
-   incomingWins is set (manifests), incoming values overwrite. */
+ 
+
+
 function storeRecord(incoming, incomingWins) {
   const record = { ...EMPTY_RECORD };
   for (const [field, value] of Object.entries(incoming)) {
@@ -267,7 +267,7 @@ function storeRecord(incoming, incomingWins) {
   held.link_only = !held.url;
 }
 
-/* ---------- source 1: local files ---------- */
+ 
 
 function listFiles(dir) {
   if (!existsSync(dir)) return [];
@@ -314,7 +314,7 @@ for (const baseDir of ["library/collected-public-docs", "library/original-docs",
   }
 }
 
-/* ---------- source 2: datasheets.html tables ---------- */
+ 
 
 const PLATFORM_BY_SECTION = {
   "microcontrollers": "Microcontrollers",
@@ -337,8 +337,8 @@ let datasheetRows = 0;
 let unlinkedRows = 0;
 {
   const html = readFileSync(join(root, "datasheets.html"), "utf8");
-  /* Walk the page token by token, tracking which section each table row
-     belongs to and what that section's heading says. */
+   
+
   const tokenPattern = /<section id="([^"]+)"|<\/section>|<h2[^>]*>([\s\S]*?)<\/h2>|<table[^>]*class="[^"]*datasheet-table[^"]*"|<\/table>|<tr>([\s\S]*?)<\/tr>/g;
   const openSections = [];
   let insideTable = false;
@@ -385,7 +385,7 @@ let unlinkedRows = 0;
   }
 }
 
-/* ---------- source 3: rare-manuals.html entries ---------- */
+ 
 
 const VINTAGE_PLATFORMS = [
   [/intellivision|mattel/i, "Intellivision"], [/osborne/i, "Osborne"],
@@ -463,7 +463,7 @@ let manualEntries = 0;
   }
 }
 
-/* ---------- source 4: collection manifests ---------- */
+ 
 
 function firstPresent(obj, names) {
   for (const name of names) {
@@ -473,10 +473,10 @@ function firstPresent(obj, names) {
   return null;
 }
 
-/* The collection crews' manifests use their own field names: lawsuits carry
-   case_name, FCC records carry product/grantee, FDA records carry device and
-   k_number, and none of the three carries a category. Map those fields here
-   so manifest metadata lands in the index instead of failing validation. */
+ 
+
+
+
 function categoryFromDocType(docType) {
   if (!docType) return null;
   const text = String(docType).toLowerCase();
@@ -522,8 +522,8 @@ function manifestToRecord(raw) {
     if (kNumber) title += " (" + kNumber + ")";
   }
   const docType = firstPresent(raw, ["doc_type", "format", "file_type"]);
-  /* normalizeCategory answers "other" for unknown values; treat that as no
-     signal so the doc-type inference below can classify the record. */
+   
+
   const stated = firstPresent(raw, ["category", "kind", "doc_category"]) ||
     firstPresent(raw, ["type"]);
   const normalized = stated ? normalizeCategory(stated) : null;
@@ -588,7 +588,7 @@ if (existsSync(manifestsDir)) {
   }
 }
 
-/* ---------- sort, validate, write ---------- */
+ 
 
 const docs = [...records.values()].sort((a, b) =>
   (CATEGORY_ORDER.get(a.category) - CATEGORY_ORDER.get(b.category)) ||

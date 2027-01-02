@@ -1,9 +1,9 @@
-/* BareBoard epigraph — one quiet quotation in the footer of every page.
-   Written for bareboard.org. The slot is a fixed height, so the page
-   never shifts when a quote changes; the words sit at half strength,
-   italic serif against the footer's sans, and fade rather than swap.
-   No JavaScript means an empty slot and a page that reads exactly
-   as it did before. */
+ 
+
+
+
+
+
 
 .epigraph {
   pointer-events: none;

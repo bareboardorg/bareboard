@@ -34,9 +34,9 @@ from urllib.parse import unquote, urlsplit
 SKIP_SCHEMES = ("http://", "https://", "//", "mailto:", "tel:",
                 "javascript:", "data:")
 
-# Repo-relative directories whose pages are verbatim archived copies
-# of third-party documents, not site pages. Their links belong to the
-# original publisher's site and are out of scope for this checker.
+
+
+
 SKIP_DIRS = ("library/collected-public-docs/",)
 
 
@@ -99,7 +99,7 @@ def target_exists(candidate):
         return True
     if os.path.isdir(candidate):
         return os.path.isfile(os.path.join(candidate, "index.html"))
-    # Extensionless link: /foo serves foo.html or foo/index.html.
+
     if os.path.isfile(candidate + ".html"):
         return True
     return os.path.isfile(os.path.join(candidate, "index.html"))
@@ -135,7 +135,7 @@ def check_tree(root):
             try:
                 collector.feed(text)
             except Exception:
-                # A malformed page still yields whatever was collected.
+
                 pass
             page_dir = os.path.dirname(full)
             for raw, line in collector.links:
@@ -143,7 +143,7 @@ def check_tree(root):
                     continue
                 resolved = resolve_target(root, page_dir, raw)
                 if resolved is None:
-                    # Empty after stripping, or escapes the site root.
+
                     if urlsplit(raw.strip()).path:
                         problems.append((rel_page, line, raw,
                                          "(escapes site root)"))

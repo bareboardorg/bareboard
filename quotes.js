@@ -1,22 +1,22 @@
-/* BareBoard epigraph rotator — written from scratch for bareboard.org.
- *
- * One quotation at a time in the footer slot: fade in, rest, fade out,
- * next. The order is a shuffled deck, so nothing repeats until every
- * quote has had a turn, and a reshuffle never deals the quote that is
- * already showing. The clock runs on visible time only — a hidden tab
- * pauses mid-quote instead of skipping ahead. Visitors who prefer
- * reduced motion get a single still quote. If the quote file cannot
- * be loaded, the slot stays empty and the page is untouched.
- *
- * No cookies, no storage, no network calls beyond the site's own
- * quotes.json. The words are set with textContent, never markup.
- */
+ 
+
+
+
+
+
+
+
+
+
+
+
+
 (function () {
   "use strict";
 
-  var HOLD_MS = 4200;   /* fully visible, between the two fades */
-  var FADE_MS = 1400;   /* matches the transition in quotes.css */
-  var TICK_MS = 200;    /* clock resolution for the phase machine */
+  var HOLD_MS = 4200;    
+  var FADE_MS = 1400;    
+  var TICK_MS = 200;     
 
   function dataUrl() {
     var here = document.currentScript;
@@ -26,8 +26,8 @@
     return "/quotes.json";
   }
 
-  /* A shuffled deck of indexes. `avoid` is the quote currently on
-     screen; a fresh deck never opens with it. */
+   
+
   function shuffledDeck(count, avoid) {
     var deck = [];
     var i;
@@ -75,11 +75,11 @@
 
     var reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
     if ((reduced && reduced.matches) || quotes.length < 2) {
-      return; /* one still quote, as requested by the visitor's system */
+      return;  
     }
 
-    /* Phases: hold -> fadeout -> fadein -> hold. Each phase boundary is
-       crossed on accumulated visible time, so background tabs rest. */
+     
+
     var phase = "hold";
     var elapsed = 0;
     var last = Date.now();
@@ -132,7 +132,7 @@
         }
       })
       .catch(function () {
-        /* The slot simply stays empty. */
+         
       });
   }
 

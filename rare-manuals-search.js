@@ -1,6 +1,6 @@
-/* Rare Manuals — search box plus decade and rarity pills over the
-   static list of manual entries on rare-manuals.html. No fetch: the list
-   is already in the page, and this script only shows and hides it. */
+ 
+
+
 (function () {
   "use strict";
 
@@ -28,7 +28,7 @@
       entry.style.display = show ? "" : "none";
       if (show) shown++;
     });
-    /* A decade heading hides when none of its entries are showing. */
+     
     var headings = document.querySelectorAll("h2[data-decade]");
     for (var i = 0; i < headings.length; i++) {
       var decade = headings[i].getAttribute("data-decade");

@@ -1,13 +1,13 @@
-/* Repair Guides — fills #repair-cards from repair-guides.json.
-   Guides are shown worst repairability score first, so the devices that
-   fight their owners hardest are the first thing a visitor sees. */
+ 
+
+
 (function () {
   "use strict";
 
   var container = document.getElementById("repair-cards");
 
-  /* The cards are rendered into the static HTML; this script is
-     progressive enhancement only and never replaces them. */
+   
+
   if (container && container.querySelector("article")) return;
 
   function scorePill(score) {

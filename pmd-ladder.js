@@ -1,12 +1,12 @@
-/* PMD coverage ladder — refreshes the counts in #coverage-ladder on
- * pmd.html from /data/census-status.json (built by gen_census_status.py;
- * see status-ladder-spec.md).
- *
- * pmd.html already carries the counts as static text for visitors
- * without JavaScript. When the JSON loads, this replaces those figures
- * with the generated ones. When anything fails, the static figures
- * simply stay put: the ladder is never left blank by a failed request.
- * The fetch never leaves this origin. */
+ 
+
+
+
+
+
+
+
+
 (function () {
   "use strict";
 
@@ -37,5 +37,5 @@
       setCount(ids.total, data.total);
       ladder.setAttribute("data-rendered-from", "data/census-status.json");
     },
-    function () { /* leave the static figures in place */ });
+    function () {   });
 })();

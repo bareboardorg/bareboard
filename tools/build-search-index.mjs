@@ -1,26 +1,26 @@
 #!/usr/bin/env node
-/* Build search-index.json, the static index search.js searches in the
-   browser. No dependencies. Run it as:
-     node tools/build-search-index.mjs [--check]
-   Given --check it only reports what would change, and writes nothing.
+ 
 
-   Index rules:
-   - Every *.html in the tree is indexed, except tarpit/ (a scraper trap,
-     never advertised), 404.html (the error page itself), and
-     offline.html (the PWA offline fallback — kept out so the site
-     search index and the sitemap name the same URL set). Library
-     mirrors are indexed: their recall text is content worth finding.
-   - An index.html stands for its directory URL; the root index is /.
-   - Each entry: {url, title, headings, text}. title is the page's own
-     <title>; headings are the h1-h3 headings inside <main>, in order,
-     de-duplicated; text is the visible text of <main> with scripts,
-     styles and the footer stripped, entities decoded, whitespace
-     collapsed, capped at TEXT_CAP characters. The cap keeps the index
-     fetchable: the exploded-view pages run to ~200k characters of
-     table text each, and search is for finding pages, not part numbers
-     buried in the middle of one.
-   - Home first, then sorted URLs, so an unchanged tree reproduces the
-     file byte for byte. */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
 import { dirname, join, relative, sep } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -51,8 +51,8 @@ function readEntry(relPath) {
   const mainMatch = html.match(/<main[^>]*>([\s\S]*?)<\/main>/);
   const bodyMatch = html.match(/<body[^>]*>([\s\S]*?)<\/body>/);
   let region = mainMatch ? mainMatch[1] : (bodyMatch ? bodyMatch[1] : html);
-  /* The footer repeats on every page; keeping it would make footer words
-     match every entry. The header is outside <main> already. */
+   
+
   region = region.replace(/<footer[\s\S]*?<\/footer>/g, " ");
   const headings = [];
   const seen = new Set();
